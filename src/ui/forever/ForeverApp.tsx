@@ -13,6 +13,7 @@ import { CompareView } from './CompareView';
 import { DiscoverView } from './DiscoverView';
 import { EpView } from './EpView';
 import { useDiscover, type DiscoverTuning, type PoolFactory } from './useDiscover';
+import { useTune, type TuneTuning } from './useTune';
 import { RotationsView } from './RotationsView';
 import { SettingsBar } from './SettingsBar';
 import { SimView } from './SimView';
@@ -39,7 +40,7 @@ function loadSettings(): Settings {
 }
 
 /** The WoW Forever simulator: settings (character level), run, and the results/builds/rotations/compare views. */
-export function ForeverApp({ view, runner, discoverPool, discoverTuning, itemFetcher = wowheadFetcher }: { view: ForeverView; runner?: JobRunner; discoverPool?: PoolFactory; discoverTuning?: DiscoverTuning; itemFetcher?: (id: number) => Promise<unknown> }) {
+export function ForeverApp({ view, runner, discoverPool, discoverTuning, tuneTuning, itemFetcher = wowheadFetcher }: { view: ForeverView; runner?: JobRunner; discoverPool?: PoolFactory; discoverTuning?: DiscoverTuning; tuneTuning?: TuneTuning; itemFetcher?: (id: number) => Promise<unknown> }) {
   const [settings, setSettings] = useState<Settings>(loadSettings);
   const [buildId, setBuildId] = useState(VARIANT_IDS[0] as string);
   // the Rotations tab keeps its own choice; the button in the Builds tab sets it
@@ -48,6 +49,7 @@ export function ForeverApp({ view, runner, discoverPool, discoverTuning, itemFet
   const curveSet = useMemo(() => new Set(curveIds), [curveIds]);
   const run = useForeverRun(runner);
   const discovery = useDiscover(discoverPool, discoverTuning);
+  const tune = useTune(discoverPool, tuneTuning);
   const [custom, setCustom] = useState<CustomState>(() => loadCustom(storage()));
   useEffect(() => saveCustom(storage(), custom), [custom]);
   const [gear, setGear] = useState<MyGear | null>(() => loadGear(storage()));
@@ -145,6 +147,8 @@ export function ForeverApp({ view, runner, discoverPool, discoverTuning, itemFet
           gear={gear}
           onGear={setGear}
           itemFetcher={itemFetcher}
+          tune={tune}
+          gearTotals={gearTotals}
           ranking={ranking}
           onRun={() => {
             const active = customData.find((b) => b.name === custom.active);

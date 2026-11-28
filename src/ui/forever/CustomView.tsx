@@ -3,9 +3,12 @@ import { customVariant, VARIANT_IDS } from '../../forever/builds';
 import { MAX_TALENT_POINTS, pointsAtLevel, TALENT_BY_ID, validatePicks } from '../../forever/talents';
 import { DEFAULT_GENES, FILLERS, PETS, ROTATIONS, customId, copyOfBuiltIn, emptyBuild, exportBuild, parseBuild, uniqueName, type CustomBuildData, type CustomState } from '../../forever/web/custom';
 import { isAddonExport, parseAddonExport } from '../../forever/web/addon-import';
-import { fetchGear, gearIdsOf, type MyGear } from '../../forever/web/gear';
+import { fetchGear, gearIdsOf, type GearTotals, type MyGear } from '../../forever/web/gear';
+import { applyTunedRules } from '../../forever/level-rules';
 import { GearList } from './GearList';
 import { RulesEditor } from './RulesEditor';
+import { TunePanel } from './TunePanel';
+import type { TuneRun } from './useTune';
 import { GeneControls } from './GeneControls';
 import { paramsOf, type RankingResult, type Settings } from '../../forever/web/api';
 import { FILLER_NAMES, PET_NAMES, TITLES } from './buildFacts';
@@ -15,7 +18,7 @@ import { TalentTrees } from './TalentTrees';
 import type { ForeverRun } from './useForeverRun';
 
 /** Where the player builds their own talent order and picks a rotation template; the build joins the simulations. */
-export function CustomView({ state, onChange, settings, run, ranking, onRun, gear, onGear, itemFetcher }: { state: CustomState; onChange(s: CustomState): void; settings: Settings; run: ForeverRun; ranking: RankingResult | undefined; onRun(): void; gear: MyGear | null; onGear(g: MyGear | null): void; itemFetcher: (id: number) => Promise<unknown> }) {
+export function CustomView({ state, onChange, settings, run, ranking, onRun, gear, onGear, itemFetcher, tune, gearTotals }: { state: CustomState; onChange(s: CustomState): void; settings: Settings; run: ForeverRun; ranking: RankingResult | undefined; onRun(): void; gear: MyGear | null; onGear(g: MyGear | null): void; itemFetcher: (id: number) => Promise<unknown>; tune: TuneRun; gearTotals?: GearTotals }) {
   const [message, setMessage] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [fetching, setFetching] = useState(false);
@@ -260,6 +263,16 @@ export function CustomView({ state, onChange, settings, run, ranking, onRun, gea
         </label>
       </div>
       <RulesEditor rules={build.rules ?? []} onChange={(rules) => update({ rules: rules.length > 0 ? rules : undefined })} />
+      <TunePanel
+        build={build}
+        settings={settings}
+        gear={gearTotals}
+        tune={tune}
+        onApply={(rules) => {
+          update({ rules: applyTunedRules(build.rules ?? [], rules) });
+          tune.clear();
+        }}
+      />
       {variant && <RotationFlow v={variant} params={paramsOf(settings)} level={settings.level} mobs={settings.mobs} />}
 
       <h2>Symulacja</h2>

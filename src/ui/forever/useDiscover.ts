@@ -60,7 +60,7 @@ export interface DiscoverRun {
   cancel(): void;
 }
 
-const defaultPool: PoolFactory = (o, signal) => discoverPool(o, workerCount(typeof navigator === 'undefined' ? undefined : navigator.hardwareConcurrency), signal);
+export const defaultPool: PoolFactory = (o, signal) => discoverPool(o, workerCount(typeof navigator === 'undefined' ? undefined : navigator.hardwareConcurrency), signal);
 
 const isObj = (x: unknown): x is Record<string, unknown> => x !== null && typeof x === 'object';
 
