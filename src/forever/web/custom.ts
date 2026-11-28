@@ -1,6 +1,7 @@
 // Custom builds of the web app: validation, import/export and the storage format. Framework-free.
 
 import { PET_KINDS, ROTATION_FILLERS, ROTATION_NAMES, checkFlags, customId, customVariant, loadVariant, picksAt, type BuildVariant, type CustomBuildData } from '../builds';
+import { parseRules } from '../level-rules';
 import { parseGenes, type RotationGenes } from '../rotation-genes';
 
 export { parseGenes };
@@ -38,8 +39,9 @@ export function parseBuild(raw: unknown): CustomBuildData {
   const pet = o.pet === null ? null : PETS.includes(o.pet as never) ? (o.pet as PetKind) : 'succubus';
   const sacrificed = PETS.includes(o.sacrificed as never) ? (o.sacrificed as PetKind) : null;
   const genes = parseGenes(o.genes);
+  const rules = parseRules(o.rules);
   const flags = checkFlags(o); // immolate, coe, wrack_min_hp_pct, pet_rules: absent in older stored builds
-  const data: CustomBuildData = { name, picks: o.picks as string[], rotation, filler, rank, pet, sacrificed, ...flags, ...(genes ? { genes } : {}) };
+  const data: CustomBuildData = { name, picks: o.picks as string[], rotation, filler, rank, pet, sacrificed, ...flags, ...(genes ? { genes } : {}), ...(rules.length ? { rules } : {}) };
   customVariant(data); // validates the order
   return data;
 }

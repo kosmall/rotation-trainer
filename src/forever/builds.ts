@@ -1,7 +1,7 @@
 import buildsJson from './data/builds.json';
 import { MAX_TALENT_POINTS, pointsAtLevel, TALENT_BY_ID, validatePicks, type Ranks } from './talents';
 import { parseGenes, type RotationGenes } from './rotation-genes';
-import type { LevelRule } from './level-rules';
+import { checkRules, type LevelRule } from './level-rules';
 import { PET_KINDS, type PetKind, type Tree } from './types';
 
 export { PET_KINDS };
@@ -149,6 +149,8 @@ export interface CustomBuildData {
   sacrificed: PetKind | null;
   /** A rotation composed from spells; when set it replaces the rotation template. */
   genes?: RotationGenes;
+  /** Level rules: another rotation and/or demon from a level, for some pull sizes. */
+  rules?: LevelRule[];
   /** The flags a built-in build can carry; a copy of a built-in build keeps them. */
   immolate?: boolean;
   coe?: boolean;
@@ -166,6 +168,7 @@ export function customVariant(d: CustomBuildData): BuildVariant {
   if (!check.ok) throw new Error(`invalid talent order: ${check.errors.join('; ')}`);
   const core = checkCore(d);
   const flags = checkFlags(d);
+  const rules = checkRules(d.rules);
   const id = customId(d.name);
   const runs: [string, number][] = [];
   for (const t of d.picks) {
@@ -175,7 +178,7 @@ export function customVariant(d: CustomBuildData): BuildVariant {
   }
   const orderId = `custom:${id}`;
   registerOrder(orderId, runs);
-  const v: BuildVariant = { id, order: orderId, ...core, pre_respec_build: null, respec_level: 40, ...flags, ...(d.genes ? { genes: { ...d.genes } } : {}) };
+  const v: BuildVariant = { id, order: orderId, ...core, pre_respec_build: null, respec_level: 40, ...flags, ...(d.genes ? { genes: { ...d.genes } } : {}), ...(rules.length ? { rules } : {}) };
   CUSTOM_VARIANTS.set(id, v);
   return { ...v };
 }
@@ -256,6 +259,7 @@ export function variantFromJson(obj: Record<string, unknown>): BuildVariant {
   if (!check.ok) throw new Error(`invalid talent order: ${check.errors.join('; ')}`);
   const genes = obj.genes === undefined ? undefined : parseGenes(obj.genes);
   if (obj.genes !== undefined && !genes) throw new Error('invalid rotation genes');
+  const rules = checkRules(obj.rules);
   const core = checkCore({ rotation: obj.rotation ?? 'demonology', filler: obj.filler ?? 'shadow_bolt', rank: obj.rank ?? 1, pet: obj.pet ?? 'succubus', sacrificed: obj.sacrificed ?? null });
   const pre = obj.pre_respec_build ?? null;
   if (pre !== null && (typeof pre !== 'string' || !(CUSTOM_ORDERS.has(pre) || pre in RAW.orders))) throw new Error(`invalid "pre_respec_build" ${show(pre)}: not a known talent order`);
@@ -270,5 +274,6 @@ export function variantFromJson(obj: Record<string, unknown>): BuildVariant {
     respec_level: respecLevel,
     ...checkFlags(obj),
     ...(genes ? { genes } : {}),
+    ...(rules.length ? { rules } : {}),
   };
 }
