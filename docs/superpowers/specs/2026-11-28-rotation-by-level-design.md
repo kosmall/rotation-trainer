@@ -8,12 +8,19 @@ Build ma dziś jedną rotację na cały zakres 10-59 (i jednego peta, poza `pet_
 Gracz może zmieniać rotację co level za darmo (talenty są lepkie, rotacja nie). Build dostaje więc
 **harmonogram rotacji i peta po levelach**, a pomocnik sam dobiera rotację do talentów na każdym levelu.
 
-Dlaczego: pomiar na zwycięzcy odkrywania L40 #1 (Agony → Drain Life, Imp + poświęcony Voidwalker, ścieżka
-zachłanna do 59, profil average, 1 mob, świeże ziarna): przestrojenie rotacji (zestaw DoT-ów, próg TTK,
-filler) przy tych samych talentach daje **+3,7 / +3,5 / +7,4 / +4,8% kills/h na L45/50/55/59**, a respec
-do wolnego optimum tego samego archetypu tylko +2,7% (L50) i 0,0% (L59). Przestrojenie peta: 0%.
-(Skrypty pomiarowe: scratchpad sesji, `exp-regret2.ts`, `exp-regret3.ts`.) To jeden archetyp i
-placeholderowy sprzęt, więc to kierunek, nie dowód: pomocnik ma umieć powiedzieć „bez zmian".
+Dlaczego (pomiary z 28 listopada 2026, silnik po poprawce Agony, profil average, 1 mob, świeże ziarna, wybór
+rotacji na kilku sesjach i potwierdzenie na 40 innych):
+
+- **Znane buildy z szablonową rotacją** zyskują na przestrojeniu rotacji (zestaw DoT-ów, próg TTK, filler),
+  bez respecu: DT_SS_WRACK_70 +4,9% (L45) i +4,4% (L55), AFF_DRAINTANK +5,4% i +2,7%, DEMO_PACT_R1 +4,6% i
+  +9,3%, DEMO_FIRE +13,4% i +41,4%; wszystkie istotne.
+- **Zwycięzca odkrywania L40** ("Agony, Corruption → Drain Life") nie zyskuje nic (0,0% na L41-59): jego rotacja
+  jest już dobrana. Wcześniejszy pomiar (+3,5-7,4%) dotyczył zwycięzcy sprzed poprawek i się nie powtarza.
+- Respec do wolnego optimum w obrębie tego samego archetypu: 0-2,7% (pomiar sprzed poprawek, nie powtarzany).
+
+(Skrypty pomiarowe: scratchpad sesji, `exp-known.ts`, `exp-regret3.ts`.) To jeden zestaw ziaren i
+placeholderowy sprzęt, więc to kierunek, nie dowód: pomocnik ma umieć powiedzieć „bez zmian". Wartość
+funkcji leży więc głównie w buildach z poradników i własnych, nie w wynikach Odkrywania.
 
 ## Cele
 
