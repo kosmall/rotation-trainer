@@ -101,7 +101,9 @@ interface Dot {
   expiresAt: number;
   /** 2 while Wrack makes the periodic effect tick twice as fast. */
   speed: number;
+  /** The ramp over the duration (Bane of Agony): each factor scales `rampDmg`, the rank's own part of `tickDmg`. */
   factors?: number[];
+  rampDmg: number;
 }
 
 interface Mob {
@@ -362,25 +364,30 @@ export function simulatePull(cfg: PullConfig, seed: number): PullResult {
     return base;
   };
 
-  /** Base damage of one tick (talents of the spell applied, school and target multipliers not), the tick spacing and the tick count. */
-  const dotTickBase = (spellId: string, r: SpellRank): { tickDmg: number; tickMs: number; ticks: number } => {
+  /**
+   * Base damage of one tick (talents of the spell applied, school and target multipliers not), the tick spacing and the tick
+   * count. `rampDmg` is the part of the tick that is the rank's own damage, without spell power.
+   */
+  const dotTickBase = (spellId: string, r: SpellRank): { tickDmg: number; rampDmg: number; tickMs: number; ticks: number } => {
     const spell = getSpell(spellId);
     const tickMs = spell.tickMs ?? 3000;
     const durationMs = r.durationMs ?? spell.channelMs ?? spell.durationMs ?? 0;
     const ticks = Math.max(1, Math.round(durationMs / tickMs));
     let tick: number;
+    let rampShare = 1;
     if (spellId === 'wrack') {
       // Blizzard dev notes (3 Nov): base damage per second 36 at level 40, +2.5 per level; coefficient 0.286 per tick; hotfix 10 Nov: -30%.
       const base = (r.baseAt40 ?? 0) + (r.perLevel ?? 0) * (level - 40);
       tick = (base + spEff(spellId) * (spell.coeffTick ?? 0)) * (r.hotfixMult ?? 1) * params.wrack_dmg_mult;
     } else {
       tick = (r.tickDmg ?? 0) + spEff(spellId) * (spell.coeffTick ?? 0) * downrankFactor(params.downrank_penalty_model, r.level);
+      if (tick > 0) rampShare = (r.tickDmg ?? 0) / tick;
     }
     if (spellId === 'corruption') tick *= 1 + effectNum('improved_corruption', 'dmgMultPerRank') * rk(ranks, 'improved_corruption');
     if (spellId === 'bane_of_agony') tick *= (1 + effectNum('improved_bane_of_agony', 'dmgMultPerRank') * rk(ranks, 'improved_bane_of_agony'));
     if (spellId === 'drain_life' || spellId === 'drain_soul') tick *= (1 + effectNum('improved_drains', 'drainDmgMultAtMax') * (rk(ranks, 'improved_drains') / 3)) * params.drain_dmg_mult;
     if (spellId === 'immolate') tick *= agonizingFlamesMult('immolate');
-    return { tickDmg: tick, tickMs, ticks };
+    return { tickDmg: tick, rampDmg: tick * rampShare, tickMs, ticks };
   };
 
   const effectsOn = (m: Mob): number => m.dots.filter((d) => SOUL_SIPHON_EFFECTS.has(d.id) && dotActive(d)).length;
@@ -433,7 +440,7 @@ export function simulatePull(cfg: PullConfig, seed: number): PullResult {
     const factors = spellId === 'bane_of_agony' && params.agony_ramp === 'classic_thirds' ? spell.rampFactors : undefined;
     const speed = channel && channel.spellId === 'wrack' && channel.mob === m && (getSpell('wrack').accelerates ?? []).includes(spellId) ? 2 : 1;
     m.dots = m.dots.filter((d) => d.id !== spellId);
-    m.dots.push({ id: spellId, spellId, school: spell.school, aff: AFF_SPELLS.has(spellId), nextTickAt: t + b.tickMs / speed, tickMs: b.tickMs, tickDmg: b.tickDmg, healFrac: spell.healFrac ?? 0, appliedAt: t, expiresAt: t + b.ticks * b.tickMs, speed, factors });
+    m.dots.push({ id: spellId, spellId, school: spell.school, aff: AFF_SPELLS.has(spellId), nextTickAt: t + b.tickMs / speed, tickMs: b.tickMs, tickDmg: b.tickDmg, rampDmg: b.rampDmg, healFrac: spell.healFrac ?? 0, appliedAt: t, expiresAt: t + b.ticks * b.tickMs, speed, factors });
   };
 
   /**
@@ -869,9 +876,10 @@ export function simulatePull(cfg: PullConfig, seed: number): PullResult {
           m.dots = m.dots.filter((x) => x !== d);
           continue;
         }
-        // Bane of Agony's ramp goes by the share of the duration elapsed (ticks gained under Wrack keep their stage).
+        // Bane of Agony's ramp goes by the share of the duration elapsed (ticks gained under Wrack keep their stage). Only
+        // the rank's own damage ramps: spell power adds the same to every tick (combat log, 28 Nov 2026).
         const factor = d.factors ? (d.factors[Math.min(d.factors.length - 1, Math.max(0, Math.ceil(((d.nextTickAt - d.appliedAt) / (d.expiresAt - d.appliedAt)) * d.factors.length - 1e-9) - 1))] ?? 1) : 1;
-        const dmg = tickDamage(m, d.spellId, d.school, d.tickDmg * factor, false);
+        const dmg = tickDamage(m, d.spellId, d.school, d.tickDmg + (factor - 1) * d.rampDmg, false);
         d.nextTickAt += d.tickMs / d.speed;
         if (d.healFrac > 0) healPlayer(dmg * d.healFrac);
         maybeNightfall(d.spellId);

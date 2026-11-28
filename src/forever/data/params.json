@@ -229,7 +229,7 @@
       "flat"
     ],
     "verify": true,
-    "source": "Wiki: Bane of Agony 'is dealt slowly at first, and builds up'. The 0.5x/1.0x/1.5x thirds pattern (4 ticks each) is the Classic one; the Forever shape is NOT confirmed."
+    "source": "Measured in game for rank 3 only (combat log, 28 Nov 2026, level 35, 158 ticks), assumed for the other ranks: the rank's own damage ramps 0.5x/1.0x/1.5x in thirds of 4 ticks, spell power adds the same to every tick (24 / 32 / 40 at spell power 108). 'flat' stays for comparison."
   },
   "life_tap_mana_per_health": {
     "value": 1.0,

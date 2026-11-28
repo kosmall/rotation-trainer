@@ -189,7 +189,7 @@
     1.5,
     1.5
    ],
-   "source": "https://www.wowhead.com/forever/spell=<id> (WoW Forever spell pages, fetched 2026-11-25) ids 980,1014,6217,11711,11712,11713 (mana, instant, 24 s, tick every 2 s, SP mod 0.133 per tick); rank 1 total 72 over 24 s: warcraft.wiki.gg Bane_of_Agony. Rank levels 8..58 are Classic levels (not confirmed for Forever). RAMP: wiki says damage 'is dealt slowly at first and builds up'; the 0.5/1.0/1.5 thirds pattern is the Classic one and is NOT confirmed for Forever.",
+   "source": "https://www.wowhead.com/forever/spell=<id> (WoW Forever spell pages, fetched 2026-11-25) ids 980,1014,6217,11711,11712,11713 (mana, instant, 24 s, tick every 2 s, SP mod 0.133 per tick); rank 1 total 72 over 24 s: warcraft.wiki.gg Bane_of_Agony. Rank levels 8..58 are Classic levels (not confirmed for Forever). RAMP: 0.5/1.0/1.5 thirds of the rank's tick damage, spell power not ramped: measured in game for rank 3 (combat log, 28 Nov 2026).",
    "verify": true,
    "ranks": [
     {

@@ -26,7 +26,7 @@ export const DEFAULT_AXES: SensitivityAxis[] = [
   { param: 'pet_ooc_mana_per_sec', values: [0, 0.5, 1], note: 'demon mana regained per second out of combat (stand-in: the in-combat rate, not found for Forever)' },
   { param: 'use_drain_soul_finisher', values: [true, false], note: 'Drain Soul finisher for Soul Harvest on/off' },
   { param: 'break_hp_pct', values: [0.2, 0.3, 0.4], note: 'HP below which the warlock stops for food and water' },
-  { param: 'agony_ramp', values: ['classic_thirds', 'flat'], note: 'shape of Bane of Agony damage over its 24 s (Forever ramp unconfirmed)' },
+  { param: 'agony_ramp', values: ['classic_thirds', 'flat'], note: 'shape of Bane of Agony damage over its 24 s (the thirds ramp was measured in game)' },
   { param: 'life_tap_mana_per_health', values: [1, 1.2], note: 'Life Tap conversion ratio (wiki 1.0, one guide 1.2)' },
   { param: 'life_tap_spirit_coeff', values: [0.5, 1, 1.5], note: 'Spirit scaling of Life Tap (formula not published)' },
   { param: 'searing_pain_threat_mult', values: [1, 2, 3], note: 'Searing Pain threat (Brand halves it)' },

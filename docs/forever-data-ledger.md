@@ -100,7 +100,7 @@ real value and the report regenerated.
 5. **Wrack**: the damage scaling with level and the spell power coefficient are **RESOLVED** (section 7
    item 6; the "60 vs 124" conflict of section 3 is superseded). Still open: whether the DoT
    acceleration works exactly as modelled (the page text and the hotfix note differ in wording).
-6. **Bane of Agony damage ramp** (shape over 24 s). Classic thirds assumed (flagged, in sensitivity).
+6. ~~Bane of Agony damage ramp~~ Measured in game on 28 Nov: section 12.
 7. **Downranking spell-power penalty**: the Forever beta notes (1 Oct) say low ranks get "less
    benefit from Spell Damage"; the formula is not published (rankedboost: level-20 rule
    unconfirmed). Default model `none` (flagged, in sensitivity).
@@ -191,7 +191,7 @@ use Classic for items 1-4 below and to treat them as valid for Forever.
 | Gear | **Placeholders.** Gear stat bonuses (Stamina, Intellect, Spirit, spell power, crit, hit, armor) per profile are guesses added on top of the base stats. Real totals from the user's character replace them. |
 
 ### Still open after this round
-Pre-launch creature health factor; real gear totals; Bane of Agony ramp; Spirit-regeneration and
+Pre-launch creature health factor; real gear totals; Spirit-regeneration and
 drink behaviour in Forever as opposed to Classic; pet base health in Forever; spell crit by level.
 
 ## 9. Measured in game (user, 25 Nov 2026): level 1 warlocks without gear
@@ -263,3 +263,15 @@ Source: Wowhead Forever spell 1259821, read in the browser (the plain page reque
   read 27 Nov), Demon Armor ranks (`levels.json` `demonArmor`, seemeta.com 210/300/390/480/570) and the Voidwalker
   order `(Classic hp + 40) x 1.15` (`petBaseAt`; +40 before the +15% gives 46 hp more than after it, negligible;
   Felhunter has no +15%).
+
+## 12. Measured from a combat log (28 Nov 2026)
+
+One session recorded by the user with advanced combat logging: level 35 gnome warlock, spell power 108,
+Improved Bane of Agony 2/2, Shadow Mastery 1/5, 158 Bane of Agony ticks.
+
+- **Bane of Agony ramp:** rank 3 ticked for 24 (ticks 1-4), 32 (ticks 5-8) and 40 (ticks 9-12), now and then
+  1 lower (31, 39). This is `(14 x (0.5 | 1.0 | 1.5) + 0.133 x 108) x 1.10 x 1.02` = 23.97 / 31.83 / 39.68.
+  So the thirds pattern holds, but **only the rank's own damage ramps; spell power adds the same to every
+  tick**. Until this date the model ramped spell power too (16 / 32 / 48 here): the total over 24 s was
+  the same, but a mob that died early took too little.
+- Replaces the "Not found" entry of section 8. Measured for rank 3 only. Not measured: the Amplify Curse bonus.
