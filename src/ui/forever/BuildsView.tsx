@@ -1,4 +1,5 @@
 import { describeBuild, loadVariant, picksAt, VARIANT_IDS, type BuildVariant } from '../../forever/builds';
+import { atLevel } from '../../forever/level-rules';
 import { demonLearned, demonsAt } from '../../forever/stats';
 import { TALENT_BY_ID } from '../../forever/talents';
 import type { Tree } from '../../forever/types';
@@ -25,8 +26,10 @@ function petNote(v: BuildVariant, level: number, mobs: number): string {
 
 /** One build: talent points per tree at the level, the order points were spent, the next pick; a button to its rotation. */
 export function BuildsView({ level, mobs = 1, ids = VARIANT_IDS, id, onIdChange: setId, onOpenRotation }: { level: number; mobs?: number; ids?: readonly string[]; id: string; onIdChange(id: string): void; onOpenRotation?(id: string): void }) {
-  const v = loadVariant(ids.includes(id) ? id : (ids[0] as string));
-  const snap = describeBuild(v, level);
+  const own = loadVariant(ids.includes(id) ? id : (ids[0] as string));
+  // the build as it plays at this level and pull size (its level rules resolved)
+  const v = atLevel(own, level, mobs);
+  const snap = describeBuild(own, level);
   const picks = picksAt(v, level);
   const counts = new Map<string, number>();
   for (const p of picks) counts.set(p, (counts.get(p) ?? 0) + 1);
@@ -51,7 +54,7 @@ export function BuildsView({ level, mobs = 1, ids = VARIANT_IDS, id, onIdChange:
         <FactRow label="Rotacja" icons={<IconTile {...rotationIcon(v)} name={rotationTitle(v)} size={28} />}>
           {rotationTitle(v)}
         </FactRow>
-        <LoadoutRows v={v} petNote={petNote(v, level, mobs)} />
+        <LoadoutRows v={v} petNote={petNote(own, level, mobs)} />
         <FactRow label={`Punkty na levelu ${level}`}>{snap.points}</FactRow>
         {(Object.keys(TREE_NAMES) as Tree[]).map((t) => (
           <FactRow key={t} label={TREE_NAMES[t]} icons={<IconTile {...TREE_ICONS[t]} name={TREE_NAMES[t]} size={28} />}>

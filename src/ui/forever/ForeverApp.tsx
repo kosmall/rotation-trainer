@@ -129,7 +129,7 @@ export function ForeverApp({ view, runner, discoverPool, discoverTuning, itemFet
       )}
       {view === 'sim' && <SimView run={run} ranking={ranking} sweep={sweep} selected={curveSet} onSelect={setCurveIds} gear={ranGear.ranking} sweepGear={ranGear.sweep} onSweep={(builds) => go({ kind: 'sweep', settings: s, builds: [...builds], custom: includedData })} onOpenBuild={setBuildId} />}
       {view === 'builds' && <BuildsView level={s.level} mobs={s.mobs} ids={allIds} id={buildId} onIdChange={setBuildId} onOpenRotation={setRotationId} />}
-      {view === 'rotations' && <RotationsView ids={allIds} params={simParams} id={rotationId} onIdChange={setRotationId} />}
+      {view === 'rotations' && <RotationsView ids={allIds} params={simParams} id={rotationId} onIdChange={setRotationId} level={s.level} mobs={s.mobs} />}
       {view === 'compare' && <CompareView settings={s} run={run} duel={duel} gear={ranGear.duel} ids={allIds} onRun={(a, b, sw) => go({ kind: 'duel', settings: s, a, b, sweep: sw, custom: customData.filter((c) => [a, b].includes(customId(c.name))) })} />}
       {view === 'discover' && s.profile === MY_GEAR && <p className="fv-note">Szukaj nie używa mojego sprzętu (liczy na profilu „przeciętny”): wyszukiwanie działa w osobnych workerach bez Twoich itemów.</p>}
       {view === 'discover' && (

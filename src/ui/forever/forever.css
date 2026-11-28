@@ -184,3 +184,7 @@ th .fv-wh, li .fv-wh { display: inline; width: auto; height: auto; text-decorati
 /* on a phone the bar is several rows tall: it scrolls away instead of covering the list */
 @media (max-width: 700px) { .fv-selectbar { position: static; } .fv-selectbar-more { margin-left: 0; } }
 .fv-curve { scroll-margin-top: calc(var(--header-h, 56px) + 8px); }
+
+/* level rules of a build, one line each */
+.fv-rule-list { margin: 0; padding-left: 1.1em; }
+.fv-rule-list li { margin: 0; }

@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { loadVariant, VARIANT_IDS, type BuildVariant } from '../../forever/builds';
+import { atLevel } from '../../forever/level-rules';
 import { rotationSpec, type Cond, type RotationSpec, type SpecStep } from '../../forever/rotation-spec';
 import { petData } from '../../forever/stats';
 import { TALENT_BY_ID } from '../../forever/talents';
@@ -87,7 +88,9 @@ const EUREKA_NOTES: Record<string, string> = {
 };
 
 /** The facts of a build (pet, Shadow Bolt rank, filler, talents) and its rotation, drawn from the rotation spec (JSON). */
-export function RotationFlow({ v, params }: { v: BuildVariant; params: Params }) {
+export function RotationFlow({ v: build, params, level, mobs }: { v: BuildVariant; params: Params; level?: number; mobs?: number }) {
+  // the build as it plays at the chosen level and pull size (its level rules resolved)
+  const v = useMemo(() => (level === undefined ? build : atLevel(build, level, mobs ?? 1)), [build, level, mobs]);
   const spec = useMemo(() => rotationSpec(v, params), [v, params]);
   const json = useMemo(() => JSON.stringify(spec, null, 2), [spec]);
   const id = v.id;
@@ -196,7 +199,7 @@ export function RotationFlow({ v, params }: { v: BuildVariant; params: Params })
 }
 
 /** One build's rotation (chosen from a dropdown). */
-export function RotationsView({ ids = VARIANT_IDS, params, id, onIdChange: setId }: { ids?: readonly string[]; params: Params; id: string; onIdChange(id: string): void }) {
+export function RotationsView({ ids = VARIANT_IDS, params, id, onIdChange: setId, level, mobs }: { ids?: readonly string[]; params: Params; id: string; onIdChange(id: string): void; level?: number; mobs?: number }) {
   const v = loadVariant(ids.includes(id) ? id : (ids[0] as string));
   return (
     <>
@@ -210,7 +213,7 @@ export function RotationsView({ ids = VARIANT_IDS, params, id, onIdChange: setId
           </select>
         </label>
       </div>
-      <RotationFlow v={v} params={params} />
+      <RotationFlow v={v} params={params} level={level} mobs={mobs} />
     </>
   );
 }

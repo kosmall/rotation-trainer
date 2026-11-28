@@ -258,7 +258,7 @@ export function CustomView({ state, onChange, settings, run, ranking, onRun, gea
           </select>
         </label>
       </div>
-      {variant && <RotationFlow v={variant} params={paramsOf(settings)} />}
+      {variant && <RotationFlow v={variant} params={paramsOf(settings)} level={settings.level} mobs={settings.mobs} />}
 
       <h2>Symulacja</h2>
       <p className="fv-note">Od levelu 40 liczy się tylko ten build (respec na 40 daje wszystkie punkty naraz).</p>

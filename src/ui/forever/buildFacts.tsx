@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import type { BuildVariant } from '../../forever/builds';
+import type { LevelRule } from '../../forever/level-rules';
 import { FILLER_NAME, rotationLabel, WRACK_FLOOR, type FillerGene } from '../../forever/rotation-genes';
 import { getSpell } from '../../forever/spells';
 import type { Params, Tree } from '../../forever/types';
@@ -55,16 +56,42 @@ export function wrackFloor(v: BuildVariant, params?: Params): number {
   return v.filler === 'wrack' ? (v.wrack_min_hp_pct ?? params?.wrack_min_hp_pct ?? 0) : 0;
 }
 
+/** The level and pull-size scope of a rule in words, each part with its leading space: " na levelach 20-29", " przy 1 mobie". */
+function scopeParts(r: Pick<LevelRule, 'fromLevel' | 'toLevel' | 'minMobs' | 'maxMobs'>): { levels: string; mobs: string } {
+  const levels = r.fromLevel !== undefined && r.toLevel !== undefined ? ` na levelach ${r.fromLevel}-${r.toLevel}` : r.toLevel !== undefined ? ` do levelu ${r.toLevel}` : r.fromLevel !== undefined ? ` od levelu ${r.fromLevel}` : '';
+  const mobs =
+    r.maxMobs === 1
+      ? ' przy 1 mobie'
+      : r.minMobs !== undefined && r.maxMobs === r.minMobs
+        ? ` przy ${r.minMobs} mobach`
+        : r.minMobs !== undefined
+          ? ` przy ${r.minMobs}+ mobach`
+          : r.maxMobs !== undefined
+            ? ` przy najwyżej ${r.maxMobs} mobach`
+            : '';
+  return { levels, mobs };
+}
+
 /** The pet rules of a build in words: "Succubus na levelach 20-29 przy 1 mobie". */
 export function petRulesText(v: BuildVariant): string {
   return (v.pet_rules ?? [])
     .map((r) => {
-      const levels = r.fromLevel !== undefined && r.toLevel !== undefined ? ` na levelach ${r.fromLevel}-${r.toLevel}` : r.toLevel !== undefined ? ` do levelu ${r.toLevel}` : r.fromLevel !== undefined ? ` od levelu ${r.fromLevel}` : '';
-      const mobs = r.maxMobs === 1 ? ' przy 1 mobie' : r.minMobs !== undefined && r.maxMobs === r.minMobs ? ` przy ${r.minMobs} mobach` : r.minMobs !== undefined ? ` przy ${r.minMobs}+ mobach` : '';
+      const { levels, mobs } = scopeParts(r);
       return `${PET_NAMES[r.pet] ?? r.pet}${levels}${mobs}`;
     })
     .join(', ');
 }
+
+/** A level rule in words: "Od levelu 45: rotacja Agony → Drain Life; pet Imp". */
+export function ruleText(r: LevelRule): string {
+  const { levels, mobs } = scopeParts(r);
+  const scope = `${levels}${mobs}`.trim() || 'zawsze';
+  const what = [...(r.genes ? [`rotacja ${rotationLabel(r.genes)}`] : []), ...(r.pet ? [`pet ${PET_NAMES[r.pet] ?? r.pet}`] : [])];
+  return `${scope.charAt(0).toUpperCase()}${scope.slice(1)}: ${what.join('; ')}`;
+}
+
+/** The level rules of a build in words, one line per rule. */
+export const rulesText = (v: BuildVariant): string[] => (v.rules ?? []).map(ruleText);
 
 const GENE_FILLER_SPELL: Record<FillerGene, string> = {
   sb_r1: 'shadow_bolt',
@@ -110,6 +137,15 @@ export function LoadoutRows({ v, petNote = '', params }: { v: BuildVariant; petN
         {v.order.startsWith('custom:') ? 'własna kolejność' : v.order}
         {v.pre_respec_build ? ` (do respeca na levelu ${v.respec_level}: ${v.pre_respec_build})` : ''}
       </FactRow>
+      {v.rules && v.rules.length > 0 && (
+        <FactRow label="Zmiany po levelach">
+          <ul className="fv-rule-list">
+            {rulesText(v).map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </FactRow>
+      )}
     </>
   );
 }
