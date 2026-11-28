@@ -1,8 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
-import { customVariant, loadVariant, picksAt, VARIANT_IDS } from '../../forever/builds';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { customVariant, VARIANT_IDS } from '../../forever/builds';
 import { MAX_TALENT_POINTS, pointsAtLevel, TALENT_BY_ID, validatePicks } from '../../forever/talents';
-import { DEFAULT_GENES, FILLERS, PETS, ROTATIONS, customId, emptyBuild, exportBuild, parseBuild, uniqueName, type CustomBuildData, type CustomState } from '../../forever/web/custom';
-import { FILLER_NAME, FILLERS as GENE_FILLERS, MIN_TTKS, type RotationGenes } from '../../forever/rotation-genes';
+import { DEFAULT_GENES, FILLERS, PETS, ROTATIONS, customId, copyOfBuiltIn, emptyBuild, exportBuild, parseBuild, uniqueName, type CustomBuildData, type CustomState } from '../../forever/web/custom';
+import { ALT_FILLERS, ALT_WHEN_NAME, ALT_WHENS, DOT_KEYS, FILLER_NAME, FILLERS as GENE_FILLERS, MIN_TTKS, type AltWhen, type DotKey, type FillerGene, type MinTtk, type RotationGenes } from '../../forever/rotation-genes';
+import { isAddonExport, parseAddonExport } from '../../forever/web/addon-import';
+import { fetchGear, gearIdsOf, type MyGear } from '../../forever/web/gear';
+import { GearList } from './GearList';
 import { paramsOf, type RankingResult, type Settings } from '../../forever/web/api';
 import { FILLER_NAMES, PET_NAMES, TITLES } from './buildFacts';
 import { RotationFlow } from './RotationsView';
@@ -11,8 +14,12 @@ import { TalentTrees } from './TalentTrees';
 import type { ForeverRun } from './useForeverRun';
 
 /** Where the player builds their own talent order and picks a rotation template; the build joins the simulations. */
-export function CustomView({ state, onChange, settings, run, ranking, onRun }: { state: CustomState; onChange(s: CustomState): void; settings: Settings; run: ForeverRun; ranking: RankingResult | undefined; onRun(): void }) {
+export function CustomView({ state, onChange, settings, run, ranking, onRun, gear, onGear, itemFetcher }: { state: CustomState; onChange(s: CustomState): void; settings: Settings; run: ForeverRun; ranking: RankingResult | undefined; onRun(): void; gear: MyGear | null; onGear(g: MyGear | null): void; itemFetcher: (id: number) => Promise<unknown> }) {
   const [message, setMessage] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
+  const [fetching, setFetching] = useState(false);
+  // numbers the item imports; an answer that is not the newest (or came after a removal) is dropped
+  const fetchSeq = useRef(0);
   const [io, setIo] = useState('');
   const [fromBuiltIn, setFromBuiltIn] = useState(VARIANT_IDS[0] as string);
 
@@ -38,12 +45,14 @@ export function CustomView({ state, onChange, settings, run, ranking, onRun }: {
 
   const update = (patch: Partial<CustomBuildData>, newActive?: string) => {
     setMessage(null);
+    setInfo(null);
     const next = { ...build, ...patch };
     onChange({ ...state, builds: state.builds.map((b) => (b === build ? next : b)), active: newActive ?? next.name, included: state.included.map((n) => (n === build.name ? next.name : n)) });
   };
   const add = (b: CustomBuildData) => onChange({ builds: [...state.builds, b], active: b.name, included: state.included });
   const setPicks = (picks: string[], what: string) => {
     if (picks.length > MAX_TALENT_POINTS || !validatePicks(picks).ok) {
+      setInfo(null);
       setMessage(`Nie można: ${what}. Kolejne punkty wymagają tego talentu albo odpowiedniej liczby punktów w drzewie.`);
       return;
     }
@@ -63,7 +72,13 @@ export function CustomView({ state, onChange, settings, run, ranking, onRun }: {
       <div className="fv-row">
         <label>
           Build{' '}
-          <select value={build.name} onChange={(e) => onChange({ ...state, active: e.target.value })}>
+          <select
+            value={build.name}
+            onChange={(e) => {
+              setInfo(null);
+              onChange({ ...state, active: e.target.value });
+            }}
+          >
             {names.map((n) => (
               <option key={n}>{n}</option>
             ))}
@@ -84,7 +99,7 @@ export function CustomView({ state, onChange, settings, run, ranking, onRun }: {
         <button type="button" className="btn" onClick={() => add(emptyBuild(uniqueName('Własny build', names)))}>
           Nowy (pusty)
         </button>
-        <button type="button" className="btn" onClick={() => add({ ...build, picks: [...build.picks], name: uniqueName(`${build.name} (kopia)`, names) })}>
+        <button type="button" className="btn" onClick={() => add({ ...build, picks: [...build.picks], ...(build.pet_rules ? { pet_rules: build.pet_rules.map((r) => ({ ...r })) } : {}), name: uniqueName(`${build.name} (kopia)`, names) })}>
           Duplikuj
         </button>
         <button
@@ -112,9 +127,7 @@ export function CustomView({ state, onChange, settings, run, ranking, onRun }: {
           type="button"
           className="btn"
           onClick={() => {
-            const v = loadVariant(fromBuiltIn);
-            const picks = picksAt(v, 60);
-            add({ name: uniqueName(`${fromBuiltIn} (kopia)`, names), picks, rotation: v.rotation, filler: v.filler, rank: v.rank, pet: v.pet, sacrificed: v.sacrificed });
+            add(copyOfBuiltIn(fromBuiltIn, uniqueName(`${fromBuiltIn} (kopia)`, names)));
           }}
         >
           Kopiuj do nowego buildu
@@ -144,6 +157,11 @@ export function CustomView({ state, onChange, settings, run, ranking, onRun }: {
       {message && (
         <p role="alert" className="fv-error">
           {message}
+        </p>
+      )}
+      {info && (
+        <p role="status" className="fv-note">
+          {info}
         </p>
       )}
       {unmodelled.length > 0 && (
@@ -219,7 +237,7 @@ export function CustomView({ state, onChange, settings, run, ranking, onRun }: {
         )}
         <label>
           Pet
-          <select value={build.pet ?? ''} onChange={(e) => update({ pet: e.target.value === '' ? null : (e.target.value as CustomBuildData['pet']) })}>
+          <select value={build.pet ?? ''} onChange={(e) => update({ pet: e.target.value === '' ? null : (e.target.value as CustomBuildData['pet']), pet_rules: undefined })}>
             <option value="">brak</option>
             {PETS.map((p) => (
               <option key={p} value={p}>
@@ -262,7 +280,7 @@ export function CustomView({ state, onChange, settings, run, ranking, onRun }: {
       )}
 
       <h2>Eksport i import</h2>
-      <textarea className="fv-io" aria-label="Build jako JSON" value={io} onChange={(e) => setIo(e.target.value)} placeholder="Tu pojawi się JSON buildu albo wklej JSON do importu" />
+      <textarea className="fv-io" aria-label="Build jako JSON" value={io} onChange={(e) => setIo(e.target.value)} placeholder="Tu pojawi się JSON buildu albo wklej JSON do importu (też eksport z addonu wowsims)" />
       <div className="fv-row">
         <button type="button" className="btn" onClick={() => setIo(exportBuild(build))}>
           Eksportuj bieżący
@@ -272,10 +290,31 @@ export function CustomView({ state, onChange, settings, run, ranking, onRun }: {
           className="btn"
           onClick={() => {
             try {
-              const b = parseBuild(JSON.parse(io));
-              add({ ...b, name: uniqueName(b.name, names) });
+              const raw: unknown = JSON.parse(io);
+              if (isAddonExport(raw)) {
+                const { build: b, points, gameLevel } = parseAddonExport(raw);
+                add({ ...b, name: uniqueName(b.name, names) });
+                setInfo(`Zaimportowano ${points} punktów${gameLevel === null ? '' : ` (level w grze ${gameLevel})`}. Kolejność punktów jest ustalona z góry drzewa, popraw ją strzałkami, jeśli trzeba.`);
+                const ids = gearIdsOf(raw);
+                if (ids) {
+                  const mine = ++fetchSeq.current;
+                  setFetching(true);
+                  fetchGear(ids, itemFetcher)
+                    .then((g) => {
+                      if (fetchSeq.current !== mine) return;
+                      if (g.items.every((i) => i.error)) setMessage(`Nie udało się pobrać żadnego itemu z Wowhead (${g.items[0]?.error ?? 'brak odpowiedzi'}). Poprzedni sprzęt został bez zmian.`);
+                      else onGear(g);
+                    })
+                    .finally(() => fetchSeq.current === mine && setFetching(false));
+                }
+              } else {
+                const b = parseBuild(raw);
+                add({ ...b, name: uniqueName(b.name, names) });
+                setInfo(null);
+              }
               setMessage(null);
             } catch (e) {
+              setInfo(null);
               setMessage(`Import nie powiódł się: ${e instanceof Error ? e.message : String(e)}`);
             }
           }}
@@ -283,6 +322,31 @@ export function CustomView({ state, onChange, settings, run, ranking, onRun }: {
           Importuj jako nowy
         </button>
       </div>
+      {fetching && (
+        <p role="status" className="fv-note">
+          Pobieram staty itemów z Wowhead…{' '}
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              fetchSeq.current++;
+              setFetching(false);
+            }}
+          >
+            Zrezygnuj z pobierania
+          </button>
+        </p>
+      )}
+      {gear && (
+        <GearList
+          gear={gear}
+          onRemove={() => {
+            fetchSeq.current++;
+            setFetching(false);
+            onGear(null);
+          }}
+        />
+      )}
     </>
   );
 }
@@ -301,6 +365,8 @@ const GENE_FLAGS: readonly [keyof RotationGenes, string][] = [
   ['immolate', 'Immolate'],
   ['drainSoulFinisher', 'Drain Soul na dobicie'],
 ];
+
+const DOT_LABEL: Record<DotKey, string> = { coe: 'Curse of the Elements', agony: 'Bane of Agony', corruption: 'Corruption', siphon: 'Siphon Life', immolate: 'Immolate' };
 
 /** The blocks of a rotation composed from spells: maintained effects, their time-to-kill floor, the finisher and the filler. */
 function GeneControls({ genes, onChange }: { genes: RotationGenes; onChange(g: RotationGenes): void }) {
@@ -331,6 +397,58 @@ function GeneControls({ genes, onChange }: { genes: RotationGenes; onChange(g: R
           ))}
         </select>
       </label>
+      <label>
+        Drugi filler (mieszanie)
+        <select
+          value={genes.alt?.filler ?? ''}
+          onChange={(e) => {
+            const { alt: _drop, ...rest } = genes;
+            const filler = e.target.value as FillerGene | '';
+            onChange(filler === '' ? rest : { ...rest, alt: { when: genes.alt?.when ?? 'mana_lt_30', filler } });
+          }}
+        >
+          <option value="">brak</option>
+          {ALT_FILLERS.filter((f) => f !== genes.filler).map((f) => (
+            <option key={f} value={f}>
+              {FILLER_NAME[f]}
+            </option>
+          ))}
+        </select>
+      </label>
+      {genes.alt && (
+        <label>
+          Drugi filler gdy
+          <select value={genes.alt.when} onChange={(e) => onChange({ ...genes, alt: { filler: (genes.alt as NonNullable<RotationGenes['alt']>).filler, when: e.target.value as AltWhen } })}>
+            {ALT_WHENS.map((w) => (
+              <option key={w} value={w}>
+                {ALT_WHEN_NAME[w]}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {DOT_KEYS.filter((k) => genes[k]).map((k) => (
+        <label key={k}>
+          {DOT_LABEL[k]}: TTK ≥
+          <select
+            value={genes.dotTtk?.[k] === undefined ? '' : String(genes.dotTtk[k])}
+            onChange={(e) => {
+              const { dotTtk, ...rest } = genes;
+              const next: Partial<Record<DotKey, MinTtk>> = { ...dotTtk };
+              if (e.target.value === '') delete next[k];
+              else next[k] = Number(e.target.value) as MinTtk;
+              onChange(Object.keys(next).length ? { ...rest, dotTtk: next } : rest);
+            }}
+          >
+            <option value="">jak DoT-y</option>
+            {MIN_TTKS.map((t) => (
+              <option key={t} value={String(t)}>
+                {t === 0 ? 'zawsze' : `${t} s`}
+              </option>
+            ))}
+          </select>
+        </label>
+      ))}
     </>
   );
 }

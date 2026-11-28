@@ -55,7 +55,7 @@ describe('custom build tab', () => {
     fireEvent.click(screen.getByRole('button', { name: /Sprawdź na levelu/ }));
     const table = await screen.findByRole('table', { name: 'Ranking buildów' });
     await waitFor(() => expect(within(table).getByText('★ Własny build')).toBeTruthy());
-    expect(table.querySelectorAll('tbody tr')).toHaveLength(17);
+    expect(table.querySelectorAll('tbody tr')).toHaveLength(23);
     expect(table.querySelector('.fv-mine')).toBeTruthy();
   });
 
@@ -66,6 +66,28 @@ describe('custom build tab', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Eksportuj bieżący' }));
     fireEvent.click(screen.getByRole('button', { name: 'Importuj jako nowy' }));
     await waitFor(() => expect((screen.getByLabelText('Nazwa') as HTMLInputElement).value).toBe('Własny build 2'));
+  });
+
+  const paste = (o: object) => {
+    fireEvent.change(screen.getByLabelText('Build jako JSON'), { target: { value: JSON.stringify(o) } });
+    fireEvent.click(screen.getByRole('button', { name: 'Importuj jako nowy' }));
+  };
+
+  it('imports the addon export', async () => {
+    render(<ForeverApp view="custom" runner={runner} />);
+    await screen.findByText(/Punkty:/);
+    paste({ class: 'warlock', flavor: 'forever', level: 33, name: 'Feliczita', spec: 'affliction', talents: '245212200300013', gear: { items: [{ id: 7057 }, null] } });
+    expect(await screen.findByText('25/51')).toBeTruthy();
+    expect((screen.getByLabelText('Nazwa') as HTMLInputElement).value).toBe('Feliczita (affliction)');
+    expect(screen.getByText(/Zaimportowano 25 punktów/)).toBeTruthy();
+  });
+
+  it('refuses a non-warlock export', async () => {
+    render(<ForeverApp view="custom" runner={runner} />);
+    await screen.findByText(/Punkty:/);
+    paste({ class: 'mage', spec: 'fire', talents: '2' });
+    expect((await screen.findByRole('alert')).textContent).toMatch(/Import nie powiódł się/);
+    expect(screen.getByText('0/51')).toBeTruthy();
   });
 });
 
@@ -91,5 +113,27 @@ describe('custom build with a composed rotation', () => {
     const select = await screen.findByLabelText(/Build/);
     fireEvent.change(select, { target: { value: '★ Gen' } });
     expect((await screen.findAllByText(/Własna rotacja: Agony → Drain Life/)).length).toBeGreaterThan(0);
+  });
+});
+
+describe('copy of a built-in build (A5-001)', () => {
+  const saved = () => JSON.parse(window.localStorage.getItem(CUSTOM_STORAGE_KEY) ?? '{}').builds as Record<string, unknown>[];
+  const copy = async (id: string) => {
+    render(<ForeverApp view="custom" runner={runner} />);
+    await screen.findByText(/Punkty:/);
+    fireEvent.change(screen.getByLabelText(/Zacznij od wbudowanego/), { target: { value: id } });
+    fireEvent.click(screen.getByRole('button', { name: 'Kopiuj do nowego buildu' }));
+    await screen.findByText('51/51');
+  };
+  it('keeps the flags of the built-in build', async () => {
+    await copy('DT_SS_NOCOE');
+    expect(saved().at(-1)).toMatchObject({ name: 'DT_SS_NOCOE (kopia)', coe: false });
+  });
+  it('changing the pet drops the pet rules that would override it', async () => {
+    await copy('DEMO_PACT_R1_PET');
+    expect((saved().at(-1) as { pet_rules: unknown[] }).pet_rules).toHaveLength(2);
+    fireEvent.change(screen.getByLabelText('Pet'), { target: { value: 'imp' } });
+    expect(saved().at(-1)).toMatchObject({ pet: 'imp' });
+    expect(saved().at(-1)).not.toHaveProperty('pet_rules');
   });
 });

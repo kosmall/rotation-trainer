@@ -25,12 +25,16 @@ const STATS: readonly [string, (m: CellMetrics) => string][] = [
   ['Odpoczynek na zabicie', (m) => `${n1(m.restSecPerKill)} s`],
   ['Przestoje', (m) => pct(m.downtimeShare)],
   ['Przerwy na godzinę', (m) => n1(m.breaksPerHour)],
-  ['Zabicia na przerwę', (m) => n1(m.killsPerBreak)],
+  // without breaks the runner reports the total kill count: that is not kills per break
+  ['Zabicia na przerwę', (m) => (m.breaksPerHour > 0 ? n1(m.killsPerBreak) : '–')],
   ['Pulle bez przerwy', (m) => `${n1(m.breakFreePullPct)}%`],
   ['Wykorzystanie GCD', (m) => pct(m.gcdUtil)],
   ['Strata GCD na zabicie', (m) => `${n2(m.gcdWasteSecPerKill)} s (${pct(m.gcdWasteShare)})`],
   ['Śmierci na godzinę', (m) => n2(m.deathsPerHour)],
   ['Śmierci peta na godzinę', (m) => n2(m.petDeathsPerHour)],
+  // results stored before the demon's health was simulated have neither number
+  ['Zdrowie peta na starcie pulla', (m) => (m.petHpStartPct == null ? '–' : `${n1(m.petHpStartPct)}%`)],
+  ['Health Funnel na zabicie', (m) => (m.funnelSecPerKill == null ? '–' : `${n1(m.funnelSecPerKill)} s`)],
   ['Przejęcia aggro na zabicie', (m) => n2(m.threatSwitchesPerKill)],
   ['Pulle przerwane limitem czasu', (m) => `${n1(m.timeoutPct)}%`],
   ['Eureka! na godzinę', (m) => n1(m.eurekaPerHour)],

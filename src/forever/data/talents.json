@@ -238,10 +238,12 @@
    "row": 0,
    "col": 0,
    "maxRank": 2,
-   "status": "unmodelled",
-   "reason": "Health Funnel is not used",
-   "verify": true,
-   "source": "Wowhead Forever (user-provided max-rank text); per-rank scaling assumed linear"
+   "status": "modelled",
+   "effect": {
+    "funnelHealPerRank": 0.2,
+    "funnelCostPerRank": 0.15
+   },
+   "source": "Wowhead Forever spell 18703 (https://www.wowhead.com/forever/spell=18703, read 27 Nov 2026): at 2/2 Health Funnel transfers 40% more health for 30% less; per-rank scaling assumed linear. Used by the Health Funnel between pulls."
   },
   {
    "id": "improved_imp",
@@ -265,10 +267,10 @@
    "maxRank": 5,
    "status": "modelled",
    "effect": {
-    "maxHpMultPerRank": 0.015
+    "staminaMultPerRank": 0.03
    },
    "verify": true,
-   "source": "Confirmed: +3% Stamina per rank (guildorder.com/games/wow_forever/tools/talents/warlock (rank 1 tooltip)). The HP effect is an assumption: Stamina taken as half of max HP."
+   "source": "Confirmed: +3% Stamina per rank (guildorder.com/games/wow_forever/tools/talents/warlock (rank 1 tooltip)); the sim multiplies the real Stamina (health follows through the Classic Stamina conversion). Open: the TBC version also lowers Spirit, not modelled (no Forever text)."
   },
   {
    "id": "unholy_power",
@@ -627,7 +629,7 @@
    "status": "modelled",
    "effect": {
     "destroDmgAtMax": 0.1,
-    "critDmgPctAtMax": 0.1
+    "searingPainCritPctAtMax": 0.1
    },
    "source": "Confirmed: Searing Pain crit +3.3% per rank and all Destruction spell damage +3.3% per rank, 10% at 3/3 (guildorder.com/games/wow_forever/tools/talents/warlock (rank 1 tooltip); timesaver.gg/tools/wow-forever/talent-calculator/warlock (full rank, checked 13 Nov 2026))"
   },

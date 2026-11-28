@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { ORDER_IDS, VARIANT_IDS, describeBuild, loadOrder, loadVariant, picksAt } from '../../src/forever/builds';
+import { ORDER_IDS, VARIANT_IDS, describeBuild, loadOrder, loadVariant, picksAt, variantFromJson } from '../../src/forever/builds';
 import { validatePicks } from '../../src/forever/talents';
 
 describe('builds', () => {
   it('every order validates at every level 10-60', () => {
-    for (const id of ORDER_IDS.filter((x) => x !== 'DEMO_CORE')) {
+    for (const id of ORDER_IDS) {
       const order = loadOrder(id);
       expect(order.length, id).toBe(51);
       for (let level = 10; level <= 60; level++) {
@@ -28,8 +28,8 @@ describe('builds', () => {
     expect(loadOrder('DEMO_PACT_BANE2').slice(0, 31)).toEqual(loadOrder('DEMO_PACT_BANE5').slice(0, 31));
     expect(picksAt(loadVariant('DEMO_PACT_R1'), 40)[30]).toBe('demonic_pact');
   });
-  it('has the sixteen simulated variants', () => {
-    expect(VARIANT_IDS).toEqual(['AFF_WRACK', 'AFF_WRACK_SH_PET', 'AFF_WRACK_IMMO', 'AFF_DRAINTANK', 'AFF_DRAINTANK_IMMO', 'DT_SS', 'DT_SS_IMMO', 'DT_SS_WRACK_70', 'DT_SS_WRACK_50', 'DT_SS_WRACK_50_PET', 'DEMO_PACT_R1', 'DEMO_PACT_R1_PET', 'DEMO_PACT_VIDEO', 'DEMO_PACT_R2', 'DEMO_PACT_MAXRANK', 'DEMO_FIRE']);
+  it('has the twenty-two simulated variants', () => {
+    expect(VARIANT_IDS).toEqual(['AFF_WRACK', 'AFF_WRACK_SH_PET', 'AFF_WRACK_IMMO', 'AFF_DRAINTANK', 'AFF_DRAINTANK_NOCOE', 'AFF_DRAINTANK_IMMO', 'DT_SS', 'DT_SS_NOCOE', 'DT_SS_IMMO', 'DT_SS_WRACK_70', 'DT_SS_WRACK_70_NOCOE', 'DT_SS_WRACK_50', 'DT_SS_WRACK_50_NOCOE', 'DT_SS_WRACK_50_PET', 'DEMO_PACT_R1', 'DEMO_PACT_R1_NOCOE', 'DEMO_PACT_R1_PET', 'DEMO_PACT_VIDEO', 'DEMO_PACT_VIDEO_NOCOE', 'DEMO_PACT_R2', 'DEMO_PACT_MAXRANK', 'DEMO_FIRE']);
   });
   it('respec: below respec_level the pre-respec build is used, from it the own list', () => {
     const v = loadVariant('DEMO_PACT_R1');
@@ -61,5 +61,52 @@ describe('builds', () => {
     expect(s.perTree.aff).toBe(38);
     expect(s.lastPick).toBe('Suppression');
     expect(s.nextPick).toBe('Suppression');
+  });
+
+  // A5-002: two file builds without an id must not share one talent order.
+  it('two builds from JSON without an id keep their own talent orders', () => {
+    const a = variantFromJson({ order: 'AFF_WRACK' });
+    const b = variantFromJson({ order: loadOrder('DEMO_PACT_BANE2').map((t) => [t, 1]) });
+    const c = variantFromJson({ order: loadOrder('AFF_DRAINTANK').map((t) => [t, 1]) });
+    expect(picksAt(a, 60)).toEqual(loadOrder('AFF_WRACK'));
+    expect(picksAt(b, 60)).toEqual(loadOrder('DEMO_PACT_BANE2'));
+    expect(picksAt(c, 60)).toEqual(loadOrder('AFF_DRAINTANK'));
+    expect(new Set([a.order, b.order, c.order]).size).toBe(3);
+    // a later build with the same id and an inline order does not change an earlier one
+    const early = variantFromJson({ id: 'SAME', order: loadOrder('AFF_WRACK').map((t) => [t, 1]) });
+    variantFromJson({ id: 'SAME', order: loadOrder('DEMO_PACT_BANE2').map((t) => [t, 1]) });
+    expect(picksAt(early, 60)).toEqual(loadOrder('AFF_WRACK'));
+  });
+
+  // A3-018 / A4-011 / A5-009: validation and the full set of flags in a build JSON.
+  describe('variantFromJson validation', () => {
+    const base = { order: 'AFF_WRACK' };
+    it('rejects a misspelled rotation, a bad rank, a bad filler and bad pets with a clear error', () => {
+      expect(() => variantFromJson({ ...base, rotation: 'afliction' })).toThrow(/rotation.*afliction/);
+      expect(() => variantFromJson({ ...base, rank: 7 })).toThrow(/rank/);
+      expect(() => variantFromJson({ ...base, filler: 'wrak' })).toThrow(/filler/);
+      expect(() => variantFromJson({ ...base, pet: 'dog' })).toThrow(/pet/);
+      expect(() => variantFromJson({ ...base, sacrificed: 'dog' })).toThrow(/sacrificed/);
+      expect(() => variantFromJson({ ...base, pre_respec_build: 'NOPE' })).toThrow(/pre_respec_build/);
+      expect(() => variantFromJson({ ...base, respec_level: 'x' })).toThrow(/respec_level/);
+      expect(() => variantFromJson({ ...base, immolate: 'yes' })).toThrow(/immolate/);
+      expect(() => variantFromJson({ ...base, coe: 0 })).toThrow(/coe/);
+      expect(() => variantFromJson({ ...base, wrack_min_hp_pct: 'x' })).toThrow(/wrack_min_hp_pct/);
+      expect(() => variantFromJson({ ...base, wrack_min_hp_pct: 70 })).toThrow(/wrack_min_hp_pct/);
+      expect(() => variantFromJson({ ...base, pet_rules: [{ pet: 'dog' }] })).toThrow(/pet_rules/);
+      expect(() => variantFromJson({ ...base, pet_rules: 'x' })).toThrow(/pet_rules/);
+      expect(() => variantFromJson({ ...base, pet_rules: [{ pet: 'imp', minMobs: 'a' }] })).toThrow(/pet_rules/);
+    });
+    it('keeps valid JSON working, including the flags the built-in builds use', () => {
+      const v = variantFromJson({ ...base, rotation: 'affliction', filler: 'wrack', rank: 'max', pet: 'voidwalker', immolate: true, coe: false, wrack_min_hp_pct: 0.7, respec_level: '45', pre_respec_build: 'AFF_WRACK', pet_rules: [{ pet: 'imp', minMobs: 2 }] });
+      expect(v).toMatchObject({ rotation: 'affliction', filler: 'wrack', rank: 'max', pet: 'voidwalker', immolate: true, coe: false, wrack_min_hp_pct: 0.7, respec_level: 45, pre_respec_build: 'AFF_WRACK', pet_rules: [{ pet: 'imp', minMobs: 2 }] });
+      expect(variantFromJson({ ...base })).toMatchObject({ rotation: 'demonology', filler: 'shadow_bolt', rank: 1, pet: 'succubus', respec_level: 40 });
+    });
+    it('every built-in variant round-trips through variantFromJson unchanged', () => {
+      for (const id of VARIANT_IDS) {
+        const v = loadVariant(id);
+        expect(variantFromJson({ ...v }), id).toEqual(v);
+      }
+    });
   });
 });

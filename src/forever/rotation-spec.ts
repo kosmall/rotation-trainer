@@ -130,7 +130,7 @@ function stepsOf(v: BuildVariant, p: Params): SpecStep[] {
       all({ op: 'talent_rank_at_least', id: 'demonic_brand', rank: 1 }, { op: 'pet_alive' }, knows('searing_pain'), { op: 'brand_needs_refresh', marginSec: BRAND_MARGIN_SEC }),
     );
   const dots = (withAgony: boolean): void => {
-    if (p.use_curse_of_elements) step('curse_of_elements', 'curse_of_elements', 'max', all(skip, not({ op: 'target_has_curse' }), knows('curse_of_elements'), longEnough));
+    if (p.use_curse_of_elements && v.coe !== false) step('curse_of_elements', 'curse_of_elements', 'max', all(skip, not({ op: 'target_has_curse' }), knows('curse_of_elements'), longEnough));
     if (withAgony) step('bane_of_agony', 'bane_of_agony', 'max', all(skip, lacksDot('bane_of_agony'), knows('bane_of_agony'), longEnough));
     step('corruption', 'corruption', 'max', all(lacksDot('corruption'), knows('corruption'), longEnough));
   };
@@ -349,7 +349,9 @@ export interface DataRotation {
 export function estimateOf(v: BuildVariant, p: Params): RotationEstimate {
   const fire = v.rotation === 'fire';
   const filler = fire ? (p.fire_filler === 'searing_pain' ? 'searing_pain' : 'shadow_bolt') : v.filler === 'wrack' ? 'wrack' : v.filler === 'drain_life' ? 'drain_life' : 'shadow_bolt';
-  const dotSpells = ['corruption', 'bane_of_agony', 'siphon_life', ...(v.rotation === 'affliction' && (p.aff_use_immolate || v.immolate) ? ['immolate'] : [])];
+  // only the periodic effects the rotation has a step for (a Demonology or Fire build never casts Siphon Life)
+  const cast = new Set(stepsOf(v, p).map((s) => s.spell));
+  const dotSpells = ['corruption', 'bane_of_agony', 'siphon_life', 'immolate'].filter((id) => cast.has(id));
   return { filler, fillerRank: fire ? 1 : v.rank, dotSpells };
 }
 

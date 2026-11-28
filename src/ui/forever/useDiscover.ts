@@ -3,12 +3,16 @@ import { discover, type Budget, type DiscoverOptions, type DiscoverResult } from
 import type { SpaceFilter } from '../../forever/discover/space';
 import type { Settings } from '../../forever/web/api';
 import { VARIANT_IDS } from '../../forever/builds';
+import { SIM_VERSION } from '../../forever/version';
 import { enumerateCombos } from '../../forever/discover/space';
 import { discoverEtaSec, discoverOptions, workerCount, type DiscoverBudget } from '../../forever/web/discover';
-import { completeBuilds, completeEtaSec, COMPLETE_FULL, COMPLETE_QUICK, type CompleteBudget, type CompletedBuild, type CompleteResult, type CompleteTask } from '../../forever/discover/complete';
+import { completeBuilds, completeEtaSec, rotationChoices, COMPLETE_FULL, COMPLETE_QUICK, type CompleteBudget, type CompletedBuild, type CompleteResult, type CompleteTask } from '../../forever/discover/complete';
 import type { Runner } from '../../forever/discover/engine';
 import { discoverPool, type Pool } from '../../forever/web/discover-client';
 import type { AnyResult, AnyTask } from '../../forever/web/discover-tasks';
+
+/** Whether a saved discovery was computed by older simulator code than the running one. */
+export const isStaleDiscovery = (d: Pick<SavedDiscovery, 'simVersion'>): boolean => d.simVersion !== SIM_VERSION;
 
 export const DISCOVER_STORAGE_KEY = 'wow-forever-sim:discover:v1';
 
@@ -30,6 +34,8 @@ export interface SavedDiscovery {
   settings: Settings;
   budget: DiscoverBudget;
   result: DiscoverResult;
+  /** Version of the simulator code that produced the result (`SIM_VERSION`); missing or different = computed by older code. */
+  simVersion?: string;
   /** Found builds completed to the last level (dropped when a new search replaces the result). */
   completions?: CompletedBuild[];
 }
@@ -46,6 +52,8 @@ export interface DiscoverRun {
   job: 'search' | 'complete' | null;
   /** The level found builds are completed to. */
   toLevel: number;
+  /** The completion that has just finished (a new object every time, also for the same builds); null while anything runs. */
+  completed: { ranks: number[] } | null;
   run(s: Settings, budget: DiscoverBudget): void;
   /** Completes the results with these ranks to `toLevel` (settings of the shown result). */
   complete(ranks: readonly number[], budget: DiscoverBudget): void;
@@ -94,7 +102,10 @@ const isCompletion = (c: unknown): boolean =>
   Array.isArray(c.perLevel) &&
   c.perLevel.every((p) => isObj(p) && typeof p.level === 'number' && typeof p.pick === 'string' && typeof p.kph === 'number') &&
   typeof c.avgKph === 'number' &&
-  typeof c.greedyAvgKph === 'number';
+  typeof c.greedyAvgKph === 'number' &&
+  (c.fixedAvgKph === undefined || typeof c.fixedAvgKph === 'number') &&
+  (c.noCurse === undefined || typeof c.noCurse === 'boolean') &&
+  (c.switched === undefined || (isObj(c.switched) && typeof c.switched.filler === 'string' && typeof c.switched.level === 'number'));
 
 function loadSaved(): SavedDiscovery | null {
   try {
@@ -117,6 +128,7 @@ export function useDiscover(makePool: PoolFactory = defaultPool, tuning: Discove
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<SavedDiscovery | null>(loadSaved);
   const [job, setJob] = useState<'search' | 'complete' | null>(null);
+  const [completed, setCompleted] = useState<{ ranks: number[] } | null>(null);
   const abort = useRef<AbortController | null>(null);
   const savedRef = useRef(saved);
   useEffect(() => {
@@ -155,6 +167,7 @@ export function useDiscover(makePool: PoolFactory = defaultPool, tuning: Discove
       const options: DiscoverOptions = { ...base, ...(tuning.budget ? { budget: tuning.budget } : {}), ...(tuning.space ? { space: tuning.space } : {}) };
       setStatus('running');
       setJob('search');
+      setCompleted(null);
       setError(null);
       setProg({ stage: '', done: 0, total: 0, etaSec: null });
       const pool = makePool(options, ctl.signal);
@@ -174,7 +187,7 @@ export function useDiscover(makePool: PoolFactory = defaultPool, tuning: Discove
       discover(options, pool.runner.bind(pool) as unknown as Runner, { progress })
         .then((result) => {
           if (!current()) return;
-          persist({ settings: s, budget, result });
+          persist({ settings: s, budget, result, simVersion: SIM_VERSION });
           setStatus('done');
         })
         .catch((e: unknown) => failWith(ctl, e))
@@ -198,16 +211,18 @@ export function useDiscover(makePool: PoolFactory = defaultPool, tuning: Discove
       const current = (): boolean => abort.current === ctl && !ctl.signal.aborted;
       setStatus('running');
       setJob('complete');
+      setCompleted(null);
       setError(null);
       setProg({ stage: '', done: 0, total: 0, etaSec: null });
       let stageStart = { stage: '', at: Date.now() };
       const cb = tuning.completeBudget ?? (budget === 'full' ? COMPLETE_FULL : COMPLETE_QUICK);
       const n = Math.max(0, toLevel - shown.result.meta.level);
+      const choices = rows.reduce((a, r) => a + rotationChoices(r.combo, r.ranks, shown.result.meta.level, toLevel).length, 0);
       const progress = (stage: string, done: number, total: number): void => {
         if (!current()) return;
         const now = Date.now();
         if (stage !== stageStart.stage) stageStart = { stage, at: now };
-        const etaSec = completeEtaSec({ stage, done, total, stageElapsedSec: (now - stageStart.at) / 1000, budget: cb, rows: rows.length, pathLength: n });
+        const etaSec = completeEtaSec({ stage, done, total, stageElapsedSec: (now - stageStart.at) / 1000, budget: cb, rows: rows.length, choices, pathLength: n });
         setProg({ stage: `complete-${stage}`, done, total, etaSec });
       };
       const base = { fromLevel: shown.result.meta.level, toLevel, profile: options.profile, mobs: options.mobs, params: options.params, seed: options.seed };
@@ -218,6 +233,7 @@ export function useDiscover(makePool: PoolFactory = defaultPool, tuning: Discove
           if (!latest || latest.result !== shown.result) return;
           const kept = (latest.completions ?? []).filter((c) => !done.some((d) => d.rank === c.rank));
           persist({ ...latest, completions: [...kept, ...done].sort((a, b) => a.rank - b.rank) });
+          setCompleted({ ranks: done.map((c) => c.rank).sort((a, b) => a - b) });
           setStatus('done');
         })
         .catch((e: unknown) => failWith(ctl, e))
@@ -227,5 +243,5 @@ export function useDiscover(makePool: PoolFactory = defaultPool, tuning: Discove
     [makePool, tuning.completeBudget, toLevel],
   );
 
-  return { status, ...prog, error, saved, job, toLevel, run, complete, cancel };
+  return { status, ...prog, error, saved, job, toLevel, completed, run, complete, cancel };
 }

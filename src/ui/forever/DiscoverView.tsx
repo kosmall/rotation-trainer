@@ -1,21 +1,24 @@
-import { Fragment, useEffect, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import type { CustomBuildData } from '../../forever/builds';
 import type { TopRow } from '../../forever/discover/engine';
 import { sacrificeLive } from '../../forever/discover/space';
 import { paramsOf, type Settings } from '../../forever/web/api';
 import type { CompletedBuild } from '../../forever/discover/complete';
 import { canonicalPicks } from '../../forever/discover/talent-search';
+import { FILLER_NAME } from '../../forever/rotation-genes';
 import { TALENT_BY_ID, validatePicks, type Ranks } from '../../forever/talents';
 import { completedBuild, discoveredBuild, type DiscoverBudget } from '../../forever/web/discover';
 import { TalentTrees } from './TalentTrees';
 import { routeHref } from '../shell/router';
 import { PET_NAMES } from './buildFacts';
 import { DiscoverDetails } from './DiscoverDetails';
-import type { DiscoverRun } from './useDiscover';
+import { isStaleDiscovery, type DiscoverRun } from './useDiscover';
 
 const STAGES: Record<string, string> = {
   screen: '1/3: przegląd wszystkich kombinacji',
   search: '2/3: dokładne szukanie talentów',
+  mix: '2b: mieszanie fillerów i progów (warianty najlepszych)',
+  'mix-search': '2b: dokładne szukanie dla wariantów',
   final: '3/3: przeliczenie najlepszych',
   insensitivity: '3/3: talenty bez wpływu',
   'complete-greedy': 'uzupełniania 1/3: droga zachłanna',
@@ -23,6 +26,10 @@ const STAGES: Record<string, string> = {
   'complete-final': 'uzupełniania 3/3: przeliczenie',
 };
 const f1 = (x: number): string => x.toFixed(1);
+
+const cardId = (rank: number): string => `fv-completed-${rank}`;
+/** The card of a completed build is far below the table of results. */
+const showCompleted = (rank: number): void => document.getElementById(cardId(rank))?.scrollIntoView?.({ behavior: 'smooth', block: 'start' });
 
 function petText(row: TopRow): string {
   const pet = row.combo.pets.pet ? (PET_NAMES[row.combo.pets.pet] ?? row.combo.pets.pet) : 'brak';
@@ -52,13 +59,23 @@ export function DiscoverView({ settings, discovery, existingNames, onSave }: { s
   const picked = new Set(pickedFor.from === res ? pickedFor.ranks : []);
   const togglePick = (rank: number): void => setPickedFor({ ranks: picked.has(rank) ? [...picked].filter((r) => r !== rank) : [...picked, rank], from: res });
   const canComplete = !!res && res.meta.level < d.toLevel;
+  const completedRanks = new Set((shown?.completions ?? []).map((c) => c.rank));
+  const justDone = d.completed;
+  // scroll to a build completed while the view is open (not again when the tab is opened later)
+  const scrolledFor = useRef(justDone);
+  useEffect(() => {
+    if (scrolledFor.current === justDone) return;
+    scrolledFor.current = justDone;
+    const first = justDone?.ranks[0];
+    if (first !== undefined) showCompleted(first);
+  }, [justDone]);
   const toggle = (rank: number): void => setOpenFor({ ranks: open.has(rank) ? [...open].filter((r) => r !== rank) : [...open, rank], from: res });
 
   return (
     <>
       <section className="fv-panel" aria-label="Odkrywanie buildów">
         <p className="fv-note">
-          Szuka najlepszych buildów dla levelu {settings.level}: sprawdza wszystkie rotacje złożone z czarów (DoT-y, filler, Drain Soul) z każdym ustawieniem petów i dla każdej kombinacji szuka talentów. Profil, liczba mobów, polityka Life Tapa i Eureka! są z ustawień powyżej. Liczy w tle na kilku wątkach; wynik można zapisać jako własny build.
+          Szuka najlepszych buildów dla levelu {settings.level}: sprawdza wszystkie rotacje złożone z czarów (DoT-y, filler, Drain Soul) z każdym ustawieniem petów i dla każdej kombinacji szuka talentów, a potem miesza najlepsze rotacje: drugi filler włączany warunkiem (mana, HP, czas do zabicia, wielu mobów, długa walka, śmierć peta) i osobne progi TTK dla każdego DoT-a. Profil, liczba mobów, polityka Life Tapa i Eureka! są z ustawień powyżej. Liczy w tle na kilku wątkach; wynik można zapisać jako własny build.
         </p>
         <div className="fv-row">
           <label>
@@ -97,9 +114,14 @@ export function DiscoverView({ settings, discovery, existingNames, onSave }: { s
           <h2>
             Level {res.meta.level} ({res.meta.points} pkt), {shown.settings.profile}, {res.meta.mobs} mob{res.meta.mobs === 1 ? '' : 'y'}, {shown.budget === 'full' ? 'pełne' : 'szybkie'}
           </h2>
+          {isStaleDiscovery(shown) && (
+            <p className="fv-note fv-warn" role="status">
+              Wynik ze starszej wersji symulatora: liczby mogą różnić się od tych, które policzy obecna wersja. Uruchom Szukaj ponownie, żeby dostać aktualny wynik.
+            </p>
+          )}
           {best && (
             <p className="fv-note">
-              Najlepszy znany: {best.id} {f1(best.metrics.killsPerHour)} kills/h. Sprawdzono {res.meta.combos} kombinacji, {res.meta.searched} dokładnie, {res.meta.evaluations} symulacji. ✓ = różnica istotna (95%), ~ = w granicach szumu, ≈#1 = nie gorszy istotnie od pierwszego.
+              Najlepszy znany: {best.id} {f1(best.metrics.killsPerHour)} kills/h. Sprawdzono {res.meta.combos} kombinacji{res.meta.mixed ? ` i ${res.meta.mixed} wariantów z mieszanymi fillerami i progami` : ''}, {res.meta.searched} dokładnie, {res.meta.evaluations} symulacji. ✓ = różnica istotna (95%), ~ = w granicach szumu, ≈#1 = nie gorszy istotnie od pierwszego.
             </p>
           )}
           {savedNote && savedNote.from === res && (
@@ -112,8 +134,16 @@ export function DiscoverView({ settings, discovery, existingNames, onSave }: { s
               <button type="button" className="btn" disabled={running || picked.size === 0} onClick={() => d.complete([...picked].sort((a, b) => a - b), budget)}>
                 Uzupełnij do {d.toLevel} ({picked.size})
               </button>
-              <span className="fv-note">Zaznaczone buildy dostają talenty na levele {res.meta.level + 1}–{d.toLevel}: droga, która daje najkrótszy łączny czas levelowania (rotacja i pety bez zmian). Zakres jak wyżej.</span>
+              <span className="fv-note">Zaznaczone buildy dostają talenty na levele {res.meta.level + 1}–{d.toLevel}: droga, która daje najkrótszy łączny czas levelowania. Pety bez zmian. Rotacja może się zmienić, gdy to szybsze: Wrack zamiast Drain Life, gdy build po niego sięgnie, i bez Curse of the Elements. Zakres jak wyżej.</span>
             </div>
+          )}
+          {justDone && justDone.ranks.length > 0 && (
+            <p className="fv-note" role="status">
+              <b>{`Uzupełniono: ${justDone.ranks.map((r) => `#${r}`).join(', ')}.`}</b> Wynik jest pod tabelą, w sekcji „Kompletne buildy”.{' '}
+              <button type="button" className="btn" onClick={() => showCompleted(justDone.ranks[0] as number)}>
+                Pokaż
+              </button>
+            </p>
           )}
           <div className="fv-scroll">
             <table className="fv-table" aria-label="Najlepsze znalezione buildy">
@@ -173,6 +203,11 @@ export function DiscoverView({ settings, discovery, existingNames, onSave }: { s
                       >
                         Zapisz
                       </button>
+                      {completedRanks.has(t.rank) && (
+                        <button type="button" className="btn fv-done" aria-label={`Pokaż kompletny build #${t.rank}`} onClick={() => showCompleted(t.rank)}>
+                          ✓ do {d.toLevel}
+                        </button>
+                      )}
                     </td>
                   </tr>
                   {open.has(t.rank) && (
@@ -201,6 +236,7 @@ export function DiscoverView({ settings, discovery, existingNames, onSave }: { s
             <CompletedCard
               key={c.rank}
               c={c}
+              just={!!justDone?.ranks.includes(c.rank)}
               onSave={() => {
                 const b = completedBuild(c, existingNames);
                 onSave(b);
@@ -215,14 +251,14 @@ export function DiscoverView({ settings, discovery, existingNames, onSave }: { s
 }
 
 /** One completed build: the speed over the path, the points level by level and the trees at the last level. */
-function CompletedCard({ c, onSave }: { c: CompletedBuild; onSave(): void }) {
+function CompletedCard({ c, just, onSave }: { c: CompletedBuild; just: boolean; onSave(): void }) {
   const finalRanks: Ranks = { ...c.baseRanks };
   for (const id of c.path) finalRanks[id] = (finalRanks[id] ?? 0) + 1;
   const perTree = validatePicks([...canonicalPicks(c.baseRanks), ...c.path]).pointsPerTree;
   const saved = c.greedyAvgKph > 0 && c.avgKph > 0 ? (1 - c.greedyAvgKph / c.avgKph) * 100 : 0;
   return (
-    <article className="fv-completed">
-      <h3>
+    <article id={cardId(c.rank)} className={`fv-completed${just ? ' fv-just' : ''}`} aria-labelledby={`${cardId(c.rank)}-title`}>
+      <h3 id={`${cardId(c.rank)}-title`}>
         #{c.rank}: {c.label}
       </h3>
       <p>
@@ -231,6 +267,26 @@ function CompletedCard({ c, onSave }: { c: CompletedBuild; onSave(): void }) {
           Zapisz
         </button>
       </p>
+      {c.switched || c.noCurse ? (
+        <p className="fv-note">
+          {c.switched && (
+            <>
+              <b>
+                Od levelu {c.switched.level} rotacja się zmienia: filler {FILLER_NAME[c.switched.filler]}
+              </b>{' '}
+              (wcześniej sam Drain Life).{' '}
+            </>
+          )}
+          {c.noCurse && (
+            <>
+              <b>Rotacja bez Curse of the Elements</b> (na całej drodze).{' '}
+            </>
+          )}
+          {c.fixedAvgKph !== undefined ? `Bez zmian rotacji: ${f1(c.fixedAvgKph)} kills/h.` : ''}
+        </p>
+      ) : (
+        c.fixedAvgKph !== undefined && <p className="fv-note">Sprawdzono też inne warianty rotacji: żaden nie jest tu szybszy, rotacja zostaje.</p>
+      )}
       <div className="fv-discover-details">
         <div>
           <table className="fv-table fv-stats" aria-label={`Droga #${c.rank}`}>

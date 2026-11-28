@@ -1,5 +1,5 @@
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadParams } from '../../../src/forever/data/load';
 import { discover, inlineRunner, QUICK_BUDGET, type DiscoverOptions, type DiscoverResult } from '../../../src/forever/discover/engine';
 import { validatePicks } from '../../../src/forever/talents';
@@ -30,6 +30,82 @@ afterEach(() => {
 
 const store = (extra: Record<string, unknown> = {}) => window.localStorage.setItem(DISCOVER_STORAGE_KEY, JSON.stringify({ settings: { ...settings, sessions: 5 }, budget: 'quick', result, ...extra }));
 
+describe('Odkrywanie: a finished completion is easy to find', () => {
+  /** What was scrolled into view (jsdom has no scrolling of its own). */
+  let scrolled: Element[] = [];
+  const original = Element.prototype.scrollIntoView;
+  beforeEach(() => {
+    scrolled = [];
+    Element.prototype.scrollIntoView = vi.fn(function (this: Element) {
+      scrolled.push(this);
+    });
+  });
+  afterEach(() => {
+    Element.prototype.scrollIntoView = original;
+  });
+
+  const app = () => render(<ForeverApp view="discover" discoverPool={inline} discoverTuning={tuning} />);
+  const completeButton = () => screen.getByRole('button', { name: /^Uzupełnij do 43/ });
+  const card = (rank: number) => screen.getByRole('article', { name: new RegExp(`^#${rank}:`) });
+
+  it('says what was completed, scrolls to the new build and marks its row', async () => {
+    store();
+    app();
+    expect(screen.queryByRole('button', { name: /^Pokaż kompletny build/ })).toBeNull();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Uzupełnij #2' }));
+    fireEvent.click(completeButton());
+    const note = await screen.findByText(/Uzupełniono: #2/, undefined, { timeout: 60000 });
+    expect(note.closest('[role=status]')).toBeTruthy();
+    await waitFor(() => expect(scrolled).toEqual([card(2)]));
+    expect(card(2).className).toContain('fv-just');
+    expect(screen.queryByRole('button', { name: 'Pokaż kompletny build #1' })).toBeNull();
+    scrolled = [];
+    fireEvent.click(screen.getByRole('button', { name: 'Pokaż kompletny build #2' }));
+    await waitFor(() => expect(scrolled).toEqual([card(2)]));
+  }, 90000);
+
+  it('completing the same build again says so and scrolls again', async () => {
+    store();
+    app();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Uzupełnij #1' }));
+    fireEvent.click(completeButton());
+    await screen.findByText(/Uzupełniono: #1/, undefined, { timeout: 60000 });
+    scrolled = [];
+    fireEvent.click(completeButton());
+    // the note goes while it runs and comes back with the same build
+    expect(screen.queryByText(/Uzupełniono: #1/)).toBeNull();
+    await screen.findByText(/Uzupełniono: #1/, undefined, { timeout: 60000 });
+    await waitFor(() => expect(scrolled).toEqual([card(1)]));
+  }, 120000);
+
+  it('coming back to the tab does not scroll again', async () => {
+    store();
+    const view = app();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Uzupełnij #1' }));
+    fireEvent.click(completeButton());
+    await screen.findByText(/Uzupełniono: #1/, undefined, { timeout: 60000 });
+    scrolled = [];
+    view.rerender(<ForeverApp view="builds" discoverPool={inline} discoverTuning={tuning} />);
+    view.rerender(<ForeverApp view="discover" discoverPool={inline} discoverTuning={tuning} />);
+    expect(screen.getByRole('button', { name: 'Pokaż kompletny build #1' })).toBeTruthy();
+    expect(scrolled).toEqual([]);
+  }, 90000);
+
+  it('opening the view with stored completions marks the rows without scrolling or a note', async () => {
+    store();
+    const first = app();
+    fireEvent.click(screen.getByRole('checkbox', { name: 'Uzupełnij #1' }));
+    fireEvent.click(completeButton());
+    await screen.findByText(/Uzupełniono: #1/, undefined, { timeout: 60000 });
+    first.unmount();
+    scrolled = [];
+    app();
+    expect(screen.getByRole('button', { name: 'Pokaż kompletny build #1' })).toBeTruthy();
+    expect(screen.queryByText(/Uzupełniono:/)).toBeNull();
+    expect(scrolled).toEqual([]);
+  }, 90000);
+});
+
 describe('Odkrywanie: complete selected results to 59', () => {
   it('completes a ticked row and saves it as a full custom build', async () => {
     store();
@@ -51,6 +127,35 @@ describe('Odkrywanie: complete selected results to 59', () => {
     expect(b.genes).toBeTruthy();
     expect(JSON.parse(window.localStorage.getItem(DISCOVER_STORAGE_KEY) ?? '{}').completions).toHaveLength(1);
   }, 90000);
+
+  it('says from which level the rotation changes and what staying would give', () => {
+    const t = result.top[0]!;
+    const done = {
+      rank: 1, label: t.label, combo: { ...t.combo, genes: { ...t.combo.genes, filler: 'wrack_hp70' } }, baseRanks: t.ranks, fromLevel: 40, toLevel: 41,
+      path: ['suppression'], perLevel: [{ level: 41, pick: 'suppression', kph: 150 }], avgKph: 150, greedyPath: ['suppression'], greedyAvgKph: 140, searchCost: 1, greedySearchCost: 1,
+      switched: { filler: 'wrack_hp70', level: 40 }, fixedAvgKph: 141.5,
+    };
+    store({ completions: [done] });
+    render(<ForeverApp view="discover" discoverPool={inline} discoverTuning={tuning} />);
+    const card = screen.getByRole('article', { name: /^#1:/ });
+    expect(card.textContent).toContain('Od levelu 40 rotacja się zmienia: filler Wrack above 70% HP');
+    expect(card.textContent).toContain('Bez zmian rotacji: 141.5 kills/h');
+  });
+
+  it('says when the curse is dropped', () => {
+    const t = result.top[0]!;
+    const done = {
+      rank: 1, label: t.label, combo: { ...t.combo, genes: { ...t.combo.genes, coe: false } }, baseRanks: t.ranks, fromLevel: 40, toLevel: 41,
+      path: ['suppression'], perLevel: [{ level: 41, pick: 'suppression', kph: 150 }], avgKph: 150, greedyPath: ['suppression'], greedyAvgKph: 140, searchCost: 1, greedySearchCost: 1,
+      noCurse: true, fixedAvgKph: 141.5,
+    };
+    store({ completions: [done] });
+    render(<ForeverApp view="discover" discoverPool={inline} discoverTuning={tuning} />);
+    const card = screen.getByRole('article', { name: /^#1:/ });
+    expect(card.textContent).toContain('bez Curse of the Elements');
+    expect(card.textContent).toContain('Bez zmian rotacji: 141.5 kills/h');
+    expect(card.textContent).not.toContain('rotacja się zmienia');
+  });
 
   it('loads a stored discovery whose completions are unreadable', () => {
     store({ completions: [{ rank: 1, label: 'x', combo: { genes: {} }, baseRanks: {}, path: [], perLevel: [{ level: 41 }], avgKph: 1, greedyAvgKph: 1, fromLevel: 40, toLevel: 59 }] });

@@ -32,16 +32,62 @@ describe('ForeverApp', () => {
     render(<ForeverApp view="sim" runner={runner} />);
     fireEvent.change(screen.getByLabelText('Level postaci (liczba)'), { target: { value: '45' } });
     fireEvent.click(screen.getByRole('button', { name: 'Uruchom symulację' }));
-    const table = await screen.findByRole('table', { name: 'Ranking buildów' });
-    expect(table.querySelectorAll('tbody tr')).toHaveLength(16);
+    fireEvent.click(await screen.findByRole('button', { name: 'Tabela' }));
+    const table = screen.getByRole('table', { name: 'Ranking buildów' });
+    expect(table.querySelectorAll('tbody tr')).toHaveLength(22);
     expect(screen.getByText(/Level 45/)).toBeTruthy();
-    expect(screen.getByText('najlepszy')).toBeTruthy();
+    expect(within(table).getByText('najlepszy')).toBeTruthy();
+  });
+
+  it('lets the level be typed digit by digit (A5-007): 4 then 5 gives 45, not a clamped 10 then 105', () => {
+    render(<ForeverApp view="sim" runner={runner} />);
+    const input = screen.getByLabelText('Level postaci (liczba)') as HTMLInputElement;
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: '4' } });
+    expect(input.value).toBe('4');
+    fireEvent.change(input, { target: { value: '45' } });
+    expect(input.value).toBe('45');
+    expect(screen.getByText('45', { selector: 'b' })).toBeTruthy();
+    fireEvent.blur(input);
+    expect(input.value).toBe('45');
+  });
+
+  it('clamps an out-of-range level on blur or Enter and never stores an invalid one', () => {
+    render(<ForeverApp view="sim" runner={runner} />);
+    const input = screen.getByLabelText('Level postaci (liczba)') as HTMLInputElement;
+    fireEvent.change(input, { target: { value: '99' } });
+    expect(input.value).toBe('99');
+    expect(screen.getByText(/Level postaci:/, { selector: 'label' }).textContent).not.toContain('99');
+    fireEvent.blur(input);
+    expect(input.value).toBe('59');
+    fireEvent.change(input, { target: { value: '3' } });
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(input.value).toBe('10');
+    fireEvent.change(input, { target: { value: '' } });
+    fireEvent.blur(input);
+    expect(input.value).toBe('10');
+  });
+
+  it('lets the session count be typed digit by digit (100, not 500) and follows the slider', () => {
+    const { container } = render(<ForeverApp view="sim" runner={runner} />);
+    const sessions = screen.getByLabelText('Sesje') as HTMLInputElement;
+    for (const v of ['1', '10', '100']) {
+      fireEvent.change(sessions, { target: { value: v } });
+      expect(sessions.value).toBe(v);
+    }
+    fireEvent.blur(sessions);
+    expect(sessions.value).toBe('100');
+    const level = screen.getByLabelText('Level postaci (liczba)') as HTMLInputElement;
+    fireEvent.change(level, { target: { value: '4' } });
+    fireEvent.change(container.querySelector('input[type="range"]') as HTMLInputElement, { target: { value: '30' } });
+    expect(level.value).toBe('30');
   });
 
   it('clicking a build in the ranking opens its talent trees in the Builds tab', async () => {
     const { rerender } = render(<ForeverApp view="sim" runner={runner} />);
     fireEvent.click(screen.getByRole('button', { name: 'Uruchom symulację' }));
-    const table = await screen.findByRole('table', { name: 'Ranking buildów' });
+    fireEvent.click(await screen.findByRole('button', { name: 'Tabela' }));
+    const table = screen.getByRole('table', { name: 'Ranking buildów' });
     const link = [...table.querySelectorAll('tbody a')].at(-1) as HTMLAnchorElement;
     expect(link.getAttribute('href')).toBe('#/forever/builds');
     const id = link.textContent as string;
@@ -49,6 +95,37 @@ describe('ForeverApp', () => {
     rerender(<ForeverApp view="builds" runner={runner} />);
     expect((screen.getByLabelText('Build') as HTMLSelectElement).value).toBe(id);
     expect(screen.getByRole('region', { name: 'Drzewo Affliction' })).toBeTruthy();
+  });
+
+  it('a button on a build in the Builds tab opens its rotation in the Rotations tab', () => {
+    const { rerender } = render(<ForeverApp view="builds" runner={runner} />);
+    const select = () => screen.getByLabelText('Build') as HTMLSelectElement;
+    const open = (id: string) => {
+      rerender(<ForeverApp view="builds" runner={runner} />);
+      fireEvent.change(select(), { target: { value: id } });
+      const link = screen.getByRole('link', { name: 'Pokaż rotację' });
+      expect(link.getAttribute('href')).toBe('#/forever/rotations');
+      fireEvent.click(link);
+      rerender(<ForeverApp view="rotations" runner={runner} />);
+    };
+    open('DT_SS_NOCOE');
+    expect(select().value).toBe('DT_SS_NOCOE');
+    expect(screen.getByRole('list', { name: 'Diagram rotacji DT_SS_NOCOE' })).toBeTruthy();
+    // the button wins over an earlier choice made in the Rotations tab
+    fireEvent.change(select(), { target: { value: 'AFF_WRACK' } });
+    open('DEMO_FIRE');
+    expect(select().value).toBe('DEMO_FIRE');
+    expect(screen.getByRole('list', { name: 'Diagram rotacji DEMO_FIRE' })).toBeTruthy();
+  });
+
+  it('own builds are folded away, with the number of those in the ranking', () => {
+    const build = (name: string) => ({ name, picks: ['suppression'], rotation: 'affliction', filler: 'drain_life', rank: 'max', pet: 'voidwalker', sacrificed: null });
+    window.localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify({ builds: [build('A'), build('B')], active: 'A', included: ['A'] }));
+    render(<ForeverApp view="sim" runner={runner} />);
+    const summary = screen.getByText('Własne buildy w rankingu (1 z 2)');
+    expect(summary.closest('details')!.open).toBe(false);
+    fireEvent.click(screen.getByRole('checkbox', { name: 'B (1/51)', hidden: true }));
+    expect(screen.getByText('Własne buildy w rankingu (2 z 2)')).toBeTruthy();
   });
 
   it('marks Eureka! in the rotation diagram before the spells of the chosen timing', () => {
@@ -98,7 +175,8 @@ describe('ForeverApp', () => {
     render(<ForeverApp view="compare" runner={runner} />);
     fireEvent.click(screen.getByRole('button', { name: 'Porównaj' }));
     await waitFor(() => expect(screen.getByRole('table', { name: 'Porównanie buildów' })).toBeTruthy());
-    expect(screen.getByRole('img', { name: /zabicia na godzinę/i })).toBeTruthy();
+    expect(screen.getByRole('figure', { name: /Zabić\/h wg levelu/ })).toBeTruthy();
+    expect(screen.getByRole('figure', { name: /Różnica A − B/ })).toBeTruthy();
   });
 
   it('lists the facts of a build one per row, with icons', () => {
@@ -130,7 +208,7 @@ describe('ForeverApp', () => {
     window.localStorage.setItem('wow-forever-sim:settings:v1', JSON.stringify({ level: 30, mobs: 2 }));
     render(<ForeverApp view="builds" runner={runner} />);
     fireEvent.change(screen.getByLabelText('Build'), { target: { value: 'DEMO_PACT_R1_PET' } });
-    expect(screen.getByText(/zamiast niego: Voidwalker przy 3\+ mobach, Voidwalker do levelu 39 przy 2 mobach; na levelu 30 przy 2 mobach, walczy Voidwalker/)).toBeTruthy();
+    expect(screen.getByText(/zamiast niego: Voidwalker przy 3\+ mobach, Voidwalker przy 2 mobach; na levelu 30 przy 2 mobach, walczy Voidwalker/)).toBeTruthy();
   });
 
   it('lists builds, rotations and assumptions', () => {

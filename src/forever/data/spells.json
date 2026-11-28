@@ -189,7 +189,7 @@
     1.5,
     1.5
    ],
-   "source": "https://www.wowhead.com/forever/spell=<id> (WoW Forever spell pages, fetched 2026-11-25) ids 980,1014,6217,11711,11712,11713 (mana, instant, 24 s, tick every 2 s, SP mod 0.133 per tick); rank 1 total 72 over 24 s: warcraft.wiki.gg Bane_of_Agony. Rank levels 8..58 are Classic levels (not confirmed for Forever). RAMP: wiki says damage 'is dealt slowly at first and builds up'; the 0.5/1.0/1.5 thirds pattern is the Classic one and is NOT confirmed for Forever.",
+   "source": "https://www.wowhead.com/forever/spell=<id> (WoW Forever spell pages, fetched 2026-11-25) ids 980,1014,6217,11711,11712,11713 (mana, instant, 24 s, tick every 2 s, SP mod 0.133 per tick); rank 1 total 72 over 24 s: warcraft.wiki.gg Bane_of_Agony. Rank levels 8..58 are Classic levels (not confirmed for Forever). RAMP: 0.5/1.0/1.5 thirds of the rank's tick damage, spell power not ramped: measured in game for rank 3 (combat log, 28 Nov 2026).",
    "verify": true,
    "ranks": [
     {
@@ -242,7 +242,8 @@
    "durationMs": 15000,
    "coeffDirect": 0.2,
    "coeffTick": 0.13,
-   "source": "https://www.wowhead.com/forever/spell=<id> (WoW Forever spell pages, fetched 2026-11-25) ids 348,707,1094,2941,11665,11667,11668,25309 (mana, 2 s cast, DoT tick per 3 s over 15 s, SP mods 0.2 direct / 0.13 per tick). Direct damage per rank = rankedboost 'damage at 60' total (verbatim table) minus 5 DoT ticks; rank 1 = 10.8 (wiki tooltip). Rank levels: rankedboost.",
+   "source": "https://www.wowhead.com/forever/spell=<id> (WoW Forever spell pages, fetched 2026-11-25) ids 348,707,1094,2941,11665,11667,11668,25309 (mana, 2 s cast, DoT tick per 3 s over 15 s, SP mods 0.2 direct / 0.13 per tick). Direct damage per rank = rankedboost 'damage at 60' total (verbatim table) minus 5 DoT ticks; rank 1 = 10.8 (wiki tooltip). Rank levels: rankedboost. UNCONFIRMED: ranks 2-8 direct damage is DERIVED (rankedboost total minus 5 DoT ticks, a single table), not read from a tooltip; rank levels are single-source (ledger section 4 item 13).",
+   "verify": true,
    "ranks": [
     {
      "rank": 1,
@@ -580,14 +581,31 @@
    "onGcd": true,
    "baseCastMs": 0,
    "durationMs": 300000,
-   "source": "warcraft.wiki.gg Curse_of_the_Elements (Forever): 4 ranks, level 20, 50 mana, instant, 5 min; rank 1 reduces Magic resistances by 30 and increases Magic damage taken by 4%. Ranks 2-4 NOT found (Wowhead ids unknown).",
-   "verify": true,
+   "source": "Wowhead Forever spells 440892, 1311676, 1311677, 1311680 (https://www.wowhead.com/forever/spell=<id>, read 27 Nov 2026): instant, 5 min, one curse per warlock; Magic damage taken +4/6/8/10% for 50/100/150/200 mana at levels 20/30/40/50. The resistance reduction is not modelled (mobs have no resistance here).",
    "ranks": [
     {
      "rank": 1,
      "level": 20,
      "mana": 50,
      "damageTaken": 0.04
+    },
+    {
+     "rank": 2,
+     "level": 30,
+     "mana": 100,
+     "damageTaken": 0.06
+    },
+    {
+     "rank": 3,
+     "level": 40,
+     "mana": 150,
+     "damageTaken": 0.08
+    },
+    {
+     "rank": 4,
+     "level": 50,
+     "mana": 200,
+     "damageTaken": 0.1
     }
    ]
   }
