@@ -290,3 +290,10 @@ export async function tuneBuild(ctxs: readonly TuneCtx[], run: TuneRunner, progr
     return { mobs: ctx.mobs, minGainPct: ctx.minGainPct, fromLevel: ctx.fromLevel, toLevel: ctx.toLevel, levels, rules, verify, baseAvgKph, planAvgKph, gainPct: baseAvgKph > 0 ? 100 * (planAvgKph / baseAvgKph - 1) : 0 };
   });
 }
+
+/** Seconds left: the current stage at its own speed; the scan is nearly all of the work, so about a tenth is added to it for the later stages. */
+export function tuneEtaSec(i: { stage: string; done: number; total: number; stageElapsedSec: number }): number | null {
+  if (i.done <= 0 || i.stageElapsedSec <= 0) return null;
+  const left = (i.stageElapsedSec / i.done) * (i.total - i.done);
+  return i.stage === 'scan' ? left * 1.1 : left;
+}

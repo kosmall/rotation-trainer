@@ -12,6 +12,7 @@ import { rankAt } from '../spells';
 import { pointsAtLevel, validatePicks, type Ranks } from '../talents';
 import { TALENT_BY_ID } from '../talents';
 import type { Params, Tree } from '../types';
+import type { TunePlan } from '../tune';
 import { comboVariant } from './engine';
 import { buildRotation, type Combo } from './space';
 import { canonicalIndex, canonicalPicks, legalNext, modelledKey } from './talent-search';
@@ -290,6 +291,8 @@ export interface CompletedBuild {
   noCurse?: boolean;
   /** Kills per hour with the found rotation kept, when other rotations were tried. */
   fixedAvgKph?: number;
+  /** The rotation per level the tuner found for the levels of the path (its rules go into the saved build). */
+  tune?: TunePlan;
 }
 
 export type CompleteRunner = (tasks: CompleteTask[], onDone: (r: CompleteResult) => void) => Promise<CompleteResult[]>;

@@ -5,7 +5,7 @@ import { sacrificeLive } from '../../forever/discover/space';
 import { paramsOf, type Settings } from '../../forever/web/api';
 import type { CompletedBuild } from '../../forever/discover/complete';
 import { canonicalPicks } from '../../forever/discover/talent-search';
-import { FILLER_NAME } from '../../forever/rotation-genes';
+import { FILLER_NAME, rotationLabel } from '../../forever/rotation-genes';
 import { TALENT_BY_ID, validatePicks, type Ranks } from '../../forever/talents';
 import { completedBuild, discoveredBuild, type DiscoverBudget } from '../../forever/web/discover';
 import { TalentTrees } from './TalentTrees';
@@ -24,6 +24,9 @@ const STAGES: Record<string, string> = {
   'complete-greedy': 'uzupełniania 1/3: droga zachłanna',
   'complete-improve': 'uzupełniania 2/3: poprawianie całej drogi',
   'complete-final': 'uzupełniania 3/3: przeliczenie',
+  'tune-scan': 'uzupełniania: rotacja po levelach (przegląd)',
+  'tune-walk': 'uzupełniania: rotacja po levelach (decyzje)',
+  'tune-verify': 'uzupełniania: rotacja po levelach (sprawdzenie)',
 };
 const f1 = (x: number): string => x.toFixed(1);
 
@@ -256,6 +259,12 @@ function CompletedCard({ c, just, onSave }: { c: CompletedBuild; just: boolean; 
   for (const id of c.path) finalRanks[id] = (finalRanks[id] ?? 0) + 1;
   const perTree = validatePicks([...canonicalPicks(c.baseRanks), ...c.path]).pointsPerTree;
   const saved = c.greedyAvgKph > 0 && c.avgKph > 0 ? (1 - c.greedyAvgKph / c.avgKph) * 100 : 0;
+  // the rotation per level the tuner found (rows where it changes are named in the path table)
+  const tuned = c.tune && c.tune.rules.length > 0 ? new Map(c.tune.levels.map((l) => [l.level, l])) : null;
+  const rotationAt = (level: number): string => {
+    const l = tuned?.get(level);
+    return l?.changed ? (l.genes ? rotationLabel(l.genes) : 'rotacja buildu') : '';
+  };
   return (
     <article id={cardId(c.rank)} className={`fv-completed${just ? ' fv-just' : ''}`} aria-labelledby={`${cardId(c.rank)}-title`}>
       <h3 id={`${cardId(c.rank)}-title`}>
@@ -287,6 +296,7 @@ function CompletedCard({ c, just, onSave }: { c: CompletedBuild; just: boolean; 
       ) : (
         c.fixedAvgKph !== undefined && <p className="fv-note">Sprawdzono też inne warianty rotacji: żaden nie jest tu szybszy, rotacja zostaje.</p>
       )}
+      {c.tune && (tuned ? <p className="fv-note">{`Z rotacją po levelach: ${f1(c.tune.planAvgKph)} kills/h (${c.tune.gainPct >= 0 ? '+' : ''}${f1(c.tune.gainPct)}% względem jednej rotacji na całej drodze, nowe ziarna).`}</p> : <p className="fv-note">Rotacja po levelach: bez zmian.</p>)}
       <div className="fv-discover-details">
         <div>
           <table className="fv-table fv-stats" aria-label={`Droga #${c.rank}`}>
@@ -295,6 +305,7 @@ function CompletedCard({ c, just, onSave }: { c: CompletedBuild; just: boolean; 
                 <th>Level</th>
                 <th className="fv-text">Talent</th>
                 <th>Kills/h</th>
+                {tuned && <th className="fv-text">Rotacja</th>}
               </tr>
             </thead>
             <tbody>
@@ -303,6 +314,7 @@ function CompletedCard({ c, just, onSave }: { c: CompletedBuild; just: boolean; 
                   <td>{p.level}</td>
                   <td className="fv-text">{TALENT_BY_ID.get(p.pick)?.name ?? p.pick}</td>
                   <td>{f1(p.kph)}</td>
+                  {tuned && <td className="fv-text">{rotationAt(p.level)}</td>}
                 </tr>
               ))}
             </tbody>

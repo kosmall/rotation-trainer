@@ -5,10 +5,11 @@ import type { Settings } from '../../forever/web/api';
 import { VARIANT_IDS } from '../../forever/builds';
 import { SIM_VERSION } from '../../forever/version';
 import { enumerateCombos } from '../../forever/discover/space';
-import { discoverEtaSec, discoverOptions, workerCount, type DiscoverBudget } from '../../forever/web/discover';
+import { discoverEtaSec, discoverOptions, tuneCompleted, workerCount, type DiscoverBudget } from '../../forever/web/discover';
 import { completeBuilds, completeEtaSec, rotationChoices, COMPLETE_FULL, COMPLETE_QUICK, type CompleteBudget, type CompletedBuild, type CompleteResult, type CompleteTask } from '../../forever/discover/complete';
 import type { Runner } from '../../forever/discover/engine';
 import { discoverPool, type Pool } from '../../forever/web/discover-client';
+import { TUNE_FULL, TUNE_QUICK, tuneEtaSec, type TuneBudget, type TuneRunner } from '../../forever/tune';
 import type { AnyResult, AnyTask } from '../../forever/web/discover-tasks';
 
 /** Whether a saved discovery was computed by older simulator code than the running one. */
@@ -24,6 +25,8 @@ export interface DiscoverTuning {
   budget?: Budget;
   /** Completion: a smaller budget and an earlier last level. */
   completeBudget?: CompleteBudget;
+  /** Completion: a smaller budget of the rotation-per-level stage. */
+  tuneBudget?: TuneBudget;
   toLevel?: number;
 }
 
@@ -105,6 +108,7 @@ const isCompletion = (c: unknown): boolean =>
   typeof c.greedyAvgKph === 'number' &&
   (c.fixedAvgKph === undefined || typeof c.fixedAvgKph === 'number') &&
   (c.noCurse === undefined || typeof c.noCurse === 'boolean') &&
+  (c.tune === undefined || (isObj(c.tune) && Array.isArray(c.tune.rules) && Array.isArray(c.tune.levels) && typeof c.tune.planAvgKph === 'number' && typeof c.tune.gainPct === 'number')) &&
   (c.switched === undefined || (isObj(c.switched) && typeof c.switched.filler === 'string' && typeof c.switched.level === 'number'));
 
 function loadSaved(): SavedDiscovery | null {
@@ -226,7 +230,16 @@ export function useDiscover(makePool: PoolFactory = defaultPool, tuning: Discove
         setProg({ stage: `complete-${stage}`, done, total, etaSec });
       };
       const base = { fromLevel: shown.result.meta.level, toLevel, profile: options.profile, mobs: options.mobs, params: options.params, seed: options.seed };
+      let tuneStart = { stage: '', at: Date.now() };
+      const tuneProgress = (stage: 'scan' | 'walk' | 'verify', done: number, total: number): void => {
+        if (!current()) return;
+        const now = Date.now();
+        if (stage !== tuneStart.stage) tuneStart = { stage, at: now };
+        setProg({ stage: `tune-${stage}`, done, total, etaSec: tuneEtaSec({ stage, done, total, stageElapsedSec: (now - tuneStart.at) / 1000 }) });
+      };
       completeBuilds(rows, base, cb, pool.runner.bind(pool) as unknown as (t: CompleteTask[], d: (r: CompleteResult) => void) => Promise<CompleteResult[]>, progress)
+        // the rotation per level of each completed build, on the same pool
+        .then((done) => tuneCompleted(done, { profile: options.profile, mobs: options.mobs, params: options.params, seed: options.seed }, tuning.tuneBudget ?? (budget === 'full' ? TUNE_FULL : TUNE_QUICK), pool.runner.bind(pool) as unknown as TuneRunner, tuneProgress))
         .then((done) => {
           if (!current()) return;
           const latest = savedRef.current;
@@ -240,7 +253,7 @@ export function useDiscover(makePool: PoolFactory = defaultPool, tuning: Discove
         .finally(() => pool.close());
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [makePool, tuning.completeBudget, toLevel],
+    [makePool, tuning.completeBudget, tuning.tuneBudget, toLevel],
   );
 
   return { status, ...prog, error, saved, job, toLevel, completed, run, complete, cancel };

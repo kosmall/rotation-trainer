@@ -7,6 +7,8 @@ import { DEFAULT_BUDGET, QUICK_BUDGET, type Budget, type DiscoverOptions, type T
 import { rotationLabel } from '../rotation-genes';
 import { playedGenes, sacrificeLive } from '../discover/space';
 import { canonicalPicks } from '../discover/talent-search';
+import { tuneBuild, type TuneBudget, type TuneCtx, type TunePlan, type TuneRunner } from '../tune';
+import type { Params } from '../types';
 import { paramsOf, type Settings } from './api';
 import { uniqueName } from './custom';
 
@@ -107,5 +109,22 @@ export function completedBuild(c: CompletedBuild, existing: readonly string[]): 
     pet: c.combo.pets.pet,
     sacrificed: c.combo.pets.sacrificed,
     genes: { ...c.combo.genes },
+    ...(c.tune && c.tune.rules.length > 0 ? { rules: c.tune.rules.map((r) => ({ ...r, ...(r.genes ? { genes: { ...r.genes } } : {}) })) } : {}),
   };
+}
+
+/**
+ * The rotation per level of completed builds: each build is tuned on the levels after the found one, all builds sharing
+ * the stages of one tuner run. Returns the builds with their plan (`tune`), in the same order.
+ */
+export async function tuneCompleted(
+  done: readonly CompletedBuild[],
+  base: { profile: string; mobs: 1 | 2 | 3; params: Params; seed: number; minGainPct?: number },
+  budget: TuneBudget,
+  run: TuneRunner,
+  progress?: (stage: 'scan' | 'walk' | 'verify', done: number, total: number) => void,
+): Promise<CompletedBuild[]> {
+  const ctxs: TuneCtx[] = done.map((c) => ({ build: completedBuild(c, []), fromLevel: c.fromLevel + 1, toLevel: c.toLevel, profile: base.profile, params: base.params, mobs: base.mobs, seed: base.seed, minGainPct: base.minGainPct ?? 1, budget }));
+  const plans = await tuneBuild(ctxs, run, progress);
+  return done.map((c, i) => ({ ...c, tune: plans[i] as TunePlan }));
 }

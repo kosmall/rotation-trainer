@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CustomBuildData } from '../../forever/builds';
-import { TUNE_FULL, TUNE_QUICK, tuneBuild, type TuneBudget, type TuneCtx, type TunePlan, type TuneRunner } from '../../forever/tune';
+import { TUNE_FULL, TUNE_QUICK, tuneBuild, tuneEtaSec, type TuneBudget, type TuneCtx, type TunePlan, type TuneRunner } from '../../forever/tune';
 import { paramsOf, type Settings } from '../../forever/web/api';
 import { discoverOptions } from '../../forever/web/discover';
 import type { GearTotals } from '../../forever/web/gear';
@@ -41,13 +41,6 @@ export interface TuneRun {
 
 /** Identifies a build apart from its rules: a plan made for another version of the build is not shown. */
 export const tuneKey = (b: CustomBuildData): string => JSON.stringify({ ...b, rules: undefined });
-
-/** Seconds left: the current stage at its own speed; the scan is nearly all of the work, so about a tenth is added to it for the later stages. */
-export function tuneEtaSec(i: { stage: string; done: number; total: number; stageElapsedSec: number }): number | null {
-  if (i.done <= 0 || i.stageElapsedSec <= 0) return null;
-  const left = (i.stageElapsedSec / i.done) * (i.total - i.done);
-  return i.stage === 'scan' ? left * 1.1 : left;
-}
 
 /** One rotation tuning at a time on the discovery worker pool. Leaving the view (unmounting) stops a running one. */
 export function useTune(makePool: PoolFactory = defaultPool, tuning: TuneTuning = {}): TuneRun {
