@@ -4,7 +4,6 @@ import { MAX_TALENT_POINTS, pointsAtLevel, TALENT_BY_ID, validatePicks } from '.
 import { DEFAULT_GENES, FILLERS, PETS, ROTATIONS, customId, copyOfBuiltIn, emptyBuild, exportBuild, parseBuild, uniqueName, type CustomBuildData, type CustomState } from '../../forever/web/custom';
 import { isAddonExport, parseAddonExport } from '../../forever/web/addon-import';
 import { fetchGear, gearIdsOf, type GearTotals, type MyGear } from '../../forever/web/gear';
-import { applyTunedRules } from '../../forever/level-rules';
 import { GearList } from './GearList';
 import { RulesEditor } from './RulesEditor';
 import { TunePanel } from './TunePanel';
@@ -262,14 +261,14 @@ export function CustomView({ state, onChange, settings, run, ranking, onRun, gea
           </select>
         </label>
       </div>
-      <RulesEditor rules={build.rules ?? []} onChange={(rules) => update({ rules: rules.length > 0 ? rules : undefined })} />
+      <RulesEditor key={build.name} rules={build.rules ?? []} onChange={(rules) => update({ rules: rules.length > 0 ? rules : undefined })} />
       <TunePanel
         build={build}
         settings={settings}
         gear={gearTotals}
         tune={tune}
         onApply={(rules) => {
-          update({ rules: applyTunedRules(build.rules ?? [], rules) });
+          update({ rules: rules.length > 0 ? rules : undefined });
           tune.clear();
         }}
       />

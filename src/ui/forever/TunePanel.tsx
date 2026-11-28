@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { CustomBuildData } from '../../forever/builds';
-import type { LevelRule } from '../../forever/level-rules';
+import { applyTunedRules, MAX_RULES, type LevelRule } from '../../forever/level-rules';
 import { rotationLabel } from '../../forever/rotation-genes';
 import type { TunePlan } from '../../forever/tune';
 import type { Settings } from '../../forever/web/api';
@@ -64,7 +64,10 @@ export function TunePanel({ build, settings, gear, tune, onApply }: { build: Cus
   const cancel = tune.cancel;
   useEffect(() => () => cancel(), [cancel]);
   const shown = tune.plans && tune.planFor === tuneKey(build) ? tune.plans : null;
-  const rules = shown ? shown.flatMap((p) => p.rules) : [];
+  const tuned = shown ? shown.flatMap((p) => p.rules) : [];
+  // what the build's rules become when the plan is applied (the plan replaces only the levels and pull size it covered)
+  const merged = shown && tuned.length > 0 ? applyTunedRules(build.rules ?? [], tuned, shown.map((p) => ({ fromLevel: p.fromLevel, toLevel: p.toLevel, mobs: p.mobs }))) : [];
+  const tooMany = merged.length > MAX_RULES;
 
   return (
     <section className="fv-panel" aria-label="Dopasuj rotację do levelów">
@@ -124,9 +127,14 @@ export function TunePanel({ build, settings, gear, tune, onApply }: { build: Cus
           {shown.map((p) => (
             <PlanBlock key={p.mobs} plan={p} />
           ))}
+          {tooMany && (
+            <p role="alert" className="fv-error">
+              {`Wynik miałby ${merged.length} reguł (najwyżej ${MAX_RULES}): usuń część reguł albo zawęź zakres.`}
+            </p>
+          )}
           <div className="fv-row">
-            {rules.length > 0 && (
-              <button type="button" className="btn primary" onClick={() => onApply(rules)}>
+            {tuned.length > 0 && (
+              <button type="button" className="btn primary" disabled={tooMany} onClick={() => onApply(merged)}>
                 Zastosuj
               </button>
             )}

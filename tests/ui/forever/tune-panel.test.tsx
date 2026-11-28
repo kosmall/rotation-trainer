@@ -142,4 +142,16 @@ describe('tuning the rotation per level from the custom build tab', () => {
     cleanup();
     expect(signals.at(-1)?.aborted).toBe(true);
   }, 60000);
+
+  it('does not offer a result that would make more than 20 rules, and keeps the rules as they are', async () => {
+    const existing: LevelRule[] = Array.from({ length: 20 }, (_, i) => ({ fromLevel: i + 1, toLevel: i + 1, pet: 'imp' as const }));
+    window.localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify({ builds: [{ ...copyOfBuiltIn('DT_SS', 'Słaby'), genes: WEAK, rules: existing }], active: 'Słaby', included: [] }));
+    await open();
+    range('50', '52');
+    tune();
+    await screen.findByText(/Zysk planu: \+/, undefined, wait);
+    expect(screen.getByRole('alert').textContent).toMatch(/najwyżej 20/);
+    expect((screen.getByRole('button', { name: 'Zastosuj' }) as HTMLButtonElement).disabled).toBe(true);
+    expect(saved().rules).toHaveLength(20);
+  }, 90000);
 });

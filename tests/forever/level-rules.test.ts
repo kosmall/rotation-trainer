@@ -101,19 +101,44 @@ describe('sortRules', () => {
 });
 
 describe('applyTunedRules', () => {
-  it('strips the rotation from overlapping rules, keeps pets, drops emptied rules, adds and sorts', () => {
+  const scope = { fromLevel: 45, toLevel: 50, mobs: 1 };
+  const tuned: LevelRule[] = [{ fromLevel: 45, toLevel: 50, minMobs: 1, maxMobs: 1, genes: G2 }];
+  it('replaces only what the tuned range and pull size cover, keeping the rest of every existing rule', () => {
     const existing: LevelRule[] = [
       { fromLevel: 40, toLevel: 60, genes: G1, pet: 'succubus' },
       { fromLevel: 30, toLevel: 35, genes: G1 },
       { fromLevel: 20, toLevel: 25, pet: 'imp' },
       { fromLevel: 46, toLevel: 48, genes: G1 },
     ];
-    const tuned: LevelRule[] = [{ fromLevel: 45, toLevel: 50, minMobs: 1, maxMobs: 1, genes: G2 }];
-    expect(applyTunedRules(existing, tuned)).toEqual([
+    expect(applyTunedRules(existing, tuned, [scope])).toEqual([
       { fromLevel: 20, toLevel: 25, pet: 'imp' },
       { fromLevel: 30, toLevel: 35, genes: G1 },
+      { fromLevel: 40, toLevel: 44, genes: G1 },
       { fromLevel: 40, toLevel: 60, pet: 'succubus' },
+      { fromLevel: 45, toLevel: 50, minMobs: 2, genes: G1 },
       { fromLevel: 45, toLevel: 50, minMobs: 1, maxMobs: 1, genes: G2 },
+      { fromLevel: 46, toLevel: 48, minMobs: 2, genes: G1 },
+      { fromLevel: 51, toLevel: 60, genes: G1 },
     ]);
+  });
+  it('a rule that starts before the tuned range keeps its earlier levels and its other pull sizes', () => {
+    const t: LevelRule[] = [{ fromLevel: 50, toLevel: 52, minMobs: 1, maxMobs: 1, genes: G2 }];
+    expect(applyTunedRules([{ fromLevel: 30, genes: G1 }], t, [{ fromLevel: 50, toLevel: 52, mobs: 1 }])).toEqual([
+      { fromLevel: 30, toLevel: 49, genes: G1 },
+      { fromLevel: 50, toLevel: 52, minMobs: 2, genes: G1 },
+      { fromLevel: 50, toLevel: 52, minMobs: 1, maxMobs: 1, genes: G2 },
+      { fromLevel: 53, genes: G1 },
+    ]);
+  });
+  it('a rotation rule wholly inside the tuned range and pull size goes, one for another pull size stays', () => {
+    const inside: LevelRule = { fromLevel: 46, toLevel: 47, minMobs: 1, maxMobs: 1, genes: G1 };
+    const other: LevelRule = { fromLevel: 46, toLevel: 47, minMobs: 2, maxMobs: 2, genes: G1 };
+    expect(applyTunedRules([inside, other], tuned, [scope])).toEqual([{ fromLevel: 45, toLevel: 50, minMobs: 1, maxMobs: 1, genes: G2 }, other].sort((a, b) => (a.fromLevel ?? 0) - (b.fromLevel ?? 0)));
+  });
+  it('a level of the tuned range the plan leaves on the build rotation does not keep an old rule either', () => {
+    // the plan covers 45-50 for 1 mob but only has a rule for 45-46: an old rule on 48 must not survive there
+    const only: LevelRule[] = [{ fromLevel: 45, toLevel: 46, minMobs: 1, maxMobs: 1, genes: G2 }];
+    const result = applyTunedRules([{ fromLevel: 48, toLevel: 48, genes: G1 }], only, [scope]);
+    expect(result).toEqual([{ fromLevel: 45, toLevel: 46, minMobs: 1, maxMobs: 1, genes: G2 }, { fromLevel: 48, toLevel: 48, minMobs: 2, genes: G1 }]);
   });
 });

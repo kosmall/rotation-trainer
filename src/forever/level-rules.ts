@@ -54,7 +54,7 @@ export function atLevel<T extends { genes?: RotationGenes; pet: PetKind | null; 
 const whole = (x: unknown, lo: number, hi: number): boolean => typeof x === 'number' && Number.isInteger(x) && x >= lo && x <= hi;
 
 /** Why a rule is invalid, or null. */
-function ruleProblem(raw: unknown): string | null {
+export function ruleProblem(raw: unknown): string | null {
   if (raw === null || typeof raw !== 'object') return 'expected an object';
   const o = raw as Record<string, unknown>;
   if (o.fromLevel !== undefined && !whole(o.fromLevel, 1, 60)) return '"fromLevel" must be a whole level 1-60';
@@ -118,17 +118,57 @@ export function sortRules(rules: readonly LevelRule[]): LevelRule[] {
     .map((x) => x.r);
 }
 
-/** Tuned rules join the existing ones: an existing rule that overlaps a tuned one loses its rotation (its pet stays, a rule left empty goes). */
-export function applyTunedRules(existing: readonly LevelRule[], tuned: readonly LevelRule[]): LevelRule[] {
+/** What a tuning run covered: its levels and one pull size. */
+export interface TuneScope {
+  fromLevel: number;
+  toLevel: number;
+  mobs: number;
+}
+
+/** A rule's rotation without the part a scope covers: up to four rules (levels before, pull sizes below, pull sizes above, levels after). */
+function clip(r: LevelRule, s: TuneScope): LevelRule[] {
+  const [l0, l1] = bounds(r).levels;
+  const [m0, m1] = bounds(r).mobs;
+  if (!meet([l0, l1], [s.fromLevel, s.toLevel]) || !meet([m0, m1], [s.mobs, s.mobs])) return [r];
+  // a bound that is the default and was not written in the rule stays unwritten
+  const piece = (a: number, b: number, c: number, d: number): LevelRule => ({
+    ...(a !== 1 || r.fromLevel !== undefined ? { fromLevel: a } : {}),
+    ...(b !== 60 || r.toLevel !== undefined ? { toLevel: b } : {}),
+    ...(c !== 1 || r.minMobs !== undefined ? { minMobs: c } : {}),
+    ...(d !== 99 || r.maxMobs !== undefined ? { maxMobs: d } : {}),
+    genes: r.genes as RotationGenes,
+  });
+  const out: LevelRule[] = [];
+  const a = Math.max(l0, s.fromLevel);
+  const b = Math.min(l1, s.toLevel);
+  if (l0 < s.fromLevel) out.push(piece(l0, s.fromLevel - 1, m0, m1));
+  if (m0 < s.mobs) out.push(piece(a, b, m0, s.mobs - 1));
+  if (m1 > s.mobs) out.push(piece(a, b, s.mobs + 1, m1));
+  if (l1 > s.toLevel) out.push(piece(s.toLevel + 1, l1, m0, m1));
+  return out;
+}
+
+/**
+ * Tuned rules join the existing ones. Where a tuning run covered levels and a pull size, an existing rotation rule gives
+ * way there (the plan's rotation, or the build's own where the plan keeps it, plays); the rest of the rule stays, split
+ * into the parts outside the scope. A demon of a rule stays on the rule's original bounds. The result is sorted.
+ */
+export function applyTunedRules(existing: readonly LevelRule[], tuned: readonly LevelRule[], scopes: readonly TuneScope[]): LevelRule[] {
   const kept: LevelRule[] = [];
   for (const r of existing) {
-    const clash = r.genes !== undefined && tuned.some((t) => meet(bounds(r).levels, bounds(t).levels) && meet(bounds(r).mobs, bounds(t).mobs));
-    if (!clash) {
+    if (!r.genes) {
       kept.push(r);
       continue;
     }
-    const { genes: _dropped, ...rest } = r;
-    if (rest.pet !== undefined) kept.push(rest);
+    let pieces: LevelRule[] = [r];
+    for (const s of scopes) pieces = pieces.flatMap((p) => clip(p, s));
+    if (pieces.length === 1 && pieces[0] === r) {
+      kept.push(r);
+      continue;
+    }
+    kept.push(...pieces);
+    const { genes: _rotation, ...demon } = r;
+    if (demon.pet !== undefined) kept.push(demon);
   }
   return sortRules([...kept, ...tuned]);
 }

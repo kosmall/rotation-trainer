@@ -110,4 +110,30 @@ describe('rules editor in the custom build tab', () => {
     expect(builds.find((b) => b.name === 'Mój')?.rules?.[0]?.fromLevel).toBe(45);
     expect(builds.find((b) => b.name === 'Mój (kopia)')?.rules?.[0]?.fromLevel).toBe(50);
   });
+
+  it('does not save an invalid rule, says why, and saves the rule once it is valid', async () => {
+    stored();
+    await open();
+    add();
+    set('Do levelu (reguła 1)', '4');
+    expect(screen.getByRole('alert').textContent).toMatch(/Reguła 1.*Do levelu/);
+    expect(saved()).toEqual([{ fromLevel: 40, genes: DEFAULT_GENES }]);
+    expect((field('Do levelu (reguła 1)') as HTMLInputElement).value).toBe('4');
+    set('Do levelu (reguła 1)', '45');
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(saved()?.[0]).toMatchObject({ fromLevel: 40, toLevel: 45 });
+  });
+  it('a level outside 1-60 is not saved either', async () => {
+    stored();
+    await open();
+    add();
+    set('Od levelu (reguła 1)', '0');
+    expect(screen.getByRole('alert').textContent).toMatch(/Reguła 1.*Od levelu/);
+    set('Od levelu (reguła 1)', '61');
+    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(saved()?.[0]?.fromLevel).toBe(40);
+    set('Od levelu (reguła 1)', '60');
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(saved()?.[0]?.fromLevel).toBe(60);
+  });
 });
