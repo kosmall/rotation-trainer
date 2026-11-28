@@ -1,7 +1,9 @@
 import buildsJson from './data/builds.json';
 import { MAX_TALENT_POINTS, pointsAtLevel, TALENT_BY_ID, validatePicks, type Ranks } from './talents';
 import { parseGenes, type RotationGenes } from './rotation-genes';
-import type { PetKind, Tree } from './types';
+import { PET_KINDS, type PetKind, type Tree } from './types';
+
+export { PET_KINDS };
 
 export interface BuildVariant {
   id: string;
@@ -66,7 +68,6 @@ export function loadOrder(id: string): string[] {
 
 const CUSTOM_VARIANTS = new Map<string, BuildVariant>();
 
-export const PET_KINDS: readonly PetKind[] = ['imp', 'voidwalker', 'succubus', 'felhunter'];
 export const ROTATION_NAMES: readonly BuildVariant['rotation'][] = ['affliction', 'demonology', 'fire'];
 /** Fillers a rotation template offers (the first is the default). */
 export const ROTATION_FILLERS: Readonly<Record<BuildVariant['rotation'], readonly string[]>> = {

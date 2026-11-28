@@ -94,6 +94,7 @@ export interface Params {
 export type EurekaPolicy = 'off' | 'pull_start' | 'first_affected' | 'filler' | 'delay' | 'ttk';
 
 export type PetKind = 'imp' | 'voidwalker' | 'succubus' | 'felhunter';
+export const PET_KINDS: readonly PetKind[] = ['imp', 'voidwalker', 'succubus', 'felhunter'];
 export type Tree = 'aff' | 'demo' | 'destro';
 
 export interface SpellRank {
