@@ -8,6 +8,7 @@ import { brandAttacks, brandDamage, brandSchool, demonicKnowledgeSp, effectNum, 
 import { lifeTapWanted } from './policy';
 import { rotationFor, type Candidate, type RotationCtx } from './rotations';
 import { estimateOf, evaluateSteps, type DataRotation, type SpecCtx } from './rotation-spec';
+import { genesAt } from './level-rules';
 import { buildRotation } from './rotation-genes';
 import { averageDirect, castMsOf, downrankFactor, getSpell, rankAt } from './spells';
 import { armorReduction, combatRegenPerSec, demonArmorOf, demonsAt, gcdMs, gcdWasteMs, hastedCastMs, lifeTapGain, lifeTapHealthCost, mobAt, petBaseAt, petData, playerStatsFor } from './stats';
@@ -160,10 +161,11 @@ export function simulatePull(cfg: PullConfig, seed: number): PullResult {
   const { variant, level, params } = cfg;
   const rng: Rng = createRng(seed);
   const ranks = cfg.ranks ?? ranksAt(variant, level);
-  // a rotation given as data, or the rotation composed from the variant's genes
-  const dataRotationCfg = cfg.rotation ?? (variant.genes ? buildRotation(variant.genes, params) : undefined);
-  const stats = playerStatsFor(level, cfg.profile, ranks, cfg.statDelta);
   const nMobs = cfg.mobs ?? params.mobs_per_pull;
+  // a rotation given as data, or the rotation composed from the genes the variant plays at this level and pull size
+  const genes = genesAt(variant, level, nMobs);
+  const dataRotationCfg = cfg.rotation ?? (genes ? buildRotation(genes, params) : undefined);
+  const stats = playerStatsFor(level, cfg.profile, ranks, cfg.statDelta);
   const mobBase = mobAt(level);
   const trace: string[] = [];
   const log = (t: number, msg: string): void => {

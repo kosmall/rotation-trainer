@@ -8,6 +8,7 @@ import type { BuildVariant } from './builds';
 import type { Candidate, RotationCtx } from './rotations';
 import type { EurekaPolicy, Params } from './types';
 import { all, knows, lacksDot, not, T } from './conds';
+import { genesAt, type RuleAt } from './level-rules';
 import { buildRotation } from './rotation-genes';
 
 export { all, knows, lacksDot, not, T };
@@ -113,8 +114,9 @@ function eurekaWhen(policy: EurekaPolicy, p: Params): Cond {
 }
 
 /** Steps of a rotation kind, in priority order (mirrors rotations.ts). */
-function stepsOf(v: BuildVariant, p: Params): SpecStep[] {
-  if (v.genes) return buildRotation(v.genes, p).steps;
+function stepsOf(v: BuildVariant, p: Params, at?: RuleAt): SpecStep[] {
+  const genes = at ? genesAt(v, at.level, at.mobs ?? 1) : v.genes;
+  if (genes) return buildRotation(genes, p).steps;
   const out: SpecStep[] = [];
   const longEnough: Cond = { op: 'ttk_at_least', sec: p.corruption_min_ttk_sec };
   const skip: Cond | null = p.skip_agony_if_ttk_below > 0 ? { op: 'ttk_at_least', sec: p.skip_agony_if_ttk_below } : null;
@@ -212,7 +214,7 @@ function collectReads(c: Cond, into: Set<string>): void {
 }
 
 /** The rotation of a build with the given parameters (Eureka! timing, Life Tap thresholds, switches). */
-export function rotationSpec(v: BuildVariant, p: Params): RotationSpec {
+export function rotationSpec(v: BuildVariant, p: Params, at?: RuleAt): RotationSpec {
   const enabled = p.eureka_policy !== 'off';
   const policy: EurekaPolicy = enabled ? p.eureka_policy : 'first_affected';
   const eureka: EurekaSpec = {
@@ -238,7 +240,7 @@ export function rotationSpec(v: BuildVariant, p: Params): RotationSpec {
     }),
     minHpAfterPct: p.lt_safety_hp_pct * 100,
   };
-  const steps = stepsOf(v, p);
+  const steps = stepsOf(v, p, at);
   const reads = new Set<string>();
   for (const s of steps) collectReads(s.when, reads);
   collectReads(lifeTap.when, reads);
@@ -356,7 +358,8 @@ export function estimateOf(v: BuildVariant, p: Params): RotationEstimate {
 }
 
 /** A build's rotation as data: its composed rotation, or the built-in one (plays exactly like the rotation code). */
-export function dataRotationOf(v: BuildVariant, p: Params): DataRotation {
-  if (v.genes) return buildRotation(v.genes, p);
-  return { steps: rotationSpec(v, p).steps, estimate: estimateOf(v, p) };
+export function dataRotationOf(v: BuildVariant, p: Params, at?: RuleAt): DataRotation {
+  const genes = at ? genesAt(v, at.level, at.mobs ?? 1) : v.genes;
+  if (genes) return buildRotation(genes, p);
+  return { steps: rotationSpec(v, p, at).steps, estimate: estimateOf(v, p) };
 }

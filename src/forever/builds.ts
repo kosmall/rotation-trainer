@@ -1,6 +1,7 @@
 import buildsJson from './data/builds.json';
 import { MAX_TALENT_POINTS, pointsAtLevel, TALENT_BY_ID, validatePicks, type Ranks } from './talents';
 import { parseGenes, type RotationGenes } from './rotation-genes';
+import type { LevelRule } from './level-rules';
 import { PET_KINDS, type PetKind, type Tree } from './types';
 
 export { PET_KINDS };
@@ -21,6 +22,8 @@ export interface BuildVariant {
   coe?: boolean;
   /** The demon by level and pull size: the first rule that applies wins over `pet`. */
   pet_rules?: PetRule[];
+  /** Level rules: from a level (and for some pull sizes) another rotation and/or demon; per field the first matching rule wins, then the build's own value. */
+  rules?: LevelRule[];
   pre_respec_build: string | null;
   respec_level: number;
   /** A rotation composed from spells (build discovery, custom builds); when set the fight plays it instead of the `rotation` template. */
