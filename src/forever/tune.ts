@@ -5,10 +5,12 @@
 // at least `minGainPct`), verify (the finished plan against the build on later seeds). Framework-free.
 
 import { customVariant, ranksAt, type BuildVariant, type CustomBuildData } from './builds';
+import { harmonicKph } from './discover/complete';
 import { pairedDiff, type MetricDiff } from './duel';
 import type { LevelRule } from './level-rules';
 import { buildRotation, FILLERS, rotationId, WRACK_FLOOR, type FillerGene, type MinTtk, type RotationGenes, MIN_TTKS } from './rotation-genes';
 import { runCell, type SessionResult } from './runner';
+import { MY_GEAR, registerGearProfile } from './stats';
 import type { Ranks } from './talents';
 import type { Params } from './types';
 import type { GearTotals } from './web/gear';
@@ -197,4 +199,94 @@ export function rulesFromLevels(levels: readonly TunedLevel[], ctx: Pick<TuneCtx
   }
   flush();
   return out;
+}
+
+/** The build and its plan on the same later seeds at one level. */
+export interface VerifyRow {
+  level: number;
+  baseKph: number;
+  planKph: number;
+}
+
+/** The build with its own rotation against the same build with the tuned rules, on seeds no earlier stage used. */
+export function verifyLevel(ctx: TuneCtx, rules: readonly LevelRule[], level: number): VerifyRow {
+  const base = tuneBase(ctx);
+  const plan: BuildVariant = { ...base, rules: [...(base.rules ?? []), ...rules] };
+  const seed = tuneSeed(ctx, 'verify');
+  const n = ctx.budget.verifySessions;
+  return { level, baseKph: cell(ctx, base, level, null, n, seed).kph, planKph: cell(ctx, plan, level, null, n, seed).kph };
+}
+
+export type TuneTask =
+  | { kind: 'tune-scan'; ctx: TuneCtx; level: number }
+  | { kind: 'tune-walk'; ctx: TuneCtx; scans: LevelScan[] }
+  | { kind: 'tune-verify'; ctx: TuneCtx; rules: LevelRule[]; level: number };
+
+export type TuneResult = { kind: 'tune-scan'; scan: LevelScan } | { kind: 'tune-walk'; levels: TunedLevel[]; rules: LevelRule[] } | { kind: 'tune-verify'; row: VerifyRow };
+
+/** Executes one tuner task (pure; runs inside a worker). The profile `mine` needs the totals of the player's items in the context. */
+export function runTuneTask(t: TuneTask): TuneResult {
+  const ctx = t.ctx;
+  if (ctx.profile === MY_GEAR) {
+    if (!ctx.gear) throw new Error('gear: the profile "mine" needs the totals of your items');
+    registerGearProfile(ctx.gear);
+  }
+  switch (t.kind) {
+    case 'tune-scan':
+      return { kind: 'tune-scan', scan: scanLevel(ctx, t.level) };
+    case 'tune-walk': {
+      const levels = walkLevels(ctx, t.scans);
+      return { kind: 'tune-walk', levels, rules: rulesFromLevels(levels, ctx) };
+    }
+    case 'tune-verify':
+      return { kind: 'tune-verify', row: verifyLevel(ctx, t.rules, t.level) };
+  }
+}
+
+/** What the tuner found for one pull size. */
+export interface TunePlan {
+  mobs: number;
+  minGainPct: number;
+  fromLevel: number;
+  toLevel: number;
+  levels: TunedLevel[];
+  rules: LevelRule[];
+  verify: VerifyRow[];
+  /** Harmonic mean of kills per hour over the verified levels (without rules, the confirmed ones of the build). */
+  baseAvgKph: number;
+  planAvgKph: number;
+  gainPct: number;
+}
+
+export type TuneRunner = (tasks: TuneTask[], onDone: (r: TuneResult) => void) => Promise<TuneResult[]>;
+
+/**
+ * Scan every level of every context in one go, decide per context, then verify the contexts that have rules. Plans come
+ * back in the order of `ctxs`; a stage with no tasks does not call the runner.
+ */
+export async function tuneBuild(ctxs: readonly TuneCtx[], run: TuneRunner, progress?: (stage: 'scan' | 'walk' | 'verify', done: number, total: number) => void): Promise<TunePlan[]> {
+  const levelsOf = (c: TuneCtx): number[] => Array.from({ length: Math.max(0, c.toLevel - c.fromLevel + 1) }, (_, i) => c.fromLevel + i);
+  const stage = async (name: 'scan' | 'walk' | 'verify', tasks: TuneTask[]): Promise<TuneResult[]> => {
+    let done = 0;
+    progress?.(name, 0, tasks.length);
+    return tasks.length === 0 ? [] : run(tasks, () => progress?.(name, ++done, tasks.length));
+  };
+  const scanTasks = ctxs.flatMap((ctx, ci) => levelsOf(ctx).map((level) => ({ ci, task: { kind: 'tune-scan', ctx, level } as TuneTask })));
+  const scanned = await stage('scan', scanTasks.map((t) => t.task));
+  const scansOf = (ci: number): LevelScan[] => scanTasks.flatMap((t, i) => (t.ci === ci && scanned[i]?.kind === 'tune-scan' ? [(scanned[i] as Extract<TuneResult, { kind: 'tune-scan' }>).scan] : []));
+  const walkCtx = ctxs.map((_, ci) => ci).filter((ci) => scansOf(ci).length > 0);
+  const walked = await stage('walk', walkCtx.map((ci): TuneTask => ({ kind: 'tune-walk', ctx: ctxs[ci] as TuneCtx, scans: scansOf(ci) })));
+  const decided = (ci: number): { levels: TunedLevel[]; rules: LevelRule[] } => {
+    const r = walked[walkCtx.indexOf(ci)];
+    return r?.kind === 'tune-walk' ? { levels: r.levels, rules: r.rules } : { levels: [], rules: [] };
+  };
+  const verifyTasks = ctxs.flatMap((ctx, ci) => (decided(ci).rules.length > 0 ? levelsOf(ctx).map((level) => ({ ci, level, task: { kind: 'tune-verify', ctx, rules: decided(ci).rules, level } as TuneTask })) : []));
+  const verified = await stage('verify', verifyTasks.map((t) => t.task));
+  return ctxs.map((ctx, ci): TunePlan => {
+    const { levels, rules } = decided(ci);
+    const verify = verifyTasks.flatMap((t, i) => (t.ci === ci && verified[i]?.kind === 'tune-verify' ? [(verified[i] as Extract<TuneResult, { kind: 'tune-verify' }>).row] : [])).sort((a, b) => a.level - b.level);
+    const baseAvgKph = rules.length > 0 ? harmonicKph(verify.map((v) => v.baseKph)) : harmonicKph(levels.map((l) => l.baseKph));
+    const planAvgKph = rules.length > 0 ? harmonicKph(verify.map((v) => v.planKph)) : baseAvgKph;
+    return { mobs: ctx.mobs, minGainPct: ctx.minGainPct, fromLevel: ctx.fromLevel, toLevel: ctx.toLevel, levels, rules, verify, baseAvgKph, planAvgKph, gainPct: baseAvgKph > 0 ? 100 * (planAvgKph / baseAvgKph - 1) : 0 };
+  });
 }
