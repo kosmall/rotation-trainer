@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CustomBuildData } from '../../forever/builds';
-import { CHARACTER_FULL, CHARACTER_QUICK, characterPlan, type CharacterInput, type CharacterPlan, type CharacterRunner, type RespecBudget } from '../../forever/character';
+import { CHARACTER_FULL, CHARACTER_QUICK, RESPEC_FULL, RESPEC_QUICK, characterPlan, respecAdvice, type CharacterInput, type CharacterPlan, type CharacterRunner, type RespecBudget, type RespecRow } from '../../forever/character';
 import type { CompleteBudget } from '../../forever/discover/complete';
 import { tuneEtaSec, type TuneBudget } from '../../forever/tune';
 import { paramsOf, type Settings } from '../../forever/web/api';
@@ -33,7 +33,15 @@ export interface CharacterRun {
   plan: CharacterPlan | null;
   /** `characterKey` of the request the plan was made for. */
   planFor: string | null;
+  /** What is running (or ran last): the plan, or the respec advice for the plan. */
+  job: 'plan' | 'advice';
+  /** The respec advice for the plan shown (null while running, after an abort or an error, and when there is none). */
+  advice: RespecRow[] | null;
+  /** `characterKey` of the plan the advice was made for. */
+  adviceFor: string | null;
   run(r: CharacterRequest): void;
+  /** The respec advice for the plan of this request; nothing happens when the plan shown is not the plan of this request. */
+  advise(r: CharacterRequest): void;
   cancel(): void;
   clear(): void;
 }
@@ -42,6 +50,20 @@ export interface CharacterRun {
 export const characterKey = (r: Pick<CharacterRequest, 'build' | 'settings' | 'gear'>): string =>
   JSON.stringify({ build: r.build, level: r.settings.level, profile: r.settings.profile, mobs: r.settings.mobs, policy: r.settings.policy, spellstone: r.settings.spellstone, eureka: r.settings.eureka, seed: r.settings.seed, gear: r.gear ?? null });
 
+function inputOf(r: CharacterRequest, tuning: CharacterTuning): CharacterInput {
+  return {
+    build: r.build,
+    level: r.settings.level,
+    ...(tuning.toLevel ? { toLevel: tuning.toLevel } : {}),
+    profile: r.settings.profile,
+    mobs: r.settings.mobs,
+    params: paramsOf(r.settings, r.gear),
+    seed: r.settings.seed,
+    budget: tuning.budget ? { complete: tuning.budget.complete, ...(tuning.budget.tune ? { tune: tuning.budget.tune } : {}) } : r.quick ? CHARACTER_QUICK : CHARACTER_FULL,
+    ...(r.gear ? { gear: r.gear } : {}),
+  };
+}
+
 /** One computation at a time on the discovery worker pool. Leaving the view (unmounting) stops a running one. */
 export function useCharacter(makePool: PoolFactory = defaultPool, tuning: CharacterTuning = {}): CharacterRun {
   const [status, setStatus] = useState<DiscoverStatus>('idle');
@@ -49,6 +71,9 @@ export function useCharacter(makePool: PoolFactory = defaultPool, tuning: Charac
   const [error, setError] = useState<string | null>(null);
   const [plan, setPlan] = useState<CharacterPlan | null>(null);
   const [planFor, setPlanFor] = useState<string | null>(null);
+  const [job, setJob] = useState<'plan' | 'advice'>('plan');
+  const [advice, setAdvice] = useState<RespecRow[] | null>(null);
+  const [adviceFor, setAdviceFor] = useState<string | null>(null);
   const abort = useRef<AbortController | null>(null);
 
   useEffect(() => () => abort.current?.abort(), []);
@@ -56,6 +81,8 @@ export function useCharacter(makePool: PoolFactory = defaultPool, tuning: Charac
   const clear = useCallback(() => {
     setPlan(null);
     setPlanFor(null);
+    setAdvice(null);
+    setAdviceFor(null);
   }, []);
 
   const run = useCallback(
@@ -64,23 +91,16 @@ export function useCharacter(makePool: PoolFactory = defaultPool, tuning: Charac
       const ctl = new AbortController();
       abort.current = ctl;
       const current = (): boolean => abort.current === ctl && !ctl.signal.aborted;
-      const input: CharacterInput = {
-        build: r.build,
-        level: r.settings.level,
-        ...(tuning.toLevel ? { toLevel: tuning.toLevel } : {}),
-        profile: r.settings.profile,
-        mobs: r.settings.mobs,
-        params: paramsOf(r.settings, r.gear),
-        seed: r.settings.seed,
-        budget: tuning.budget ? { complete: tuning.budget.complete, ...(tuning.budget.tune ? { tune: tuning.budget.tune } : {}) } : r.quick ? CHARACTER_QUICK : CHARACTER_FULL,
-        ...(r.gear ? { gear: r.gear } : {}),
-      };
+      const input = inputOf(r, tuning);
       // the tasks ignore the options a worker is initialised with
       const pool = makePool(discoverOptions(r.settings, 'quick'), ctl.signal);
+      setJob('plan');
       setStatus('running');
       setError(null);
       setPlan(null);
       setPlanFor(null);
+      setAdvice(null);
+      setAdviceFor(null);
       setProg({ stage: '', done: 0, total: 0, etaSec: null });
       let stageStart = { stage: '', at: Date.now() };
       const progress = (stage: string, done: number, total: number): void => {
@@ -111,5 +131,47 @@ export function useCharacter(makePool: PoolFactory = defaultPool, tuning: Charac
     [makePool, tuning.budget, tuning.toLevel],
   );
 
-  return { status, ...prog, error, plan, planFor, run, cancel, clear };
+  const advise = useCallback(
+    (r: CharacterRequest) => {
+      if (!plan || planFor !== characterKey(r)) return;
+      abort.current?.abort();
+      const ctl = new AbortController();
+      abort.current = ctl;
+      const current = (): boolean => abort.current === ctl && !ctl.signal.aborted;
+      const budget = tuning.budget?.respec ?? (r.quick ? RESPEC_QUICK : RESPEC_FULL);
+      const pool = makePool(discoverOptions(r.settings, 'quick'), ctl.signal);
+      setJob('advice');
+      setStatus('running');
+      setError(null);
+      setAdvice(null);
+      setAdviceFor(null);
+      setProg({ stage: 'respec', done: 0, total: 0, etaSec: null });
+      let startedAt = Date.now();
+      const progress = (stage: string, done: number, total: number): void => {
+        if (!current()) return;
+        if (done === 0) startedAt = Date.now();
+        setProg({ stage, done, total, etaSec: tuneEtaSec({ stage, done, total, stageElapsedSec: (Date.now() - startedAt) / 1000 }) });
+      };
+      respecAdvice(plan, inputOf(r, tuning), budget, pool.runner.bind(pool) as unknown as CharacterRunner, progress)
+        .then((rows) => {
+          if (!current()) return;
+          setAdvice(rows);
+          setAdviceFor(planFor);
+          setStatus('done');
+        })
+        .catch((e: unknown) => {
+          if (abort.current !== ctl) return;
+          if (ctl.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) setStatus('aborted');
+          else {
+            setError(e instanceof Error ? e.message : String(e));
+            setStatus('error');
+          }
+        })
+        .finally(() => pool.close());
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [plan, planFor, makePool, tuning.budget, tuning.toLevel],
+  );
+
+  return { status, ...prog, error, plan, planFor, job, advice, adviceFor, run, advise, cancel, clear };
 }

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { customVariant, type CustomBuildData } from '../../forever/builds';
-import { prefixOf } from '../../forever/character';
+import { prefixOf, respecLevels, respecVerdict, type RespecRow } from '../../forever/character';
 import { atLevel } from '../../forever/level-rules';
 import { rotationLabel } from '../../forever/rotation-genes';
 import { pointsAtLevel, TALENT_BY_ID, validatePicks } from '../../forever/talents';
@@ -21,8 +21,11 @@ const STAGES: Record<string, string> = {
   'tune-scan': 'rotacja po levelach (przegląd)',
   'tune-walk': 'rotacja po levelach (decyzje)',
   'tune-verify': 'rotacja po levelach (sprawdzenie)',
+  respec: 'doradca respecu',
 };
 const f1 = (x: number): string => x.toFixed(1);
+const signed = (x: number): string => `${x >= 0 ? '+' : ''}${f1(x)}%`;
+const DEFAULT_THRESHOLD = 5;
 const talentName = (id: string): string => TALENT_BY_ID.get(id)?.name ?? id;
 const customLink = routeHref({ mode: 'forever', view: 'custom' });
 
@@ -32,6 +35,7 @@ export function CharacterView({ settings, onSettings, builds, custom, onCustom, 
   const [exportText, setExportText] = useState('');
   const [imported, setImported] = useState<{ ok: boolean; text: string } | null>(null);
   const [fetching, setFetching] = useState(false);
+  const [threshold, setThreshold] = useState(String(DEFAULT_THRESHOLD));
   const fetchSeq = useRef(0);
   const [quick, setQuick] = useState(false);
   const [saved, setSaved] = useState<{ name: string; from: unknown } | null>(null);
@@ -142,6 +146,10 @@ export function CharacterView({ settings, onSettings, builds, custom, onCustom, 
     return l?.changed ? (l.genes ? rotationLabel(l.genes) : 'rotacja buildu') : '';
   };
   const final = plan ? validatePicks(plan.result.picks) : null;
+  const advice = plan && character.advice && character.adviceFor === characterKey(request) ? character.advice : null;
+  const nothingToRespec = plan !== null && respecLevels(plan.level, plan.toLevel).length === 0;
+  const minGain = threshold.trim() !== '' && Number.isFinite(Number(threshold)) ? Number(threshold) : DEFAULT_THRESHOLD;
+  const verdict = (r: RespecRow): string => (respecVerdict(r, minGain) ? 'Opłaca się' : r.significant ? 'Nie opłaca się' : 'W granicach szumu');
 
   return (
     <>
@@ -261,6 +269,50 @@ export function CharacterView({ settings, onSettings, builds, custom, onCustom, 
           )}
         </section>
       )}
+      <section className="fv-panel" aria-label="Doradca respecu">
+        <h2>Doradca respecu</h2>
+        <p className="fv-note">
+          Czy opłaca się raz przestawić talenty? Dla wybranych leveli szukam lepszych talentów przy tej samej rotacji i tym samym petcie, a potem porównuję czas do końca zakresu z tym, co masz w planie. Werdykt „Opłaca się” tylko wtedy, gdy zysk jest istotny i nie mniejszy niż próg. Bez XP i bez kosztu respecu.
+        </p>
+        <div className="fv-row">
+          <label>
+            Próg opłacalności respecu (%)
+            <input type="number" min={0} step={1} value={threshold} onChange={(e) => setThreshold(e.target.value)} aria-label="Próg opłacalności respecu (%)" />
+          </label>
+          <button type="button" className="btn" disabled={!plan || running || nothingToRespec} onClick={() => character.advise(request)}>
+            Sprawdź respec
+          </button>
+        </div>
+        {nothingToRespec && <p className="fv-note">Na tym levelu nie ma już czego zmieniać.</p>}
+        {advice && (
+          <div className="fv-scroll">
+            <table className="fv-table" aria-label="Doradca respecu">
+              <thead>
+                <tr>
+                  <th>Level</th>
+                  <th>Zostaję (kills/h)</th>
+                  <th>Po respecu</th>
+                  <th>Zysk</th>
+                  <th className="fv-text">Werdykt</th>
+                  <th className="fv-text">Zmiany talentów</th>
+                </tr>
+              </thead>
+              <tbody>
+                {advice.map((r) => (
+                  <tr key={r.level}>
+                    <td>{r.level}</td>
+                    <td>{f1(r.stayAvgKph)}</td>
+                    <td>{f1(r.respecAvgKph)}</td>
+                    <td>{signed(r.gainPct)}</td>
+                    <td className="fv-text">{verdict(r)}</td>
+                    <td className="fv-text">{r.changes.length > 0 ? r.changes.map((c) => `${c.talent} ${c.from}→${c.to}`).join(', ') : '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
     </>
   );
 }

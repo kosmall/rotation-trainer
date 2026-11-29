@@ -220,3 +220,104 @@ describe('Moja postać: the character from the addon export', () => {
     expect((screen.getByLabelText(/Level postaci:/) as HTMLInputElement).value).toBe('59');
   });
 });
+
+describe('Moja postać: respec advisor', () => {
+  const wasteful: CustomBuildData = { ...copyOfBuiltIn('DT_SS', 'RS waste'), picks: picksAt(loadVariant('DEMO_PACT_MAXRANK'), 60) };
+  const rich: CharacterTuning = { ...tuning, toLevel: 52, budget: { ...(tuning.budget as NonNullable<CharacterTuning['budget']>), respec: { evals: 500, searchSessions: 3, confirmSessions: 8 } } };
+  const openWith = (t: CharacterTuning, pool: Parameters<typeof ForeverApp>[0]['discoverPool'] = inline) => render(<ForeverApp view="character" runner={runner} discoverPool={pool} characterTuning={t} />);
+  const advise = () => screen.getByRole('button', { name: 'Sprawdź respec' });
+  const threshold = () => screen.getByLabelText('Próg opłacalności respecu (%)') as HTMLInputElement;
+
+  it('is disabled without a plan and enabled after "Policz"', async () => {
+    store();
+    level(50);
+    open();
+    expect((advise() as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.click(count());
+    await screen.findByRole('table', { name: 'Co dalej' }, wait);
+    expect((advise() as HTMLButtonElement).disabled).toBe(false);
+  }, 120000);
+  it('says "Opłaca się" for a build of wasted points, names the talents, and the verdict follows the threshold without a rerun', async () => {
+    store(wasteful);
+    level(50);
+    const pools: number[] = [];
+    openWith(rich, (o, sg) => {
+      pools.push(1);
+      return inline(o, sg);
+    });
+    fireEvent.click(count());
+    await screen.findByRole('table', { name: 'Co dalej' }, wait);
+    fireEvent.click(advise());
+    const table = await screen.findByRole('table', { name: 'Doradca respecu' }, wait);
+    const row = within(table).getAllByRole('row')[1] as HTMLElement;
+    const cells = within(row).getAllByRole('cell').map((c) => c.textContent ?? '');
+    expect(cells[0]).toBe('50');
+    expect(cells[4]).toBe('Opłaca się');
+    expect(cells[5]).toMatch(/\d→\d/);
+    const runs = pools.length;
+    fireEvent.change(threshold(), { target: { value: '90' } });
+    expect(within(screen.getByRole('table', { name: 'Doradca respecu' })).getAllByRole('row')[1]?.textContent).toMatch(/Nie opłaca się/);
+    expect(pools.length).toBe(runs);
+  }, 240000);
+  it('gives a row per respec level and never advises a respec for a build that already has the right talents', async () => {
+    store({ ...full, picks: full.picks.slice(0, 41) });
+    level(50);
+    open();
+    fireEvent.click(count());
+    await screen.findByRole('table', { name: 'Co dalej' }, wait);
+    fireEvent.click(advise());
+    const table = await screen.findByRole('table', { name: 'Doradca respecu' }, wait);
+    const rows = within(table).getAllByRole('row').slice(1);
+    expect(rows.map((r) => within(r).getAllByRole('cell')[0]?.textContent)).toEqual(['50']);
+    expect(rows.every((r) => /Nie opłaca się|W granicach szumu/.test(r.textContent ?? ''))).toBe(true);
+  }, 240000);
+  it('hides the advice with its plan, and "Przerwij" during the advice keeps the plan and shows no advice', async () => {
+    store();
+    level(50);
+    // the respec tasks wait until the run is aborted, so the click on "Przerwij" meets a running advice
+    let hang = true;
+    const pool = (o: DiscoverOptions, sg: AbortSignal) => {
+      const real = inline(o, sg);
+      return {
+        runner: (tasks: { kind: string }[], onDone: never) => (hang && tasks.some((t) => t.kind === 'respec-at') ? new Promise((_, reject) => sg.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')))) : real.runner(tasks as never, onDone)),
+        close: () => real.close(),
+      };
+    };
+    open(pool as never);
+    fireEvent.click(count());
+    await screen.findByRole('table', { name: 'Co dalej' }, wait);
+    fireEvent.click(advise());
+    fireEvent.click(await screen.findByRole('button', { name: 'Przerwij' }));
+    expect(await screen.findByText(/Przerwano/, undefined, wait)).toBeTruthy();
+    expect(screen.getByRole('table', { name: 'Co dalej' })).toBeTruthy();
+    expect(screen.queryByRole('table', { name: 'Doradca respecu' })).toBeNull();
+    expect(signals.at(-1)?.aborted).toBe(true);
+    hang = false;
+    fireEvent.click(advise());
+    await screen.findByRole('table', { name: 'Doradca respecu' }, wait);
+    fireEvent.change(screen.getByLabelText(/Level postaci:/), { target: { value: '51' } });
+    expect(screen.queryByRole('table', { name: 'Doradca respecu' })).toBeNull();
+    expect(screen.queryByRole('table', { name: 'Co dalej' })).toBeNull();
+  }, 240000);
+  it('a new "Policz" drops the advice of the earlier plan', async () => {
+    store();
+    level(50);
+    open();
+    fireEvent.click(count());
+    await screen.findByRole('table', { name: 'Co dalej' }, wait);
+    fireEvent.click(advise());
+    await screen.findByRole('table', { name: 'Doradca respecu' }, wait);
+    fireEvent.click(count());
+    await screen.findByRole('button', { name: 'Przerwij' });
+    expect(screen.queryByRole('table', { name: 'Doradca respecu' })).toBeNull();
+  }, 240000);
+  it('at the last level says there is nothing left to change', async () => {
+    store({ ...full, picks: full.picks.slice(0, 51) });
+    level(59);
+    render(<ForeverApp view="character" runner={runner} discoverPool={inline} characterTuning={{ budget: tuning.budget as NonNullable<CharacterTuning['budget']> }} />);
+    fireEvent.click(count());
+    await screen.findByText(/Wszystkie punkty do levelu 59 są już wydane/, undefined, wait);
+    expect(screen.getByText(/Na tym levelu nie ma już czego zmieniać/)).toBeTruthy();
+    expect((advise() as HTMLButtonElement).disabled).toBe(true);
+  }, 120000);
+});
