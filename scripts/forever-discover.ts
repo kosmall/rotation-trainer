@@ -1,5 +1,5 @@
 // `npm run forever:discover -- --level 40 [--profile average] [--mobs 1] [--seed 1] [--perk 0] [--top 20]
-//   [--param key=value ...] [--quick] [--workers N] [--screen-sessions N] [--search-sessions N]
+//   [--policy ID] [--out path] [--param key=value ...] [--quick] [--workers N] [--screen-sessions N] [--search-sessions N]
 //   [--final-sessions N] [--keep N] [--mix-bases N] [--mix-keep N] [--state path] [--fresh]`
 // Searches talents × generated rotations × pet setups for one level and writes
 // reports/forever_discover_L<level>.md and .json (resumable: the state file is saved as it goes).
@@ -13,6 +13,7 @@ import { DEFAULT_BUDGET, discover, QUICK_BUDGET, runTask, stateHash, type Discov
 import { renderDiscoverReport, toJson } from '../src/forever/discover/report';
 import { enumerateCombos } from '../src/forever/discover/space';
 import type { Params } from '../src/forever/types';
+import { POLICIES, POLICY_IDS } from '../src/forever/web/api';
 
 const args = process.argv.slice(2);
 const all = (name: string): string[] => args.flatMap((x, i) => (x === `--${name}` && args[i + 1] && !args[i + 1]!.startsWith('--') ? [args[i + 1] as string] : []));
@@ -33,7 +34,10 @@ const int = (name: string, def: number, min: number, max: number): number => {
 if (arg('level') === undefined) fail('--level is required (10-60), e.g. --level 40');
 const level = int('level', 40, 10, 60);
 const defaults = loadParams();
-const overrides: Record<string, unknown> = {};
+// the Life Tap policy of the app (`--policy BEST_2MOB`), so the CLI computes what the app computes; explicit --param values come after it
+const policy = arg('policy');
+if (policy !== undefined && !(policy in POLICIES)) fail(`unknown --policy ${policy}; valid: ${POLICY_IDS.join(', ')}`);
+const overrides: Record<string, unknown> = { ...(policy ? POLICIES[policy]?.params : {}) };
 for (const kv of all('param')) {
   const [k, v] = kv.split('=');
   if (!k || v === undefined) fail(`--param needs key=value, got ${kv}`);
@@ -63,7 +67,7 @@ const options: DiscoverOptions = {
 };
 const workers = int('workers', cpus().length, 1, 256);
 const suffix = quick ? '_quick' : '';
-const outBase = resolve(`reports/forever_discover_L${level}${suffix}`);
+const outBase = resolve(arg('out') ?? `reports/forever_discover_L${level}${suffix}`);
 const statePath = resolve(arg('state') ?? `reports/.forever_discover_L${level}${suffix}.state.json`);
 
 // ---- worker pool --------------------------------------------------------------------------------
