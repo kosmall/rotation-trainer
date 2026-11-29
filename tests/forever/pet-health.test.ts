@@ -52,8 +52,8 @@ describe('a pull starts with the health the demon has', () => {
 });
 
 describe('between pulls', () => {
-  it('the defaults: Classic out-of-combat regeneration, 13% every 5 s', () => {
-    expect(loadParams().pet_ooc_regen_pct_per_sec).toBeCloseTo(0.026, 6);
+  it('the default out-of-combat regeneration is the one measured in game, 0.63% of health per second', () => {
+    expect(loadParams().pet_ooc_regen_pct_per_sec).toBeCloseTo(0.0063, 6);
   });
   it('without regeneration a tanking Imp wears down and dies; regeneration keeps it up', () => {
     const none = cell(imp, bare);
@@ -121,10 +121,10 @@ describe('a pull starts with the mana the demon has', () => {
     expect(empty.endPetMana).toBeLessThan(full.petMaxMana / 2);
   });
   /** What a session left the demon with after each pull, and what the next pull started with (demon alive, player alive). */
-  const transitions = (petOocManaPerSec: number): { end: number; next: number; max: number }[] => {
+  const transitions = (petOocManaPctPerSec: number): { end: number; next: number; max: number }[] => {
     pulls.length = 0;
     const ranks = { ...ranksAt(vw, 30), demonic_energies: 0 }; // so Life Tap does not feed the demon either
-    runSession({ variant: vw, level: 30, profile: 'average', params: loadParams({ pet_ooc_mana_per_sec: petOocManaPerSec, session_pulls: 30 }), mobs: 1, ranks }, 1);
+    runSession({ variant: vw, level: 30, profile: 'average', params: loadParams({ pet_ooc_mana_pct_per_sec: petOocManaPctPerSec, pet_consume_below_pct: 0, session_pulls: 30 }), mobs: 1, ranks }, 1);
     const out: { end: number; next: number; max: number }[] = [];
     for (let k = 1; k < pulls.length; k++) {
       const prev = pulls[k - 1]!.result;
@@ -139,7 +139,7 @@ describe('a pull starts with the mana the demon has', () => {
     for (const x of t) expect(x.next).toBe(x.end);
   });
   it('a demon with mana regeneration out of combat starts the next pull with more than it ended with', () => {
-    const t = transitions(5);
+    const t = transitions(0.01);
     const hurt = t.filter((x) => x.end < x.max - 100);
     expect(hurt.length).toBeGreaterThan(3);
     for (const x of hurt) expect(x.next).toBeGreaterThan(x.end);

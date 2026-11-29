@@ -29,7 +29,8 @@ describe('a demon before the build’s own one is learned', () => {
       const build = variant.id;
       const m = runCell({ variant, level, profile: 'average', params: loadParams(), mobs: 1 }, 20, 1).metrics;
       expect(m.killsPerHour, `${build} L${level}`).toBeGreaterThan(40);
-      expect(m.deathsPerHour, `${build} L${level}`).toBeLessThan(5);
+      // under 6: the Voidwalker as measured in game (28 Nov) is weaker than the Classic stand-in, 5.3 at level 12
+      expect(m.deathsPerHour, `${build} L${level}`).toBeLessThan(6);
     }
   });
 

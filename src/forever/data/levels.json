@@ -199,7 +199,33 @@
    },
    "unlock": 10,
    "threatMult": 1,
-   "tormentNote": "Torment: 5 s cooldown, 20 mana, taunt (allthings.how/?p=353577). The threat amount is NOT known (estimate); the 20 mana is charged by the simulator (audit A4-001).",
+   "tormentRanks": [
+    [10, 20],
+    [20, 40],
+    [30, 65],
+    [40, 90],
+    [50, 115],
+    [60, 145]
+   ],
+   "tormentNote": "Torment: 5 s cooldown, taunt. [level, mana] per rank: Wowhead Forever spell tooltips 3716, 7809, 7810, 7811, 11774, 11775, read 28 Nov 2026; 65 mana at level 35 also seen in a combat log that day. The threat amount is NOT known (estimate).",
+   "consumeShadows": {
+    "channelSec": 10,
+    "ranks": [
+     [18, 85, 325],
+     [26, 150, 576],
+     [34, 215, 839],
+     [42, 285, 1130],
+     [50, 380, 1528],
+     [58, 480, 1969]
+    ],
+    "source": "Wowhead Forever spell tooltips 17767, 17850-17854, read 29 Nov 2026: [level, mana, health over the 10 s channel], out of combat only. Combat log of 28 Nov, rank 3: 215 mana and 820 health."
+   },
+   "measured": {
+    "baseHpMult": 0.7535,
+    "meleeMult": 0.675,
+    "verify": true,
+    "source": "Two combat logs, 28 Nov 2026, level 35, no pet talents. Health 1661 and 1753 at 81 and 127 Stamina of the master = 1499 + 2 x Stamina, against 1989.5 from the Classic table (x0.7535). Melee 17.33 damage per swing over 392 swings, crits and misses included, mobs of levels 30-32, against 25.67 from the Classic table (x0.675). Measured at one level: assumed for the others."
+   },
    "swingMs": 2000
   },
   "felhunter": {

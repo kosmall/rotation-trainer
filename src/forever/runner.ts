@@ -6,7 +6,7 @@ import { grantDemonicEnergiesMana, simulatePull, type PullConfig } from './fight
 import { rankAt } from './spells';
 import { effectNum, rank as rk, soulHarvest, sacrificeDemon, summonDemon, type DemonState } from './effects';
 import { lifeTapWanted, needsBreak } from './policy';
-import { demonsAt, gcdMs, healthFunnelAt, healthRegenPerSec, lifeTapGain, lifeTapHealthCost, playerStatsFor, spiritManaRegenPerSec, walkManaRegen } from './stats';
+import { consumeShadowsAt, demonsAt, gcdMs, healthFunnelAt, healthRegenPerSec, lifeTapGain, lifeTapHealthCost, playerStatsFor, spiritManaRegenPerSec, walkManaRegen } from './stats';
 import type { DataRotation } from './rotation-spec';
 import type { Ranks } from './talents';
 import type { Params, StatDelta } from './types';
@@ -92,6 +92,9 @@ export interface SessionResult {
   deathSec: number;
   /** Time spent channelling Health Funnel between pulls (part of restSec). */
   funnelSec: number;
+  /** Consume Shadows channels of the Voidwalker, and the time they added beyond Health Funnel and food (part of restSec). */
+  consumeUses: number;
+  consumeSec: number;
   /** The demon's health fraction at the start of each pull, summed, and the pulls with a demon. */
   petStartHpSum: number;
   petPulls: number;
@@ -141,7 +144,7 @@ export function runSession(cfg: CellConfig, seed: number): SessionResult {
   const ltRank = rankAt('life_tap', 'max', level);
   const out: SessionResult = {
     seed, totalSec: 0, kills: 0, pulls: 0, pullSec: 0, restSec: 0, drinkSec: 0, eatSec: 0, lifeTapSec: 0, transitionSec: 0, resummonSec: 0, deathSec: 0, breaks: 0,
-    pullsWithoutBreak: 0, deaths: 0, petDeaths: 0, funnelSec: 0, petStartHpSum: 0, petPulls: 0, manaSpent: 0, manaFromLifeTap: 0, damageTaken: 0, healed: 0, gcdBusyMs: 0, castWasteMs: 0, castCount: 0, ttkPerMob: [],
+    pullsWithoutBreak: 0, deaths: 0, petDeaths: 0, funnelSec: 0, consumeUses: 0, consumeSec: 0, petStartHpSum: 0, petPulls: 0, manaSpent: 0, manaFromLifeTap: 0, damageTaken: 0, healed: 0, gcdBusyMs: 0, castWasteMs: 0, castCount: 0, ttkPerMob: [],
     threatSwitches: 0, timeouts: 0, eurekaUses: 0,
   };
   let mana = stats.maxMana * params.rest_to_mana_pct;
@@ -157,6 +160,7 @@ export function runSession(cfg: CellConfig, seed: number): SessionResult {
   const sh = soulHarvest(ranks);
   const ltGain = ltRank ? lifeTapGain(ltRank.base ?? 0, stats.spirit, ranks, params) : 0;
   const funnel = healthFunnelAt(level, ranks);
+  const consume = consumeShadowsAt(level, ranks);
   // The demon's health between pulls: undefined = full (just summoned).
   let petHp: number | undefined;
   let petMax = 0;
@@ -166,7 +170,7 @@ export function runSession(cfg: CellConfig, seed: number): SessionResult {
   let petKindLast: string | null = null;
   const petRegen = (sec: number): void => {
     if (petHp !== undefined) petHp = Math.min(petMax, petHp + petMax * params.pet_ooc_regen_pct_per_sec * sec);
-    if (petMana !== undefined && petKindLast !== 'imp') petMana = Math.min(petMaxMana, petMana + params.pet_ooc_mana_per_sec * sec);
+    if (petMana !== undefined && petKindLast !== 'imp') petMana = Math.min(petMaxMana, petMana + petMaxMana * params.pet_ooc_mana_pct_per_sec * sec);
   };
   // Demonic Sacrifice: the buff of a sacrificed Voidwalker (mana) or Felhunter (health) ticks all the time, as in the fight.
   const own = demonsAt(variant, level, cfg.mobs ?? params.mobs_per_pull);
@@ -212,6 +216,17 @@ export function runSession(cfg: CellConfig, seed: number): SessionResult {
     // Between mobs: Life Tap by the rules first (it spends HP), then food and water if HP is below the break threshold.
     walkTapSec = 0;
     tapBetweenMobs();
+    // Consume Shadows: a hurt Voidwalker heals itself for its own mana, out of combat only. It has to stand still for
+    // the channel, which it can do while the warlock channels Health Funnel or eats; what is left over is waited for.
+    let consumeWaitSec = 0;
+    if (consume && petKindLast === 'voidwalker' && petHp !== undefined && petMana !== undefined && petHp < petMax * params.pet_consume_below_pct && petMana >= consume.mana) {
+      petMana -= consume.mana;
+      petHp = Math.min(petMax, petHp + consume.heal);
+      consumeWaitSec = consume.channelSec;
+      out.consumeUses++;
+    }
+    const funnelBefore = out.funnelSec;
+    let breakSec = 0;
     // Health Funnel a hurt demon: one channel, standing still, paid with health (food restores it in the next break).
     if (funnel && petHp !== undefined && petHp < petMax * params.pet_funnel_below_pct) {
       const floor = stats.maxHp * params.lt_safety_hp_pct;
@@ -238,6 +253,7 @@ export function runSession(cfg: CellConfig, seed: number): SessionResult {
         out.drinkSec += plan.drinkSec;
         out.eatSec += plan.eatSec;
         out.breaks++;
+        breakSec = plan.restSec;
         out.totalSec += plan.restSec;
         petRegen(plan.restSec);
         sacRegen(plan.restSec);
@@ -245,6 +261,18 @@ export function runSession(cfg: CellConfig, seed: number): SessionResult {
         tapBetweenMobs();
       } else out.pullsWithoutBreak++; // already at the targets: no break to take
     } else out.pullsWithoutBreak++;
+    const waitSec = Math.max(0, consumeWaitSec - (out.funnelSec - funnelBefore) - breakSec);
+    if (waitSec > 0) {
+      out.consumeSec += waitSec;
+      out.restSec += waitSec;
+      out.totalSec += waitSec;
+      mana = Math.min(stats.maxMana, mana + spiritManaRegenPerSec(stats.spirit) * waitSec);
+      hp = Math.min(stats.maxHp, hp + healthRegenPerSec(stats.spirit) * waitSec);
+      petRegen(waitSec);
+      sacRegen(waitSec);
+      // health came back while waiting: the between-mobs rule may want another tap
+      tapBetweenMobs();
+    }
     const gapMs = (out.totalSec - lastPullEndSec) * 1000;
     const r = simulatePull(
       { ...pull, startPetHp: petHp, startPetMana: petMana, startMana: mana, startHp: hp, startSoulHarvestMs: Math.max(0, shLeftMs - gapMs), startEurekaCdMs: Math.max(0, eurekaCdMs - gapMs), startEurekaBuffMs: Math.max(0, eurekaBuffMs - gapMs) },

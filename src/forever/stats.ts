@@ -229,6 +229,27 @@ export function walkManaRegen(spirit: number, params: Params, soulHarvest: Regen
   return inFsr + afterFsr;
 }
 
+export interface ConsumeShadows {
+  mana: number;
+  heal: number;
+  channelSec: number;
+}
+
+/** The Consume Shadows rank known at a level (Improved Voidwalker applied to the healing), or undefined before level 18. */
+export function consumeShadowsAt(level: number, ranks: Readonly<Record<string, number>>): ConsumeShadows | undefined {
+  const data = (LV.pets.voidwalker as { consumeShadows: { channelSec: number; ranks: [number, number, number][] } }).consumeShadows;
+  const r = [...data.ranks].reverse().find(([from]) => level >= from);
+  if (!r) return undefined;
+  const talent = 1 + effectNum('improved_voidwalker', 'tormentEffectPerRank') * (ranks['improved_voidwalker'] ?? 0);
+  return { mana: r[1], heal: r[2] * talent, channelSec: data.channelSec };
+}
+
+/** Mana of the Voidwalker's Torment rank known at a level (rank 1 below its level). */
+export function tormentManaAt(level: number): number {
+  const ranks = (LV.pets.voidwalker as { tormentRanks: [number, number][] }).tormentRanks;
+  return [...ranks].reverse().find(([from]) => level >= from)?.[1] ?? ranks[0]![1];
+}
+
 export function petData(kind: string): Record<string, unknown> {
   const d = LV.pets[kind];
   if (!d) throw new Error(`unknown pet ${kind}`);
@@ -257,13 +278,18 @@ export function demonsAt(
 
 export interface PetBase { hp: number; mana: number; armor: number; meleeAvg: number }
 
-/** Pet base health (Classic pet_levelstats, +15% hotfix 10 Nov, Voidwalker +40), mana, armor and average melee swing (Classic). */
+/**
+ * Pet base health (Classic pet_levelstats, +15% hotfix 10 Nov, Voidwalker +40), mana, armor and average melee swing (Classic).
+ * A demon with `measured` factors in levels.json (the Voidwalker, from combat logs) has its health and melee scaled by them.
+ */
 export function petBaseAt(kind: string, level: number): PetBase {
   const L = clampLevel(level);
   const row = BASE.pet[kind]?.[L] as PetRow | undefined;
   if (!row) return { hp: 0, mana: 0, armor: 0, meleeAvg: 0 };
   const hp = (row.hp + (kind === 'voidwalker' ? 40 : 0)) * (kind === 'felhunter' ? 1 : 1.15);
-  return { hp, mana: row.mana, armor: row.armor, meleeAvg: BASE.petMeleeAvgPerSwing[kind]?.[L] ?? 0 };
+  const measured = (LV.pets[kind] as { measured?: { baseHpMult: number; meleeMult: number } } | undefined)?.measured;
+  const meleeAvg = (BASE.petMeleeAvgPerSwing[kind]?.[L] ?? 0) * (measured?.meleeMult ?? 1);
+  return { hp: hp * (measured?.baseHpMult ?? 1), mana: row.mana, armor: row.armor, meleeAvg };
 }
 
 export interface HealthFunnel {

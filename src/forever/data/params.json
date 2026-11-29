@@ -265,14 +265,23 @@
     "source": "User's rule (25 Nov 2026). Between mobs, with HP at 100%, Life Tap when mana is below this fraction (the warlock should not keep HP full)."
   },
   "pet_ooc_regen_pct_per_sec": {
-  "value": 0.026,
+  "value": 0.0063,
   "verify": true,
-  "source": "Share of its maximum health the demon regains per second out of combat. Not found for Forever. Classic estimate: the cmangos emulator regenerates a player-controlled creature 13% of its health every 5 s (src/game/Entities/Creature.cpp, RegenerateHealth and REGEN_TIME_FULL_UNIT, read 27 Nov 2026)."
+  "source": "Share of its maximum health the demon regains per second out of combat. Measured for the Voidwalker in two combat logs (level 35, 28 Nov 2026): steps of 5.25% about every 5 s after a delay, 0.59% and 0.67% per second over 239 s between fights. Assumed for the other demons and levels."
  },
- "pet_ooc_mana_per_sec": {
-  "value": 0.5,
+ "pet_ooc_mana_pct_per_sec": {
+  "value": 0.0115,
   "verify": true,
-  "source": "Mana the demon regains per second out of combat. Not found for Forever. Stand-in: the in-combat rate the model already uses for a pet that is not an Imp (fight.ts, 0.5 per second). Imps have no mana regeneration in the model."
+  "source": "Share of its maximum mana the demon regains per second out of combat. Measured for the Voidwalker in two combat logs (level 35, 28 Nov 2026): 1.17% and 1.12% per second (9.2-9.7 mana). Assumed for the other demons and levels; an Imp has no mana regeneration in the model."
+ },
+ "pet_combat_mana_pct_per_sec": {
+  "value": 0.0065,
+  "verify": true,
+  "source": "Share of its maximum mana the demon regains per second while fighting (the average, whatever the pauses between its casts). Measured for the Voidwalker in two combat logs (level 35, 28 Nov 2026): 0.65% per second in both (5.3 mana). Assumed for the other demons and levels; an Imp has no mana regeneration in the model."
+ },
+ "pet_consume_below_pct": {
+  "value": 0.7,
+  "source": "A Voidwalker below this fraction of its health uses Consume Shadows between pulls, when it has the mana (0 = never). A choice of the player. Sweep 29 Nov 2026 (average gear, 100 sessions, DT_SS_NOCOE, DT_SS_WRACK_70_NOCOE and AFF_DRAINTANK, levels 20-59, 1 and 2 mobs): 0.7 is the best tried or within 0.5 kills per hour of it; 0.95 loses up to 14 (the warlock waits for channels that are not needed)."
  },
  "pet_funnel_below_pct": {
   "value": 0.7,

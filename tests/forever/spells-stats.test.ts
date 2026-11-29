@@ -176,8 +176,8 @@ describe('Classic base data and formulas (cmangos)', () => {
     expect(mobAt(50).hp).toBe(2769);
     expect(mobAt(50).armor).toBe(2999);
   });
-  it('pets: base health with the 10 Nov +15%, Voidwalker +40; demon armor ranks by level', () => {
-    expect(petBaseAt('voidwalker', 40).hp).toBeCloseTo((2052 + 40) * 1.15, 6);
+  it('pets: base health with the 10 Nov +15%, Voidwalker +40 and scaled by what was measured in game; demon armor ranks by level', () => {
+    expect(petBaseAt('voidwalker', 40).hp).toBeCloseTo((2052 + 40) * 1.15 * 0.7535, 6);
     expect(demonArmorOf(45, {})).toBe(390);
     expect(demonArmorOf(45, { demonic_aegis: 2 })).toBeCloseTo(390 * 1.3, 6);
   });

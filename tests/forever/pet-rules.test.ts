@@ -43,7 +43,9 @@ describe('builds that change the demon by level and pull size', () => {
     // With the demon's health and mana carried over, the Wrack builds' Succubus rule is gone (same pet as the base build at
     // 20-29), so the two are equal there. The demonology gain from the Voidwalker on 2 and 3 mobs stays.
     expect(kph('DT_SS_WRACK_50_PET', 22, 1)).toBe(kph('DT_SS_WRACK_50', 22, 1));
-    expect(kph('DEMO_PACT_R1_PET', 24, 2)).toBeGreaterThan(kph('DEMO_PACT_R1', 24, 2) + 30);
+    // At 24 the margin was over 30 until 28 Nov: with the Voidwalker as measured in game (weaker, slower to recover)
+    // it is about 7 kills per hour there (20 against 13, both builds die often), also with Consume Shadows.
+    expect(kph('DEMO_PACT_R1_PET', 24, 2)).toBeGreaterThan(kph('DEMO_PACT_R1', 24, 2) + 4);
     expect(kph('DEMO_PACT_R1_PET', 50, 3)).toBeGreaterThan(kph('DEMO_PACT_R1', 50, 3) + 30);
   });
 

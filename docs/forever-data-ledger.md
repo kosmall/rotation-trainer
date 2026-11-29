@@ -275,3 +275,25 @@ Improved Bane of Agony 2/2, Shadow Mastery 1/5, 158 Bane of Agony ticks.
   tick**. Until this date the model ramped spell power too (16 / 32 / 48 here): the total over 24 s was
   the same, but a mob that died early took too little.
 - Replaces the "Not found" entry of section 8. Measured for rank 3 only. Not measured: the Amplify Curse bonus.
+
+## 13. Voidwalker from two combat logs (28 Nov 2026)
+
+Level 35, no pet talents, two recordings (392 pet swings, 41 mobs of levels 30-32). Details in
+`reports/forever_log_validation.md`. **Only the Voidwalker was measured.** Its health and damage are scaled in
+`levels.json` (`pets.voidwalker.measured`); the other demons keep the Classic stand-ins, which may be just as
+far off, so comparisons between demons now favour the unmeasured ones.
+
+- **Health:** 1661 and 1753 at 81 and 127 Stamina of the master, i.e. 1499 + 2 x Stamina (Classic table:
+  1989.5 + 2 x Stamina). Base health x0.7535, assumed at every level.
+- **Melee:** 17.33 damage per swing with crits and misses (Classic model: 25.67). x0.675, assumed at every level.
+- **Torment:** mana per rank 20 / 40 / 65 / 90 / 115 / 145 at levels 10 / 20 / 30 / 40 / 50 / 60 (Wowhead
+  Forever spells 3716, 7809-7811, 11774, 11775; 65 also in the log). Replaces the flat 20 of section 1.
+- **Regeneration** (all demons with mana for the mana rates, every demon for health): health 0.63% per second
+  out of combat (was 2.6%, Classic emulator); mana 1.15% per second out of combat and 0.65% while fighting
+  (was 0.5 mana per second). An Imp still regenerates no mana.
+- **Consume Shadows** (modelled since 29 Nov): mana and health per rank 85/325, 150/576, 215/839, 285/1130,
+  380/1528, 480/1969 at levels 18/26/34/42/50/58, 10 s channel, out of combat only (Wowhead Forever spells
+  17767, 17850-17854; rank 3 in the log: 215 mana, 820 health). Used between pulls below
+  `pet_consume_below_pct`; the channel runs alongside Health Funnel and food, only the rest is waited for.
+- **Seen, not modelled:** pet critical strikes as such (they are inside the measured average), pet armor
+  (2115 and 2163, following the master's gear; the model has 1911).

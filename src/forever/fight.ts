@@ -11,7 +11,7 @@ import { estimateOf, evaluateSteps, type DataRotation, type SpecCtx } from './ro
 import { genesAt } from './level-rules';
 import { buildRotation } from './rotation-genes';
 import { averageDirect, castMsOf, downrankFactor, getSpell, rankAt } from './spells';
-import { armorReduction, combatRegenPerSec, demonArmorOf, demonsAt, gcdMs, gcdWasteMs, hastedCastMs, lifeTapGain, lifeTapHealthCost, mobAt, petBaseAt, petData, playerStatsFor } from './stats';
+import { armorReduction, combatRegenPerSec, demonArmorOf, demonsAt, gcdMs, gcdWasteMs, hastedCastMs, lifeTapGain, lifeTapHealthCost, mobAt, petBaseAt, petData, playerStatsFor, tormentManaAt } from './stats';
 import type { Ranks } from './talents';
 import type { Params, PetKind, SpellRank, StatDelta } from './types';
 
@@ -126,8 +126,6 @@ interface Mob {
 interface CastState { spellId: string; rank: SpellRank; mob: Mob; endsAt: number; free: boolean }
 interface ChannelState { spellId: string; mob: Mob; nextTickAt: number; endsAt: number; tickMs: number; tickDmg: number; healFrac: number; isDrainSoul: boolean }
 
-/** Mana of one Voidwalker Torment (docs/forever-data-ledger.md section 1, "Pet unlock levels"). */
-const TORMENT_MANA = 20;
 const SOUL_SIPHON_EFFECTS = new Set(['corruption', 'siphon_life', 'bane_of_agony']);
 const DRAINS = new Set(['drain_life', 'drain_soul', 'wrack']);
 const NIGHTFALL_SPELLS = new Set(['corruption', 'drain_soul', 'drain_life', 'wrack']);
@@ -845,7 +843,7 @@ export function simulatePull(cfg: PullConfig, seed: number): PullResult {
     if (dt > 0) {
       mana = Math.min(maxMana, mana + (combatRegenPerSec(stats.spirit, params, t < shUntil ? sh : null) + sacManaPerMs * 1000) * (dt / 1000));
       if (sacHealPerMs > 0) healPlayer(sacHealPerMs * dt);
-      if (petAlive && petKind !== 'imp') pet.mana = Math.min(petMaxMana, pet.mana + 0.5 * (dt / 1000));
+      if (petAlive && petKind !== 'imp') pet.mana = Math.min(petMaxMana, pet.mana + petMaxMana * params.pet_combat_mana_pct_per_sec * (dt / 1000));
     }
     t = next;
     // 1. cast completion
@@ -896,9 +894,10 @@ export function simulatePull(cfg: PullConfig, seed: number): PullResult {
       if (petAlive && petKind === 'voidwalker' && pd && t >= pet.nextTorment) {
         const m = firstAlive();
         const tor = pd.torment as { intervalMs: number; threatPerLevel: number };
-        // Torment costs 20 mana (ledger, allthings.how/?p=353577); a Voidwalker that cannot pay does not taunt.
-        if (m && pet.mana >= TORMENT_MANA) {
-          pet.mana -= TORMENT_MANA;
+        // Torment costs the mana of its rank (levels.json `tormentRanks`); a Voidwalker that cannot pay does not taunt.
+        const tormentMana = tormentManaAt(level);
+        if (m && pet.mana >= tormentMana) {
+          pet.mana -= tormentMana;
           m.threatPet += tor.threatPerLevel * level * (1 + effectNum('improved_voidwalker', 'tormentEffectPerRank') * rk(ranks, 'improved_voidwalker'));
           log(t, 'pet torment');
           reevaluate(m);

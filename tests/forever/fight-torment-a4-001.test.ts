@@ -16,13 +16,14 @@ const T = { op: 'true' } as const;
 const step = (spell: string, when: SpecStep['when'], rank: number | 'max' = 'max', filler = false): SpecStep => ({ id: `${spell}_${JSON.stringify(when).length}`, spell, rank, when, filler });
 const rotationOf = (steps: SpecStep[], filler = 'shadow_bolt'): DataRotation => ({ steps, estimate: { filler, fillerRank: 'max', dotSpells: [] } });
 
-describe('A4-001: Voidwalker Torment costs 20 mana', () => {
+// The cost is that of the rank known at the level (20 mana only for rank 1); see pet-measured.test.ts.
+describe('A4-001: Voidwalker Torment costs mana', () => {
   it('the Voidwalker spends mana on Torment', () => {
     const rs = many(cfg('AFF_WRACK', 40, { trace: false }), 10).filter((r) => r.pullSec > 8 && r.petKind === 'voidwalker' && !r.petDied);
     expect(rs.length).toBeGreaterThan(0);
     for (const r of rs) expect(r.endPetMana).toBeLessThan(r.petMaxMana);
   });
-  it('without 20 mana there is no Torment', () => {
+  it('without the mana there is no Torment', () => {
     const r = simulatePull(cfg('AFF_WRACK', 40, { startPetMana: 0 }), 1);
     expect(r.pullSec).toBeLessThan(30);
     expect(r.trace.filter((l) => l.includes('pet torment'))).toEqual([]);

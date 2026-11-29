@@ -4,4 +4,4 @@
  * (a saved state of another version is not resumed) and is stored with a saved web discovery (a discovery of
  * another version is shown with a notice instead of as a current result).
  */
-export const SIM_VERSION = '2026-11-28-agony-ramp';
+export const SIM_VERSION = '2026-11-29-consume-shadows';

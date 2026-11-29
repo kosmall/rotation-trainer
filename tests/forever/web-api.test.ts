@@ -72,7 +72,7 @@ describe('Major Spellstone option', () => {
       // demonology build, which spends a quarter of its time on breaks, takes longer breaks too (about -0.3 at 400 sessions).
       // An Imp has no mana regeneration in the model (in the fight or between pulls), and its Firebolt spends mana. Faster
       // casts spend it sooner, so the Imp goes dry and the demonology build with it (DEMO_FIRE): a modelling consequence, open
-      // until the Imp's mana regeneration is known (see params pet_ooc_mana_per_sec).
+      // until the Imp's mana regeneration is known (see params pet_ooc_mana_pct_per_sec).
       if (id !== 'DEMO_FIRE') expect(w.ttkMean, `${id} time to kill`).toBeLessThan(m.ttkMean);
       // DEMO_FIRE is checked below with more sessions: at 40 sessions its Spellstone gain is within the noise (audit F-runner).
       if (!id.endsWith('_IMMO') && id !== 'DEMO_PACT_MAXRANK' && id !== 'DEMO_FIRE') expect(w.killsPerHour, `${id} kills per hour`).toBeGreaterThan(m.killsPerHour);
