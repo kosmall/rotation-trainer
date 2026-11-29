@@ -2,7 +2,8 @@
 //   [--profile average] [--mobs 1] [--policy BEST_1MOB] [--weighting xp|equal] [--seed 1] [--workers N] [--max N per file] [--param key=value ...] [--quick] [--tune] [--out path]`
 // From one or more discovery results (`forever:discover --out`): the best build of every archetype of each file is
 // completed to the last level, the paths are tested in the robustness scenarios, re-measured on fresh sessions and compared in time
-// (paired, weighted); the report (Markdown and JSON, `--out` without extension) ends with the plan of the fastest path.
+// (paired, weighted); the report (Markdown and JSON, `--out` without extension) ends with the plan of the fastest path, which
+// is also written as a custom build (`.build.json`, importable in the app).
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { cpus } from 'node:os';
 import { basename, dirname, resolve } from 'node:path';
@@ -22,7 +23,8 @@ import { TUNE_FULL, TUNE_QUICK, type TuneRunner } from '../src/forever/tune';
 import { loadParams } from '../src/forever/data/load';
 import type { Params } from '../src/forever/types';
 import { DEFAULT_SETTINGS, paramsOf, POLICIES, POLICY_IDS, type Settings } from '../src/forever/web/api';
-import { tuneCompleted } from '../src/forever/web/discover';
+import { exportBuild } from '../src/forever/web/custom';
+import { completedBuild, tuneCompleted } from '../src/forever/web/discover';
 import { robustScenarios, ROBUST_FULL, ROBUST_QUICK } from '../src/forever/web/robust';
 import { levelWeight, type Weighting } from '../src/forever/xp';
 
@@ -224,6 +226,8 @@ if (base) {
   mkdirSync(dirname(resolve(base)), { recursive: true });
   writeFileSync(`${resolve(base)}.md`, text);
   writeFileSync(`${resolve(base)}.json`, JSON.stringify({ settings, weighting, completed, robust, verified: verified.map((v) => ({ rank: v.c.rank, kph: v.kph, meanTime: mean(v.timeAll) })) }, null, 2) + '\n');
-  log(`written ${resolve(base)}.md and .json`);
+  // the fastest path as a custom build: paste it into "Własny build" (Importuj jako nowy)
+  writeFileSync(`${resolve(base)}.build.json`, exportBuild(completedBuild(bestV.c, [])) + '\n');
+  log(`written ${resolve(base)}.md, .json and .build.json`);
 }
 console.log(text);
