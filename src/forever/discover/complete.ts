@@ -1,6 +1,6 @@
 // Completing a found build to a later level (variant B): the points from the found level + 1 to the
 // target level that make the whole leveling path fastest. Cost of a path = Σ over its levels of
-// 1 / kills per hour (every level weighted the same). Start from the greedy path, then improve the
+// weight / kills per hour (a level weighs 1, or the XP it needs: `CompleteCtx.weighting`). Start from the greedy path, then improve the
 // whole sequence with local search (replace a point, swap two, replace a block). A Drain Life build
 // that can still reach Wrack is also completed with Wrack as the filler (above a health floor), a
 // build with Curse of the Elements also without it, and the fastest rotation wins. Framework-free.
@@ -16,6 +16,7 @@ import { TALENT_BY_ID } from '../talents';
 import type { Params, Tree } from '../types';
 import type { TunePlan } from '../tune';
 import type { GearTotals } from '../web/gear';
+import { levelWeight, levelWeights, type Weighting } from '../xp';
 import { comboVariant } from './engine';
 import { buildRotation, type Combo } from './space';
 import { canonicalIndex, canonicalPicks, legalNext, modelledKey } from './talent-search';
@@ -35,6 +36,8 @@ export interface CompleteCtx {
   play?: BuildVariant;
   /** Totals of the player's items, for the profile `mine` (a worker has no access to the browser storage). */
   gear?: GearTotals;
+  /** How the levels of a path are weighted in its cost and averages; absent = every level the same. */
+  weighting?: Weighting;
 }
 
 /** Kills per hour cached by level and modelled ranks. */
@@ -58,7 +61,7 @@ export function kphAt(ctx: CompleteCtx, level: number, ranks: Ranks, cache: KphC
   return v;
 }
 
-/** Total time of a path (Σ 1/kph over its levels) and the kills per hour at each level. */
+/** Total time of a path (Σ weight/kph over its levels) and the kills per hour at each level. */
 export function pathCost(ctx: CompleteCtx, path: readonly string[], cache: KphCache): { cost: number; kph: number[] } {
   let r: Ranks = { ...ctx.baseRanks };
   const kph: number[] = [];
@@ -67,14 +70,21 @@ export function pathCost(ctx: CompleteCtx, path: readonly string[], cache: KphCa
     r = add(r, id);
     const k = kphAt(ctx, ctx.fromLevel + 1 + i, r, cache);
     kph.push(k);
-    cost += 1 / Math.max(k, 1e-9);
+    cost += levelWeight(ctx.fromLevel + 1 + i, ctx.weighting ?? 'equal') / Math.max(k, 1e-9);
   });
   return { cost, kph };
 }
 
-export function harmonicKph(kph: readonly number[]): number {
+/** Harmonic mean of kills per hour; with `weights` (one per entry) the weighted one, Σw / Σ(w / kph). */
+export function harmonicKph(kph: readonly number[], weights?: readonly number[]): number {
   if (kph.length === 0) return 0;
+  if (weights) return weights.reduce((a, w) => a + w, 0) / kph.reduce((a, k, i) => a + (weights[i] as number) / Math.max(k, 1e-9), 0);
   return kph.length / kph.reduce((a, k) => a + 1 / Math.max(k, 1e-9), 0);
+}
+
+/** Kills per hour over consecutive levels from `firstLevel`, weighted by `weighting` (absent or 'equal': the plain harmonic mean). */
+export function weightedKph(kph: readonly number[], firstLevel: number, weighting?: Weighting): number {
+  return weighting === 'xp' ? harmonicKph(kph, levelWeights(firstLevel, kph.length, weighting)) : harmonicKph(kph);
 }
 
 // ---- rotation switches -----------------------------------------------------------------------
@@ -308,6 +318,8 @@ export interface CompletedBuild {
   fixedAvgKph?: number;
   /** The rotation per level the tuner found for the levels of the path (its rules go into the saved build). */
   tune?: TunePlan;
+  /** How the levels were weighted (the averages above); absent = every level the same. */
+  weighting?: Weighting;
 }
 
 export type CompleteRunner = (tasks: CompleteTask[], onDone: (r: CompleteResult) => void) => Promise<CompleteResult[]>;
@@ -320,6 +332,7 @@ export type CompleteBase = Omit<CompleteCtx, 'combo' | 'baseRanks' | 'sessions'>
 export async function completeBuilds(rows: readonly CompleteRowInput[], base: CompleteBase, b: CompleteBudget, run: CompleteRunner, progress?: (stage: string, done: number, total: number) => void): Promise<CompletedBuild[]> {
   type Path = Extract<CompleteResult, { kind: 'complete-path' }>;
   type Final = Extract<CompleteResult, { kind: 'complete-final' }>;
+  const avg = (kph: readonly number[]): number => weightedKph(kph, base.fromLevel + 1, base.weighting);
   const choices = rows.map((r) => (r.play ? [r.combo] : rotationChoices(r.combo, r.ranks, base.fromLevel, base.toLevel)));
   const plans = choices.flatMap((list, row) => list.map((combo, choice) => ({ row, choice, combo, input: rows[row] as CompleteRowInput })));
   const ctxOf = (p: (typeof plans)[number], sessions: number, seed: number): CompleteCtx => ({ ...base, combo: p.combo, baseRanks: p.input.ranks, sessions, seed, ...(p.input.play ? { play: p.input.play } : {}) });
@@ -369,8 +382,8 @@ export async function completeBuilds(rows: readonly CompleteRowInput[], base: Co
     const gk = finalKph(row, 0, 'greedy');
     let chosen = { choice: 0, path: best(row, 0).path, kph: finalKph(row, 0, 'best'), cost: best(row, 0).cost, greedyCost: greedy0.cost, level: 0 };
     // the search picked on few sessions; when greedy wins on the final ones, greedy is kept
-    if (gk.length === chosen.kph.length && harmonicKph(gk) > harmonicKph(chosen.kph)) chosen = { ...chosen, path: greedy0.path, kph: gk };
-    const fixedAvgKph = harmonicKph(chosen.kph);
+    if (gk.length === chosen.kph.length && avg(gk) > avg(chosen.kph)) chosen = { ...chosen, path: greedy0.path, kph: gk };
+    const fixedAvgKph = avg(chosen.kph);
     const list = choices[row] as Combo[];
     for (let choice = 1; choice < list.length; choice++) {
       const found = best(row, choice);
@@ -378,7 +391,7 @@ export async function completeBuilds(rows: readonly CompleteRowInput[], base: Co
       // without the talent a new filler plays like the old one: the choice that keeps the filler covers that
       if ((list[choice] as Combo).genes.filler !== r.combo.genes.filler && !r.ranks[SWITCH_TALENT] && at < 0) continue;
       const kph = finalKph(row, choice, 'best');
-      if (harmonicKph(kph) > harmonicKph(chosen.kph))
+      if (avg(kph) > avg(chosen.kph))
         chosen = { choice, path: found.path, kph, cost: found.cost, greedyCost: cheapest(greedy, row, choice).cost, level: r.ranks[SWITCH_TALENT] ? base.fromLevel : base.fromLevel + 1 + at };
     }
     const combo = list[chosen.choice] as Combo;
@@ -391,14 +404,15 @@ export async function completeBuilds(rows: readonly CompleteRowInput[], base: Co
       toLevel: base.toLevel,
       path: chosen.path,
       perLevel: chosen.path.map((pick, i) => ({ level: base.fromLevel + 1 + i, pick, kph: chosen.kph[i] ?? 0 })),
-      avgKph: harmonicKph(chosen.kph),
+      avgKph: avg(chosen.kph),
       greedyPath: greedy0.path,
-      greedyAvgKph: harmonicKph(gk),
+      greedyAvgKph: avg(gk),
       searchCost: chosen.cost,
       greedySearchCost: chosen.greedyCost,
       ...(combo.genes.filler !== r.combo.genes.filler ? { switched: { filler: combo.genes.filler, level: chosen.level } } : {}),
       ...(combo.genes.coe !== r.combo.genes.coe ? { noCurse: true } : {}),
       ...(list.length > 1 ? { fixedAvgKph } : {}),
+      ...(base.weighting ? { weighting: base.weighting } : {}),
     };
   });
 }
