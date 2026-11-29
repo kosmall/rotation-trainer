@@ -1,5 +1,5 @@
 // `npm run forever:plan -- --discover reports/forever_discover_L40.json [--discover other.json ...] --level 40 [--to 59]
-//   [--profile average] [--mobs 1] [--policy BEST_1MOB] [--weighting xp|equal] [--seed 1] [--workers N] [--max N] [--quick] [--tune] [--out path]`
+//   [--profile average] [--mobs 1] [--policy BEST_1MOB] [--weighting xp|equal] [--seed 1] [--workers N] [--max N] [--param key=value ...] [--quick] [--tune] [--out path]`
 // From one or more discovery results (`forever:discover --out`): the best build of every archetype (and the best of each file) is
 // completed to the last level, the paths are tested in the robustness scenarios, re-measured on fresh sessions and compared in time
 // (paired, weighted); the report (Markdown and JSON, `--out` without extension) ends with the plan of the fastest path.
@@ -19,6 +19,8 @@ import { evaluateRobustness, type RobustCandidate, type RobustResult } from '../
 import { killsPerHour, runCell } from '../src/forever/runner';
 import { pointsAtLevel, validatePicks, type Ranks } from '../src/forever/talents';
 import { TUNE_FULL, TUNE_QUICK, type TuneRunner } from '../src/forever/tune';
+import { loadParams } from '../src/forever/data/load';
+import type { Params } from '../src/forever/types';
 import { DEFAULT_SETTINGS, paramsOf, POLICIES, POLICY_IDS, type Settings } from '../src/forever/web/api';
 import { tuneCompleted } from '../src/forever/web/discover';
 import { robustScenarios, ROBUST_FULL, ROBUST_QUICK } from '../src/forever/web/robust';
@@ -54,7 +56,16 @@ const seed = int('seed', 1, 0, 2 ** 31 - 1);
 const quick = flag('quick');
 const workers = int('workers', cpus().length, 1, 256);
 const settings: Settings = { ...DEFAULT_SETTINGS, level, profile: arg('profile') ?? 'average', mobs, policy, seed };
-const params = paramsOf(settings);
+// measured values of the model's assumptions (`--param mob_hp_mult=1.3`), applied to the base and to every robustness scenario
+const defaults = loadParams();
+const overrides: Record<string, unknown> = {};
+for (const kv of all('param')) {
+  const [k, v] = kv.split('=');
+  if (!k || v === undefined) fail(`--param needs key=value, got ${kv}`);
+  if (!(k! in defaults)) fail(`unknown param ${k}; valid: ${Object.keys(defaults).sort().join(', ')}`);
+  overrides[k!] = v === 'true' ? true : v === 'false' ? false : Number.isNaN(Number(v)) ? v : Number(v);
+}
+const params: Params = { ...paramsOf(settings), ...(overrides as Partial<Params>) };
 const profile = settings.profile;
 
 // ---- the candidates: the best row of every archetype over all files, and the best row of each file -------------------
@@ -130,7 +141,7 @@ if (flag('tune')) {
 }
 log('robustness');
 const robustCandidates: RobustCandidate[] = completed.map((c) => ({ id: String(c.rank), label: c.label, ctx: { combo: c.combo, baseRanks: c.baseRanks, fromLevel: c.fromLevel, toLevel: c.toLevel, profile, mobs, params, sessions: 1, seed, weighting }, path: c.path }));
-const robust: RobustResult = await evaluateRobustness(robustCandidates, robustScenarios(settings), { sessions: quick ? ROBUST_QUICK.sessions : ROBUST_FULL.sessions, seed }, completeRun, (d, t) => progress('robust')('cells', d, t));
+const robust: RobustResult = await evaluateRobustness(robustCandidates, robustScenarios(settings).map((sc) => ({ ...sc, params: { ...sc.params, ...(overrides as Partial<Params>) } })), { sessions: quick ? ROBUST_QUICK.sessions : ROBUST_FULL.sessions, seed }, completeRun, (d, t) => progress('robust')('cells', d, t));
 for (const w of pool_) void w.terminate();
 
 // ---- verification on fresh sessions, in this process -------------------------------------------------------------------
@@ -166,7 +177,7 @@ const levelsKph = (v: Verified, from: number, upTo: number): number[] => Array.f
 const f1 = (x: number): string => x.toFixed(1);
 const out: string[] = [];
 out.push(`# Build na levele ${level}-${to}`, '');
-out.push(`Ustawienia: profil ${profile}, ${mobs} ${mobs === 1 ? 'mob' : 'moby'} na pull, polityka ${POLICIES[policy]?.label}, waga levelów: ${weighting === 'xp' ? 'XP do następnego levelu' : 'równa'}, ziarno ${seed}. Rotacja po levelach z tunera: ${flag('tune') ? 'policzona' : 'nie liczona'}.`, '');
+out.push(`Ustawienia: profil ${profile}, ${mobs} ${mobs === 1 ? 'mob' : 'moby'} na pull, polityka ${POLICIES[policy]?.label}, waga levelów: ${weighting === 'xp' ? 'XP do następnego levelu' : 'równa'}, ziarno ${seed}. Rotacja po levelach z tunera: ${flag('tune') ? 'policzona' : 'nie liczona'}.${Object.keys(overrides).length > 0 ? ` Podstawione wartości założeń: ${Object.entries(overrides).map(([k, v]) => `${k}=${String(v)}`).join(', ')}.` : ''}`, '');
 out.push(`## Najlepszy build każdego archetypu na levelu ${level} (szukanie)`, '');
 out.push('Luka to różnica kills/h względem najlepszego buildu. „Punkty bez efektu" to punkty w talentach, których model nie ocenia (ich wpływ na wynik jest nieznany, więc im mniej ich ma build, tym pewniejsza ocena; build Destruction jest oceniany najsłabiej).', '');
 out.push('| Archetyp | Build | kills/h | Luka | Punkty bez efektu |', '|---|---|---|---|---|');
