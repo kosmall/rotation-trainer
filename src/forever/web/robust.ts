@@ -1,0 +1,41 @@
+// The scenarios a completed path is tested in, derived from the player's settings: other estimates of the model, the other
+// pull size, other gear, other Life Tap policies. Each scenario is plain data (it goes to a worker as it is).
+
+import { PROFILE_IDS } from '../stats';
+import type { Params } from '../types';
+import type { RobustScenario } from '../robust';
+import { paramsOf, POLICIES, type Settings } from './api';
+
+/** Sessions per path and scenario (my proposal; a quick or a full discovery). */
+export const ROBUST_QUICK = { sessions: 6 } as const;
+export const ROBUST_FULL = { sessions: 16 } as const;
+
+const PROFILE_LABEL: Record<string, string> = { quest: 'questowy', average: 'przeciętny', good: 'dobry' };
+const POLICY_ALTERNATIVES = ['NO_LIFE_TAP', 'USER'] as const;
+
+/**
+ * The base settings and the scenarios around them: the uncertain estimates (`mob_hp_mult`, `pet_dmg_mult`, `drain_dmg_mult`) alone and
+ * together, the other number of mobs, the first two gear profiles that differ from the base, and the policies "Bez Life Tapa" and
+ * "Reguła użytkownika" unless one is the base. Every scenario has its own `params`.
+ */
+export function robustScenarios(settings: Settings): RobustScenario[] {
+  const make = (id: string, label: string, patch: Partial<Settings> = {}, extra: Partial<Params> = {}): RobustScenario => {
+    const s: Settings = { ...settings, ...patch };
+    return { id, label, profile: s.profile, mobs: s.mobs, params: { ...paramsOf(s), ...extra } };
+  };
+  const otherMobs: 1 | 2 = settings.mobs === 1 ? 2 : 1;
+  return [
+    make('base', 'Założenia bazowe'),
+    make('hp125', 'HP mobów ×1,25', {}, { mob_hp_mult: 1.25 }),
+    make('hp150', 'HP mobów ×1,5', {}, { mob_hp_mult: 1.5 }),
+    make('pet70', 'Obrażenia peta ×0,7', {}, { pet_dmg_mult: 0.7 }),
+    make('pet130', 'Obrażenia peta ×1,3', {}, { pet_dmg_mult: 1.3 }),
+    make('drain70', 'Drain ×0,7', {}, { drain_dmg_mult: 0.7 }),
+    make('pessimistic', 'Pesymistyczny (HP ×1,5, pet ×0,7, Drain ×0,7)', {}, { mob_hp_mult: 1.5, pet_dmg_mult: 0.7, drain_dmg_mult: 0.7 }),
+    make('mobs', otherMobs === 1 ? '1 mob na pull' : '2 moby na pull', { mobs: otherMobs }),
+    ...PROFILE_IDS.filter((p) => p !== settings.profile)
+      .slice(0, 2)
+      .map((p) => make(`profile-${p}`, `Sprzęt: ${PROFILE_LABEL[p] ?? p}`, { profile: p })),
+    ...POLICY_ALTERNATIVES.filter((p) => p !== settings.policy).map((p) => make(`policy-${p}`, `Polityka: ${POLICIES[p]?.label ?? p}`, { policy: p })),
+  ];
+}

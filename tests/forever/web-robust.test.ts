@@ -1,0 +1,67 @@
+import { describe, expect, it } from 'vitest';
+import { DEFAULT_SETTINGS, paramsOf, type Settings } from '../../src/forever/web/api';
+import { ROBUST_FULL, ROBUST_QUICK, robustScenarios } from '../../src/forever/web/robust';
+
+const ids = (s: Settings) => robustScenarios(s).map((x) => x.id);
+const by = (s: Settings, id: string) => robustScenarios(s).find((x) => x.id === id)!;
+
+describe('robustScenarios', () => {
+  it('for the default settings: the base, the uncertain estimates, the other pull size, two other gears, two other policies', () => {
+    expect(ids(DEFAULT_SETTINGS)).toEqual(['base', 'hp125', 'hp150', 'pet70', 'pet130', 'drain70', 'pessimistic', 'mobs', 'profile-quest', 'profile-good', 'policy-NO_LIFE_TAP', 'policy-USER']);
+    const base = by(DEFAULT_SETTINGS, 'base');
+    expect(base.params).toEqual(paramsOf(DEFAULT_SETTINGS));
+    expect([base.profile, base.mobs]).toEqual(['average', 1]);
+    expect(base.label).toBe('Założenia bazowe');
+  });
+  it('changes only the parameter a scenario is about', () => {
+    const base = paramsOf(DEFAULT_SETTINGS);
+    expect(by(DEFAULT_SETTINGS, 'hp150').params).toEqual({ ...base, mob_hp_mult: 1.5 });
+    expect(by(DEFAULT_SETTINGS, 'hp125').params).toEqual({ ...base, mob_hp_mult: 1.25 });
+    expect(by(DEFAULT_SETTINGS, 'pet70').params).toEqual({ ...base, pet_dmg_mult: 0.7 });
+    expect(by(DEFAULT_SETTINGS, 'pet130').params).toEqual({ ...base, pet_dmg_mult: 1.3 });
+    expect(by(DEFAULT_SETTINGS, 'drain70').params).toEqual({ ...base, drain_dmg_mult: 0.7 });
+    expect(by(DEFAULT_SETTINGS, 'pessimistic').params).toEqual({ ...base, mob_hp_mult: 1.5, pet_dmg_mult: 0.7, drain_dmg_mult: 0.7 });
+    expect(by(DEFAULT_SETTINGS, 'hp150').label).toBe('HP mobów ×1,5');
+  });
+  it('the other pull size is the other number of mobs', () => {
+    const one = by(DEFAULT_SETTINGS, 'mobs');
+    expect([one.mobs, one.label]).toEqual([2, '2 moby na pull']);
+    const two = by({ ...DEFAULT_SETTINGS, mobs: 2 }, 'mobs');
+    expect([two.mobs, two.label]).toEqual([1, '1 mob na pull']);
+  });
+  it('the other gears are the first two profiles that differ from the base', () => {
+    expect(ids({ ...DEFAULT_SETTINGS, profile: 'quest' }).filter((i) => i.startsWith('profile-'))).toEqual(['profile-average', 'profile-good']);
+    expect(ids({ ...DEFAULT_SETTINGS, profile: 'good' }).filter((i) => i.startsWith('profile-'))).toEqual(['profile-quest', 'profile-average']);
+    expect(ids({ ...DEFAULT_SETTINGS, profile: 'mine' }).filter((i) => i.startsWith('profile-'))).toEqual(['profile-quest', 'profile-average']);
+    const q = by(DEFAULT_SETTINGS, 'profile-quest');
+    expect([q.profile, q.mobs, q.label]).toEqual(['quest', 1, 'Sprzęt: questowy']);
+    expect(q.params).toEqual(paramsOf(DEFAULT_SETTINGS));
+  });
+  it('a policy that is the base is not repeated; the others carry the parameters of the policy', () => {
+    expect(ids({ ...DEFAULT_SETTINGS, policy: 'NO_LIFE_TAP' }).filter((i) => i.startsWith('policy-'))).toEqual(['policy-USER']);
+    expect(ids({ ...DEFAULT_SETTINGS, policy: 'USER' }).filter((i) => i.startsWith('policy-'))).toEqual(['policy-NO_LIFE_TAP']);
+    const none = by(DEFAULT_SETTINGS, 'policy-NO_LIFE_TAP');
+    expect(none.params).toEqual(paramsOf({ ...DEFAULT_SETTINGS, policy: 'NO_LIFE_TAP' }));
+    expect(none.params.sb_filler_lifetap_when_oom).toBe(false);
+    expect(none.label).toBe('Polityka: Bez Life Tapa');
+  });
+  it('keeps the Spellstone and Eureka of the settings in every scenario', () => {
+    const s: Settings = { ...DEFAULT_SETTINGS, spellstone: true, eureka: 'pull_start' };
+    for (const x of robustScenarios(s)) {
+      expect(x.params.haste_pct).toBe(2);
+      expect(x.params.shadow_spell_power_bonus).toBe(21);
+      expect(x.params.eureka_policy).toBe('pull_start');
+    }
+  });
+  it('gives every scenario its own parameters object', () => {
+    const all = robustScenarios(DEFAULT_SETTINGS);
+    expect(new Set(all.map((x) => x.params)).size).toBe(all.length);
+    all[1]!.params.mob_hp_mult = 99;
+    expect(all[0]!.params.mob_hp_mult).toBe(paramsOf(DEFAULT_SETTINGS).mob_hp_mult);
+    expect(robustScenarios(DEFAULT_SETTINGS)[1]!.params.mob_hp_mult).toBe(1.25);
+  });
+  it('has a quick and a full budget in sessions per cell', () => {
+    expect(ROBUST_QUICK.sessions).toBe(6);
+    expect(ROBUST_FULL.sessions).toBe(16);
+  });
+});
