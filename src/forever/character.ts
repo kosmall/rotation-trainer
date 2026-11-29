@@ -2,11 +2,15 @@
 // is searched with the player's own build (rotation, demon and level rules played as they are), and the path is
 // compared with the order the player planned. Framework-free.
 
-import { customVariant, type CustomBuildData } from './builds';
+import { createRng } from '../engine/rng';
+import { customVariant, type BuildVariant, type CustomBuildData } from './builds';
 import { applyTunedRules, MAX_RULES } from './level-rules';
-import { COMPLETE_FULL, COMPLETE_QUICK, completeBuilds, harmonicKph, type CompleteBudget, type CompleteCtx, type CompleteResult, type CompleteRunner, type CompleteTask } from './discover/complete';
+import { COMPLETE_FULL, COMPLETE_QUICK, completeBuilds, greedyPath, harmonicKph, type CompleteBudget, type CompleteCtx, type CompleteResult, type CompleteRunner, type CompleteTask } from './discover/complete';
 import type { Combo } from './discover/space';
-import { pointsAtLevel, TALENT_BY_ID, validatePicks } from './talents';
+import { modelledKey, randomMove } from './discover/talent-search';
+import { killsPerHour, runCell } from './runner';
+import { MY_GEAR, registerGearProfile } from './stats';
+import { pointsAtLevel, TALENT_BY_ID, validatePicks, type Ranks } from './talents';
 import { TUNE_FULL, TUNE_QUICK, tuneBuild, type TuneBudget, type TuneCtx, type TunePlan, type TuneResult, type TuneRunner, type TuneTask } from './tune';
 import type { Params } from './types';
 import { DEFAULT_GENES } from './web/custom';
@@ -64,8 +68,8 @@ export interface CharacterPlan {
   result: CustomBuildData;
 }
 
-export type CharacterTask = CompleteTask | TuneTask;
-export type CharacterResult = CompleteResult | TuneResult;
+export type CharacterTask = CompleteTask | TuneTask | RespecTask;
+export type CharacterResult = CompleteResult | TuneResult | RespecResult;
 export type CharacterRunner = (tasks: CharacterTask[], onDone: (r: CharacterResult) => void) => Promise<CharacterResult[]>;
 
 /** The points the character has at a level: the first of the build's picks. */
@@ -133,4 +137,167 @@ export async function characterPlan(input: CharacterInput, run: CharacterRunner,
     ...(rulesSkipped ? { rulesSkipped } : {}),
     result,
   };
+}
+
+// ---- respec advisor -----------------------------------------------------------------------------
+
+export interface RespecBudget {
+  /** Talent builds the local search evaluates. */
+  evals: number;
+  /** Sessions per evaluation of the search. */
+  searchSessions: number;
+  /** Sessions the two arms are compared on (other seeds than the search). */
+  confirmSessions: number;
+}
+
+export const RESPEC_FULL: RespecBudget = { evals: 500, searchSessions: 6, confirmSessions: 40 };
+export const RESPEC_QUICK: RespecBudget = { evals: 150, searchSessions: 3, confirmSessions: 20 };
+
+/** The levels a respec is looked at: the character's level and every fifth level from 40, while at least one level is left to play. */
+export function respecLevels(level: number, toLevel: number): number[] {
+  return [...new Set([level, 40, 45, 50, 55].filter((x) => x >= level && x >= 10 && x <= toLevel - 1))].sort((a, b) => a - b);
+}
+
+/** The gain of the respec arm over the staying one from the total time per session (Σ 1/kills per hour over the levels), paired by session. */
+export function pairedTimeGain(stay: readonly number[], respec: readonly number[]): { gainPct: number; significant: boolean } {
+  const n = Math.min(stay.length, respec.length);
+  if (n === 0) return { gainPct: 0, significant: false };
+  const d = Array.from({ length: n }, (_, i) => (stay[i] as number) - (respec[i] as number));
+  const mean = (xs: readonly number[]): number => xs.reduce((a, x) => a + x, 0) / xs.length;
+  const md = mean(d);
+  const sd = n > 1 ? Math.sqrt(d.reduce((a, x) => a + (x - md) ** 2, 0) / (n - 1)) : 0;
+  const half = n > 1 ? (1.96 * sd) / Math.sqrt(n) : 0;
+  const respecMean = mean(respec.slice(0, n));
+  return { gainPct: respecMean > 0 ? 100 * (mean(stay.slice(0, n)) / respecMean - 1) : 0, significant: n > 1 && (md - half > 0 || md + half < 0) };
+}
+
+export interface RespecCtx {
+  /** The build as the player plays it (its rotation, demon and rules); the talents come as explicit ranks. */
+  play: BuildVariant;
+  spent: string[];
+  /** The path of the plan: `path[i]` is the point of level `fromLevel + 1 + i`. */
+  path: string[];
+  fromLevel: number;
+  toLevel: number;
+  /** The level of the respec. */
+  level: number;
+  profile: string;
+  mobs: 1 | 2 | 3;
+  params: Params;
+  seed: number;
+  budget: RespecBudget;
+  gear?: GearTotals;
+}
+
+export type RespecTask = { kind: 'respec-at'; ctx: RespecCtx };
+
+export interface RespecRow {
+  level: number;
+  /** Harmonic mean of kills per hour on the levels from the respec level on, staying on the path. */
+  stayAvgKph: number;
+  respecAvgKph: number;
+  gainPct: number;
+  significant: boolean;
+  /** Talents whose ranks change in the respec (by name). */
+  changes: { talent: string; from: number; to: number }[];
+}
+
+export type RespecResult = { kind: 'respec-at'; row: RespecRow };
+
+/** "Opłaca się": the gain is significant and at least the threshold. */
+export const respecVerdict = (row: RespecRow, minGainPct: number): boolean => row.significant && row.gainPct >= minGainPct;
+
+const ranksOf = (picks: readonly string[]): Ranks => validatePicks(picks).ranks;
+const SEARCH_SEED = 8;
+const CONFIRM_SEED = 9;
+
+/**
+ * Respec at one level: from the talents the path has there, a local search for better ones (same rotation and demon), a
+ * greedy path from them to the last level, and both arms on the levels from there on, on seeds no search used.
+ */
+export function runRespecTask(t: RespecTask): RespecResult {
+  const c = t.ctx;
+  if (c.profile === MY_GEAR) {
+    if (!c.gear) throw new Error('gear: the profile "mine" needs the totals of your items');
+    registerGearProfile(c.gear);
+  }
+  const X = c.level;
+  const searchSeed = c.seed * 1_000_000 + SEARCH_SEED * 100_000;
+  const confirmSeed = c.seed * 1_000_000 + CONFIRM_SEED * 100_000;
+  const cell = (level: number, ranks: Ranks, sessions: number, seed: number) => runCell({ variant: c.play, level, profile: c.profile, params: c.params, mobs: c.mobs, ranks }, sessions, seed);
+  const stayAt = (level: number): Ranks => ranksOf([...c.spent, ...c.path.slice(0, Math.max(0, level - c.fromLevel))]);
+
+  // the local search from the talents the path has at X (first improvement; each distinct build once)
+  const stay = stayAt(X);
+  const space = { points: pointsAtLevel(X), required: {} };
+  const rng = createRng(c.seed * 131 + X);
+  let free = stay;
+  let best = cell(X, stay, c.budget.searchSessions, searchSeed).metrics.killsPerHour;
+  const seen = new Set([modelledKey(stay)]);
+  let used = 0;
+  let idle = 0;
+  while (used < c.budget.evals && idle < 2000) {
+    const m = randomMove(free, space, rng);
+    const key = m ? modelledKey(m) : null;
+    if (!m || key === null || seen.has(key)) {
+      idle++;
+      continue;
+    }
+    seen.add(key);
+    used++;
+    idle = 0;
+    const v = cell(X, m, c.budget.searchSessions, searchSeed).metrics.killsPerHour;
+    if (v > best) {
+      free = m;
+      best = v;
+    }
+  }
+
+  // the way on from the new talents
+  const placeholder: Combo = { id: 'player', genes: DEFAULT_GENES, pets: { pet: c.play.pet, sacrificed: c.play.sacrificed } };
+  const ctx: CompleteCtx = { combo: placeholder, baseRanks: free, fromLevel: X, toLevel: c.toLevel, profile: c.profile, mobs: c.mobs, params: c.params, sessions: c.budget.searchSessions, seed: searchSeed, play: c.play, ...(c.gear ? { gear: c.gear } : {}) };
+  const after = greedyPath(ctx, new Map());
+
+  // both arms on the same sessions, level by level
+  const levels = Array.from({ length: c.toLevel - X + 1 }, (_, i) => X + i);
+  const sessions = c.budget.confirmSessions;
+  const timeOf = (ranksAt: (level: number) => Ranks): number[] => {
+    const total = Array.from({ length: sessions }, () => 0);
+    for (const level of levels) {
+      const raw = cell(level, ranksAt(level), sessions, confirmSeed).raw;
+      raw.forEach((s, i) => {
+        total[i] = (total[i] as number) + 1 / Math.max(killsPerHour(s.kills, s.totalSec), 1e-9);
+      });
+    }
+    return total;
+  };
+  const stayTime = timeOf(stayAt);
+  const respecTime = timeOf((level) => {
+    const r: Ranks = { ...free };
+    for (const id of after.slice(0, level - X)) r[id] = (r[id] ?? 0) + 1;
+    return r;
+  });
+  const mean = (xs: readonly number[]): number => xs.reduce((a, x) => a + x, 0) / Math.max(1, xs.length);
+  const ids = [...new Set([...Object.keys(stay), ...Object.keys(free)])].filter((id) => (stay[id] ?? 0) !== (free[id] ?? 0));
+  const changes = ids
+    .map((id) => ({ talent: TALENT_BY_ID.get(id)?.name ?? id, from: stay[id] ?? 0, to: free[id] ?? 0 }))
+    .sort((a, b) => (a.talent < b.talent ? -1 : a.talent > b.talent ? 1 : 0));
+  const gain = pairedTimeGain(stayTime, respecTime);
+  return { kind: 'respec-at', row: { level: X, stayAvgKph: levels.length / mean(stayTime), respecAvgKph: levels.length / mean(respecTime), gainPct: gain.gainPct, significant: gain.significant, changes } };
+}
+
+/** The respec advice for a plan: one row per level of `respecLevels`, computed in parallel; no task when there is no level to look at. */
+export async function respecAdvice(plan: CharacterPlan, input: CharacterInput, budget: RespecBudget, run: CharacterRunner, progress?: (stage: string, done: number, total: number) => void): Promise<RespecRow[]> {
+  const levels = respecLevels(plan.level, plan.toLevel);
+  if (levels.length === 0) return [];
+  const play = customVariant({ ...input.build, name: `${plan.result.name} (doradca)`, picks: plan.spent });
+  const path = plan.path.map((r) => r.pick);
+  const tasks: CharacterTask[] = levels.map((level) => ({
+    kind: 'respec-at',
+    ctx: { play, spent: plan.spent, path, fromLevel: plan.fromLevel, toLevel: plan.toLevel, level, profile: input.profile, mobs: input.mobs, params: input.params, seed: input.seed, budget, ...(input.gear ? { gear: input.gear } : {}) },
+  }));
+  let done = 0;
+  progress?.('respec', 0, tasks.length);
+  const out = await run(tasks, () => progress?.('respec', ++done, tasks.length));
+  return out.flatMap((r) => (r.kind === 'respec-at' ? [r.row] : [])).sort((a, b) => a.level - b.level);
 }
