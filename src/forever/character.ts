@@ -5,7 +5,7 @@
 import { createRng } from '../engine/rng';
 import { customVariant, type BuildVariant, type CustomBuildData } from './builds';
 import { applyTunedRules, MAX_RULES } from './level-rules';
-import { COMPLETE_FULL, COMPLETE_QUICK, completeBuilds, greedyPath, harmonicKph, type CompleteBudget, type CompleteCtx, type CompleteResult, type CompleteRunner, type CompleteTask } from './discover/complete';
+import { COMPLETE_FULL, COMPLETE_QUICK, completeBuilds, greedyPath, weightedKph, type CompleteBudget, type CompleteCtx, type CompleteResult, type CompleteRunner, type CompleteTask } from './discover/complete';
 import type { Combo } from './discover/space';
 import { modelledKey, randomMove } from './discover/talent-search';
 import { killsPerHour, runCell } from './runner';
@@ -15,6 +15,7 @@ import { TUNE_FULL, TUNE_QUICK, tuneBuild, type TuneBudget, type TuneCtx, type T
 import type { Params } from './types';
 import { DEFAULT_GENES } from './web/custom';
 import type { GearTotals } from './web/gear';
+import { levelWeight, type Weighting } from './xp';
 
 /** The last level the simulator covers. */
 const LAST_LEVEL = 59;
@@ -33,6 +34,8 @@ export interface CharacterInput {
   budget: { complete: CompleteBudget; tune?: TuneBudget };
   /** Totals of the player's items, for the profile `mine`. */
   gear?: GearTotals;
+  /** How the levels of the path are weighted (absent: every level the same). */
+  weighting?: Weighting;
 }
 
 export const CHARACTER_FULL = { complete: COMPLETE_FULL, tune: TUNE_FULL };
@@ -61,6 +64,8 @@ export interface CharacterPlan {
   /** The order the player planned after the spent points, against the found path on the same levels. */
   plan?: { levels: number; avgKph: number; bestAvgKph: number };
   spentUnmodelled: string[];
+  /** The weighting the averages above were made with (absent: every level the same). */
+  weighting?: Weighting;
   tune?: TunePlan;
   /** The tuned rules were not attached to `result`: with the build's own rules they would exceed the limit. */
   rulesSkipped?: boolean;
@@ -82,7 +87,7 @@ export function unmodelledIn(picks: readonly string[]): string[] {
 
 /** The best path of points from the ones spent to the last level, for the build as the player plays it, and its rotation per level. */
 export async function characterPlan(input: CharacterInput, run: CharacterRunner, progress?: (stage: string, done: number, total: number) => void): Promise<CharacterPlan> {
-  const { build, level, profile, mobs, params, seed, gear } = input;
+  const { build, level, profile, mobs, params, seed, gear, weighting } = input;
   const toLevel = input.toLevel ?? LAST_LEVEL;
   const spent = prefixOf(build, level);
   const fromLevel = 9 + spent.length;
@@ -95,14 +100,14 @@ export async function characterPlan(input: CharacterInput, run: CharacterRunner,
     // the variant that plays the points already spent; its talent order is never read (ranks are always explicit)
     const play = customVariant({ ...build, name: `${resultName} (start)`, picks: spent });
     const row = { rank: 1, label: build.name, combo: { id: 'player', genes: DEFAULT_GENES, pets: { pet: play.pet, sacrificed: play.sacrificed } } as Combo, ranks: validatePicks(spent).ranks, play };
-    const base = { fromLevel, toLevel, profile, mobs, params, seed, ...(gear ? { gear } : {}) };
+    const base = { fromLevel, toLevel, profile, mobs, params, seed, ...(gear ? { gear } : {}), ...(weighting ? { weighting } : {}) };
     [found] = await completeBuilds([row], base, input.budget.complete, run as unknown as CompleteRunner, progress);
     const planned = found ? build.picks.slice(spent.length, spent.length + found.path.length) : [];
     if (found && planned.length > 0) {
       // the finals of the search use these sessions and seeds, so the two are comparable
-      const ctx: CompleteCtx = { combo: row.combo, baseRanks: row.ranks, fromLevel, toLevel, profile, mobs, params, sessions: input.budget.complete.finalSessions, seed: seed + 7777, play, ...(gear ? { gear } : {}) };
+      const ctx: CompleteCtx = { combo: row.combo, baseRanks: row.ranks, fromLevel, toLevel, profile, mobs, params, sessions: input.budget.complete.finalSessions, seed: seed + 7777, play, ...(gear ? { gear } : {}), ...(weighting ? { weighting } : {}) };
       const [fin] = (await run([{ kind: 'complete-final', row: 0, choice: 0, which: 'best', ctx, path: planned }], () => progress?.('plan', 1, 1))) as CompleteResult[];
-      if (fin?.kind === 'complete-final') plan = { levels: planned.length, avgKph: harmonicKph(fin.kph), bestAvgKph: harmonicKph(found.perLevel.slice(0, planned.length).map((p) => p.kph)) };
+      if (fin?.kind === 'complete-final') plan = { levels: planned.length, avgKph: weightedKph(fin.kph, fromLevel + 1, weighting), bestAvgKph: weightedKph(found.perLevel.slice(0, planned.length).map((p) => p.kph), fromLevel + 1, weighting) };
     }
   }
 
@@ -134,6 +139,7 @@ export async function characterPlan(input: CharacterInput, run: CharacterRunner,
     greedyAvgKph: found?.greedyAvgKph ?? 0,
     ...(plan ? { plan } : {}),
     spentUnmodelled: unmodelledIn(spent),
+    ...(weighting ? { weighting } : {}),
     ...(tune ? { tune } : {}),
     ...(rulesSkipped ? { rulesSkipped } : {}),
     result,
@@ -188,6 +194,7 @@ export interface RespecCtx {
   seed: number;
   budget: RespecBudget;
   gear?: GearTotals;
+  weighting?: Weighting;
 }
 
 export type RespecTask = { kind: 'respec-at'; ctx: RespecCtx };
@@ -256,20 +263,22 @@ export function runRespecTask(t: RespecTask): RespecResult {
 
   // the way on from the new talents
   const placeholder: Combo = { id: 'player', genes: DEFAULT_GENES, pets: { pet: c.play.pet, sacrificed: c.play.sacrificed } };
-  const ctx: CompleteCtx = { combo: placeholder, baseRanks: free, fromLevel: X, toLevel: c.toLevel, profile: c.profile, mobs: c.mobs, params: c.params, sessions: c.budget.searchSessions, seed: searchSeed, play: c.play, ...(c.gear ? { gear: c.gear } : {}) };
+  const ctx: CompleteCtx = { combo: placeholder, baseRanks: free, fromLevel: X, toLevel: c.toLevel, profile: c.profile, mobs: c.mobs, params: c.params, sessions: c.budget.searchSessions, seed: searchSeed, play: c.play, ...(c.gear ? { gear: c.gear } : {}), ...(c.weighting ? { weighting: c.weighting } : {}) };
   const after = greedyPath(ctx, new Map());
 
   // both arms on the same sessions, level by level
   const levels = Array.from({ length: c.toLevel - X + 1 }, (_, i) => X + i);
+  const weights = levels.map((l) => levelWeight(l, c.weighting ?? 'equal'));
+  const weightSum = weights.reduce((a, w) => a + w, 0);
   const sessions = c.budget.confirmSessions;
   const timeOf = (ranksAt: (level: number) => Ranks): number[] => {
     const total = Array.from({ length: sessions }, () => 0);
-    for (const level of levels) {
+    levels.forEach((level, li) => {
       const raw = cell(level, ranksAt(level), sessions, confirmSeed).raw;
       raw.forEach((s, i) => {
-        total[i] = (total[i] as number) + 1 / Math.max(killsPerHour(s.kills, s.totalSec), 1e-9);
+        total[i] = (total[i] as number) + (weights[li] as number) / Math.max(killsPerHour(s.kills, s.totalSec), 1e-9);
       });
-    }
+    });
     return total;
   };
   const stayTime = timeOf(stayAt);
@@ -284,7 +293,7 @@ export function runRespecTask(t: RespecTask): RespecResult {
     .map((id) => ({ talent: TALENT_BY_ID.get(id)?.name ?? id, from: stay[id] ?? 0, to: free[id] ?? 0 }))
     .sort((a, b) => (a.talent < b.talent ? -1 : a.talent > b.talent ? 1 : 0));
   const gain = pairedTimeGain(stayTime, respecTime);
-  return { kind: 'respec-at', row: { level: X, stayAvgKph: levels.length / mean(stayTime), respecAvgKph: levels.length / mean(respecTime), gainPct: gain.gainPct, significant: gain.significant, changes } };
+  return { kind: 'respec-at', row: { level: X, stayAvgKph: weightSum / mean(stayTime), respecAvgKph: weightSum / mean(respecTime), gainPct: gain.gainPct, significant: gain.significant, changes } };
 }
 
 /** The respec advice for a plan: one row per level of `respecLevels`, computed in parallel; no task when there is no level to look at. */
@@ -295,7 +304,7 @@ export async function respecAdvice(plan: CharacterPlan, input: CharacterInput, b
   const path = plan.path.map((r) => r.pick);
   const tasks: CharacterTask[] = levels.map((level) => ({
     kind: 'respec-at',
-    ctx: { play, spent: plan.spent, path, fromLevel: plan.fromLevel, toLevel: plan.toLevel, level, profile: input.profile, mobs: input.mobs, params: input.params, seed: input.seed, budget, ...(input.gear ? { gear: input.gear } : {}) },
+    ctx: { play, spent: plan.spent, path, fromLevel: plan.fromLevel, toLevel: plan.toLevel, level, profile: input.profile, mobs: input.mobs, params: input.params, seed: input.seed, budget, ...(input.gear ? { gear: input.gear } : {}), ...(input.weighting ? { weighting: input.weighting } : {}) },
   }));
   let done = 0;
   progress?.('respec', 0, tasks.length);

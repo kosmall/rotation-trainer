@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { characterPlan, prefixOf, unmodelledIn, type CharacterInput, type CharacterResult, type CharacterRunner } from '../../src/forever/character';
 import { customVariant } from '../../src/forever/builds';
+import { harmonicKph, weightedKph } from '../../src/forever/discover/complete';
 import { loadParams } from '../../src/forever/data/load';
 import type { RotationGenes } from '../../src/forever/rotation-genes';
 import type { TuneBudget } from '../../src/forever/tune';
@@ -30,6 +31,27 @@ const inline = (): { run: CharacterRunner; calls: () => number } => {
 };
 const input = (build: CustomBuildData, level: number, toLevel?: number): CharacterInput => ({ build, level, ...(toLevel ? { toLevel } : {}), profile: 'average', mobs: 1, params, seed: 7, budget });
 const full = copyOfBuiltIn('DT_SS', 'CH plan');
+
+describe('characterPlan: the weighting of levels', () => {
+  it('echoes the weighting and averages the path by it', async () => {
+    const xp = await characterPlan({ ...input(full, 50, 52), weighting: 'xp' }, inline().run);
+    expect(xp.weighting).toBe('xp');
+    expect(xp.avgKph).toBeCloseTo(weightedKph(xp.path.map((r) => r.kph), xp.fromLevel + 1, 'xp'), 9);
+    const eq = await characterPlan({ ...input(full, 50, 52), weighting: 'equal' }, inline().run);
+    expect(eq.weighting).toBe('equal');
+    expect(eq.avgKph).toBeCloseTo(harmonicKph(eq.path.map((r) => r.kph)), 9);
+  });
+  it('equal weighting is the same plan as no weighting (and the plan then has no weighting)', async () => {
+    const none = await characterPlan(input(full, 50, 52), inline().run);
+    const eq = await characterPlan({ ...input(full, 50, 52), weighting: 'equal' }, inline().run);
+    expect('weighting' in none).toBe(false);
+    expect(eq.path).toEqual(none.path);
+    expect(eq.avgKph).toBe(none.avgKph);
+    expect(eq.greedyAvgKph).toBe(none.greedyAvgKph);
+    expect(eq.result.picks).toEqual(none.result.picks);
+    expect(eq.plan).toEqual(none.plan);
+  });
+});
 
 describe('characterPlan: the path from the points already spent', () => {
   it('keeps the points of the level and plans the following levels', async () => {

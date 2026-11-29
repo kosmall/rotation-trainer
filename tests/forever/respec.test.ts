@@ -1,5 +1,6 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { loadVariant, picksAt } from '../../src/forever/builds';
+import type { Weighting } from '../../src/forever/xp';
 import { characterPlan, pairedTimeGain, respecAdvice, respecLevels, respecVerdict, type CharacterInput, type CharacterResult, type CharacterRunner, type RespecBudget, type RespecRow } from '../../src/forever/character';
 import { loadParams } from '../../src/forever/data/load';
 import { MY_GEAR, registerGearProfile } from '../../src/forever/stats';
@@ -64,10 +65,10 @@ describe('respecAdvice', () => {
   // Demonology talents under the affliction rotation and Voidwalker of DT_SS: about 107 against 125 kills/h at level 50
   const wasteful: CustomBuildData = { ...copyOfBuiltIn('DT_SS', 'RS waste'), picks: picksAt(loadVariant('DEMO_PACT_MAXRANK'), 60) };
   const good = copyOfBuiltIn('DT_SS', 'RS good');
-  const advise = async (build: CustomBuildData, level: number, toLevel: number, r = run()) => {
-    const inp = input(build, level, toLevel);
+  const advise = async (build: CustomBuildData, level: number, toLevel: number, r = run(), weighting?: Weighting, b: RespecBudget = budget) => {
+    const inp: CharacterInput = { ...input(build, level, toLevel), ...(weighting ? { weighting } : {}) };
     const plan = await characterPlan(inp, r.run);
-    return { rows: await respecAdvice(plan, inp, budget, r.run), plan, inp };
+    return { rows: await respecAdvice(plan, inp, b, r.run), plan, inp };
   };
 
   it('finds a significant gain for a build whose points are wasted, and names the talents that change', async () => {
@@ -90,6 +91,16 @@ describe('respecAdvice', () => {
     expect(a.rows.map((r) => r.level)).toEqual(respecLevels(47, 58));
     const b = await advise({ ...good, picks: good.picks.slice(0, 39) }, 47, 58);
     expect(b.rows).toEqual(a.rows);
+  }, 180000);
+  it('weights the levels of both arms: equal is the former advice, xp changes the figures', async () => {
+    const small: RespecBudget = { evals: 30, searchSessions: 2, confirmSessions: 4 };
+    const g = { ...good, picks: good.picks.slice(0, 41) };
+    const none = await advise(g, 50, 52, run(), undefined, small);
+    const eq = await advise(g, 50, 52, run(), 'equal', small);
+    const xp = await advise(g, 50, 52, run(), 'xp', small);
+    expect(eq.rows).toEqual(none.rows);
+    expect(xp.rows.map((r) => r.level)).toEqual(none.rows.map((r) => r.level));
+    expect(Math.abs((xp.rows[0] as RespecRow).stayAvgKph - (none.rows[0] as RespecRow).stayAvgKph)).toBeGreaterThan(1e-6);
   }, 180000);
   it('sends no task when there is no level left to respec at', async () => {
     const r = run();

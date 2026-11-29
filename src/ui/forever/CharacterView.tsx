@@ -8,6 +8,7 @@ import { importAddonState } from '../../forever/web/addon-import';
 import { MAX_LEVEL, MIN_LEVEL, MY_GEAR, type Settings } from '../../forever/web/api';
 import { uniqueName, type CustomState } from '../../forever/web/custom';
 import { fetchGear, type GearTotals, type MyGear } from '../../forever/web/gear';
+import { WEIGHTINGS, type Weighting } from '../../forever/xp';
 import { routeHref } from '../shell/router';
 import { PET_NAMES, rotationTitle } from './buildFacts';
 import { TalentTrees } from './TalentTrees';
@@ -26,6 +27,7 @@ const STAGES: Record<string, string> = {
 const f1 = (x: number): string => x.toFixed(1);
 const signed = (x: number): string => `${x >= 0 ? '+' : ''}${f1(x)}%`;
 const DEFAULT_THRESHOLD = 5;
+const WEIGHTING_NAMES: Record<Weighting, string> = { xp: 'XP do następnego levelu', equal: 'Równa' };
 const talentName = (id: string): string => TALENT_BY_ID.get(id)?.name ?? id;
 const customLink = routeHref({ mode: 'forever', view: 'custom' });
 
@@ -38,6 +40,7 @@ export function CharacterView({ settings, onSettings, builds, custom, onCustom, 
   const [threshold, setThreshold] = useState(String(DEFAULT_THRESHOLD));
   const fetchSeq = useRef(0);
   const [quick, setQuick] = useState(false);
+  const [weighting, setWeighting] = useState<Weighting>('xp');
   const [saved, setSaved] = useState<{ name: string; from: unknown } | null>(null);
   // leaving the tab stops a running computation
   const cancel = character.cancel;
@@ -136,7 +139,7 @@ export function CharacterView({ settings, onSettings, builds, custom, onCustom, 
   }
 
   const running = character.status === 'running';
-  const request = { build, settings, quick, ...(gearTotals ? { gear: gearTotals } : {}) };
+  const request = { build, settings, quick, weighting, ...(gearTotals ? { gear: gearTotals } : {}) };
   const plan = character.plan && character.planFor === characterKey(request) ? character.plan : null;
   const spent = prefixOf(build, settings.level).length;
   const at = variant ? atLevel(variant, settings.level, settings.mobs) : null;
@@ -161,6 +164,16 @@ export function CharacterView({ settings, onSettings, builds, custom, onCustom, 
               {builds.map((b) => (
                 <option key={b.name} value={b.name}>
                   {b.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Waga levelów
+            <select aria-label="Waga levelów" value={weighting} disabled={running} onChange={(e) => setWeighting(e.target.value as Weighting)}>
+              {WEIGHTINGS.map((w) => (
+                <option key={w} value={w}>
+                  {WEIGHTING_NAMES[w]}
                 </option>
               ))}
             </select>
@@ -209,7 +222,7 @@ export function CharacterView({ settings, onSettings, builds, custom, onCustom, 
           {plan.path.length === 0 ? (
             <p className="fv-note">Wszystkie punkty do levelu {plan.toLevel} są już wydane.</p>
           ) : (
-            <p>{`Średnio ${f1(plan.avgKph)} kills/h na levelach ${plan.fromLevel + 1}–${plan.toLevel} (droga zachłanna: ${f1(plan.greedyAvgKph)} kills/h).`}</p>
+            <p>{`Średnio ${f1(plan.avgKph)} kills/h na levelach ${plan.fromLevel + 1}–${plan.toLevel}${plan.weighting === 'xp' ? ' (ważone XP)' : ''} (droga zachłanna: ${f1(plan.greedyAvgKph)} kills/h).`}</p>
           )}
           {plan.plan && (
             <p className="fv-note">{`Twój plan na ${plan.plan.levels} kolejnych levelach: ${f1(plan.plan.avgKph)} kills/h; znaleziona droga na tych levelach: ${f1(plan.plan.bestAvgKph)} kills/h.`}</p>
@@ -292,7 +305,7 @@ export function CharacterView({ settings, onSettings, builds, custom, onCustom, 
               <thead>
                 <tr>
                   <th>Level</th>
-                  <th>Zostaję (kills/h)</th>
+                  <th>{plan?.weighting === 'xp' ? 'Zostaję (kills/h, ważone XP)' : 'Zostaję (kills/h)'}</th>
                   <th>Po respecu</th>
                   <th>Zysk</th>
                   <th className="fv-text">Werdykt</th>

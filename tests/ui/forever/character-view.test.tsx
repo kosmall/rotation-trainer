@@ -340,3 +340,23 @@ describe('Moja postać: respec advisor', () => {
     expect((advise() as HTMLButtonElement).disabled).toBe(true);
   }, 120000);
 });
+
+describe('Moja postać: the weighting of levels', () => {
+  const select = () => screen.getByLabelText('Waga levelów') as HTMLSelectElement;
+  it('defaults to XP, names it in the result, and a result of another weighting is hidden', async () => {
+    store();
+    level(50);
+    open();
+    expect(select().value).toBe('xp');
+    expect(within(select()).getByRole('option', { name: 'XP do następnego levelu' })).toBeTruthy();
+    expect(within(select()).getByRole('option', { name: 'Równa' })).toBeTruthy();
+    fireEvent.click(count());
+    await screen.findByRole('table', { name: 'Co dalej' }, wait);
+    expect(screen.getAllByText(/ważone XP/).length).toBeGreaterThan(0);
+    fireEvent.change(select(), { target: { value: 'equal' } });
+    expect(screen.queryByRole('table', { name: 'Co dalej' })).toBeNull();
+    fireEvent.click(count());
+    await screen.findByRole('table', { name: 'Co dalej' }, wait);
+    expect(screen.queryByText(/ważone XP/)).toBeNull();
+  }, 240000);
+});

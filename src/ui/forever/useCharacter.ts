@@ -6,6 +6,7 @@ import { tuneEtaSec, type TuneBudget } from '../../forever/tune';
 import { paramsOf, type Settings } from '../../forever/web/api';
 import { discoverOptions } from '../../forever/web/discover';
 import type { GearTotals } from '../../forever/web/gear';
+import type { Weighting } from '../../forever/xp';
 import { defaultPool, type DiscoverStatus, type PoolFactory } from './useDiscover';
 
 export interface CharacterRequest {
@@ -14,6 +15,8 @@ export interface CharacterRequest {
   /** Totals of the player's items, needed when the profile is `mine`. */
   gear?: GearTotals;
   quick: boolean;
+  /** How the levels of the path are weighted. */
+  weighting: Weighting;
 }
 
 /** Test hooks: small budgets and an earlier last level. */
@@ -47,8 +50,8 @@ export interface CharacterRun {
 }
 
 /** What a plan depends on: the build, the level, the settings that shape the simulation and the items. A plan made for another key is not shown. */
-export const characterKey = (r: Pick<CharacterRequest, 'build' | 'settings' | 'gear'>): string =>
-  JSON.stringify({ build: r.build, level: r.settings.level, profile: r.settings.profile, mobs: r.settings.mobs, policy: r.settings.policy, spellstone: r.settings.spellstone, eureka: r.settings.eureka, seed: r.settings.seed, gear: r.gear ?? null });
+export const characterKey = (r: Pick<CharacterRequest, 'build' | 'settings' | 'gear' | 'weighting'>): string =>
+  JSON.stringify({ build: r.build, level: r.settings.level, profile: r.settings.profile, mobs: r.settings.mobs, policy: r.settings.policy, spellstone: r.settings.spellstone, eureka: r.settings.eureka, seed: r.settings.seed, gear: r.gear ?? null, weighting: r.weighting });
 
 function inputOf(r: CharacterRequest, tuning: CharacterTuning): CharacterInput {
   return {
@@ -61,6 +64,7 @@ function inputOf(r: CharacterRequest, tuning: CharacterTuning): CharacterInput {
     seed: r.settings.seed,
     budget: tuning.budget ? { complete: tuning.budget.complete, ...(tuning.budget.tune ? { tune: tuning.budget.tune } : {}) } : r.quick ? CHARACTER_QUICK : CHARACTER_FULL,
     ...(r.gear ? { gear: r.gear } : {}),
+    weighting: r.weighting,
   };
 }
 
