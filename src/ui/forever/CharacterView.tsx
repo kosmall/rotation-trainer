@@ -1,0 +1,187 @@
+import { useEffect, useMemo, useState } from 'react';
+import { customVariant, type CustomBuildData } from '../../forever/builds';
+import { prefixOf } from '../../forever/character';
+import { atLevel } from '../../forever/level-rules';
+import { rotationLabel } from '../../forever/rotation-genes';
+import { pointsAtLevel, TALENT_BY_ID, validatePicks } from '../../forever/talents';
+import type { Settings } from '../../forever/web/api';
+import { uniqueName, type CustomState } from '../../forever/web/custom';
+import type { GearTotals } from '../../forever/web/gear';
+import { routeHref } from '../shell/router';
+import { PET_NAMES, rotationTitle } from './buildFacts';
+import { TalentTrees } from './TalentTrees';
+import { characterKey, type CharacterRun } from './useCharacter';
+
+const STAGES: Record<string, string> = {
+  greedy: 'droga zachłanna',
+  improve: 'poprawianie drogi',
+  final: 'przeliczenie drogi',
+  plan: 'Twój plan',
+  'tune-scan': 'rotacja po levelach (przegląd)',
+  'tune-walk': 'rotacja po levelach (decyzje)',
+  'tune-verify': 'rotacja po levelach (sprawdzenie)',
+};
+const f1 = (x: number): string => x.toFixed(1);
+const talentName = (id: string): string => TALENT_BY_ID.get(id)?.name ?? id;
+const customLink = routeHref({ mode: 'forever', view: 'custom' });
+
+/** "Moja postać": the points the character has stay, the best way on to level 59 for the build as it is played. */
+export function CharacterView({ settings, builds, custom, onCustom, gearTotals, character }: { settings: Settings; builds: readonly CustomBuildData[]; custom: CustomState; onCustom(s: CustomState): void; gearTotals?: GearTotals; character: CharacterRun }) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const [quick, setQuick] = useState(false);
+  const [saved, setSaved] = useState<{ name: string; from: unknown } | null>(null);
+  // leaving the tab stops a running computation
+  const cancel = character.cancel;
+  useEffect(() => () => cancel(), [cancel]);
+  const build = builds.find((b) => b.name === (picked ?? custom.active)) ?? builds[builds.length - 1];
+  const variant = useMemo(() => {
+    if (!build) return null;
+    try {
+      return customVariant(build);
+    } catch {
+      return null;
+    }
+  }, [build]);
+
+  if (!build) {
+    return (
+      <section className="fv-panel" aria-label="Moja postać">
+        <p className="fv-note">
+          Nie masz jeszcze własnego buildu. Zrób go w zakładce <a href={customLink}>Własny build</a> (talenty, rotacja i pet), potem wróć tutaj.
+        </p>
+      </section>
+    );
+  }
+
+  const running = character.status === 'running';
+  const request = { build, settings, quick, ...(gearTotals ? { gear: gearTotals } : {}) };
+  const plan = character.plan && character.planFor === characterKey(request) ? character.plan : null;
+  const spent = prefixOf(build, settings.level).length;
+  const at = variant ? atLevel(variant, settings.level, settings.mobs) : null;
+  const tuned = plan?.tune && plan.tune.rules.length > 0 ? new Map(plan.tune.levels.map((l) => [l.level, l])) : null;
+  const rotationAt = (level: number): string => {
+    const l = tuned?.get(level);
+    return l?.changed ? (l.genes ? rotationLabel(l.genes) : 'rotacja buildu') : '';
+  };
+  const final = plan ? validatePicks(plan.result.picks) : null;
+
+  return (
+    <>
+      <section className="fv-panel" aria-label="Moja postać">
+        <div className="fv-row">
+          <label>
+            Build
+            <select aria-label="Build postaci" value={build.name} disabled={running} onChange={(e) => setPicked(e.target.value)}>
+              {builds.map((b) => (
+                <option key={b.name} value={b.name}>
+                  {b.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Zakres
+            <select aria-label="Zakres" value={quick ? 'quick' : 'full'} disabled={running} onChange={(e) => setQuick(e.target.value === 'quick')}>
+              <option value="full">Pełne</option>
+              <option value="quick">Szybkie</option>
+            </select>
+          </label>
+          {running ? (
+            <button type="button" className="btn" onClick={character.cancel}>
+              Przerwij
+            </button>
+          ) : (
+            <button type="button" className="btn primary" onClick={() => character.run(request)}>
+              Policz
+            </button>
+          )}
+        </div>
+        <p>{`Wydane punkty: ${spent}/${pointsAtLevel(settings.level)} (level ${settings.level}, ${settings.mobs === 1 ? '1 mob' : `${settings.mobs} moby`} na pull, profil ${settings.profile}).`}</p>
+        {at && (
+          <p className="fv-note">
+            {rotationTitle(at)}; pet: {at.pet ? (PET_NAMES[at.pet] ?? at.pet) : 'brak'}. Rotację i peta zmieniasz w zakładce <a href={customLink}>Własny build</a>; tu grają tak, jak je ustawiłeś.
+          </p>
+        )}
+        {running && (
+          <p role="status" aria-live="polite" className="fv-progress">
+            <progress value={character.done} max={Math.max(1, character.total)} /> Etap: {STAGES[character.stage] ?? 'przygotowanie'}, {character.done}/{character.total}
+            {character.etaSec !== null ? `, ~${Math.max(1, Math.round(character.etaSec))} s` : ''}
+          </p>
+        )}
+        {character.status === 'aborted' && <p className="fv-note">Przerwano. Nic się nie zmieniło.</p>}
+        {character.status === 'error' && (
+          <p role="alert" className="fv-error">
+            Błąd: {character.error}
+          </p>
+        )}
+      </section>
+
+      {plan && final && (
+        <section className="fv-panel" aria-label="Wynik: co dalej">
+          <h2>Co dalej</h2>
+          {plan.path.length === 0 ? (
+            <p className="fv-note">Wszystkie punkty do levelu {plan.toLevel} są już wydane.</p>
+          ) : (
+            <p>{`Średnio ${f1(plan.avgKph)} kills/h na levelach ${plan.fromLevel + 1}–${plan.toLevel} (droga zachłanna: ${f1(plan.greedyAvgKph)} kills/h).`}</p>
+          )}
+          {plan.plan && (
+            <p className="fv-note">{`Twój plan na ${plan.plan.levels} kolejnych levelach: ${f1(plan.plan.avgKph)} kills/h; znaleziona droga na tych levelach: ${f1(plan.plan.bestAvgKph)} kills/h.`}</p>
+          )}
+          {plan.spentUnmodelled.length > 0 && <p className="fv-warn">{`Wydane punkty bez efektu w modelu: ${plan.spentUnmodelled.map(talentName).join(', ')}.`}</p>}
+          {plan.tune && (tuned ? <p className="fv-note">{`Z rotacją po levelach: ${f1(plan.tune.planAvgKph)} kills/h (${plan.tune.gainPct >= 0 ? '+' : ''}${f1(plan.tune.gainPct)}% względem rotacji buildu, nowe ziarna).`}</p> : <p className="fv-note">Rotacja po levelach: bez zmian.</p>)}
+          {plan.rulesSkipped && <p className="fv-warn">Reguły rotacji po levelach nie zmieściły się obok reguł buildu (najwyżej 20), więc nie zostały dołączone do zapisu.</p>}
+          {plan.path.length > 0 && (
+            <div className="fv-scroll">
+              <table className="fv-table" aria-label="Co dalej">
+                <thead>
+                  <tr>
+                    <th>Level</th>
+                    <th className="fv-text">Talent</th>
+                    <th>Kills/h</th>
+                    {tuned && <th className="fv-text">Rotacja</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {plan.path.map((r) => (
+                    <tr key={r.level} className={r.spendNow ? 'fv-now' : undefined}>
+                      <td>
+                        {r.level}
+                        {r.spendNow ? ' teraz' : ''}
+                      </td>
+                      <td className="fv-text">
+                        {talentName(r.pick)}
+                        {r.unmodelled ? ' (bez efektu w modelu)' : ''}
+                      </td>
+                      <td>{f1(r.kph)}</td>
+                      {tuned && <td className="fv-text">{rotationAt(r.level)}</td>}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+          <h3>Talenty na levelu {plan.toLevel}</h3>
+          <TalentTrees ranks={final.ranks} perTree={final.pointsPerTree} />
+          <div className="fv-row">
+            <button
+              type="button"
+              className="btn primary"
+              onClick={() => {
+                const name = uniqueName(plan.result.name, custom.builds.map((b) => b.name));
+                onCustom({ ...custom, builds: [...custom.builds, { ...plan.result, name }], active: name });
+                setSaved({ name, from: plan });
+              }}
+            >
+              Zapisz jako build
+            </button>
+          </div>
+          {saved && saved.from === plan && (
+            <p className="fv-note" role="status">
+              Zapisano: <b>{saved.name}</b>. <a href={customLink}>Otwórz w zakładce Własny build</a>
+            </p>
+          )}
+        </section>
+      )}
+    </>
+  );
+}

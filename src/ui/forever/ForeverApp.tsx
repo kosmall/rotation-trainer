@@ -13,6 +13,8 @@ import { CompareView } from './CompareView';
 import { DiscoverView } from './DiscoverView';
 import { EpView } from './EpView';
 import { useDiscover, type DiscoverTuning, type PoolFactory } from './useDiscover';
+import { CharacterView } from './CharacterView';
+import { useCharacter, type CharacterTuning } from './useCharacter';
 import { useTune, type TuneTuning } from './useTune';
 import { RotationsView } from './RotationsView';
 import { SettingsBar } from './SettingsBar';
@@ -40,7 +42,7 @@ function loadSettings(): Settings {
 }
 
 /** The WoW Forever simulator: settings (character level), run, and the results/builds/rotations/compare views. */
-export function ForeverApp({ view, runner, discoverPool, discoverTuning, tuneTuning, itemFetcher = wowheadFetcher }: { view: ForeverView; runner?: JobRunner; discoverPool?: PoolFactory; discoverTuning?: DiscoverTuning; tuneTuning?: TuneTuning; itemFetcher?: (id: number) => Promise<unknown> }) {
+export function ForeverApp({ view, runner, discoverPool, discoverTuning, tuneTuning, characterTuning, itemFetcher = wowheadFetcher }: { view: ForeverView; runner?: JobRunner; discoverPool?: PoolFactory; discoverTuning?: DiscoverTuning; tuneTuning?: TuneTuning; characterTuning?: CharacterTuning; itemFetcher?: (id: number) => Promise<unknown> }) {
   const [settings, setSettings] = useState<Settings>(loadSettings);
   const [buildId, setBuildId] = useState(VARIANT_IDS[0] as string);
   // the Rotations tab keeps its own choice; the button in the Builds tab sets it
@@ -50,6 +52,7 @@ export function ForeverApp({ view, runner, discoverPool, discoverTuning, tuneTun
   const run = useForeverRun(runner);
   const discovery = useDiscover(discoverPool, discoverTuning);
   const tune = useTune(discoverPool, tuneTuning);
+  const character = useCharacter(discoverPool, characterTuning);
   const [custom, setCustom] = useState<CustomState>(() => loadCustom(storage()));
   useEffect(() => saveCustom(storage(), custom), [custom]);
   const [gear, setGear] = useState<MyGear | null>(() => loadGear(storage()));
@@ -111,7 +114,7 @@ export function ForeverApp({ view, runner, discoverPool, discoverTuning, tuneTun
           </a>
         ))}
       </nav>
-      <SettingsBar settings={s} hasGear={gear !== null} onChange={setSettings} run={run} onRun={view === 'compare' || view === 'custom' || view === 'ep' || view === 'discover' ? () => undefined : runRanking} runLabel={view === 'compare' ? 'Uruchom (użyj Porównaj)' : view === 'custom' ? 'Uruchom (użyj Sprawdź)' : view === 'ep' ? 'Uruchom (użyj Policz EP)' : view === 'discover' ? 'Uruchom (użyj Szukaj)' : 'Uruchom symulację'} />
+      <SettingsBar settings={s} hasGear={gear !== null} onChange={setSettings} run={run} onRun={view === 'compare' || view === 'custom' || view === 'ep' || view === 'discover' || view === 'character' ? () => undefined : runRanking} runLabel={view === 'compare' ? 'Uruchom (użyj Porównaj)' : view === 'custom' ? 'Uruchom (użyj Sprawdź)' : view === 'ep' ? 'Uruchom (użyj Policz EP)' : view === 'discover' ? 'Uruchom (użyj Szukaj)' : view === 'character' ? 'Uruchom (użyj Policz)' : 'Uruchom symulację'} />
       {view === 'sim' && customData.length > 0 && (
         <details className="fv-panel fv-own">
           <summary>
@@ -138,6 +141,7 @@ export function ForeverApp({ view, runner, discoverPool, discoverTuning, tuneTun
         <DiscoverView settings={s.profile === MY_GEAR ? { ...s, profile: 'average' } : s} discovery={discovery} existingNames={custom.builds.map((b) => b.name)} onSave={(b) => setCustom({ ...custom, builds: [...custom.builds, b], active: b.name })} />
       )}
       {view === 'ep' && <EpView settings={s} run={run} outcome={ep} ids={allIds} initial={buildId} onRun={(builds) => go({ kind: 'ep', settings: s, builds, custom: customData.filter((c) => builds.includes(customId(c.name))) })} />}
+      {view === 'character' && <CharacterView settings={s} builds={customData} custom={custom} onCustom={setCustom} gearTotals={gearTotals} character={character} />}
       {view === 'custom' && (
         <CustomView
           state={custom}

@@ -195,3 +195,6 @@ th .fv-wh, li .fv-wh { display: inline; width: auto; height: auto; text-decorati
 .fv-rule label { display: grid; gap: 0.2rem; }
 .fv-rule input[type='number'] { width: 5.5rem; }
 .fv-rule-genes { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; border: 0; margin: 0; padding: 0; }
+
+/* Moja postać: points to spend now */
+.fv-now td { font-weight: 600; }
