@@ -1,5 +1,5 @@
 // `npm run forever:discover -- --level 40 [--profile average] [--mobs 1] [--seed 1] [--perk 0] [--top 20]
-//   [--policy ID] [--out path] [--param key=value ...] [--quick] [--workers N] [--screen-sessions N] [--search-sessions N]
+//   [--policy ID] [--fillers a,b] [--pets a,b] [--out path] [--param key=value ...] [--quick] [--workers N] [--screen-sessions N] [--search-sessions N]
 //   [--final-sessions N] [--keep N] [--mix-bases N] [--mix-keep N] [--state path] [--fresh]`
 // Searches talents × generated rotations × pet setups for one level and writes
 // reports/forever_discover_L<level>.md and .json (resumable: the state file is saved as it goes).
@@ -12,7 +12,9 @@ import { loadParams } from '../src/forever/data/load';
 import { DEFAULT_BUDGET, discover, QUICK_BUDGET, runTask, stateHash, type DiscoverOptions, type DiscoverState, type Runner, type Task, type TaskResult } from '../src/forever/discover/engine';
 import { renderDiscoverReport, toJson } from '../src/forever/discover/report';
 import { enumerateCombos } from '../src/forever/discover/space';
-import type { Params } from '../src/forever/types';
+import { FILLERS, type FillerGene } from '../src/forever/rotation-genes';
+import type { SpaceFilter } from '../src/forever/discover/space';
+import type { Params, PetKind } from '../src/forever/types';
 import { POLICIES, POLICY_IDS } from '../src/forever/web/api';
 
 const args = process.argv.slice(2);
@@ -44,6 +46,14 @@ for (const kv of all('param')) {
   if (!(k! in defaults)) fail(`unknown param ${k}; valid: ${Object.keys(defaults).sort().join(', ')}`);
   overrides[k!] = v === 'true' ? true : v === 'false' ? false : Number.isNaN(Number(v)) ? v : Number(v);
 }
+// a narrower space: only these fillers and/or these demons (`none` = no demon), e.g. `--fillers sb_r1 --pets imp,voidwalker`
+const listOf = (name: string): string[] | undefined => arg(name)?.split(',').map((x) => x.trim()).filter(Boolean);
+const fillers = listOf('fillers');
+for (const f of fillers ?? []) if (!(FILLERS as readonly string[]).includes(f)) fail(`unknown filler ${f}; valid: ${FILLERS.join(', ')}`);
+const pets = listOf('pets');
+const PETS = ['imp', 'voidwalker', 'succubus', 'felhunter', 'none'];
+for (const p of pets ?? []) if (!PETS.includes(p)) fail(`unknown pet ${p}; valid: ${PETS.join(', ')}`);
+const space: SpaceFilter | undefined = fillers || pets ? { ...(fillers ? { fillers: fillers as FillerGene[] } : {}), ...(pets ? { pets: pets.map((p) => (p === 'none' ? null : (p as PetKind))) } : {}) } : undefined;
 const quick = flag('quick');
 const base = quick ? QUICK_BUDGET : DEFAULT_BUDGET;
 const budget = {
@@ -64,6 +74,7 @@ const options: DiscoverOptions = {
   params: loadParams(overrides as Partial<Params>),
   top: int('top', 20, 1, 200),
   budget,
+  ...(space ? { space } : {}),
 };
 const workers = int('workers', cpus().length, 1, 256);
 const suffix = quick ? '_quick' : '';
@@ -118,7 +129,7 @@ const save = (s: DiscoverState): void => {
   renameSync(`${statePath}.tmp`, statePath);
 };
 
-const combos = enumerateCombos(level);
+const combos = enumerateCombos(level, options.space);
 {
   // rough estimate from screen tasks timed here (after one warm-up task)
   const sample = (k: number): Task => ({ kind: 'search', stage: 'screen', combo: combos[Math.floor((combos.length * k) / 7)]! });
