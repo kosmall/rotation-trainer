@@ -11,6 +11,8 @@ import { fetchGear, type GearTotals, type MyGear } from '../../forever/web/gear'
 import { WEIGHTINGS, type Weighting } from '../../forever/xp';
 import { routeHref } from '../shell/router';
 import { PET_NAMES, rotationTitle, tunedRotationText } from './buildFacts';
+import { planOfCharacter } from '../../forever/plan-export';
+import { PlanText } from './PlanText';
 import { TalentTrees } from './TalentTrees';
 import { characterKey, type CharacterRun } from './useCharacter';
 
@@ -262,6 +264,7 @@ export function CharacterView({ settings, onSettings, builds, custom, onCustom, 
           )}
           <h3>Talenty na levelu {plan.toLevel}</h3>
           <TalentTrees ranks={final.ranks} perTree={final.pointsPerTree} />
+          <PlanText plan={planOfCharacter(plan, build)} />
           <div className="fv-row">
             <button
               type="button"

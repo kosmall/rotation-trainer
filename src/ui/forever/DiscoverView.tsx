@@ -12,6 +12,8 @@ import { robustKey, type RobustResult } from '../../forever/robust';
 import { robustScenarios } from '../../forever/web/robust';
 import { WEIGHTINGS, type Weighting } from '../../forever/xp';
 import { completedBuild, discoveredBuild, type DiscoverBudget } from '../../forever/web/discover';
+import { planOfCompleted } from '../../forever/plan-export';
+import { PlanText } from './PlanText';
 import { TalentTrees } from './TalentTrees';
 import { routeHref } from '../shell/router';
 import { PET_NAMES, tunedRotationText } from './buildFacts';
@@ -379,6 +381,7 @@ function CompletedCard({ c, just, onSave }: { c: CompletedBuild; just: boolean; 
           <TalentTrees ranks={finalRanks} perTree={perTree} />
         </div>
       </div>
+      <PlanText plan={planOfCompleted(c)} />
     </article>
   );
 }
