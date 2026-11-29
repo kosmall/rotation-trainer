@@ -79,7 +79,7 @@ obrębie jednego archetypu dawał 0-2,7%, więc doradca ma często odpowiadać �
   woła dla niego `rotationChoices`. Reszta (zachłanna, poprawianie, finał, zachowanie wyniku zachłannego, gdy wygrywa)
   bez zmian.
 - `CompleteCtx.gear?: GearTotals` (przez `CompleteBase`); `runCompleteTask` rejestruje je, gdy `profile === MY_GEAR`, i
-  rzuca błąd `gear: ...` bez nich, jak `runTuneTask`.
+  rzuca błąd `gear: ...` bez nich, jak `runTuneTask`. Zadania `respec-at` niosą sprzęt tak samo.
 - Klucz pamięci podręcznej `kphAt` (level i rangi) wystarcza, bo reguły zależą od levelu.
 
 ### 2. Co dalej (`src/forever/character.ts`)
@@ -93,8 +93,9 @@ obrębie jednego archetypu dawał 0-2,7%, więc doradca ma często odpowiadać �
    nie grają) daje `path`, `perLevel`, drogę zachłanną.
 3. Plan gracza (gdy `build.picks.length > prefix.length`): jego kolejne punkty do 51 oceniane zadaniem `complete-final` z
    `path = picks.slice(prefix.length)`, na tych samych ziarnach finału; porównanie na wspólnych levelach.
-4. Wynikowy build = `{ ...build, picks: [...prefix, ...path] }`, potem `tuneBuild` na levelach `fromLevel + 1`-59 dla liczby
-   mobów z ustawień (reguły z zakresem `minMobs = maxMobs = mobs`, jak w pomocniku).
+4. Wynikowy build = `{ ...build, picks: [...prefix, ...path] }`, potem `tuneBuild` na levelach od levelu postaci do 59 dla
+   liczby mobów z ustawień (reguły z `minMobs = maxMobs = mobs`). Zapis scala je z regułami buildu przez
+   `applyTunedRules` ze scope'em tego zakresu i pulli, jak "Zastosuj" w pomocniku.
 5. Ostrzeżenia: talenty `unmodelled` w `prefix` i na `path`.
 
 Wynik: `CharacterPlan { fromLevel; level; path: { level; pick; kph; spendNow: boolean; unmodelled: boolean }[]; avgKph;
@@ -166,4 +167,6 @@ Werdykt w UI: „opłaca się" gdy `significant && gainPct >= próg`; najlepszy 
   10 sesji plus poprawianie); doradca dokłada kilkadziesiąt sekund na jeden X, równolegle.
 - Wynik zależy od niepewnych założeń (HP mobów, gear): to jest ten sam ostrzeżony rachunek co w reszcie Forever; osobny
   projekt „odporność na założenia" ma to ograniczyć.
+- Gdy build ma własne reguły rotacji, droga jest szukana z nimi, a pomocnik porównuje z rotacją buildu bez nich w
+  dostrajanym zakresie (jak w zakładce Własny build); zysk planu może więc nieco różnić się od zysku całej drogi.
 - Doradca przy bardzo krótkiej drodze (X blisko 59) ma mało levelów do uśrednienia i mały zysk bezwzględny.
