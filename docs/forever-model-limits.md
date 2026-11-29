@@ -1,0 +1,46 @@
+# Ślepe plamy modelu i co zmierzyć w grze
+
+Stan na 2026-11-30. Dokument odpowiada na dwa pytania: czego symulator Forever nie ocenia (więc czego wynik nie może pokazać) i które liczby
+warto zmierzyć w grze, żeby wynik był pewniejszy. Szczegóły danych są w `docs/forever-data-ledger.md`.
+
+## 1. Czego model nie ocenia
+
+**Talenty bez efektu w modelu (17 z 52).** Wyszukiwarka traktuje je jak puste punkty: ich wartość dla wyniku jest zero, więc może je wydawać „za darmo"
+tam, gdzie nic lepszego nie ma, ale też nie może ich docenić.
+- Affliction: Grim Reach, Amplify Curse, Curse of Exhaustion.
+- Demonology: Master Summoner, Decimation, Fel Domination, Improved Felhunter.
+- Destruction: Destructive Reach, Molten Skin, Shadowburn, Intensity, Conflagrate, Pyroclasm, Bane of Havoc, Fire and Brimstone, Shadow and Flame, Incinerate.
+
+**Czary i mechaniki, których nie ma w symulacji:** różdżka (wand), Healthstone, Fear, Death Coil, Hellfire, Rain of Fire, Soul Fire, Shadowburn, Conflagrate,
+Incinerate, Health Funnel w trakcie walki, krytyki peta jako takie (są wliczone w zmierzoną średnią). Zob. ledger, sekcje 4 i 5.
+
+**Skutek dla wyboru.**
+- Build Destruction jest oceniany najsłabiej: jego najważniejsze talenty są poza modelem, więc narzędzie nie może ani go znaleźć, ani wykluczyć. Wynik „Demonology
+  albo Affliction wygrywa" znaczy „wygrywa wśród tego, co model umie policzyć".
+- Każdy build ma w planie liczbę punktów bez efektu w modelu (`forever:plan`: kolumna „Punkty bez efektu"; eksport planu: linia „Punkty, których model nie ocenia").
+  Im ich mniej, tym pewniejsza ocena. Gdzie je wydasz, wybierasz sam.
+- Zmiana patcha dotycząca tych talentów nic nie zmieni w wynikach, dopóki ich nie opiszemy w danych.
+
+## 2. Co zmierzyć w grze
+
+Kolejność wynika z odporności (`Sprawdź odporność`, `forever:plan`): najpierw to, co przestawia zwycięzcę. Wartości domyślne są z `src/forever/data/params.json`
+(pole `verify: true` = szacunek bez źródła). Nie testowałem tych kroków w grze; to protokół do sprawdzenia.
+
+| Parametr | Domyślnie | Co to jest | Jak zmierzyć |
+|---|---|---|---|
+| `mob_hp_mult` | 1 | HP mobów względem Classic (Forever podniósł je o nieznany czynnik) | zabij kilka zwykłych mobów jednego levelu, zsumuj obrażenia zadane (dziennik walki lub licznik obrażeń), średnia na moba; porównaj z `mob` w `classic_base.json` |
+| `pet_dmg_mult` | 1 | obrażenia peta względem tabel | obrażenia peta z dziennika walki w kilku walkach, na sekundę walki, dla tego samego peta i levelu |
+| `drain_dmg_mult` | 1 | siła Drain Life i Drain Soul | wartość ticka Drain Life z dziennika walki przy znanej mocy zaklęć |
+| `transition_sec` | 8 | czas między końcem walki a pierwszym czarem w następnym pullu | stoper na własnej trasie, średnia z około 20 pulli |
+| `mob_swing_sec`, `mob_dmg_mult` | 2, 1 | atak mobów (decyduje o odpoczynku i zgonach) | obrażenia i odstęp ataków z dziennika walki |
+| `pet_hit_chance` | 0.92 | trafienie peta | trafienia i pudła z dziennika walki |
+| `life_tap_spirit_coeff`, `life_tap_mana_per_health` | 1, 1 | siła Life Tapa | mana zyskana na Life Tap przy znanym Spirit |
+| `pet_ooc_regen_pct_per_sec` | 0.0063 | regeneracja HP peta poza walką (zmierzona dla Voidwalkera) | tylko dla innych demonów |
+
+## 3. Pętla: zmierz, podstaw, przelicz
+
+1. Zmierz wartość (tabela wyżej).
+2. Podstaw ją w CLI: `npm run forever:plan -- --discover <wynik.json> --level 40 --to 59 --param transition_sec=4 --param mob_hp_mult=1.3` (to samo `--param`
+   jest w `forever:discover`; w `forever:plan` jest też w każdym scenariuszu odporności).
+3. Porównaj raport z poprzednim: czy zwycięzca albo kolejność dróg się zmieniły. Jeśli nie, ta niepewność nie ma znaczenia dla wyboru i nie warto jej mierzyć dalej.
+4. Jeśli zmieniła, podstaw wartość na stałe w `params.json` (z `verify: false` i źródłem) i przelicz wyszukiwanie (`forever:discover`).
