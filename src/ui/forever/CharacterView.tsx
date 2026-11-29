@@ -1,12 +1,13 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { customVariant, type CustomBuildData } from '../../forever/builds';
 import { prefixOf } from '../../forever/character';
 import { atLevel } from '../../forever/level-rules';
 import { rotationLabel } from '../../forever/rotation-genes';
 import { pointsAtLevel, TALENT_BY_ID, validatePicks } from '../../forever/talents';
-import type { Settings } from '../../forever/web/api';
+import { importAddonState } from '../../forever/web/addon-import';
+import { MAX_LEVEL, MIN_LEVEL, MY_GEAR, type Settings } from '../../forever/web/api';
 import { uniqueName, type CustomState } from '../../forever/web/custom';
-import type { GearTotals } from '../../forever/web/gear';
+import { fetchGear, type GearTotals, type MyGear } from '../../forever/web/gear';
 import { routeHref } from '../shell/router';
 import { PET_NAMES, rotationTitle } from './buildFacts';
 import { TalentTrees } from './TalentTrees';
@@ -26,13 +27,19 @@ const talentName = (id: string): string => TALENT_BY_ID.get(id)?.name ?? id;
 const customLink = routeHref({ mode: 'forever', view: 'custom' });
 
 /** "Moja postać": the points the character has stay, the best way on to level 59 for the build as it is played. */
-export function CharacterView({ settings, builds, custom, onCustom, gearTotals, character }: { settings: Settings; builds: readonly CustomBuildData[]; custom: CustomState; onCustom(s: CustomState): void; gearTotals?: GearTotals; character: CharacterRun }) {
+export function CharacterView({ settings, onSettings, builds, custom, onCustom, gearTotals, onGear, itemFetcher, character }: { settings: Settings; onSettings(patch: Partial<Settings>): void; builds: readonly CustomBuildData[]; custom: CustomState; onCustom(s: CustomState): void; gearTotals?: GearTotals; onGear(g: MyGear): void; itemFetcher: (id: number) => Promise<unknown>; character: CharacterRun }) {
   const [picked, setPicked] = useState<string | null>(null);
+  const [exportText, setExportText] = useState('');
+  const [imported, setImported] = useState<{ ok: boolean; text: string } | null>(null);
+  const [fetching, setFetching] = useState(false);
+  const fetchSeq = useRef(0);
   const [quick, setQuick] = useState(false);
   const [saved, setSaved] = useState<{ name: string; from: unknown } | null>(null);
   // leaving the tab stops a running computation
   const cancel = character.cancel;
   useEffect(() => () => cancel(), [cancel]);
+  // leaving the tab drops the answer of an item fetch that is still running
+  useEffect(() => () => void fetchSeq.current++, []);
   const build = builds.find((b) => b.name === (picked ?? custom.active)) ?? builds[builds.length - 1];
   const variant = useMemo(() => {
     if (!build) return null;
@@ -43,13 +50,84 @@ export function CharacterView({ settings, builds, custom, onCustom, gearTotals, 
     }
   }, [build]);
 
+  const importExport = () => {
+    try {
+      const raw: unknown = JSON.parse(exportText);
+      const got = importAddonState(custom.builds, raw);
+      onCustom({ ...custom, builds: got.builds, active: got.name });
+      setPicked(got.name);
+      if (got.gameLevel !== null) onSettings({ level: Math.min(MAX_LEVEL, Math.max(MIN_LEVEL, Math.round(got.gameLevel))) });
+      setImported({ ok: true, text: `${got.updated ? 'Zaktualizowano punkty' : 'Zaimportowano'} ${got.points} punktów${got.gameLevel === null ? '' : ` (level w grze ${got.gameLevel})`}.` });
+      const mine = ++fetchSeq.current;
+      if (!got.gearIds) {
+        setFetching(false);
+        return;
+      }
+      setFetching(true);
+      fetchGear(got.gearIds, itemFetcher)
+        .then((g) => {
+          if (fetchSeq.current !== mine) return;
+          if (g.items.every((i) => i.error)) {
+            setImported({ ok: false, text: `Nie udało się pobrać żadnego itemu z Wowhead (${g.items[0]?.error ?? 'brak odpowiedzi'}). Poprzedni sprzęt i profil zostały bez zmian.` });
+            return;
+          }
+          onGear(g);
+          onSettings({ profile: MY_GEAR });
+          const failed = g.items.filter((i) => i.error).length;
+          setImported({ ok: true, text: `Sprzęt zaimportowany: ${g.items.length - failed} z ${g.items.length} itemów, profil „Mój sprzęt” ustawiony.` });
+        })
+        .finally(() => fetchSeq.current === mine && setFetching(false));
+    } catch (e) {
+      setImported({ ok: false, text: `Import nie powiódł się: ${e instanceof Error ? e.message : String(e)}` });
+    }
+  };
+  const importBox = (
+    <section className="fv-panel" aria-label="Import z addonu">
+      <h2>Import z addonu</h2>
+      <textarea className="fv-io" aria-label="Eksport z addonu" value={exportText} onChange={(e) => setExportText(e.target.value)} placeholder="Wklej eksport z addonu wowsims: talenty, level i sprzęt postaci" />
+      <div className="fv-row">
+        <button type="button" className="btn" onClick={importExport}>
+          Importuj z addonu
+        </button>
+      </div>
+      {fetching && (
+        <p role="status" className="fv-note">
+          Pobieram staty itemów z Wowhead…{' '}
+          <button
+            type="button"
+            className="btn"
+            onClick={() => {
+              fetchSeq.current++;
+              setFetching(false);
+            }}
+          >
+            Zrezygnuj z pobierania
+          </button>
+        </p>
+      )}
+      {imported &&
+        (imported.ok ? (
+          <p className="fv-note" role="status">
+            {imported.text}
+          </p>
+        ) : (
+          <p role="alert" className="fv-error">
+            {imported.text}
+          </p>
+        ))}
+    </section>
+  );
+
   if (!build) {
     return (
-      <section className="fv-panel" aria-label="Moja postać">
-        <p className="fv-note">
-          Nie masz jeszcze własnego buildu. Zrób go w zakładce <a href={customLink}>Własny build</a> (talenty, rotacja i pet), potem wróć tutaj.
-        </p>
-      </section>
+      <>
+        <section className="fv-panel" aria-label="Moja postać">
+          <p className="fv-note">
+            Nie masz jeszcze własnego buildu. Zrób go w zakładce <a href={customLink}>Własny build</a> (talenty, rotacja i pet), potem wróć tutaj, albo zaimportuj postać z addonu poniżej.
+          </p>
+        </section>
+        {importBox}
+      </>
     );
   }
 
@@ -115,6 +193,7 @@ export function CharacterView({ settings, builds, custom, onCustom, gearTotals, 
           </p>
         )}
       </section>
+      {importBox}
 
       {plan && final && (
         <section className="fv-panel" aria-label="Wynik: co dalej">

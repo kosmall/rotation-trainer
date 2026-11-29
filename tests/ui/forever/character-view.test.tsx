@@ -1,10 +1,13 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import i253981 from '../../forever/fixtures/items/253981.json';
+import i7057 from '../../forever/fixtures/items/7057.json';
 import { loadVariant, picksAt } from '../../../src/forever/builds';
 import type { DiscoverOptions } from '../../../src/forever/discover/engine';
 import { runJob } from '../../../src/forever/web/api';
 import type { JobRunner } from '../../../src/forever/web/client';
 import { CUSTOM_STORAGE_KEY, copyOfBuiltIn, type CustomBuildData } from '../../../src/forever/web/custom';
+import { GEAR_STORAGE_KEY } from '../../../src/forever/web/gear';
 import { discoverPool } from '../../../src/forever/web/discover-client';
 import { ForeverApp } from '../../../src/ui/forever/ForeverApp';
 import type { CharacterTuning } from '../../../src/ui/forever/useCharacter';
@@ -127,4 +130,93 @@ describe('Moja postać: what to take next', () => {
     fireEvent.change(screen.getByLabelText(/Level postaci:/), { target: { value: '51' } });
     expect(screen.queryByRole('table', { name: 'Co dalej' })).toBeNull();
   }, 120000);
+});
+
+describe('Moja postać: the character from the addon export', () => {
+  const EXPORT = { class: 'warlock', flavor: 'forever', level: 33, name: 'Feliczita', spec: 'affliction', talents: '245202200300013' };
+  const NEWER = { ...EXPORT, level: 34, talents: '245212200300013' };
+  const WITH_ITEMS = { ...EXPORT, gear: { items: [{ id: 253981 }, null, { id: 7057 }] } };
+  const FIX: Record<number, unknown> = { 253981: i253981, 7057: i7057 };
+  const fetcher = async (id: number): Promise<unknown> => FIX[id] ?? { error: 'Entity not found' };
+  const storedGear = () => window.localStorage.getItem(GEAR_STORAGE_KEY) || null;
+  const settingsStored = () => JSON.parse(window.localStorage.getItem('wow-forever-sim:settings:v1') ?? '{}') as { level?: number; profile?: string };
+  const app = (itemFetcher: (id: number) => Promise<unknown> = fetcher) => render(<ForeverApp view="character" runner={runner} discoverPool={inline} characterTuning={tuning} itemFetcher={itemFetcher} />);
+  const paste = (payload: unknown) => {
+    fireEvent.change(screen.getByLabelText('Eksport z addonu'), { target: { value: typeof payload === 'string' ? payload : JSON.stringify(payload) } });
+    fireEvent.click(screen.getByRole('button', { name: 'Importuj z addonu' }));
+  };
+
+  it('creates the build, selects it and sets the level of the game', () => {
+    app();
+    paste(EXPORT);
+    expect(screen.getByText(/Zaimportowano 24 punktów \(level w grze 33\)/)).toBeTruthy();
+    expect((screen.getByLabelText('Build postaci') as HTMLSelectElement).value).toBe('Feliczita (affliction)');
+    expect((screen.getByLabelText(/Level postaci:/) as HTMLInputElement).value).toBe('33');
+    expect(screen.getByText(/Wydane punkty: 24\/24/)).toBeTruthy();
+    expect(storedBuilds().map((b) => b.name)).toEqual(['Feliczita (affliction)']);
+  });
+  it('fetches the items, keeps them and switches the profile to "Mój sprzęt"', async () => {
+    app();
+    paste(WITH_ITEMS);
+    await waitFor(() => expect(settingsStored().profile).toBe('mine'), wait);
+    expect(storedGear()).toContain('Filigreed Shadow Circlet');
+    expect(screen.getByText(/Sprzęt zaimportowany/)).toBeTruthy();
+  });
+  it('a fetch that fails for every item leaves the earlier gear and profile as they were', async () => {
+    app((id) => (id === 999 ? Promise.reject(new Error('offline')) : fetcher(id)));
+    paste(WITH_ITEMS);
+    await waitFor(() => expect(settingsStored().profile).toBe('mine'), wait);
+    const gear = storedGear();
+    paste({ ...EXPORT, gear: { items: [{ id: 999 }] } });
+    expect(await screen.findByText(/Nie udało się pobrać żadnego itemu/, undefined, wait)).toBeTruthy();
+    expect(storedGear()).toBe(gear);
+    expect(settingsStored().profile).toBe('mine');
+  });
+  it('drops an answer to a fetch that a newer import or "Zrezygnuj z pobierania" has replaced', async () => {
+    const pending: (() => void)[] = [];
+    app((id) => new Promise((resolve) => pending.push(() => resolve(FIX[id]))));
+    paste(WITH_ITEMS);
+    expect(await screen.findByRole('button', { name: 'Zrezygnuj z pobierania' })).toBeTruthy();
+    paste(EXPORT);
+    pending.forEach((f) => f());
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Zrezygnuj z pobierania' })).toBeNull());
+    expect(storedGear()).toBeNull();
+    expect(settingsStored().profile).not.toBe('mine');
+    pending.length = 0;
+    paste(WITH_ITEMS);
+    fireEvent.click(await screen.findByRole('button', { name: 'Zrezygnuj z pobierania' }));
+    pending.forEach((f) => f());
+    await new Promise((r) => setTimeout(r, 50));
+    expect(storedGear()).toBeNull();
+  });
+  it('a re-import changes only the points of the build with that name', () => {
+    app();
+    paste(EXPORT);
+    const first = storedBuilds()[0] as CustomBuildData;
+    window.localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify({ builds: [{ ...first, rotation: 'demonology', filler: 'shadow_bolt', rank: 1, pet: 'felhunter' }], active: first.name, included: [] }));
+    cleanup();
+    app();
+    paste(NEWER);
+    expect(screen.getByText(/Zaktualizowano punkty/)).toBeTruthy();
+    const b = storedBuilds()[0] as CustomBuildData;
+    expect(b.picks).toHaveLength(25);
+    expect([b.rotation, b.pet]).toEqual(['demonology', 'felhunter']);
+    expect(storedBuilds()).toHaveLength(1);
+  });
+  it('refuses broken JSON and another class without changing anything', () => {
+    store();
+    level(50);
+    app();
+    const before = [window.localStorage.getItem(CUSTOM_STORAGE_KEY), JSON.stringify(settingsStored())];
+    paste('{ not json');
+    expect(screen.getByRole('alert').textContent).toMatch(/Import nie powiódł się/);
+    paste({ ...EXPORT, class: 'mage' });
+    expect(screen.getByRole('alert').textContent).toMatch(/only warlock/);
+    expect([window.localStorage.getItem(CUSTOM_STORAGE_KEY), JSON.stringify(settingsStored())]).toEqual(before);
+  });
+  it('clamps a level outside 10-59', () => {
+    app();
+    paste({ ...EXPORT, level: 70 });
+    expect((screen.getByLabelText(/Level postaci:/) as HTMLInputElement).value).toBe('59');
+  });
 });

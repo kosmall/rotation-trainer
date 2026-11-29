@@ -141,7 +141,7 @@ export function ForeverApp({ view, runner, discoverPool, discoverTuning, tuneTun
         <DiscoverView settings={s.profile === MY_GEAR ? { ...s, profile: 'average' } : s} discovery={discovery} existingNames={custom.builds.map((b) => b.name)} onSave={(b) => setCustom({ ...custom, builds: [...custom.builds, b], active: b.name })} />
       )}
       {view === 'ep' && <EpView settings={s} run={run} outcome={ep} ids={allIds} initial={buildId} onRun={(builds) => go({ kind: 'ep', settings: s, builds, custom: customData.filter((c) => builds.includes(customId(c.name))) })} />}
-      {view === 'character' && <CharacterView settings={s} builds={customData} custom={custom} onCustom={setCustom} gearTotals={gearTotals} character={character} />}
+      {view === 'character' && <CharacterView settings={s} onSettings={(patch) => setSettings((st) => ({ ...st, ...patch }))} builds={customData} custom={custom} onCustom={setCustom} gearTotals={gearTotals} onGear={setGear} itemFetcher={itemFetcher} character={character} />}
       {view === 'custom' && (
         <CustomView
           state={custom}
