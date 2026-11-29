@@ -3,6 +3,7 @@
 
 import type { CustomBuildData } from '../builds';
 import { MAX_TALENT_POINTS, TALENTS, validatePicks } from '../talents';
+import { gearIdsOf } from './gear';
 
 /** True for the addon's JSON (it has `class` and `talents`), false for the app's own build format. */
 export function isAddonExport(raw: unknown): boolean {
@@ -43,4 +44,29 @@ export function parseAddonExport(raw: unknown): { build: CustomBuildData; points
     points: picks.length,
     gameLevel: typeof o.level === 'number' && Number.isFinite(o.level) ? o.level : null,
   };
+}
+
+/** What an addon export does to the player's builds. */
+export interface AddonImport {
+  /** The builds after the import. */
+  builds: CustomBuildData[];
+  /** The name of the character's build. */
+  name: string;
+  /** The build existed (same name): only its points were refreshed. */
+  updated: boolean;
+  points: number;
+  gameLevel: number | null;
+  /** Item ids of the export by slot, or null when it has no items. */
+  gearIds: (number | null)[] | null;
+}
+
+/**
+ * The export as a change of the build list: a new build, or, when a build of that name exists, the same build with
+ * the new points (its rotation, demon, rules and the rest stay). The list is not changed; a bad export throws.
+ */
+export function importAddonState(existing: readonly CustomBuildData[], raw: unknown): AddonImport {
+  const { build, points, gameLevel } = parseAddonExport(raw);
+  const at = existing.findIndex((b) => b.name === build.name);
+  const builds = at >= 0 ? existing.map((b, i) => (i === at ? { ...b, picks: [...build.picks] } : b)) : [...existing, build];
+  return { builds, name: build.name, updated: at >= 0, points, gameLevel, gearIds: gearIdsOf(raw) };
 }
