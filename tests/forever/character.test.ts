@@ -6,7 +6,7 @@ import type { RotationGenes } from '../../src/forever/rotation-genes';
 import type { TuneBudget } from '../../src/forever/tune';
 import { TALENT_BY_ID, validatePicks } from '../../src/forever/talents';
 import { DEFAULT_SETTINGS } from '../../src/forever/web/api';
-import { copyOfBuiltIn, type CustomBuildData } from '../../src/forever/web/custom';
+import { copyOfBuiltIn, loadCustom, saveCustom, uniqueName, type CustomBuildData, type CustomState } from '../../src/forever/web/custom';
 import { discoverOptions } from '../../src/forever/web/discover';
 import { runAnyTask, type AnyTask } from '../../src/forever/web/discover-tasks';
 
@@ -55,6 +55,18 @@ describe('characterPlan: the path from the points already spent', () => {
     expect(plan.fromLevel).toBe(48);
     expect(plan.path.map((r) => r.level)).toEqual([49, 50, 51, 52]);
     expect(plan.path.map((r) => r.spendNow)).toEqual([true, true, false, false]);
+  });
+  it('names the result so that a numbered copy still fits the 40 characters of a saved name (both survive a reload)', async () => {
+    const long = { ...full, name: 'Kazimierzowski (demonology)', picks: full.picks.slice(0, 51) };
+    const plan = await characterPlan(input(long, 59), inline().run);
+    const second = { ...plan.result, name: uniqueName(plan.result.name, [plan.result.name]) };
+    expect(second.name.length).toBeLessThanOrEqual(40);
+    let stored = '';
+    const state: CustomState = { builds: [plan.result, second], active: second.name, included: [] };
+    saveCustom({ getItem: () => stored, setItem: (_k, v) => void (stored = v) }, state);
+    const back = loadCustom({ getItem: () => stored, setItem: () => undefined });
+    expect(back.builds.map((b) => b.name)).toEqual([plan.result.name, second.name]);
+    expect(back.active).toBe(second.name);
   });
   it('has nothing to plan at the last level and sends no task', async () => {
     const r = inline();

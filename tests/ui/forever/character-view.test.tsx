@@ -87,6 +87,25 @@ describe('Moja postać: what to take next', () => {
     expect(builds[1]?.picks).toHaveLength(43);
     expect(builds[1]?.picks.slice(0, 39)).toEqual(cut.picks);
   }, 120000);
+  it('after saving, the tab stays on the build of the player with its result, the confirmation and the advisor', async () => {
+    store();
+    level(50);
+    open();
+    fireEvent.click(count());
+    fireEvent.click(await screen.findByRole('button', { name: 'Zapisz jako build' }, wait));
+    expect(screen.getByText(/Zapisano:/).textContent).toMatch(/Plan od L50: Postać/);
+    expect((screen.getByLabelText('Build postaci') as HTMLSelectElement).value).toBe('Postać');
+    expect(screen.getByRole('table', { name: 'Co dalej' })).toBeTruthy();
+    expect((screen.getByRole('button', { name: 'Sprawdź respec' }) as HTMLButtonElement).disabled).toBe(false);
+    // the link of the confirmation opens the new build in "Własny build"
+    expect(JSON.parse(window.localStorage.getItem(CUSTOM_STORAGE_KEY) ?? '{}').active).toBe('Plan od L50: Postać');
+    // a second save is a numbered copy, and all three builds are there after a reload
+    fireEvent.click(screen.getByRole('button', { name: 'Zapisz jako build' }));
+    expect(storedBuilds().map((b) => b.name)).toEqual(['Postać', 'Plan od L50: Postać', 'Plan od L50: Postać 2']);
+    cleanup();
+    open();
+    expect(within(screen.getByLabelText('Build postaci')).getAllByRole('option')).toHaveLength(3);
+  }, 120000);
   it('"Przerwij" stops the run and leaves no result and no change', async () => {
     store();
     level(50);

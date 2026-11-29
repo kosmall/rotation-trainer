@@ -86,7 +86,8 @@ export async function characterPlan(input: CharacterInput, run: CharacterRunner,
   const toLevel = input.toLevel ?? LAST_LEVEL;
   const spent = prefixOf(build, level);
   const fromLevel = 9 + spent.length;
-  const resultName = `Plan od L${level}: ${build.name}`.slice(0, 40).trim();
+  // 36, not 40: a numbered copy (" 2", " 10") of a saved plan must still fit the 40 characters a stored name keeps
+  const resultName = `Plan od L${level}: ${build.name}`.slice(0, 36).trim();
 
   let found: Awaited<ReturnType<typeof completeBuilds>>[number] | undefined;
   let plan: CharacterPlan['plan'];

@@ -256,6 +256,8 @@ export function CharacterView({ settings, onSettings, builds, custom, onCustom, 
               onClick={() => {
                 const name = uniqueName(plan.result.name, custom.builds.map((b) => b.name));
                 onCustom({ ...custom, builds: [...custom.builds, { ...plan.result, name }], active: name });
+                // "active" makes the link below open the new build in "Własny build"; this tab stays on the build the plan is for
+                setPicked(build.name);
                 setSaved({ name, from: plan });
               }}
             >
