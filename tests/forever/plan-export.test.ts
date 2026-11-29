@@ -77,6 +77,25 @@ describe('planOfCompleted', () => {
     expect(md).toContain('## Kolejne punkty');
     expect(md).toContain('| Level | Talent | Kills/h | Rotacja od tego levelu |');
   });
+  it('marks the talents the model has no effect for, in the start build and on the path, and counts their points', () => {
+    const dead = { ...base, grim_reach: 2, amplify_curse: 1 };
+    const c = completed({}, dead);
+    c.perLevel = [{ level: 37, pick: 'grim_reach', kph: 120 }, ...c.perLevel.slice(1)];
+    const p = planOfCompleted(c);
+    expect(p.start.find((s) => s.talent === name('grim_reach'))?.modelled).toBe(false);
+    expect(p.start.find((s) => s.talent === name(repeated))?.modelled).toBe(true);
+    expect(p.steps[0]?.modelled).toBe(false);
+    expect(p.steps[1]?.modelled).toBe(true);
+    const md = planToMarkdown(p);
+    expect(md).toContain(`- ${name('grim_reach')} 2/${max('grim_reach')} (bez efektu w modelu)`);
+    expect(md).toContain(`| 37 | ${name('grim_reach')} (3/${max('grim_reach')}) (bez efektu w modelu) |`);
+    // 2 + 1 points in the start build and 1 on the path
+    expect(md).toContain('Punkty, których model nie ocenia: 4 (');
+    expect(md).toContain(`${name('grim_reach')} 3`);
+    expect(md).toContain(`${name('amplify_curse')} 1`);
+    // a plan with only modelled talents has no such line
+    expect(planToMarkdown(planOfCompleted(completed())).includes('model nie ocenia')).toBe(false);
+  });
   it('a dead sacrifice and no pet are said plainly', () => {
     const md = planToMarkdown(planOfCompleted(completed({ combo: { id: 'x|y', genes: G, pets: { pet: null, sacrificed: null } } as Combo })));
     expect(md).toContain('**Pet:** bez peta.');

@@ -21,6 +21,8 @@ export interface PlanStep {
   kph: number;
   /** The rotation from this level on, only on a level where it changes; empty otherwise. */
   rotation: string;
+  /** False: the model has no effect for this talent (its point is not valued by any result). */
+  modelled: boolean;
 }
 
 export interface PlanExport {
@@ -33,7 +35,7 @@ export interface PlanExport {
   rotation: string;
   notes: string[];
   /** The talents at `fromLevel`. */
-  start: { talent: string; rank: number; maxRank: number }[];
+  start: { talent: string; rank: number; maxRank: number; modelled: boolean }[];
   steps: PlanStep[];
 }
 
@@ -42,6 +44,7 @@ const PET_NAME: Record<PetKind, string> = { imp: 'Imp', voidwalker: 'Voidwalker'
 const TEMPLATE_NAME = { affliction: 'Affliction (DoT-y + filler)', demonology: 'Demonology (Shadow Bolt + pet)', fire: 'Demonology/Fire (Immolate + Searing Pain)' } as const;
 
 const nameOf = (id: string): string => TALENT_BY_ID.get(id)?.name ?? id;
+const modelledOf = (id: string): boolean => TALENT_BY_ID.get(id)?.status === 'modelled';
 const maxOf = (id: string): number => TALENT_BY_ID.get(id)?.maxRank ?? 0;
 
 function petText(pets: { pet: PetKind | null; sacrificed: PetKind | null }, ranks: Ranks): string {
@@ -49,7 +52,7 @@ function petText(pets: { pet: PetKind | null; sacrificed: PetKind | null }, rank
   return pets.sacrificed && sacrificeLive({ pets } as Combo, ranks) ? `${pet} (pośw. ${PET_NAME[pets.sacrificed]})` : pet;
 }
 
-const startOf = (ranks: Ranks): PlanExport['start'] => TALENTS.filter((t) => (ranks[t.id] ?? 0) > 0).map((t) => ({ talent: t.name, rank: ranks[t.id] as number, maxRank: t.maxRank }));
+const startOf = (ranks: Ranks): PlanExport['start'] => TALENTS.filter((t) => (ranks[t.id] ?? 0) > 0).map((t) => ({ talent: t.name, rank: ranks[t.id] as number, maxRank: t.maxRank, modelled: t.status === 'modelled' }));
 
 /** The path's points with the rank after each, from the ranks at the start. */
 function stepsOf(start: Ranks, rows: readonly { level: number; pick: string; kph: number }[], tune: TunePlan | undefined): PlanStep[] {
@@ -58,7 +61,7 @@ function stepsOf(start: Ranks, rows: readonly { level: number; pick: string; kph
   return rows.map((r) => {
     ranks[r.pick] = (ranks[r.pick] ?? 0) + 1;
     const l = tuned?.get(r.level);
-    return { level: r.level, talent: nameOf(r.pick), rank: ranks[r.pick] as number, maxRank: maxOf(r.pick), kph: r.kph, rotation: l?.changed ? (l.genes ? rotationLabel(l.genes) : 'rotacja buildu') : '' };
+    return { level: r.level, talent: nameOf(r.pick), rank: ranks[r.pick] as number, maxRank: maxOf(r.pick), kph: r.kph, rotation: l?.changed ? (l.genes ? rotationLabel(l.genes) : 'rotacja buildu') : '', modelled: modelledOf(r.pick) };
   });
 }
 
@@ -106,17 +109,28 @@ export function planOfCharacter(plan: CharacterPlan, build: CustomBuildData): Pl
 }
 
 const f1 = (x: number): string => x.toFixed(1);
+const NOT_MODELLED = ' (bez efektu w modelu)';
+
+/** The points the model does not value, by talent: the start build's ranks and the points taken on the path. */
+function unmodelledPoints(p: PlanExport): [string, number][] {
+  const by = new Map<string, number>();
+  for (const s of p.start) if (!s.modelled) by.set(s.talent, (by.get(s.talent) ?? 0) + s.rank);
+  for (const s of p.steps) if (!s.modelled) by.set(s.talent, (by.get(s.talent) ?? 0) + 1);
+  return [...by];
+}
 
 export function planToMarkdown(p: PlanExport): string {
   const out: string[] = [`# ${p.title}`, ''];
   out.push(p.steps.length > 0 ? `Levele ${p.fromLevel + 1}-${p.toLevel}: ${f1(p.avgKph)} kills/h${p.weighting === 'xp' ? ', ważone XP' : ''}` : `Wszystkie punkty do levelu ${p.toLevel} są już wydane.`);
   out.push('', `**Pet:** ${p.pet}. **Rotacja:** ${p.rotation}.${p.notes.map((n) => ` ${n}.`).join('')}`, '');
-  out.push(`## Talenty na levelu ${p.fromLevel}`, '', ...p.start.map((s) => `- ${s.talent} ${s.rank}/${s.maxRank}`), '');
+  const dead = unmodelledPoints(p);
+  if (dead.length > 0) out.push(`Punkty, których model nie ocenia: ${dead.reduce((a, [, n]) => a + n, 0)} (${dead.map(([t, n]) => `${t} ${n}`).join(', ')}). Ich rozdanie wybierz sam.`, '');
+  out.push(`## Talenty na levelu ${p.fromLevel}`, '', ...p.start.map((s) => `- ${s.talent} ${s.rank}/${s.maxRank}${s.modelled ? '' : NOT_MODELLED}`), '');
   out.push('## Kolejne punkty', '');
   if (p.steps.length === 0) out.push('Brak kolejnych punktów.');
   else {
     out.push('| Level | Talent | Kills/h | Rotacja od tego levelu |', '|---|---|---|---|');
-    for (const s of p.steps) out.push(`| ${s.level} | ${s.talent} (${s.rank}/${s.maxRank}) | ${f1(s.kph)} | ${s.rotation} |`);
+    for (const s of p.steps) out.push(`| ${s.level} | ${s.talent} (${s.rank}/${s.maxRank})${s.modelled ? '' : NOT_MODELLED} | ${f1(s.kph)} | ${s.rotation} |`);
   }
   return out.join('\n') + '\n';
 }

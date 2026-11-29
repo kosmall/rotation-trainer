@@ -22,10 +22,10 @@ const plan: PlanExport = {
   pet: 'Imp',
   rotation: 'Drain Life',
   notes: [],
-  start: [{ talent: 'Improved Corruption', rank: 5, maxRank: 5 }],
+  start: [{ talent: 'Improved Corruption', rank: 5, maxRank: 5, modelled: true }],
   steps: [
-    { level: 41, talent: 'Master Demonologist', rank: 1, maxRank: 5, kph: 120, rotation: '' },
-    { level: 42, talent: 'Master Demonologist', rank: 2, maxRank: 5, kph: 121, rotation: '' },
+    { level: 41, talent: 'Master Demonologist', rank: 1, maxRank: 5, kph: 120, rotation: '', modelled: true },
+    { level: 42, talent: 'Master Demonologist', rank: 2, maxRank: 5, kph: 121, rotation: '', modelled: true },
   ],
 };
 
