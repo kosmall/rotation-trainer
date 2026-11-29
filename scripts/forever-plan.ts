@@ -1,11 +1,11 @@
 // `npm run forever:plan -- --discover reports/forever_discover_L40.json [--discover other.json ...] --level 40 [--to 59]
-//   [--profile average] [--mobs 1] [--policy BEST_1MOB] [--weighting xp|equal] [--seed 1] [--workers N] [--max N] [--param key=value ...] [--quick] [--tune] [--out path]`
-// From one or more discovery results (`forever:discover --out`): the best build of every archetype (and the best of each file) is
+//   [--profile average] [--mobs 1] [--policy BEST_1MOB] [--weighting xp|equal] [--seed 1] [--workers N] [--max N per file] [--param key=value ...] [--quick] [--tune] [--out path]`
+// From one or more discovery results (`forever:discover --out`): the best build of every archetype of each file is
 // completed to the last level, the paths are tested in the robustness scenarios, re-measured on fresh sessions and compared in time
 // (paired, weighted); the report (Markdown and JSON, `--out` without extension) ends with the plan of the fastest path.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { cpus } from 'node:os';
-import { dirname, resolve } from 'node:path';
+import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Worker } from 'node:worker_threads';
 import { pairedTimeGain } from '../src/forever/character';
@@ -13,7 +13,7 @@ import { archetypeLabel, archetypeOfRow } from '../src/forever/discover/archetyp
 import { COMPLETE_FULL, COMPLETE_QUICK, completeBuilds, weightedKph, type CompletedBuild, type CompleteResult, type CompleteRunner, type CompleteTask } from '../src/forever/discover/complete';
 import { comboVariant, QUICK_BUDGET, type DiscoverOptions, type DiscoverResult, type TopRow } from '../src/forever/discover/engine';
 import { buildRotation } from '../src/forever/discover/space';
-import { canonicalPicks } from '../src/forever/discover/talent-search';
+import { canonicalPicks, modelledKey } from '../src/forever/discover/talent-search';
 import { planOfCompleted, planToMarkdown } from '../src/forever/plan-export';
 import { evaluateRobustness, type RobustCandidate, type RobustResult } from '../src/forever/robust';
 import { killsPerHour, runCell } from '../src/forever/runner';
@@ -68,25 +68,35 @@ for (const kv of all('param')) {
 const params: Params = { ...paramsOf(settings), ...(overrides as Partial<Params>) };
 const profile = settings.profile;
 
-// ---- the candidates: the best row of every archetype over all files, and the best row of each file -------------------
+// ---- the candidates: the best row of every archetype of each file (numbers of different files come from different assumptions, so
+// they are never compared with each other), the same build once --------------------------------------------------------------
 const results = files.map((f) => JSON.parse(readFileSync(f, 'utf8')) as DiscoverResult);
 for (const [i, r] of results.entries()) if (r.meta.level !== level) fail(`${files[i]} is a discovery for level ${r.meta.level}, not ${level}`);
 interface Cand { rank: number; label: string; source: string; row: TopRow }
-const pool = results.flatMap((r, fi) => [...r.top, ...(r.otherArchetypes ?? [])].map((row) => ({ row, fi })));
-const best = new Map<string, { row: TopRow; fi: number }>();
-for (const p of pool) {
-  const a = archetypeOfRow(p.row);
-  const cur = best.get(a);
-  if (!cur || p.row.metrics.killsPerHour > cur.row.metrics.killsPerHour) best.set(a, p);
-}
-const picked = [...best.values()];
+const perFile = int('max', 6, 1, 50);
+const seen = new Set<string>();
+const best = new Map<string, TopRow>();
+const cands: Cand[] = [];
+let rows = 0;
 for (const [fi, r] of results.entries()) {
-  const top = r.top[0];
-  if (top && !picked.some((p) => p.row === top)) picked.push({ row: top, fi });
+  const own = new Map<string, TopRow>();
+  for (const row of [...r.top, ...(r.otherArchetypes ?? [])]) {
+    rows++;
+    const a = archetypeOfRow(row);
+    const cur = own.get(a);
+    if (!cur || row.metrics.killsPerHour > cur.metrics.killsPerHour) own.set(a, row);
+  }
+  if (fi === 0) for (const [a, row] of own) best.set(a, row);
+  let taken = 0;
+  for (const row of [...own.values()].sort((a, b) => b.metrics.killsPerHour - a.metrics.killsPerHour)) {
+    const key = `${row.combo.id}#${modelledKey(row.ranks)}`;
+    if (taken >= perFile || seen.has(key)) continue;
+    seen.add(key);
+    taken++;
+    cands.push({ rank: cands.length + 1, label: row.label, source: basename(files[fi] as string), row });
+  }
 }
-picked.sort((a, b) => b.row.metrics.killsPerHour - a.row.metrics.killsPerHour);
-const cands: Cand[] = picked.slice(0, int('max', 12, 1, 50)).map((p, i) => ({ rank: i + 1, label: p.row.label, source: files[p.fi] as string, row: p.row }));
-log(`${pool.length} rows in ${files.length} file(s); ${cands.length} candidates: ${cands.map((c) => `#${c.rank} ${archetypeLabel(archetypeOfRow(c.row))}`).join('; ')}`);
+log(`${rows} rows in ${files.length} file(s); ${cands.length} candidates: ${cands.map((c) => `#${c.rank} ${archetypeLabel(archetypeOfRow(c.row))}`).join('; ')}`);
 
 // ---- worker pool ---------------------------------------------------------------------------------------------------
 const here = dirname(fileURLToPath(import.meta.url));
@@ -178,21 +188,21 @@ const f1 = (x: number): string => x.toFixed(1);
 const out: string[] = [];
 out.push(`# Build na levele ${level}-${to}`, '');
 out.push(`Ustawienia: profil ${profile}, ${mobs} ${mobs === 1 ? 'mob' : 'moby'} na pull, polityka ${POLICIES[policy]?.label}, waga levelów: ${weighting === 'xp' ? 'XP do następnego levelu' : 'równa'}, ziarno ${seed}. Rotacja po levelach z tunera: ${flag('tune') ? 'policzona' : 'nie liczona'}.${Object.keys(overrides).length > 0 ? ` Podstawione wartości założeń: ${Object.entries(overrides).map(([k, v]) => `${k}=${String(v)}`).join(', ')}.` : ''}`, '');
-out.push(`## Najlepszy build każdego archetypu na levelu ${level} (szukanie)`, '');
+out.push(`## Najlepszy build każdego archetypu na levelu ${level} (szukanie, plik ${basename(files[0] as string)})`, '');
 out.push('Luka to różnica kills/h względem najlepszego buildu. „Punkty bez efektu" to punkty w talentach, których model nie ocenia (ich wpływ na wynik jest nieznany, więc im mniej ich ma build, tym pewniejsza ocena; build Destruction jest oceniany najsłabiej).', '');
 out.push('| Archetyp | Build | kills/h | Luka | Punkty bez efektu |', '|---|---|---|---|---|');
-const byKph = [...best.entries()].sort((a, b) => b[1].row.metrics.killsPerHour - a[1].row.metrics.killsPerHour);
-const topKph = (byKph[0]?.[1].row.metrics.killsPerHour ?? 1) || 1;
-for (const [a, p] of byKph) out.push(`| ${archetypeLabel(a)} | ${p.row.label} | ${f1(p.row.metrics.killsPerHour)} | ${f1((100 * (p.row.metrics.killsPerHour - topKph)) / topKph)}% | ${p.row.freePoints} |`);
+const byKph = [...best.entries()].sort((a, b) => b[1].metrics.killsPerHour - a[1].metrics.killsPerHour);
+const topKph = (byKph[0]?.[1].metrics.killsPerHour ?? 1) || 1;
+for (const [a, row] of byKph) out.push(`| ${archetypeLabel(a)} | ${row.label} | ${f1(row.metrics.killsPerHour)} | ${f1((100 * (row.metrics.killsPerHour - topKph)) / topKph)}% | ${row.freePoints} |`);
 out.push('', '## Kandydaci i czas całej drogi (świeże sesje)', '');
 out.push(`Czas = suma waga/kills/h po levelach ${level}-${to} (poziom ${level} to build po wyborze talentów na ${level}), ${sessions} sesji na level, ziarna spoza szukania. „Dłużej" = o ile dłużej niż najlepsza droga, sparowane po sesjach; ✓ gdy przedział 95% leży poza zerem.`, '');
-out.push(`| # | Archetyp | Build | kills/h L${level + 1}-${to} (szukanie) | (świeże sesje) | Różnica | Dłużej niż najlepsza (cała droga) | Dłużej (levele ${level}-${early}) |`, '|---|---|---|---|---|---|---|---|');
+out.push(`| # | Plik | Archetyp | Build | kills/h L${level + 1}-${to} (szukanie) | (świeże sesje) | Różnica | Dłużej niż najlepsza (cała droga) | Dłużej (levele ${level}-${early}) |`, '|---|---|---|---|---|---|---|---|---|');
 for (const v of verified) {
   const fresh = weightedKph(levelsKph(v, level + 1, to), level + 1, weighting);
   const gapPct = (100 * (fresh / v.c.avgKph - 1)).toFixed(1);
   const all = v === bestV ? 'najlepsza' : (() => { const g = pairedTimeGain(v.timeAll, bestV.timeAll); return `+${f1(g.gainPct)}% ${g.significant ? '✓' : '~'}`; })();
   const earlyG = v === bestV ? 'najlepsza' : (() => { const g = pairedTimeGain(v.timeEarly, bestV.timeEarly); return `+${f1(g.gainPct)}% ${g.significant ? '✓' : '~'}`; })();
-  out.push(`| ${v.c.rank} | ${archetypeLabel(archetypeOfRow({ ranks: v.c.baseRanks, combo: v.c.combo }))} | ${v.c.label} | ${f1(v.c.avgKph)} | ${f1(fresh)} | ${gapPct}% | ${all} | ${earlyG} |`);
+  out.push(`| ${v.c.rank} | ${cands[v.c.rank - 1]?.source ?? ''} | ${archetypeLabel(archetypeOfRow({ ranks: v.c.baseRanks, combo: v.c.combo }))} | ${v.c.label} | ${f1(v.c.avgKph)} | ${f1(fresh)} | ${gapPct}% | ${all} | ${earlyG} |`);
 }
 out.push('', '## Odporność na założenia modelu', '');
 out.push(`Żal = strata % względem najlepszej drogi w scenariuszu, ${robust.scenarios.length} scenariuszy, ${quick ? ROBUST_QUICK.sessions : ROBUST_FULL.sessions} sesji na komórkę. Różnice poniżej około 1% to szum.`, '');
