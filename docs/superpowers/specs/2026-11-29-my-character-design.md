@@ -17,6 +17,11 @@ obrębie jednego archetypu dawał 0-2,7%, więc doradca ma często odpowiadać �
 
 - Zakładka wybiera własny build (domyślnie aktywny w „Własny build"). Level, liczba mobów, profil sprzętu (także
   „Mój sprzęt"), polityka Life Tapa, Spellstone i Eureka! są z paska ustawień.
+- **Import z addonu.** Wklejony eksport wowsims (ten sam, który przyjmuje „Własny build") ustawia stan postaci jednym
+  krokiem: talenty, level z gry i sprzęt. Talenty trafiają do własnego buildu o nazwie z eksportu (jak dziś, np.
+  `Imię (demonology)`); gdy taki build już istnieje, odświeżane są tylko jego punkty, a rotacja, pet, reguły i reszta
+  zostają, więc po każdym levelu wystarczy wkleić nowy eksport. Level z eksportu ustawia level w pasku ustawień,
+  a po pobraniu itemów profil sprzętu przełącza się na „Mój sprzęt" (z widoczną notką).
 - **Co dalej.** Punkty zajęte na levelu postaci to pierwsze `pointsAtLevel(level)` punktów buildu i zostają. Od nich
   do levelu 59 szukana jest najlepsza droga (zachłanna plus lokalne poprawianie, ta sama co w Uzupełnij; cel: Σ 1/kph
   każdego levelu z równą wagą). Gdy build ma mniej punktów niż level, brakujące są pokazane jako „wydaj teraz".
@@ -35,8 +40,9 @@ obrębie jednego archetypu dawał 0-2,7%, więc doradca ma często odpowiadać �
 
 ## Nie-cele
 
-- Czas do levelu z XP (osobny projekt), odczyt talentów z addonu, porównanie kilku buildów naraz, instancje i grupa,
-  zmiana peta, analiza „talenty bez wpływu" na drodze (v1 oznacza tylko talenty `unmodelled`).
+- Czas do levelu z XP (osobny projekt), porównanie kilku buildów naraz, instancje i grupa, wybór peta i rotacji w samej
+  zakładce (ustawia się je raz w „Własny build"; eksport z addonu ich nie niesie), analiza „talenty bez wpływu" na
+  drodze (v1 oznacza tylko talenty `unmodelled`).
 - Zmiana wyników Odkrywania i Uzupełnij. Zapamiętywanie wyniku między sesjami (trwały jest tylko zapisany build).
 
 ## Anty-cele (porażka, nawet jeśli działa)
@@ -128,6 +134,11 @@ Werdykt w UI: „opłaca się" gdy `significant && gainPct >= próg`; najlepszy 
   `Plan od L{level}: {nazwa}` skrócona do 40 znaków i unikalna).
 - Sekcja „Doradca respecu": pole progu (%), przycisk „Sprawdź respec", tabela po X z werdyktem i zmianami talentów.
 - Sprzęt „Mój sprzęt" jest przekazywany do zadań (w Odkrywaniu nie jest).
+- Pole importu z addonu (nad wyborem buildu): wkleja się JSON, przycisk „Importuj z addonu"; komunikaty (ile punktów,
+  jaki level, że itemy się pobierają, błąd) i „Zrezygnuj z pobierania" jak w „Własny build". Kolejność punktów z
+  eksportu jest kanoniczna (z góry drzewa), ale stan postaci to wszystkie zaimportowane punkty, więc dla zgodnego levelu
+  prefiks obejmuje je wszystkie. Pet i rotację nowego buildu daje szablon speca z importu (Demonology: Succubus i Shadow
+  Bolt); zmienia się je w „Własny build", a zakładka pokazuje je i linkuje tam.
 
 ## Testy
 
@@ -140,13 +151,18 @@ Werdykt w UI: „opłaca się" gdy `significant && gainPct >= próg`; najlepszy 
   porównanie z planem gracza tylko gdy plan istnieje; punkty `unmodelled` oznaczone.
 - Respec: build, dla którego droga jest optymalna, daje „nie opłaca się"; budowany sztucznie zły build (np. punkty w
   martwych talentach) daje dodatni istotny zysk; X poniżej bieżącego levelu i powyżej 58 pominięte; deterministyczny.
+- Import: eksport addonu tworzy build, ustawia level i (z wstrzykniętym pobieraniem) sprzęt i profil; ponowny import
+  buildu o tej samej nazwie zmienia tylko punkty (rotacja, pet i reguły zostają); zły JSON i eksport innej klasy dają
+  czytelny komunikat bez zmiany stanu; nieudane pobranie itemów zostawia poprzedni sprzęt.
 - UI (jsdom): zakładka liczy z wstrzykniętą pulą, pokazuje tabelę i „wydaj teraz", Zapisz dodaje build z drogą i regułami
   bez zmiany buildu źródłowego, Przerwij zostawia stan nietknięty, wyjście z zakładki przerywa, brak własnych buildów
   daje komunikat.
 
 ## Moje wybory (do poprawy)
 
-- Build podawany ręcznie przez Własny build (kopia znanego albo własny); odczyt z addonu później.
+- Stan postaci z importu addonu (użytkownik: "mamy to działające"); build można też wybrać z własnych. Ponowny import
+  odświeża tylko punkty istniejącego buildu o tej samej nazwie.
+- Po pobraniu itemów z importu profil przełącza się na „Mój sprzęt" (zmienialny w pasku ustawień).
 - Cel drogi bez XP (Σ 1/kph jak w Uzupełnij); XP to osobny projekt.
 - Rotacja i pet gracza są nienaruszalne w drodze; pomocnik rotacji dopasowuje reguły po drodze, dla pulli z ustawień.
 - Próg respecu w % (domyślnie 5), levele doradcy co 5 do 55, ta sama rotacja i pet po respecu.
