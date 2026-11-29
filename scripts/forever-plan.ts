@@ -167,7 +167,13 @@ const f1 = (x: number): string => x.toFixed(1);
 const out: string[] = [];
 out.push(`# Build na levele ${level}-${to}`, '');
 out.push(`Ustawienia: profil ${profile}, ${mobs} ${mobs === 1 ? 'mob' : 'moby'} na pull, polityka ${POLICIES[policy]?.label}, waga levelów: ${weighting === 'xp' ? 'XP do następnego levelu' : 'równa'}, ziarno ${seed}. Rotacja po levelach z tunera: ${flag('tune') ? 'policzona' : 'nie liczona'}.`, '');
-out.push('## Kandydaci i czas całej drogi (świeże sesje)', '');
+out.push(`## Najlepszy build każdego archetypu na levelu ${level} (szukanie)`, '');
+out.push('Luka to różnica kills/h względem najlepszego buildu. „Punkty bez efektu" to punkty w talentach, których model nie ocenia (ich wpływ na wynik jest nieznany, więc im mniej ich ma build, tym pewniejsza ocena; build Destruction jest oceniany najsłabiej).', '');
+out.push('| Archetyp | Build | kills/h | Luka | Punkty bez efektu |', '|---|---|---|---|---|');
+const byKph = [...best.entries()].sort((a, b) => b[1].row.metrics.killsPerHour - a[1].row.metrics.killsPerHour);
+const topKph = (byKph[0]?.[1].row.metrics.killsPerHour ?? 1) || 1;
+for (const [a, p] of byKph) out.push(`| ${archetypeLabel(a)} | ${p.row.label} | ${f1(p.row.metrics.killsPerHour)} | ${f1((100 * (p.row.metrics.killsPerHour - topKph)) / topKph)}% | ${p.row.freePoints} |`);
+out.push('', '## Kandydaci i czas całej drogi (świeże sesje)', '');
 out.push(`Czas = suma waga/kills/h po levelach ${level}-${to} (poziom ${level} to build po wyborze talentów na ${level}), ${sessions} sesji na level, ziarna spoza szukania. „Dłużej" = o ile dłużej niż najlepsza droga, sparowane po sesjach; ✓ gdy przedział 95% leży poza zerem.`, '');
 out.push(`| # | Archetyp | Build | kills/h L${level + 1}-${to} (szukanie) | (świeże sesje) | Różnica | Dłużej niż najlepsza (cała droga) | Dłużej (levele ${level}-${early}) |`, '|---|---|---|---|---|---|---|---|');
 for (const v of verified) {
