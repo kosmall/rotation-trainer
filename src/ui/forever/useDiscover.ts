@@ -6,6 +6,8 @@ import { VARIANT_IDS } from '../../forever/builds';
 import { SIM_VERSION } from '../../forever/version';
 import { enumerateCombos } from '../../forever/discover/space';
 import { discoverEtaSec, discoverOptions, tuneCompleted, workerCount, type DiscoverBudget } from '../../forever/web/discover';
+import { evaluateRobustness, robustKey, type RobustCandidate, type RobustResult } from '../../forever/robust';
+import { robustScenarios, ROBUST_FULL, ROBUST_QUICK } from '../../forever/web/robust';
 import type { Weighting } from '../../forever/xp';
 import { completeBuilds, completeEtaSec, rotationChoices, COMPLETE_FULL, COMPLETE_QUICK, type CompleteBudget, type CompletedBuild, type CompleteResult, type CompleteTask } from '../../forever/discover/complete';
 import type { Runner } from '../../forever/discover/engine';
@@ -29,6 +31,8 @@ export interface DiscoverTuning {
   /** Completion: a smaller budget of the rotation-per-level stage. */
   tuneBudget?: TuneBudget;
   toLevel?: number;
+  /** Robustness check: sessions per path and scenario. */
+  robustSessions?: number;
 }
 
 /** The last level a found build is completed to. */
@@ -52,8 +56,8 @@ export interface DiscoverRun {
   etaSec: number | null;
   error: string | null;
   saved: SavedDiscovery | null;
-  /** What is running: the search or completing chosen results. */
-  job: 'search' | 'complete' | null;
+  /** What is running: the search, completing chosen results, or the robustness check of the completions. */
+  job: 'search' | 'complete' | 'robust' | null;
   /** The level found builds are completed to. */
   toLevel: number;
   /** The completion that has just finished (a new object every time, also for the same builds); null while anything runs. */
@@ -64,6 +68,10 @@ export interface DiscoverRun {
    * weighting the levels by `weighting` (default: by XP). Stored completions made with another weighting are replaced.
    */
   complete(ranks: readonly number[], budget: DiscoverBudget, weighting?: Weighting): void;
+  /** The robustness check of the completions shown (at least 2): every path in every scenario. */
+  robust(budget: DiscoverBudget): void;
+  /** The result of the last check, with the `robustKey` of the completions it was made for. */
+  robustness: { key: string; result: RobustResult } | null;
   cancel(): void;
 }
 
@@ -138,7 +146,8 @@ export function useDiscover(makePool: PoolFactory = defaultPool, tuning: Discove
   const [prog, setProg] = useState({ stage: '', done: 0, total: 0, etaSec: null as number | null });
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState<SavedDiscovery | null>(loadSaved);
-  const [job, setJob] = useState<'search' | 'complete' | null>(null);
+  const [job, setJob] = useState<'search' | 'complete' | 'robust' | null>(null);
+  const [robustness, setRobustness] = useState<{ key: string; result: RobustResult } | null>(null);
   const [completed, setCompleted] = useState<{ ranks: number[] } | null>(null);
   const abort = useRef<AbortController | null>(null);
   const savedRef = useRef(saved);
@@ -263,5 +272,50 @@ export function useDiscover(makePool: PoolFactory = defaultPool, tuning: Discove
     [makePool, tuning.completeBudget, tuning.tuneBudget, toLevel],
   );
 
-  return { status, ...prog, error, saved, job, toLevel, completed, run, complete, cancel };
+  const robust = useCallback(
+    (budget: DiscoverBudget) => {
+      const shown = savedRef.current;
+      const done = shown?.completions ?? [];
+      if (!shown || done.length < 2) return;
+      abort.current?.abort();
+      const ctl = new AbortController();
+      abort.current = ctl;
+      const options = discoverOptions(shown.settings, budget);
+      const pool = makePool(options, ctl.signal);
+      const current = (): boolean => abort.current === ctl && !ctl.signal.aborted;
+      setStatus('running');
+      setJob('robust');
+      setCompleted(null);
+      setError(null);
+      setProg({ stage: 'robust', done: 0, total: 0, etaSec: null });
+      const key = robustKey(done);
+      const startedAt = Date.now();
+      const candidates: RobustCandidate[] = done.map((c) => ({
+        id: String(c.rank),
+        label: c.label,
+        ctx: { combo: c.combo, baseRanks: c.baseRanks, fromLevel: c.fromLevel, toLevel: c.toLevel, profile: options.profile, mobs: options.mobs, params: options.params, sessions: 1, seed: options.seed, ...(c.weighting ? { weighting: c.weighting } : {}) },
+        path: c.path,
+      }));
+      const sessions = tuning.robustSessions ?? (budget === 'full' ? ROBUST_FULL.sessions : ROBUST_QUICK.sessions);
+      const progress = (n: number, total: number): void => {
+        if (!current()) return;
+        setProg({ stage: 'robust', done: n, total, etaSec: n > 0 ? (((Date.now() - startedAt) / 1000 / n) * (total - n)) : null });
+      };
+      evaluateRobustness(candidates, robustScenarios(shown.settings), { sessions, seed: options.seed }, pool.runner.bind(pool) as unknown as (t: CompleteTask[], d: (r: CompleteResult) => void) => Promise<CompleteResult[]>, progress)
+        .then((result) => {
+          if (!current()) return;
+          const latest = savedRef.current;
+          // the completions changed while it ran: the result is for others
+          if (!latest || latest.result !== shown.result || robustKey(latest.completions ?? []) !== key) return setStatus('idle');
+          setRobustness({ key, result });
+          setStatus('done');
+        })
+        .catch((e: unknown) => failWith(ctl, e))
+        .finally(() => pool.close());
+    },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [makePool, tuning.robustSessions],
+  );
+
+  return { status, ...prog, error, saved, job, toLevel, completed, robustness, run, complete, robust, cancel };
 }

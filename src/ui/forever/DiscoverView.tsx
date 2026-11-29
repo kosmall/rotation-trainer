@@ -8,6 +8,8 @@ import type { CompletedBuild } from '../../forever/discover/complete';
 import { canonicalPicks } from '../../forever/discover/talent-search';
 import { FILLER_NAME, rotationLabel } from '../../forever/rotation-genes';
 import { TALENT_BY_ID, validatePicks, type Ranks } from '../../forever/talents';
+import { robustKey, type RobustResult } from '../../forever/robust';
+import { robustScenarios } from '../../forever/web/robust';
 import { WEIGHTINGS, type Weighting } from '../../forever/xp';
 import { completedBuild, discoveredBuild, type DiscoverBudget } from '../../forever/web/discover';
 import { TalentTrees } from './TalentTrees';
@@ -29,6 +31,7 @@ const STAGES: Record<string, string> = {
   'tune-scan': 'uzupełniania: rotacja po levelach (przegląd)',
   'tune-walk': 'uzupełniania: rotacja po levelach (decyzje)',
   'tune-verify': 'uzupełniania: rotacja po levelach (sprawdzenie)',
+  robust: 'odporność: scenariusze',
 };
 const f1 = (x: number): string => x.toFixed(1);
 const WEIGHTING_NAMES: Record<Weighting, string> = { xp: 'XP do następnego levelu', equal: 'Równa' };
@@ -269,6 +272,17 @@ export function DiscoverView({ settings, discovery, existingNames, onSave }: { s
         <section className="fv-panel" aria-label="Kompletne buildy">
           <h2>Kompletne buildy (do {d.toLevel})</h2>
           {shown.completions.length >= 2 && <PathComparison completions={shown.completions} />}
+          {shown.completions.length >= 2 && (
+            <div className="fv-row">
+              <button type="button" className="btn" disabled={running} onClick={() => d.robust(budget)}>
+                Sprawdź odporność
+              </button>
+              <span className="fv-note">
+                {`Każda uzupełniona droga jest liczona w ${robustScenarios(shown.settings).length} scenariuszach (inne założenia modelu, inna liczba mobów, sprzęt i polityka Life Tapa) na tych samych sesjach. Żal to strata względem najlepszej drogi w scenariuszu; różnice poniżej około 1% to szum.`}
+              </span>
+            </div>
+          )}
+          {d.robustness && d.robustness.key === robustKey(shown.completions) && <RobustnessTable result={d.robustness.result} completions={shown.completions} />}
           {savedNote && savedNote.from === shown.completions && (
             <p className="fv-note" role="status">
               Zapisano: <b>{savedNote.name}</b>. <a href={routeHref({ mode: 'forever', view: 'custom' })}>Otwórz w zakładce Własny build</a>
@@ -398,5 +412,71 @@ function PathComparison({ completions }: { completions: readonly CompletedBuild[
         </tbody>
       </table>
     </div>
+  );
+}
+
+/** The completed paths ranked by their loss across the scenarios (mean loss first), and every path's speed in every scenario. */
+function RobustnessTable({ result, completions }: { result: RobustResult; completions: readonly CompletedBuild[] }) {
+  const n = result.scenarios.length;
+  const archetype = (id: string): string => {
+    const c = completions.find((x) => String(x.rank) === id);
+    return c ? archetypeLabel(archetypeOfRow({ ranks: c.baseRanks, combo: c.combo })) : '';
+  };
+  return (
+    <>
+      <div className="fv-scroll">
+        <table className="fv-table" aria-label="Odporność">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th className="fv-text">Archetyp</th>
+              <th>Średni żal</th>
+              <th>Maks. żal</th>
+              <th>Wygrane</th>
+              <th className="fv-text">Najgorszy scenariusz</th>
+            </tr>
+          </thead>
+          <tbody>
+            {result.rows.map((r, i) => (
+              <tr key={r.id} className={i === 0 ? 'fv-best' : undefined}>
+                <td>{r.id}</td>
+                <td className="fv-text">{archetype(r.id)}</td>
+                <td>{`${f1(r.meanRegretPct)}%`}</td>
+                <td>{`${f1(r.maxRegretPct)}%`}</td>
+                <td>{`${r.wins}/${n}`}</td>
+                <td className="fv-text">{result.scenarios.find((s) => s.id === r.worstScenario)?.label ?? '-'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Wyniki w scenariuszach</summary>
+        <div className="fv-scroll">
+          <table className="fv-table" aria-label="Wyniki w scenariuszach">
+            <thead>
+              <tr>
+                <th className="fv-text">Scenariusz</th>
+                {result.rows.map((r) => (
+                  <th key={r.id}>{`#${r.id}`}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {result.scenarios.map((s, si) => (
+                <tr key={s.id}>
+                  <td className="fv-text">{s.label}</td>
+                  {result.rows.map((r) => (
+                    <td key={r.id} className={(r.kph[si] as number) >= (result.bestKph[si] as number) - 1e-12 ? 'fv-best' : undefined}>
+                      {f1(r.kph[si] as number)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </>
   );
 }
