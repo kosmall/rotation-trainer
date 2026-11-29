@@ -53,7 +53,7 @@ gracza: najdokładniejsze, wymaga pracy gracza; zostaje jako rozszerzenie.
 **Różnorodność wierszy.** (a) Wybierać archetypy tylko z `top` (20 wierszy): w praktyce to jeden archetyp, więc „po jednym" nic nie
 daje; odrzucone. (b) Uzupełniać też znane buildy jako kandydatów: inne pytanie (porównanie z poradnikiem robi już Moja postać);
 odrzucone. (c) **wybrane**: silnik Odkrywania dokłada do finalistów najlepszego kandydata każdego archetypu (z puli ze szukania, bez
-nowych symulacji szukania, tylko długie przeliczenie finałowe) i dopisuje te wiersze po top N.
+nowych symulacji szukania, tylko długie przeliczenie finałowe) i zwraca je w osobnym polu `otherArchetypes`; `top` zostaje taki jak dziś (testy silnika wymagają dokładnie N wierszy).
 
 **Archetyp** = zbiór drzewek z co najmniej 10 punktami (np. `demo`, `aff+demo`) plus pet i poświęcony pet (np. `demo | Imp | Voidwalker`).
 Czysta funkcja `archetypeOf(row)` z `perTree` i `combo.pets`; nie jest zapisywana w wyniku, więc stare wyniki Odkrywania działają.
@@ -68,10 +68,10 @@ Co najwyżej 6 dodatkowych wierszy.
    jednego levelu nie zmienia wyboru na tym levelu. Poprawianie drogi lokalnym szukaniem używa kosztu ważonego.
 3. **Moja postać** (`character.ts`, `CharacterView`, `useCharacter`): `CharacterInput.weighting?`, plan, porównanie z Twoim planem i
    doradca respecu (suma czasu ważona, wynik w kills/h ważonych); wybór „Waga levelów" (domyślnie XP) w widoku; klucz wyniku zawiera wagę.
-4. **Archetypy w Odkrywaniu** (`discover/engine.ts`): `archetypeOf`, finaliści obejmują najlepszego z każdego archetypu, `top` dostaje
-   dopisane wiersze archetypów spoza top N (rank dalej rośnie).
+4. **Archetypy w Odkrywaniu** (`discover/engine.ts`): `archetypeOf`, finaliści obejmują najlepszego z każdego archetypu, wynik dostaje pole
+   `otherArchetypes` z najlepszym wierszem każdego archetypu spoza top N (rank rośnie dalej; `top` bez zmian, pole opcjonalne).
 5. **Interfejs Odkrywania** (`DiscoverView`, `useDiscover`, `web/discover.ts`): wybór „Waga levelów", przycisk „Uzupełnij po jednym na
-   archetyp (N)", tabela „Porównanie dróg" nad kartami, karty z informacją o wadze; zapisy bez pola wagi działają jak równe.
+   archetyp (N)" (wiersze z `top` i `otherArchetypes`), tabela „Porównanie dróg" nad kartami, karty z informacją o wadze; zapisy bez pola wagi działają jak równe.
 6. **Dokumentacja** (README, `docs/data-sources.md`) i pełna weryfikacja.
 
 ## Zostawione budowniczemu
