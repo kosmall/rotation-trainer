@@ -1,5 +1,6 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
 import type { CustomBuildData } from '../../forever/builds';
+import { archetypeLabel, archetypeOfRow } from '../../forever/discover/archetype';
 import type { TopRow } from '../../forever/discover/engine';
 import { sacrificeLive } from '../../forever/discover/space';
 import { paramsOf, type Settings } from '../../forever/web/api';
@@ -7,6 +8,7 @@ import type { CompletedBuild } from '../../forever/discover/complete';
 import { canonicalPicks } from '../../forever/discover/talent-search';
 import { FILLER_NAME, rotationLabel } from '../../forever/rotation-genes';
 import { TALENT_BY_ID, validatePicks, type Ranks } from '../../forever/talents';
+import { WEIGHTINGS, type Weighting } from '../../forever/xp';
 import { completedBuild, discoveredBuild, type DiscoverBudget } from '../../forever/web/discover';
 import { TalentTrees } from './TalentTrees';
 import { routeHref } from '../shell/router';
@@ -29,6 +31,7 @@ const STAGES: Record<string, string> = {
   'tune-verify': 'uzupełniania: rotacja po levelach (sprawdzenie)',
 };
 const f1 = (x: number): string => x.toFixed(1);
+const WEIGHTING_NAMES: Record<Weighting, string> = { xp: 'XP do następnego levelu', equal: 'Równa' };
 
 const cardId = (rank: number): string => `fv-completed-${rank}`;
 /** The card of a completed build is far below the table of results. */
@@ -43,6 +46,8 @@ function petText(row: TopRow): string {
 /** Build discovery: every rotation × pet combination with its own talent search at the chosen level; any result can be saved as a custom build. */
 export function DiscoverView({ settings, discovery, existingNames, onSave }: { settings: Settings; discovery: DiscoverRun; existingNames: readonly string[]; onSave(b: CustomBuildData): void }) {
   const [budget, setBudget] = useState<DiscoverBudget>('full');
+  // how the levels of a completed path are weighted
+  const [weighting, setWeighting] = useState<Weighting>('xp');
   // the saved note belongs to the result it was saved from
   const [savedNote, setSavedNote] = useState<{ name: string; from: unknown } | null>(null);
   // results ticked for completion (by rank); a new result clears them
@@ -61,6 +66,17 @@ export function DiscoverView({ settings, discovery, existingNames, onSave }: { s
   const open = new Set(openFor.from === res ? openFor.ranks : []);
   const picked = new Set(pickedFor.from === res ? pickedFor.ranks : []);
   const togglePick = (rank: number): void => setPickedFor({ ranks: picked.has(rank) ? [...picked].filter((r) => r !== rank) : [...picked, rank], from: res });
+  const others = res?.otherArchetypes ?? [];
+  // the lowest rank (the best row) of every archetype over the top and the other archetypes
+  const archetypeRanks = useMemo(() => {
+    const first = new Map<string, number>();
+    for (const t of [...(res?.top ?? []), ...(res?.otherArchetypes ?? [])]) {
+      const a = archetypeOfRow(t);
+      if (!first.has(a)) first.set(a, t.rank);
+    }
+    return [...first.values()].sort((a, b) => a - b);
+  }, [res]);
+  const tableRows: (TopRow | 'separator')[] = [...(res?.top ?? []), ...(others.length > 0 ? ['separator' as const, ...others] : [])];
   const canComplete = !!res && res.meta.level < d.toLevel;
   const completedRanks = new Set((shown?.completions ?? []).map((c) => c.rank));
   const justDone = d.completed;
@@ -134,9 +150,23 @@ export function DiscoverView({ settings, discovery, existingNames, onSave }: { s
           )}
           {canComplete && (
             <div className="fv-row">
-              <button type="button" className="btn" disabled={running || picked.size === 0} onClick={() => d.complete([...picked].sort((a, b) => a - b), budget)}>
+              <label>
+                Waga levelów{' '}
+                <select aria-label="Waga levelów" value={weighting} disabled={running} onChange={(e) => setWeighting(e.target.value as Weighting)}>
+                  {WEIGHTINGS.map((w) => (
+                    <option key={w} value={w}>
+                      {WEIGHTING_NAMES[w]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button type="button" className="btn" disabled={running || picked.size === 0} onClick={() => d.complete([...picked].sort((a, b) => a - b), budget, weighting)}>
                 Uzupełnij do {d.toLevel} ({picked.size})
               </button>
+              <button type="button" className="btn" disabled={running || archetypeRanks.length === 0} onClick={() => d.complete(archetypeRanks, budget, weighting)}>
+                Uzupełnij po jednym na archetyp ({archetypeRanks.length})
+              </button>
+              <span className="fv-note">Zmiana wagi zastępuje wcześniejsze uzupełnienia policzone z inną wagą. </span>
               <span className="fv-note">Zaznaczone buildy dostają talenty na levele {res.meta.level + 1}–{d.toLevel}: droga, która daje najkrótszy łączny czas levelowania. Pety bez zmian. Rotacja może się zmienić, gdy to szybsze: Wrack zamiast Drain Life, gdy build po niego sięgnie, i bez Curse of the Elements. Zakres jak wyżej.</span>
             </div>
           )}
@@ -166,7 +196,14 @@ export function DiscoverView({ settings, discovery, existingNames, onSave }: { s
                 </tr>
               </thead>
               <tbody>
-                {res.top.map((t) => (
+                {tableRows.map((t) =>
+                  t === 'separator' ? (
+                    <tr key="other-archetypes" className="fv-sep">
+                      <th colSpan={11} className="fv-text">
+                        Najlepsze z innych archetypów
+                      </th>
+                    </tr>
+                  ) : (
                   <Fragment key={t.rank}>
                   <tr className={t.rank === 1 ? 'fv-best' : undefined}>
                     <td>
@@ -221,7 +258,8 @@ export function DiscoverView({ settings, discovery, existingNames, onSave }: { s
                     </tr>
                   )}
                   </Fragment>
-                ))}
+                  ),
+                )}
               </tbody>
             </table>
           </div>
@@ -230,6 +268,7 @@ export function DiscoverView({ settings, discovery, existingNames, onSave }: { s
       {res && shown?.completions && shown.completions.length > 0 && (
         <section className="fv-panel" aria-label="Kompletne buildy">
           <h2>Kompletne buildy (do {d.toLevel})</h2>
+          {shown.completions.length >= 2 && <PathComparison completions={shown.completions} />}
           {savedNote && savedNote.from === shown.completions && (
             <p className="fv-note" role="status">
               Zapisano: <b>{savedNote.name}</b>. <a href={routeHref({ mode: 'forever', view: 'custom' })}>Otwórz w zakładce Własny build</a>
@@ -271,7 +310,8 @@ function CompletedCard({ c, just, onSave }: { c: CompletedBuild; just: boolean; 
         #{c.rank}: {c.label}
       </h3>
       <p>
-        Średnio <b>{f1(c.avgKph)} kills/h</b> na levelach {c.fromLevel + 1}–{c.toLevel} (droga zachłanna: {f1(c.greedyAvgKph)} kills/h; czas levelowania {saved >= 0 ? 'krótszy' : 'dłuższy'} o {f1(Math.abs(saved))}%).{' '}
+        Średnio <b>{f1(c.avgKph)} kills/h</b> na levelach {c.fromLevel + 1}–{c.toLevel}
+        {c.weighting === 'xp' ? ', ważone XP' : ''} (droga zachłanna: {f1(c.greedyAvgKph)} kills/h; czas levelowania {saved >= 0 ? 'krótszy' : 'dłuższy'} o {f1(Math.abs(saved))}%).{' '}
         <button type="button" className="btn" aria-label={`Zapisz kompletny build #${c.rank}`} onClick={onSave}>
           Zapisz
         </button>
@@ -326,5 +366,37 @@ function CompletedCard({ c, just, onSave }: { c: CompletedBuild; just: boolean; 
         </div>
       </div>
     </article>
+  );
+}
+
+/** The completed builds side by side: the whole-path speed of each, best first, with how much longer the others take. */
+function PathComparison({ completions }: { completions: readonly CompletedBuild[] }) {
+  const rows = [...completions].sort((a, b) => b.avgKph - a.avgKph);
+  const best = rows[0] as CompletedBuild;
+  return (
+    <div className="fv-scroll">
+      <table className="fv-table" aria-label="Porównanie dróg">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th className="fv-text">Archetyp</th>
+            <th>{best.weighting === 'xp' ? 'Kills/h (ważone XP)' : 'Kills/h'}</th>
+            <th>Czas względem najlepszego</th>
+            <th className="fv-text">Rotacja</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((c, i) => (
+            <tr key={c.rank} className={i === 0 ? 'fv-best' : undefined}>
+              <td>{c.rank}</td>
+              <td className="fv-text">{archetypeLabel(archetypeOfRow({ ranks: c.baseRanks, combo: c.combo }))}</td>
+              <td>{f1(c.avgKph)}</td>
+              <td>{i === 0 ? 'najlepszy' : c.avgKph > 0 ? `+${f1((best.avgKph / c.avgKph - 1) * 100)}%` : '-'}</td>
+              <td className="fv-text">{c.label}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }

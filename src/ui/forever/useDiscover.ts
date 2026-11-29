@@ -6,6 +6,7 @@ import { VARIANT_IDS } from '../../forever/builds';
 import { SIM_VERSION } from '../../forever/version';
 import { enumerateCombos } from '../../forever/discover/space';
 import { discoverEtaSec, discoverOptions, tuneCompleted, workerCount, type DiscoverBudget } from '../../forever/web/discover';
+import type { Weighting } from '../../forever/xp';
 import { completeBuilds, completeEtaSec, rotationChoices, COMPLETE_FULL, COMPLETE_QUICK, type CompleteBudget, type CompletedBuild, type CompleteResult, type CompleteTask } from '../../forever/discover/complete';
 import type { Runner } from '../../forever/discover/engine';
 import { discoverPool, type Pool } from '../../forever/web/discover-client';
@@ -58,8 +59,11 @@ export interface DiscoverRun {
   /** The completion that has just finished (a new object every time, also for the same builds); null while anything runs. */
   completed: { ranks: number[] } | null;
   run(s: Settings, budget: DiscoverBudget): void;
-  /** Completes the results with these ranks to `toLevel` (settings of the shown result). */
-  complete(ranks: readonly number[], budget: DiscoverBudget): void;
+  /**
+   * Completes the results with these ranks (rows of the top and of `otherArchetypes`) to `toLevel` (settings of the shown result),
+   * weighting the levels by `weighting` (default: by XP). Stored completions made with another weighting are replaced.
+   */
+  complete(ranks: readonly number[], budget: DiscoverBudget, weighting?: Weighting): void;
   cancel(): void;
 }
 
@@ -67,27 +71,27 @@ export const defaultPool: PoolFactory = (o, signal) => discoverPool(o, workerCou
 
 const isObj = (x: unknown): x is Record<string, unknown> => x !== null && typeof x === 'object';
 
+const isTopRow = (t: unknown): boolean =>
+  isObj(t) &&
+  typeof t.rank === 'number' &&
+  isObj(t.combo) &&
+  isObj(t.combo.genes) &&
+  isObj(t.combo.pets) &&
+  isObj(t.ranks) &&
+  isObj(t.perTree) &&
+  isObj(t.metrics) &&
+  Array.isArray(t.kphCi) &&
+  isObj(t.gainVsBest) &&
+  isObj(t.nearestKnown) &&
+  typeof t.label === 'string';
+
 /** Whether a stored discovery has everything the view reads (an older or edited entry is ignored instead of breaking the view). */
 function isShowable(o: unknown): o is SavedDiscovery {
   if (!isObj(o) || !isObj(o.settings) || !isObj(o.result)) return false;
   const r = o.result;
   if (!isObj(r.meta) || typeof r.meta.level !== 'number' || !Array.isArray(r.baseline) || !Array.isArray(r.top)) return false;
   if (!r.baseline.every((b) => isObj(b) && typeof b.id === 'string' && isObj(b.metrics))) return false;
-  return r.top.every(
-    (t) =>
-      isObj(t) &&
-      typeof t.rank === 'number' &&
-      isObj(t.combo) &&
-      isObj(t.combo.genes) &&
-      isObj(t.combo.pets) &&
-      isObj(t.ranks) &&
-      isObj(t.perTree) &&
-      isObj(t.metrics) &&
-      Array.isArray(t.kphCi) &&
-      isObj(t.gainVsBest) &&
-      isObj(t.nearestKnown) &&
-      typeof t.label === 'string',
-  );
+  return r.top.every(isTopRow);
 }
 
 const isCompletion = (c: unknown): boolean =>
@@ -108,6 +112,7 @@ const isCompletion = (c: unknown): boolean =>
   typeof c.greedyAvgKph === 'number' &&
   (c.fixedAvgKph === undefined || typeof c.fixedAvgKph === 'number') &&
   (c.noCurse === undefined || typeof c.noCurse === 'boolean') &&
+  (c.weighting === undefined || c.weighting === 'xp' || c.weighting === 'equal') &&
   (c.tune === undefined || (isObj(c.tune) && Array.isArray(c.tune.rules) && Array.isArray(c.tune.levels) && typeof c.tune.planAvgKph === 'number' && typeof c.tune.gainPct === 'number')) &&
   (c.switched === undefined || (isObj(c.switched) && typeof c.switched.filler === 'string' && typeof c.switched.level === 'number'));
 
@@ -119,6 +124,8 @@ function loadSaved(): SavedDiscovery | null {
     if (!isShowable(o)) return null;
     // unreadable completions are dropped, the result stays
     if (o.completions !== undefined && !(Array.isArray(o.completions) && o.completions.every(isCompletion))) delete o.completions;
+    // other archetypes it cannot show are dropped, the rest stays
+    if (o.result.otherArchetypes !== undefined && !(Array.isArray(o.result.otherArchetypes) && o.result.otherArchetypes.every(isTopRow))) delete o.result.otherArchetypes;
     return o;
   } catch {
     return null;
@@ -202,10 +209,10 @@ export function useDiscover(makePool: PoolFactory = defaultPool, tuning: Discove
   );
 
   const complete = useCallback(
-    (ranks: readonly number[], budget: DiscoverBudget) => {
+    (ranks: readonly number[], budget: DiscoverBudget, weighting: Weighting = 'xp') => {
       const shown = savedRef.current;
       if (!shown) return;
-      const rows = shown.result.top.filter((t) => ranks.includes(t.rank)).map((t) => ({ rank: t.rank, label: t.label, combo: t.combo, ranks: t.ranks }));
+      const rows = [...shown.result.top, ...(shown.result.otherArchetypes ?? [])].filter((t) => ranks.includes(t.rank)).map((t) => ({ rank: t.rank, label: t.label, combo: t.combo, ranks: t.ranks }));
       if (rows.length === 0 || shown.result.meta.level >= toLevel) return;
       abort.current?.abort();
       const ctl = new AbortController();
@@ -229,7 +236,7 @@ export function useDiscover(makePool: PoolFactory = defaultPool, tuning: Discove
         const etaSec = completeEtaSec({ stage, done, total, stageElapsedSec: (now - stageStart.at) / 1000, budget: cb, rows: rows.length, choices, pathLength: n });
         setProg({ stage: `complete-${stage}`, done, total, etaSec });
       };
-      const base = { fromLevel: shown.result.meta.level, toLevel, profile: options.profile, mobs: options.mobs, params: options.params, seed: options.seed };
+      const base = { fromLevel: shown.result.meta.level, toLevel, profile: options.profile, mobs: options.mobs, params: options.params, seed: options.seed, weighting };
       let tuneStart = { stage: '', at: Date.now() };
       const tuneProgress = (stage: 'scan' | 'walk' | 'verify', done: number, total: number): void => {
         if (!current()) return;
@@ -244,7 +251,7 @@ export function useDiscover(makePool: PoolFactory = defaultPool, tuning: Discove
           if (!current()) return;
           const latest = savedRef.current;
           if (!latest || latest.result !== shown.result) return;
-          const kept = (latest.completions ?? []).filter((c) => !done.some((d) => d.rank === c.rank));
+          const kept = (latest.completions ?? []).filter((c) => !done.some((d) => d.rank === c.rank) && (c.weighting ?? 'equal') === weighting);
           persist({ ...latest, completions: [...kept, ...done].sort((a, b) => a.rank - b.rank) });
           setCompleted({ ranks: done.map((c) => c.rank).sort((a, b) => a - b) });
           setStatus('done');
