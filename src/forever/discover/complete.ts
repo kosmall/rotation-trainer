@@ -6,13 +6,16 @@
 // build with Curse of the Elements also without it, and the fastest rotation wins. Framework-free.
 
 import { createRng, type Rng } from '../../engine/rng';
+import type { BuildVariant } from '../builds';
 import { rotationId, type FillerGene } from '../rotation-genes';
 import { runCell } from '../runner';
 import { rankAt } from '../spells';
+import { MY_GEAR, registerGearProfile } from '../stats';
 import { pointsAtLevel, validatePicks, type Ranks } from '../talents';
 import { TALENT_BY_ID } from '../talents';
 import type { Params, Tree } from '../types';
 import type { TunePlan } from '../tune';
+import type { GearTotals } from '../web/gear';
 import { comboVariant } from './engine';
 import { buildRotation, type Combo } from './space';
 import { canonicalIndex, canonicalPicks, legalNext, modelledKey } from './talent-search';
@@ -28,6 +31,10 @@ export interface CompleteCtx {
   params: Params;
   sessions: number;
   seed: number;
+  /** A build variant to play as it is (its rotation, demon and level rules); `combo` is then only a label and is never simulated. */
+  play?: BuildVariant;
+  /** Totals of the player's items, for the profile `mine` (a worker has no access to the browser storage). */
+  gear?: GearTotals;
 }
 
 /** Kills per hour cached by level and modelled ranks. */
@@ -43,7 +50,9 @@ export function kphAt(ctx: CompleteCtx, level: number, ranks: Ranks, cache: KphC
   const key = `${level}|${modelledKey(ranks)}`;
   let v = cache.get(key);
   if (v === undefined) {
-    v = runCell({ variant: comboVariant(ctx.combo), level, profile: ctx.profile, params: ctx.params, mobs: ctx.mobs, ranks, rotation: buildRotation(ctx.combo.genes, ctx.params) }, ctx.sessions, ctx.seed).metrics.killsPerHour;
+    // a played variant brings its own rotation; its talent order is never read (a worker has not registered it), `ranks` are explicit
+    const who = ctx.play ? { variant: ctx.play } : { variant: comboVariant(ctx.combo), rotation: buildRotation(ctx.combo.genes, ctx.params) };
+    v = runCell({ ...who, level, profile: ctx.profile, params: ctx.params, mobs: ctx.mobs, ranks }, ctx.sessions, ctx.seed).metrics.killsPerHour;
     cache.set(key, v);
   }
   return v;
@@ -248,6 +257,10 @@ export type CompleteResult =
 
 /** Executes one completion task (pure; runs inside a worker). */
 export function runCompleteTask(t: CompleteTask): CompleteResult {
+  if (t.ctx.profile === MY_GEAR) {
+    if (!t.ctx.gear) throw new Error('gear: the profile "mine" needs the totals of your items');
+    registerGearProfile(t.ctx.gear);
+  }
   if (t.kind === 'complete-greedy') {
     const cache: KphCache = new Map();
     const path = greedyPath(t.ctx, cache, t.goal);
@@ -266,6 +279,8 @@ export interface CompleteRowInput {
   label: string;
   combo: Combo;
   ranks: Ranks;
+  /** A variant played as it is: the row has one rotation (its own) instead of the alternatives of `rotationChoices`. */
+  play?: BuildVariant;
 }
 
 export interface CompletedBuild {
@@ -305,9 +320,9 @@ export type CompleteBase = Omit<CompleteCtx, 'combo' | 'baseRanks' | 'sessions'>
 export async function completeBuilds(rows: readonly CompleteRowInput[], base: CompleteBase, b: CompleteBudget, run: CompleteRunner, progress?: (stage: string, done: number, total: number) => void): Promise<CompletedBuild[]> {
   type Path = Extract<CompleteResult, { kind: 'complete-path' }>;
   type Final = Extract<CompleteResult, { kind: 'complete-final' }>;
-  const choices = rows.map((r) => rotationChoices(r.combo, r.ranks, base.fromLevel, base.toLevel));
+  const choices = rows.map((r) => (r.play ? [r.combo] : rotationChoices(r.combo, r.ranks, base.fromLevel, base.toLevel)));
   const plans = choices.flatMap((list, row) => list.map((combo, choice) => ({ row, choice, combo, input: rows[row] as CompleteRowInput })));
-  const ctxOf = (p: (typeof plans)[number], sessions: number, seed: number): CompleteCtx => ({ ...base, combo: p.combo, baseRanks: p.input.ranks, sessions, seed });
+  const ctxOf = (p: (typeof plans)[number], sessions: number, seed: number): CompleteCtx => ({ ...base, combo: p.combo, baseRanks: p.input.ranks, sessions, seed, ...(p.input.play ? { play: p.input.play } : {}) });
   const stage = async (name: string, tasks: CompleteTask[]): Promise<CompleteResult[]> => {
     let done = 0;
     progress?.(name, 0, tasks.length);
