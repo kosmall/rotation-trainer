@@ -70,6 +70,8 @@ describe('Odkrywanie: a finished completion is easy to find', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'Uzupełnij #1' }));
     fireEvent.click(completeButton());
     await screen.findByText(/Uzupełniono: #1/, undefined, { timeout: 60000 });
+    // the scroll of the finished completion may still be pending (effects flush late under load): let it happen before counting
+    await waitFor(() => expect(scrolled.length).toBeGreaterThan(0));
     scrolled = [];
     fireEvent.click(completeButton());
     // the note goes while it runs and comes back with the same build
@@ -84,6 +86,8 @@ describe('Odkrywanie: a finished completion is easy to find', () => {
     fireEvent.click(screen.getByRole('checkbox', { name: 'Uzupełnij #1' }));
     fireEvent.click(completeButton());
     await screen.findByText(/Uzupełniono: #1/, undefined, { timeout: 60000 });
+    // the scroll of the finished completion may still be pending (effects flush late under load): let it happen before counting
+    await waitFor(() => expect(scrolled.length).toBeGreaterThan(0));
     scrolled = [];
     view.rerender(<ForeverApp view="builds" discoverPool={inline} discoverTuning={tuning} />);
     view.rerender(<ForeverApp view="discover" discoverPool={inline} discoverTuning={tuning} />);
