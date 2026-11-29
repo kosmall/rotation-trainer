@@ -14,8 +14,8 @@ const PROFILE_LABEL: Record<string, string> = { quest: 'questowy', average: 'prz
 const POLICY_ALTERNATIVES = ['NO_LIFE_TAP', 'USER'] as const;
 
 /**
- * The base settings and the scenarios around them: the uncertain estimates (`mob_hp_mult`, `pet_dmg_mult`, `drain_dmg_mult`) alone and
- * together, the other number of mobs, the first two gear profiles that differ from the base, and the policies "Bez Life Tapa" and
+ * The base settings and the scenarios around them: the uncertain estimates (`mob_hp_mult`, `pet_dmg_mult`, `drain_dmg_mult`,
+ * `downrank_penalty_model`) alone, the first three together, the other number of mobs, the first two gear profiles that differ from the base, and the policies "Bez Life Tapa" and
  * "Reguła użytkownika" unless one is the base. Every scenario has its own `params`.
  */
 export function robustScenarios(settings: Settings): RobustScenario[] {
@@ -31,6 +31,9 @@ export function robustScenarios(settings: Settings): RobustScenario[] {
     make('pet70', 'Obrażenia peta ×0,7', {}, { pet_dmg_mult: 0.7 }),
     make('pet130', 'Obrażenia peta ×1,3', {}, { pet_dmg_mult: 1.3 }),
     make('drain70', 'Drain ×0,7', {}, { drain_dmg_mult: 0.7 }),
+    // a low rank (Shadow Bolt rank 1 as a filler) loses spell power in the game by a rule nobody has published
+    make('downrank-partial', 'Niska ranga czaru: połowa kary z Classic', {}, { downrank_penalty_model: 'partial' }),
+    make('downrank-classic', 'Niska ranga czaru: kara jak w Classic', {}, { downrank_penalty_model: 'classic' }),
     make('pessimistic', 'Pesymistyczny (HP ×1,5, pet ×0,7, Drain ×0,7)', {}, { mob_hp_mult: 1.5, pet_dmg_mult: 0.7, drain_dmg_mult: 0.7 }),
     make('mobs', otherMobs === 1 ? '1 mob na pull' : '2 moby na pull', { mobs: otherMobs }),
     ...PROFILE_IDS.filter((p) => p !== settings.profile)

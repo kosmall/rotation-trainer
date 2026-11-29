@@ -48,7 +48,7 @@ czasie levelowania, a wiersz da się uzupełnić jednym kliknięciem (Uzupełnij
 
 **Scenariusze.** Stała lista wyprowadzana z ustawień bazowych (profil, mobs, polityka). `base`; `mob_hp_mult` 1,25 i 1,5; `pet_dmg_mult` 0,7 i 1,3;
 `drain_dmg_mult` 0,7; inna liczba mobów (1 -> 2, 2 -> 1); dwa inne profile sprzętu; polityki „Bez Life Tapa" i „Reguła użytkownika" (każda o ile nie jest
-bazową); „pesymistyczny" (HP 1,5, pet 0,7, Drain 0,7). Na bazie `average`, 1 mob, `BEST_1MOB`: 12 scenariuszy.
+bazową); „pesymistyczny" (HP 1,5, pet 0,7, Drain 0,7). Na bazie `average`, 1 mob, `BEST_1MOB`: 12 scenariuszy (2026-11-30: doszły dwa scenariusze kary za niską rangę czaru, `downrank_penalty_model` `partial` i `classic`, bo od nich zależy każdy build z Shadow Boltem r1 jako fillerem; razem 14).
 
 ## Co robi każda część
 

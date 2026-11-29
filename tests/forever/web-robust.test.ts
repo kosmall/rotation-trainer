@@ -7,7 +7,7 @@ const by = (s: Settings, id: string) => robustScenarios(s).find((x) => x.id === 
 
 describe('robustScenarios', () => {
   it('for the default settings: the base, the uncertain estimates, the other pull size, two other gears, two other policies', () => {
-    expect(ids(DEFAULT_SETTINGS)).toEqual(['base', 'hp125', 'hp150', 'pet70', 'pet130', 'drain70', 'pessimistic', 'mobs', 'profile-quest', 'profile-good', 'policy-NO_LIFE_TAP', 'policy-USER']);
+    expect(ids(DEFAULT_SETTINGS)).toEqual(['base', 'hp125', 'hp150', 'pet70', 'pet130', 'drain70', 'downrank-partial', 'downrank-classic', 'pessimistic', 'mobs', 'profile-quest', 'profile-good', 'policy-NO_LIFE_TAP', 'policy-USER']);
     const base = by(DEFAULT_SETTINGS, 'base');
     expect(base.params).toEqual(paramsOf(DEFAULT_SETTINGS));
     expect([base.profile, base.mobs]).toEqual(['average', 1]);
@@ -20,6 +20,11 @@ describe('robustScenarios', () => {
     expect(by(DEFAULT_SETTINGS, 'pet70').params).toEqual({ ...base, pet_dmg_mult: 0.7 });
     expect(by(DEFAULT_SETTINGS, 'pet130').params).toEqual({ ...base, pet_dmg_mult: 1.3 });
     expect(by(DEFAULT_SETTINGS, 'drain70').params).toEqual({ ...base, drain_dmg_mult: 0.7 });
+    // low spell ranks (Shadow Bolt rank 1 or 2 as a filler) lose spell power in the game, by an unknown rule: half of the Classic penalty, and all of it
+    expect(by(DEFAULT_SETTINGS, 'downrank-partial').params).toEqual({ ...base, downrank_penalty_model: 'partial' });
+    expect(by(DEFAULT_SETTINGS, 'downrank-classic').params).toEqual({ ...base, downrank_penalty_model: 'classic' });
+    expect(by(DEFAULT_SETTINGS, 'downrank-classic').label).toBe('Niska ranga czaru: kara jak w Classic');
+    expect(by(DEFAULT_SETTINGS, 'downrank-partial').label).toBe('Niska ranga czaru: połowa kary z Classic');
     expect(by(DEFAULT_SETTINGS, 'pessimistic').params).toEqual({ ...base, mob_hp_mult: 1.5, pet_dmg_mult: 0.7, drain_dmg_mult: 0.7 });
     expect(by(DEFAULT_SETTINGS, 'hp150').label).toBe('HP mobów ×1,5');
   });
