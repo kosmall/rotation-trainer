@@ -33,6 +33,7 @@ fix the current Wrack and Soul Siphon.
 | Talents (per rank) | Improved Life Tap +10% mana; Suppression +1% hit, -4% threat; Improved Corruption -0.4 s, +2%; Soul Harvest +50%/+100% regen 10 s; Improved Drains +20% at 3/3 (Drain Life/Soul/Mana only); Improved Bane of Agony +5%; Fel Concentration 70% at 3/3 (also Wrack); Pandemic +100% crit damage bonus at 3/3; Malevolence +1% crit on Shadow spells; Nightfall 2% per hit (Corruption, Drain Soul, Drain Life, Wrack), free cast time only; Soul Siphon +4% per effect per rank, 3 effects (Corruption, Siphon Life, Agony), 36% max, on Drain Life/Soul and Wrack; Shadow Mastery +2%; Improved Imp +10%; Unholy Power +2%; Demonic Aegis +15%; Fel Vitality +5%; Demonic Energies 8%/15% pet heal, Life Tap mana to pet 50%/100%; Improved Sayaad +10%; Demonic Sacrifice (Imp +15% Shadow, Succubus +15% Fire, Voidwalker 2% mana/4 s, Felhunter 3% HP/4 s); Demonic Brand 2/4/6 attacks, threat -17/-33/-50%; Soul Link 30%/+3%; Demonic Knowledge up to 100% of level; Master Demonologist 2%/rank; Demonic Pact; Improved Shadow Bolt +4% per rank Shadow damage taken for 12 s (not charges); Cataclysm -10% mana at 3/3; Aftermath +10% Immolate initial damage per rank; Ruin +20% crit bonus per rank; Agonizing Flames +3.3% damage and Searing Pain crit per rank | guildorder, allthings, timesaver (see `talents.json` `source`) |
 | Tree layout | 17/19/16 talents, rows gated at 5 points, golden talents as in the task | guildorder |
 | Downrank proc rule | Since 2 Nov most talents no longer lose proc chance with low ranks (Blizzard patch notes, via pcgames.de) | pcgames.de 3 Nov 2026 |
+| XP to the next level | Levels 1-59: 400, 900, 1400, ... 67100 at 35, 90700 at 40, 209800 at 59 (the WoW Classic curve). Used only as the relative weight of a level in the time of a leveling path (weight = XP / 100000), not as an amount of XP | cmangos/mangos-classic `sql/base/mangos.sql`, table `player_xp_for_level` (`src/forever/data/xp.json`, flagged `verify`) |
 
 ## 2. Corrections to the first report
 
@@ -120,6 +121,10 @@ real value and the report regenerated.
 14. Imp Firebolt: whether the pet's spell power equals only the Demonic Knowledge bonus.
 15. Siphon Life: whether it damages the target for the amount it heals (assumed).
 16. Soul Fire, Incinerate and Conflagrate ranks are not used by any build.
+17. **XP per level on a Forever server.** The level weights use the WoW Classic XP curve (`xp.json`); if
+    Forever changed the XP needed per level, the weights (and the order of late-level points in a
+    path) shift. The weights also assume the kills a level needs grow with its XP (quests follow the
+    RestedXP route); the route's real kills per level would replace them.
 
 Source pages can change with hotfixes (watch https://worldofwarcraft.blizzard.com/news/24315281).
 
