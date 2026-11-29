@@ -15,6 +15,7 @@ import { runCell, type CellMetrics, type SessionResult } from '../runner';
 import { pointsAtLevel, TALENT_BY_ID, TALENTS, validatePicks, type Ranks } from '../talents';
 import type { Params, Tree } from '../types';
 import { SIM_VERSION } from '../version';
+import { archetypeOfRow, pickOtherArchetypes } from './archetype';
 import { buildRotation, effectiveKey, enumerateCombos, mixVariants, playedLabel, requiredRanks, type Combo, type FillerGene, type SpaceFilter } from './space';
 import { canonicalPicks, hillClimb, isLegal, modelledDistance, modelledKey, pointDistance, type Scored } from './talent-search';
 
@@ -116,6 +117,8 @@ export interface DiscoverResult {
   };
   baseline: BaselineRow[];
   top: TopRow[];
+  /** The best row of every archetype (trees and demon) the top does not have, ranked after it; absent when there is none. */
+  otherArchetypes?: TopRow[];
 }
 
 export function fnv1a(s: string): number {
@@ -342,14 +345,25 @@ export async function discover(o: DiscoverOptions, run: Runner, io: DiscoverIo =
   const pool = [...cands.entries()].map(([key, c]) => ({ key, ...c, metrics: { killsPerHour: c.kph, deathsPerHour: 0 } as CellMetrics }));
   pool.sort((a, b) => (a.key < b.key ? -1 : 1));
   const finalists = pickTop(pool, o.budget.final).map((c): [string, (typeof pool)[number]] => [c.key, c]);
+  // the best candidate of every archetype no finalist has also gets the long run (after all other tasks, so those are untouched)
+  const finalistKeys = new Set(finalists.map(([key]) => key));
+  const extraFinalists = pickOtherArchetypes(
+    pool.filter((c) => !finalistKeys.has(c.key)),
+    archetypeOfRow,
+    new Set(finalists.map(([, c]) => archetypeOfRow(c))),
+    (c) => c.kph,
+  );
+  const extraKeys = new Set(extraFinalists.map((c) => c.key));
   const finalTasks: Task[] = [
     ...finalists.map(([key, c]): Task => ({ kind: 'final', key, combo: c.combo, ranks: c.ranks })),
     ...KNOWN_IDS.map((id): Task => ({ kind: 'baseline', id })),
+    ...extraFinalists.map((c): Task => ({ kind: 'final', key: c.key, combo: c.combo, ranks: c.ranks })),
   ];
   let finalDone = 0;
   const finalRes = await run(finalTasks, () => io.progress?.('final', ++finalDone, finalTasks.length));
   const raws = new Map<string, SessionResult[]>();
   const rows: (Row & { key: string })[] = [];
+  const extraRows: (Row & { key: string })[] = [];
   const baselineRaw: { id: string; metrics: CellMetrics; raw: SessionResult[] }[] = [];
   finalRes.forEach((r, i) => {
     if (r.kind === 'search') return;
@@ -357,7 +371,7 @@ export async function discover(o: DiscoverOptions, run: Runner, io: DiscoverIo =
     const t = finalTasks[i] as Task;
     if (t.kind === 'final') {
       const c = cands.get(t.key) as { effKey: string };
-      rows.push({ key: t.key, combo: t.combo, ranks: t.ranks, metrics: r.metrics, effKey: c.effKey });
+      (extraKeys.has(t.key) ? extraRows : rows).push({ key: t.key, combo: t.combo, ranks: t.ranks, metrics: r.metrics, effKey: c.effKey });
     } else baselineRaw.push({ id: r.key, metrics: r.metrics, raw: r.raw });
   });
 
@@ -371,7 +385,7 @@ export async function discover(o: DiscoverOptions, run: Runner, io: DiscoverIo =
     }
   });
   const first = picked[0];
-  const top: TopRow[] = picked.map((p, i) => {
+  const toTopRow = (p: (typeof picked)[number], rank: number): TopRow => {
     const raw = raws.get(p.key) as SessionResult[];
     const gain = best ? pairedDiff(raw, best.raw).killsPerHour : { mean: 0, ci95: [0, 0] as [number, number], significant: false };
     let nearest = { id: '', distance: Infinity };
@@ -383,7 +397,7 @@ export async function discover(o: DiscoverOptions, run: Runner, io: DiscoverIo =
     let free = 0;
     for (const [id, n] of Object.entries(p.ranks)) if (TALENT_BY_ID.get(id)?.status !== 'modelled') free += n;
     return {
-      rank: i + 1,
+      rank,
       combo: p.combo,
       ranks: p.ranks,
       label: playedLabel(p.combo, o.level, p.ranks),
@@ -392,10 +406,14 @@ export async function discover(o: DiscoverOptions, run: Runner, io: DiscoverIo =
       metrics: p.metrics,
       kphCi: ci(p.metrics),
       gainVsBest: { ...gain, pct: best && best.metrics.killsPerHour > 0 ? (100 * gain.mean) / best.metrics.killsPerHour : 0, vs: best?.id ?? '' },
-      tiedWithFirst: i > 0 && first !== undefined && !pairedDiff(raws.get(first.key) as SessionResult[], raw).killsPerHour.significant,
+      tiedWithFirst: rank > 1 && first !== undefined && !pairedDiff(raws.get(first.key) as SessionResult[], raw).killsPerHour.significant,
       nearestKnown: nearest,
     };
-  });
+  };
+  const top: TopRow[] = picked.map((p, i) => toTopRow(p, i + 1));
+  // the best build of every archetype the top does not have (the rows of finalists beyond the top count too)
+  const coveredByTop = new Set(picked.map(archetypeOfRow));
+  const otherRows = pickOtherArchetypes([...rows.filter((r) => !picked.includes(r)), ...extraRows], archetypeOfRow, coveredByTop, (r) => r.metrics.killsPerHour).map((p, i) => toTopRow(p, top.length + 1 + i));
 
   // 4. which talents of the best 5 do not matter (a point moved to a dead talent costs nothing significant)
   const insTasks: Task[] = [];
@@ -427,6 +445,7 @@ export async function discover(o: DiscoverOptions, run: Runner, io: DiscoverIo =
     meta: { level: o.level, points, profile: o.profile, mobs: o.mobs, seed: o.seed, perk: o.perk, changedParams: changedParams(o.params), hash, combos: combos.length, mixed: screenedExtra, searched: searched.length, evaluations },
     baseline: baselineRaw.map((b) => ({ id: b.id, metrics: b.metrics, kphCi: ci(b.metrics) })).sort((a, b) => b.metrics.killsPerHour - a.metrics.killsPerHour),
     top,
+    ...(otherRows.length > 0 ? { otherArchetypes: otherRows } : {}),
   };
 }
 

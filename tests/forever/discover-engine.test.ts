@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { VARIANT_IDS } from '../../src/forever/builds';
 import { loadParams } from '../../src/forever/data/load';
 import { discover, inlineRunner, pickTop, QUICK_BUDGET, runTask, stageSeed, stateHash, type DiscoverOptions, type DiscoverState, type Runner, type Task } from '../../src/forever/discover/engine';
+import { archetypeOfRow, MAX_OTHER_ARCHETYPES } from '../../src/forever/discover/archetype';
 import { effectiveKey, enumerateCombos, type SpaceFilter } from '../../src/forever/discover/space';
 import { isLegal } from '../../src/forever/discover/talent-search';
 import type { CellMetrics } from '../../src/forever/runner';
@@ -130,5 +131,33 @@ describe('pickTop', () => {
       { combo, ranks: { bane: 5, aftermath: 1, cataclysm: 1, amplify_curse: 1, curse_of_exhaustion: 1 }, metrics: m(99), effKey: 'k' },
     ];
     expect(pickTop(rows, 20)).toHaveLength(1);
+  });
+});
+
+describe('the best build of every archetype', async () => {
+  const o = opts({ top: 1 });
+  const res = await discover(o, inlineRunner(o));
+  const others = res.otherArchetypes ?? [];
+
+  it('returns rows of archetypes the top does not have, ranked after it', () => {
+    expect(res.top).toHaveLength(1);
+    expect(others.length).toBeGreaterThan(0);
+    expect(others.length).toBeLessThanOrEqual(MAX_OTHER_ARCHETYPES);
+    expect(others.map((r) => r.rank)).toEqual(others.map((_, i) => res.top.length + 1 + i));
+    const seen = new Set(res.top.map(archetypeOfRow));
+    for (const r of others) {
+      expect(isLegal(r.ranks, { points: pointsAtLevel(40), required: {} })).toBe(true);
+      expect(seen.has(archetypeOfRow(r))).toBe(false);
+      seen.add(archetypeOfRow(r));
+      expect(res.top.some((t) => JSON.stringify(t.ranks) === JSON.stringify(r.ranks) && t.combo.id === r.combo.id)).toBe(false);
+    }
+  });
+  it('is deterministic, and the field is absent rather than empty', async () => {
+    const again = await discover(o, inlineRunner(o));
+    expect(again.top).toEqual(res.top);
+    expect(again.otherArchetypes).toEqual(res.otherArchetypes);
+    const wide = opts({ top: 10 });
+    const w = await discover(wide, inlineRunner(wide));
+    expect(w.otherArchetypes === undefined || w.otherArchetypes.length > 0).toBe(true);
   });
 });
