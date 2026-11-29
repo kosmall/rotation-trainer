@@ -335,7 +335,8 @@ describe('Moja postać: respec advisor', () => {
     level(59);
     render(<ForeverApp view="character" runner={runner} discoverPool={inline} characterTuning={{ budget: tuning.budget as NonNullable<CharacterTuning['budget']> }} />);
     fireEvent.click(count());
-    await screen.findByText(/Wszystkie punkty do levelu 59 są już wydane/, undefined, wait);
+    // the plan as text repeats the sentence, so the paragraph is meant
+    await screen.findByText(/Wszystkie punkty do levelu 59 są już wydane/, { selector: 'p' }, wait);
     expect(screen.getByText(/Na tym levelu nie ma już czego zmieniać/)).toBeTruthy();
     expect((advise() as HTMLButtonElement).disabled).toBe(true);
   }, 120000);
