@@ -183,6 +183,8 @@ const verified: Verified[] = completed.map((c) => {
 const mean = (xs: readonly number[]): number => xs.reduce((a, x) => a + x, 0) / Math.max(1, xs.length);
 verified.sort((a, b) => mean(a.timeAll) - mean(b.timeAll));
 const bestV = verified[0] as Verified;
+// the fastest path of the first levels is not always the fastest of the whole way, so each window has its own best
+const bestE = [...verified].sort((a, b) => mean(a.timeEarly) - mean(b.timeEarly))[0] as Verified;
 const levelsKph = (v: Verified, from: number, upTo: number): number[] => Array.from({ length: upTo - from + 1 }, (_, i) => v.kph[from + i] as number);
 
 // ---- report --------------------------------------------------------------------------------------------------------
@@ -197,19 +199,28 @@ const byKph = [...best.entries()].sort((a, b) => b[1].metrics.killsPerHour - a[1
 const topKph = (byKph[0]?.[1].metrics.killsPerHour ?? 1) || 1;
 for (const [a, row] of byKph) out.push(`| ${archetypeLabel(a)} | ${row.label} | ${f1(row.metrics.killsPerHour)} | ${f1((100 * (row.metrics.killsPerHour - topKph)) / topKph)}% | ${row.freePoints} |`);
 out.push('', '## Kandydaci i czas całej drogi (świeże sesje)', '');
-out.push(`Czas = suma waga/kills/h po levelach ${level}-${to} (poziom ${level} to build po wyborze talentów na ${level}), ${sessions} sesji na level, ziarna spoza szukania. „Dłużej" = o ile dłużej niż najlepsza droga, sparowane po sesjach; ✓ gdy przedział 95% leży poza zerem.`, '');
+out.push(`Czas = suma waga/kills/h po levelach ${level}-${to} (poziom ${level} to build po wyborze talentów na ${level}), ${sessions} sesji na level, ziarna spoza szukania. „Dłużej" = o ile dłużej niż najlepsza droga w tym oknie (cała droga albo levele ${level}-${early}, każde okno ma własną najlepszą), sparowane po sesjach; ✓ gdy przedział 95% leży poza zerem.`, '');
 out.push(`| # | Plik | Archetyp | Build | kills/h L${level + 1}-${to} (szukanie) | (świeże sesje) | Różnica | Dłużej niż najlepsza (cała droga) | Dłużej (levele ${level}-${early}) |`, '|---|---|---|---|---|---|---|---|---|');
 for (const v of verified) {
   const fresh = weightedKph(levelsKph(v, level + 1, to), level + 1, weighting);
   const gapPct = (100 * (fresh / v.c.avgKph - 1)).toFixed(1);
-  const all = v === bestV ? 'najlepsza' : (() => { const g = pairedTimeGain(v.timeAll, bestV.timeAll); return `+${f1(g.gainPct)}% ${g.significant ? '✓' : '~'}`; })();
-  const earlyG = v === bestV ? 'najlepsza' : (() => { const g = pairedTimeGain(v.timeEarly, bestV.timeEarly); return `+${f1(g.gainPct)}% ${g.significant ? '✓' : '~'}`; })();
+  const longer = (a: readonly number[], b: readonly number[]): string => {
+    const g = pairedTimeGain(a, b);
+    return `+${f1(Math.max(0, g.gainPct))}% ${g.significant ? '✓' : '~'}`;
+  };
+  const all = v === bestV ? 'najlepsza' : longer(v.timeAll, bestV.timeAll);
+  const earlyG = v === bestE ? 'najlepsza' : longer(v.timeEarly, bestE.timeEarly);
   out.push(`| ${v.c.rank} | ${cands[v.c.rank - 1]?.source ?? ''} | ${archetypeLabel(archetypeOfRow({ ranks: v.c.baseRanks, combo: v.c.combo }))} | ${v.c.label} | ${f1(v.c.avgKph)} | ${f1(fresh)} | ${gapPct}% | ${all} | ${earlyG} |`);
 }
 out.push('', '## Odporność na założenia modelu', '');
 out.push(`Żal = strata % względem najlepszej drogi w scenariuszu, ${robust.scenarios.length} scenariuszy, ${quick ? ROBUST_QUICK.sessions : ROBUST_FULL.sessions} sesji na komórkę. Różnice poniżej około 1% to szum.`, '');
-out.push('| # | Średni żal | Maks. żal | Wygrane | Najgorszy scenariusz |', '|---|---|---|---|---|');
-for (const r of robust.rows) out.push(`| ${r.id} | ${f1(r.meanRegretPct)}% | ${f1(r.maxRegretPct)}% | ${r.wins}/${robust.scenarios.length} | ${robust.scenarios.find((s) => s.id === r.worstScenario)?.label ?? '-'} |`);
+out.push('Scenariusze „Polityka: ..." to zachowanie gracza (Life Tap, przerwy), nie niepewne założenie modelu, więc obok średniego żalu jest średni żal bez nich.', '');
+out.push('| # | Średni żal | Średni żal bez polityk | Maks. żal | Wygrane | Najgorszy scenariusz |', '|---|---|---|---|---|---|');
+const noPolicy = (r: (typeof robust.rows)[number]): number => {
+  const xs = r.regretPct.filter((_, i) => !(robust.scenarios[i] as { id: string }).id.startsWith('policy-'));
+  return xs.length > 0 ? xs.reduce((a, x) => a + x, 0) / xs.length : 0;
+};
+for (const r of robust.rows) out.push(`| ${r.id} | ${f1(r.meanRegretPct)}% | ${f1(noPolicy(r))}% | ${f1(r.maxRegretPct)}% | ${r.wins}/${robust.scenarios.length} | ${robust.scenarios.find((s) => s.id === r.worstScenario)?.label ?? '-'} |`);
 out.push('', '<details><summary>Wyniki w scenariuszach (kills/h)</summary>', '', `| Scenariusz | ${robust.rows.map((r) => `#${r.id}`).join(' | ')} |`, `|---|${robust.rows.map(() => '---').join('|')}|`);
 robust.scenarios.forEach((s, si) => out.push(`| ${s.label} | ${robust.rows.map((r) => f1(r.kph[si] as number)).join(' | ')} |`));
 out.push('', '</details>', '');
