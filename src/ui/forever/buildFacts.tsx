@@ -5,6 +5,8 @@ import { FILLER_NAME, rotationLabel, WRACK_FLOOR, type FillerGene } from '../../
 import { getSpell } from '../../forever/spells';
 import type { Params, Tree } from '../../forever/types';
 import { IconTile } from './IconTile';
+import type { TunePlan } from '../../forever/tune';
+import type { Weighting } from '../../forever/xp';
 
 export const TITLES: Record<BuildVariant['rotation'], string> = { affliction: 'Affliction (DoT-y + filler)', demonology: 'Demonology (Shadow Bolt + pet)', fire: 'Demonology/Fire (Immolate + Searing Pain)' };
 export const PET_NAMES: Record<string, string> = { imp: 'Imp', voidwalker: 'Voidwalker', succubus: 'Succubus', felhunter: 'Felhunter' };
@@ -148,4 +150,13 @@ export function LoadoutRows({ v, petNote = '', params }: { v: BuildVariant; petN
       )}
     </>
   );
+}
+
+/**
+ * The sentence about the rotation per level the tuner found. The tuner averages the levels without weights, so when the path
+ * is weighted by XP the sentence says so: its number is not comparable with the weighted average next to it.
+ */
+export function tunedRotationText(tune: Pick<TunePlan, 'planAvgKph' | 'gainPct'>, weighting: Weighting | undefined, versus: string): string {
+  const note = weighting === 'xp' ? ', średnia bez wagi levelów' : '';
+  return `Z rotacją po levelach: ${tune.planAvgKph.toFixed(1)} kills/h${note} (${tune.gainPct >= 0 ? '+' : ''}${tune.gainPct.toFixed(1)}% względem ${versus}, nowe ziarna).`;
 }

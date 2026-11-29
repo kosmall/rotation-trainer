@@ -156,8 +156,16 @@ describe('the best build of every archetype', async () => {
     const again = await discover(o, inlineRunner(o));
     expect(again.top).toEqual(res.top);
     expect(again.otherArchetypes).toEqual(res.otherArchetypes);
-    const wide = opts({ top: 10 });
-    const w = await discover(wide, inlineRunner(wide));
-    expect(w.otherArchetypes === undefined || w.otherArchetypes.length > 0).toBe(true);
+  });
+  it('has no field at all (not an empty one) when the search found a single build', async () => {
+    // one candidate in the whole search: nothing besides the top to offer
+    const one = opts({
+      top: 10,
+      budget: { ...QUICK_BUDGET, keep: 1, perFamilyMin: 0, final: 1, finalSessions: 4, mixBases: 0, mixKeep: 0, screen: { starts: 1, evals: 1, sessions: 1 }, search: { starts: 1, evals: 1, sessions: 1 } },
+      space: { fillers: ['drain_life'], minTtk: [6], pets: ['voidwalker'], sacrifice: false, maxDots: 0 },
+    });
+    const r = await discover(one, inlineRunner(one));
+    expect(r.top).toHaveLength(1);
+    expect('otherArchetypes' in r).toBe(false);
   });
 });

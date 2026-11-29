@@ -12,7 +12,7 @@ import { WEIGHTINGS, type Weighting } from '../../forever/xp';
 import { completedBuild, discoveredBuild, type DiscoverBudget } from '../../forever/web/discover';
 import { TalentTrees } from './TalentTrees';
 import { routeHref } from '../shell/router';
-import { PET_NAMES } from './buildFacts';
+import { PET_NAMES, tunedRotationText } from './buildFacts';
 import { DiscoverDetails } from './DiscoverDetails';
 import { isStaleDiscovery, type DiscoverRun } from './useDiscover';
 
@@ -336,7 +336,7 @@ function CompletedCard({ c, just, onSave }: { c: CompletedBuild; just: boolean; 
       ) : (
         c.fixedAvgKph !== undefined && <p className="fv-note">Sprawdzono też inne warianty rotacji: żaden nie jest tu szybszy, rotacja zostaje.</p>
       )}
-      {c.tune && (tuned ? <p className="fv-note">{`Z rotacją po levelach: ${f1(c.tune.planAvgKph)} kills/h (${c.tune.gainPct >= 0 ? '+' : ''}${f1(c.tune.gainPct)}% względem jednej rotacji na całej drodze, nowe ziarna).`}</p> : <p className="fv-note">Rotacja po levelach: bez zmian.</p>)}
+      {c.tune && (tuned ? <p className="fv-note">{tunedRotationText(c.tune, c.weighting, 'jednej rotacji na całej drodze')}</p> : <p className="fv-note">Rotacja po levelach: bez zmian.</p>)}
       <div className="fv-discover-details">
         <div>
           <table className="fv-table fv-stats" aria-label={`Droga #${c.rank}`}>

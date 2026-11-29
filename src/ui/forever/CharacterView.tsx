@@ -10,7 +10,7 @@ import { uniqueName, type CustomState } from '../../forever/web/custom';
 import { fetchGear, type GearTotals, type MyGear } from '../../forever/web/gear';
 import { WEIGHTINGS, type Weighting } from '../../forever/xp';
 import { routeHref } from '../shell/router';
-import { PET_NAMES, rotationTitle } from './buildFacts';
+import { PET_NAMES, rotationTitle, tunedRotationText } from './buildFacts';
 import { TalentTrees } from './TalentTrees';
 import { characterKey, type CharacterRun } from './useCharacter';
 
@@ -228,7 +228,7 @@ export function CharacterView({ settings, onSettings, builds, custom, onCustom, 
             <p className="fv-note">{`Twój plan na ${plan.plan.levels} kolejnych levelach: ${f1(plan.plan.avgKph)} kills/h; znaleziona droga na tych levelach: ${f1(plan.plan.bestAvgKph)} kills/h.`}</p>
           )}
           {plan.spentUnmodelled.length > 0 && <p className="fv-warn">{`Wydane punkty bez efektu w modelu: ${plan.spentUnmodelled.map(talentName).join(', ')}.`}</p>}
-          {plan.tune && (tuned ? <p className="fv-note">{`Z rotacją po levelach: ${f1(plan.tune.planAvgKph)} kills/h (${plan.tune.gainPct >= 0 ? '+' : ''}${f1(plan.tune.gainPct)}% względem rotacji buildu, nowe ziarna).`}</p> : <p className="fv-note">Rotacja po levelach: bez zmian.</p>)}
+          {plan.tune && (tuned ? <p className="fv-note">{tunedRotationText(plan.tune, plan.weighting, 'rotacji buildu')}</p> : <p className="fv-note">Rotacja po levelach: bez zmian.</p>)}
           {plan.rulesSkipped && <p className="fv-warn">Reguły rotacji po levelach nie zmieściły się obok reguł buildu (najwyżej 20), więc nie zostały dołączone do zapisu.</p>}
           {plan.path.length > 0 && (
             <div className="fv-scroll">
