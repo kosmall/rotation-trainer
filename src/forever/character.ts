@@ -3,10 +3,11 @@
 // compared with the order the player planned. Framework-free.
 
 import { customVariant, type CustomBuildData } from './builds';
+import { applyTunedRules, MAX_RULES } from './level-rules';
 import { COMPLETE_FULL, COMPLETE_QUICK, completeBuilds, harmonicKph, type CompleteBudget, type CompleteCtx, type CompleteResult, type CompleteRunner, type CompleteTask } from './discover/complete';
 import type { Combo } from './discover/space';
 import { pointsAtLevel, TALENT_BY_ID, validatePicks } from './talents';
-import { TUNE_FULL, TUNE_QUICK, type TuneBudget, type TunePlan, type TuneResult, type TuneTask } from './tune';
+import { TUNE_FULL, TUNE_QUICK, tuneBuild, type TuneBudget, type TuneCtx, type TunePlan, type TuneResult, type TuneRunner, type TuneTask } from './tune';
 import type { Params } from './types';
 import { DEFAULT_GENES } from './web/custom';
 import type { GearTotals } from './web/gear';
@@ -57,6 +58,8 @@ export interface CharacterPlan {
   plan?: { levels: number; avgKph: number; bestAvgKph: number };
   spentUnmodelled: string[];
   tune?: TunePlan;
+  /** The tuned rules were not attached to `result`: with the build's own rules they would exceed the limit. */
+  rulesSkipped?: boolean;
   /** The spent points and the path as a new build (the player's rotation, demon and rules kept). */
   result: CustomBuildData;
 }
@@ -73,42 +76,61 @@ export function unmodelledIn(picks: readonly string[]): string[] {
   return [...new Set(picks)].filter((id) => TALENT_BY_ID.get(id)?.status === 'unmodelled');
 }
 
-/** The best path of points from the ones spent to the last level, for the build as the player plays it. */
+/** The best path of points from the ones spent to the last level, for the build as the player plays it, and its rotation per level. */
 export async function characterPlan(input: CharacterInput, run: CharacterRunner, progress?: (stage: string, done: number, total: number) => void): Promise<CharacterPlan> {
   const { build, level, profile, mobs, params, seed, gear } = input;
   const toLevel = input.toLevel ?? LAST_LEVEL;
   const spent = prefixOf(build, level);
   const fromLevel = 9 + spent.length;
   const resultName = `Plan od L${level}: ${build.name}`.slice(0, 40).trim();
-  const empty = (): CharacterPlan => ({ level, fromLevel, toLevel, spent, path: [], avgKph: 0, greedyAvgKph: 0, spentUnmodelled: unmodelledIn(spent), result: { ...build, name: resultName, picks: [...spent] } });
-  if (fromLevel >= toLevel) return empty();
 
-  // the variant that plays the points already spent; its talent order is never read (ranks are always explicit)
-  const play = customVariant({ ...build, name: `${resultName} (start)`, picks: spent });
-  const row = { rank: 1, label: build.name, combo: { id: 'player', genes: DEFAULT_GENES, pets: { pet: play.pet, sacrificed: play.sacrificed } } as Combo, ranks: validatePicks(spent).ranks, play };
-  const base = { fromLevel, toLevel, profile, mobs, params, seed, ...(gear ? { gear } : {}) };
-  const [found] = await completeBuilds([row], base, input.budget.complete, run as unknown as CompleteRunner, progress);
-  if (!found) return empty();
-
-  const path: CharacterPathRow[] = found.perLevel.map((p) => ({ level: p.level, pick: p.pick, kph: p.kph, spendNow: p.level <= level, unmodelled: TALENT_BY_ID.get(p.pick)?.status === 'unmodelled' }));
+  let found: Awaited<ReturnType<typeof completeBuilds>>[number] | undefined;
   let plan: CharacterPlan['plan'];
-  const planned = build.picks.slice(spent.length, spent.length + found.path.length);
-  if (planned.length > 0) {
-    // the finals of the search use these sessions and seeds, so the two are comparable
-    const ctx: CompleteCtx = { combo: row.combo, baseRanks: row.ranks, fromLevel, toLevel, profile, mobs, params, sessions: input.budget.complete.finalSessions, seed: seed + 7777, play, ...(gear ? { gear } : {}) };
-    const [fin] = (await run([{ kind: 'complete-final', row: 0, choice: 0, which: 'best', ctx, path: planned }], () => progress?.('plan', 1, 1))) as CompleteResult[];
-    if (fin?.kind === 'complete-final') plan = { levels: planned.length, avgKph: harmonicKph(fin.kph), bestAvgKph: harmonicKph(found.perLevel.slice(0, planned.length).map((p) => p.kph)) };
+  if (fromLevel < toLevel) {
+    // the variant that plays the points already spent; its talent order is never read (ranks are always explicit)
+    const play = customVariant({ ...build, name: `${resultName} (start)`, picks: spent });
+    const row = { rank: 1, label: build.name, combo: { id: 'player', genes: DEFAULT_GENES, pets: { pet: play.pet, sacrificed: play.sacrificed } } as Combo, ranks: validatePicks(spent).ranks, play };
+    const base = { fromLevel, toLevel, profile, mobs, params, seed, ...(gear ? { gear } : {}) };
+    [found] = await completeBuilds([row], base, input.budget.complete, run as unknown as CompleteRunner, progress);
+    const planned = found ? build.picks.slice(spent.length, spent.length + found.path.length) : [];
+    if (found && planned.length > 0) {
+      // the finals of the search use these sessions and seeds, so the two are comparable
+      const ctx: CompleteCtx = { combo: row.combo, baseRanks: row.ranks, fromLevel, toLevel, profile, mobs, params, sessions: input.budget.complete.finalSessions, seed: seed + 7777, play, ...(gear ? { gear } : {}) };
+      const [fin] = (await run([{ kind: 'complete-final', row: 0, choice: 0, which: 'best', ctx, path: planned }], () => progress?.('plan', 1, 1))) as CompleteResult[];
+      if (fin?.kind === 'complete-final') plan = { levels: planned.length, avgKph: harmonicKph(fin.kph), bestAvgKph: harmonicKph(found.perLevel.slice(0, planned.length).map((p) => p.kph)) };
+    }
   }
+
+  const path: CharacterPathRow[] = (found?.perLevel ?? []).map((p) => ({ level: p.level, pick: p.pick, kph: p.kph, spendNow: p.level <= level, unmodelled: TALENT_BY_ID.get(p.pick)?.status === 'unmodelled' }));
+  let result: CustomBuildData = { ...build, name: resultName, picks: [...spent, ...(found?.path ?? [])] };
+
+  // the rotation per level, from the character's level on (the tuner compares with the build's own rotation, so a build
+  // whose tuned rules would not fit next to its own, or for which nothing changes, keeps its rules as they are)
+  let tune: TunePlan | undefined;
+  let rulesSkipped = false;
+  if (input.budget.tune) {
+    const from = Math.max(level, 10);
+    const ctx: TuneCtx = { build: result, fromLevel: from, toLevel, profile, params, mobs, seed, minGainPct: 1, budget: input.budget.tune, ...(gear ? { gear } : {}) };
+    [tune] = await tuneBuild([ctx], run as unknown as TuneRunner, (stage, done, total) => progress?.(`tune-${stage}`, done, total));
+    if (tune && tune.rules.length > 0) {
+      const merged = applyTunedRules(build.rules ?? [], tune.rules, [{ fromLevel: from, toLevel, mobs }]);
+      if (merged.length <= MAX_RULES) result = { ...result, rules: merged };
+      else rulesSkipped = true;
+    }
+  }
+
   return {
     level,
     fromLevel,
     toLevel,
     spent,
     path,
-    avgKph: found.avgKph,
-    greedyAvgKph: found.greedyAvgKph,
+    avgKph: found?.avgKph ?? 0,
+    greedyAvgKph: found?.greedyAvgKph ?? 0,
     ...(plan ? { plan } : {}),
     spentUnmodelled: unmodelledIn(spent),
-    result: { ...build, name: resultName, picks: [...spent, ...found.path] },
+    ...(tune ? { tune } : {}),
+    ...(rulesSkipped ? { rulesSkipped } : {}),
+    result,
   };
 }

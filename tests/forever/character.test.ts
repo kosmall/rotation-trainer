@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { characterPlan, prefixOf, unmodelledIn, type CharacterInput, type CharacterResult, type CharacterRunner } from '../../src/forever/character';
+import { customVariant } from '../../src/forever/builds';
 import { loadParams } from '../../src/forever/data/load';
+import type { RotationGenes } from '../../src/forever/rotation-genes';
+import type { TuneBudget } from '../../src/forever/tune';
 import { TALENT_BY_ID, validatePicks } from '../../src/forever/talents';
 import { DEFAULT_SETTINGS } from '../../src/forever/web/api';
 import { copyOfBuiltIn, type CustomBuildData } from '../../src/forever/web/custom';
@@ -79,5 +82,58 @@ describe('talents the model has no effect for', () => {
     const plan = await characterPlan(input(full, 50, 52), inline().run);
     expect(plan.spentUnmodelled).toEqual(unmodelledIn(plan.spent));
     for (const row of plan.path) expect(row.unmodelled).toBe(TALENT_BY_ID.get(row.pick)?.status === 'unmodelled');
+  });
+});
+
+describe('characterPlan: the rotation per level on the path', () => {
+  const WEAK: RotationGenes = { coe: false, agony: false, corruption: false, siphon: false, immolate: false, minTtkSec: 0, drainSoulFinisher: false, filler: 'sb_r1' };
+  const G1: RotationGenes = { ...WEAK, agony: true, filler: 'drain_life' };
+  const tune: TuneBudget = { scanSessions: 2, confirmSessions: 6, verifySessions: 6, keep: 2, minTtks: [6], fillers: ['drain_life', 'sb_r1'] };
+  const weak: CustomBuildData = { ...copyOfBuiltIn('DT_SS', 'CH weak'), genes: WEAK };
+  const tuned = (b: CustomBuildData, level: number, to?: number): CharacterInput => ({ ...input(b, level, to), budget: { ...budget, tune } });
+
+  it('proposes rotation rules for the levels from the character level, scoped to the pull size', async () => {
+    const plan = await characterPlan(tuned(weak, 50, 52), inline().run);
+    expect(plan.tune).toMatchObject({ fromLevel: 50, toLevel: 52, mobs: 1 });
+    expect(plan.tune?.rules.length).toBeGreaterThan(0);
+    expect(plan.result.rules?.length).toBeGreaterThan(0);
+    expect(plan.result.rules?.every((r) => r.minMobs === 1 && r.maxMobs === 1)).toBe(true);
+    expect(() => customVariant(plan.result)).not.toThrow();
+  });
+  it('keeps the rules of the build outside the tuned levels', async () => {
+    const plan = await characterPlan(tuned({ ...weak, name: 'CH rules', rules: [{ fromLevel: 20, toLevel: 30, genes: G1 }] }, 50, 52), inline().run);
+    expect(plan.result.rules).toContainEqual({ fromLevel: 20, toLevel: 30, genes: G1 });
+    expect(plan.result.rules?.length).toBeGreaterThan(1);
+  });
+  it('leaves the rules of the build as they are when the tuner finds no change', async () => {
+    const own: CustomBuildData = { ...weak, name: 'CH own', rules: [{ fromLevel: 45, toLevel: 60, genes: G1 }] };
+    const plan = await characterPlan({ ...tuned(own, 50, 52), budget: { ...budget, tune: { ...tune, keep: 1, minTtks: [6], fillers: ['sb_r1'] } } }, inline().run);
+    if (plan.tune?.rules.length === 0) expect(plan.result.rules).toEqual(own.rules);
+    else expect(plan.result.rules?.length).toBeGreaterThan(0);
+  });
+  it('does not tune without a tune budget', async () => {
+    const plan = await characterPlan(input(weak, 50, 52), inline().run);
+    expect(plan.tune).toBeUndefined();
+    expect(plan.result.rules).toBeUndefined();
+  });
+  it('with every point spent it still tunes the character level (one level)', async () => {
+    const kinds: string[] = [];
+    const r = inline();
+    const run: CharacterRunner = async (tasks, onDone) => {
+      kinds.push(...tasks.map((t) => t.kind));
+      return r.run(tasks, onDone);
+    };
+    const plan = await characterPlan(tuned(weak, 59), run);
+    expect(plan.path).toEqual([]);
+    expect(plan.tune).toMatchObject({ fromLevel: 59, toLevel: 59 });
+    expect(kinds.filter((k) => k === 'tune-scan')).toHaveLength(1);
+    expect(kinds.some((k) => k.startsWith('complete-'))).toBe(false);
+  });
+  it('does not attach tuned rules that would make more than 20 rules', async () => {
+    const crowded: CustomBuildData = { ...weak, name: 'CH crowded', rules: Array.from({ length: 20 }, (_, i) => ({ fromLevel: i + 1, toLevel: i + 1, pet: 'imp' as const })) };
+    const plan = await characterPlan(tuned(crowded, 50, 52), inline().run);
+    expect(plan.result.rules).toHaveLength(20);
+    expect(plan.rulesSkipped).toBe(true);
+    expect(() => customVariant(plan.result)).not.toThrow();
   });
 });
