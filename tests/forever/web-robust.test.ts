@@ -8,7 +8,7 @@ const by = (s: Settings, id: string) => robustScenarios(s).find((x) => x.id === 
 
 describe('robustScenarios', () => {
   it('for the default settings: the base, the uncertain estimates, the other pull size, two other gears, two other policies', () => {
-    expect(ids(DEFAULT_SETTINGS)).toEqual(['base', 'hp125', 'hp150', 'pet70', 'pet130', 'drain70', 'downrank-partial', 'downrank-classic', 'pessimistic', 'mobs', 'profile-quest', 'profile-good', 'policy-NO_LIFE_TAP', 'policy-USER']);
+    expect(ids(DEFAULT_SETTINGS)).toEqual(['base', 'hp125', 'hpclassic', 'pet70', 'pet130', 'drain70', 'downrank-partial', 'downrank-classic', 'pessimistic', 'mobs', 'profile-quest', 'profile-good', 'policy-NO_LIFE_TAP', 'policy-USER']);
     const base = by(DEFAULT_SETTINGS, 'base');
     expect(base.params).toEqual(paramsOf(DEFAULT_SETTINGS));
     expect([base.profile, base.mobs]).toEqual(['average', 1]);
@@ -16,7 +16,8 @@ describe('robustScenarios', () => {
   });
   it('changes only the parameter a scenario is about', () => {
     const base = paramsOf(DEFAULT_SETTINGS);
-    expect(by(DEFAULT_SETTINGS, 'hp150').params).toEqual({ ...base, mob_hp_mult: 1.5 });
+    // the base is the measured trend of mob health (30 Nov combat log): one scenario is the old Classic health, one is more health on top of the trend
+    expect(by(DEFAULT_SETTINGS, 'hpclassic').params).toEqual({ ...base, mob_hp_slope: 0 });
     expect(by(DEFAULT_SETTINGS, 'hp125').params).toEqual({ ...base, mob_hp_mult: 1.25 });
     expect(by(DEFAULT_SETTINGS, 'pet70').params).toEqual({ ...base, pet_dmg_mult: 0.7 });
     expect(by(DEFAULT_SETTINGS, 'pet130').params).toEqual({ ...base, pet_dmg_mult: 1.3 });
@@ -26,8 +27,10 @@ describe('robustScenarios', () => {
     expect(by(DEFAULT_SETTINGS, 'downrank-classic').params).toEqual({ ...base, downrank_penalty_model: 'classic' });
     expect(by(DEFAULT_SETTINGS, 'downrank-classic').label).toBe('Niska ranga czaru: kara jak w Classic');
     expect(by(DEFAULT_SETTINGS, 'downrank-partial').label).toBe('Niska ranga czaru: połowa kary z Classic');
-    expect(by(DEFAULT_SETTINGS, 'pessimistic').params).toEqual({ ...base, mob_hp_mult: 1.5, pet_dmg_mult: 0.7, drain_dmg_mult: 0.7 });
-    expect(by(DEFAULT_SETTINGS, 'hp150').label).toBe('HP mobów ×1,5');
+    expect(by(DEFAULT_SETTINGS, 'pessimistic').params).toEqual({ ...base, mob_hp_mult: 1.25, pet_dmg_mult: 0.7, drain_dmg_mult: 0.7 });
+    expect(by(DEFAULT_SETTINGS, 'pessimistic').label).toBe('Pesymistyczny (HP ×1,25, pet ×0,7, Drain ×0,7)');
+    expect(by(DEFAULT_SETTINGS, 'hpclassic').label).toBe('HP mobów jak w Classic');
+    expect(by(DEFAULT_SETTINGS, 'hp125').label).toBe('HP mobów ×1,25 ponad zmierzony trend');
   });
   it('the other pull size is the other number of mobs', () => {
     const one = by(DEFAULT_SETTINGS, 'mobs');
@@ -61,12 +64,15 @@ describe('robustScenarios', () => {
   });
   it('measured values given as overrides sit under the values a scenario is about, so they never cancel a scenario', () => {
     const o = (id: string, ov: Partial<Params>) => robustScenarios(DEFAULT_SETTINGS, ov).find((x) => x.id === id)!;
-    // a measured mob health becomes the base and the other scenarios, but HP x1.25 and x1.5 stay what their labels say
+    // a measured mob health becomes the base and the other scenarios, but HP x1.25 and the Classic health stay what their labels say
     expect(o('base', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.3);
     expect(o('pet70', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.3);
     expect(o('hp125', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.25);
-    expect(o('hp150', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.5);
-    expect(o('pessimistic', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.5);
+    expect(o('pessimistic', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.25);
+    // a measured slope of the health trend becomes the base, but the Classic-health scenario keeps slope 0
+    expect(o('base', { mob_hp_slope: 0.02 }).params.mob_hp_slope).toBe(0.02);
+    expect(o('pet70', { mob_hp_slope: 0.02 }).params.mob_hp_slope).toBe(0.02);
+    expect(o('hpclassic', { mob_hp_slope: 0.02 }).params.mob_hp_slope).toBe(0);
     // the same for the downrank model
     expect(o('base', { downrank_penalty_model: 'classic' }).params.downrank_penalty_model).toBe('classic');
     expect(o('downrank-partial', { downrank_penalty_model: 'classic' }).params.downrank_penalty_model).toBe('partial');

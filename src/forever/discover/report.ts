@@ -26,6 +26,7 @@ export function verifyFor(row: TopRow, level: number): string[] {
   const pets = row.combo.pets.pet !== null || sacrificeLive(row.combo, row.ranks);
   if (pets) add('levels.json', 'levels.pets');
   add('params.json', 'mob_hp_mult');
+  add('params.json', 'mob_hp_slope');
   add('params.json', 'mob_dmg_mult');
   if (spells.has('wrack')) add('params.json', 'wrack_dmg_mult');
   if (spells.has('drain_life') || spells.has('drain_soul')) add('params.json', 'drain_dmg_mult');
