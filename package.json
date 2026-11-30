@@ -34,7 +34,9 @@
     "forever:plan": "tsx scripts/forever-plan.ts",
     "forever:filler-ab": "tsx scripts/forever-filler-ab.ts",
     "forever:builtin-compare": "tsx scripts/forever-builtin-compare.ts",
-    "forever:lifetap-check": "tsx scripts/forever-lifetap-check.ts"
+    "forever:lifetap-check": "tsx scripts/forever-lifetap-check.ts",
+    "forever:level-cross": "tsx scripts/forever-level-cross.ts",
+    "forever:respec-check": "tsx scripts/forever-respec-check.ts"
   },
   "dependencies": {
     "@fontsource/barlow": "5.3.0",
