@@ -18,8 +18,9 @@ const arg = (name: string, fallback: string): string => {
 const ADDON_TESTS = 'C:/Program Files (x86)/World of Warcraft/_forever_/Interface/AddOns/LifeTapAdvisor/tests';
 const out = arg('out', existsSync(ADDON_TESTS) ? join(ADDON_TESTS, 'vectors.lua') : 'addon-out/vectors.lua');
 
-const BUILDS = ['DT_SS', 'DT_SS_WRACK_70', 'DT_SS_WRACK_50', 'AFF_WRACK', 'DEMO_PACT_R1', 'DEMO_FIRE', 'AFF_WRACK_SH_PET', 'DEMO_PACT_R1_PET', 'DEMO_VWSAC_SB', 'DEMO_VWSAC_SP', 'DEMO_IMPSAC_DL'];
-const LEVELS = [14, 36, 45, 58];
+const BUILDS = ['DT_SS', 'DT_SS_WRACK_70', 'DT_SS_WRACK_50', 'AFF_WRACK', 'DEMO_PACT_R1', 'DEMO_FIRE', 'AFF_WRACK_SH_PET', 'DEMO_PACT_R1_PET', 'DEMO_VWSAC_SB', 'DEMO_VWSAC_SP', 'DEMO_IMPSAC_DL', 'DEMO_SAC_SB1'];
+// 51 and 58: the two rotation changes of DEMO_SAC_SB1
+const LEVELS = [14, 36, 45, 51, 58];
 const POLICY_LIST: EurekaPolicy[] = ['first_affected', 'filler', 'ttk', 'pull_start', 'delay'];
 const SPELLS = ['shadow_bolt', 'corruption', 'bane_of_agony', 'immolate', 'searing_pain', 'drain_life', 'drain_soul', 'siphon_life', 'wrack', 'curse_of_elements', 'eureka'];
 const DOTS = ['corruption', 'bane_of_agony', 'immolate', 'siphon_life'];
@@ -36,7 +37,6 @@ for (const policy of POLICY_LIST) {
   commons[policy] = rotationSpec(loadVariant('DT_SS'), params).eureka;
   for (const buildId of BUILDS) {
     const v = loadVariant(buildId);
-    const spec = rotationSpec(v, params);
     for (const level of LEVELS) {
       const r = simulatePull({ variant: v, level, profile: 'average', params, mobs: 1 }, 1).rates;
       const hpPerSec = (100 * r.dpsEstimate) / r.mobHp;
@@ -51,6 +51,8 @@ for (const policy of POLICY_LIST) {
         const trance = b(0.2);
         const pet = b(0.7);
         const mobs = b() ? 1 : 2;
+        // the steps the build plays at this level and pull size (its level rules)
+        const spec = rotationSpec(v, params, { level, mobs });
         const eurekaReady = b(0.6);
         const brand = b(0.5);
         const firstAction = b(0.3);

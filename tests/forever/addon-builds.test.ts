@@ -1,18 +1,40 @@
-// The addon holds one rotation per build: builds whose rotation changes with the level (level rules) are not exported to it.
+// The addon reads a build's rotation as steps plus level rules: the first rule matching the level and pull size wins.
 import { describe, expect, it } from 'vitest';
-import { addonBuildIds } from '../../src/forever/addon-builds';
+import { addonRules } from '../../src/forever/addon-builds';
 import { loadVariant, VARIANT_IDS } from '../../src/forever/builds';
+import { loadParams } from '../../src/forever/data/load';
+import { rotationSpec } from '../../src/forever/rotation-spec';
+import { POLICIES } from '../../src/forever/web/api';
 
-describe('builds the addon can show', () => {
-  it('leaves out the built-in build with level rules and keeps every other one', () => {
-    const ids = addonBuildIds(VARIANT_IDS);
-    expect(ids).not.toContain('DEMO_SAC_SB1');
-    expect(ids).toEqual(expect.arrayContaining(['DT_SS', 'DEMO_PACT_R1', 'DEMO_VWSAC_SB', 'DEMO_IMPSAC_DL']));
-    expect(ids).toHaveLength(VARIANT_IDS.length - VARIANT_IDS.filter((id) => loadVariant(id).rules?.length).length);
+const params = loadParams({ ...POLICIES.BEST_1MOB!.params, eureka_policy: 'first_affected' });
+
+describe('level rules for the addon', () => {
+  it('a build without level rules has none', () => {
+    expect(addonRules(loadVariant('DT_SS'), params)).toBeUndefined();
+    expect(addonRules(loadVariant('DEMO_PACT_R1_PET'), params)).toBeUndefined();
   });
-  it('keeps the order of the ids and exports no build that has level rules', () => {
-    const ids = addonBuildIds(VARIANT_IDS);
-    expect(ids).toEqual(VARIANT_IDS.filter((id) => ids.includes(id)));
-    for (const id of ids) expect(loadVariant(id).rules?.length ?? 0, id).toBe(0);
+
+  it('DEMO_SAC_SB1: one rule per rotation change, with its level and pull bounds and its own steps', () => {
+    const rules = addonRules(loadVariant('DEMO_SAC_SB1'), params)!;
+    expect(rules.map(({ steps: _s, ...bounds }) => bounds)).toEqual([
+      { fromLevel: 49, toLevel: 53, minMobs: 1, maxMobs: 1 },
+      { fromLevel: 54, minMobs: 1, maxMobs: 1 },
+    ]);
+    expect(rules[0]!.steps.filter((s) => s.filler).map((s) => s.spell)).toContain('drain_life');
+    expect(rules[1]!.steps.map((s) => s.spell)).toContain('curse_of_elements');
+    expect(rules[1]!.steps.map((s) => s.spell)).not.toContain('immolate');
+  });
+
+  it('for every build, level and pull size the exported data gives the steps the simulator plays', () => {
+    for (const id of VARIANT_IDS) {
+      const v = loadVariant(id);
+      const steps = rotationSpec(v, params).steps;
+      const rules = addonRules(v, params) ?? [];
+      for (let level = 10; level <= 60; level++)
+        for (const mobs of [1, 2, 3]) {
+          const rule = rules.find((r) => level >= (r.fromLevel ?? 1) && level <= (r.toLevel ?? 60) && mobs >= (r.minMobs ?? 1) && mobs <= (r.maxMobs ?? 99));
+          expect(rule?.steps ?? steps, `${id} L${level} ${mobs} mobs`).toEqual(rotationSpec(v, params, { level, mobs }).steps);
+        }
+    }
   });
 });

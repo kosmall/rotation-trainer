@@ -31,7 +31,7 @@ ziarno 1) `DEMO_SAC_SB1` jest od wszystkich trzech szybszy na levelach 40, 42, 4
 
    Powtórz test na levelu 40 (niżej), bo kara mogłaby zależeć od różnicy leveli. Gdyby się pojawiła, Searing Pain jest zapasem (`reports/mob-hp-2026-11-30/discover_L40_sp.json`, ten sam archetyp, 111,0 kills/h).
 4. **Rotacja zmienia się po levelach (tuner).** Do 48: trzy DoT-y + Shadow Bolt r1. **Od 49:** filler Drain Life (po Improved Drains), zysk 0,6-1,9% na level. **Od 54:** Curse of the Elements +
-   Agony + Corruption + Drain Life, **bez Immolate** (zysk 1,1-5,1% na level). Razem +1,4% na całej drodze 41-59. Reguły są wbudowane w `DEMO_SAC_SB1` i w plik do importu. Addon czyta jedną rotację na build, więc `npm run addon:export` pomija `DEMO_SAC_SB1` (ostrzeżenie w konsoli), dopóki addon nie czyta reguł po levelach.
+   Agony + Corruption + Drain Life, **bez Immolate** (zysk 1,1-5,1% na level). Razem +1,4% na całej drodze 41-59. Reguły są wbudowane w `DEMO_SAC_SB1` i w plik do importu. Addon LifeTapAdvisor od wersji 1.8.0 też je czyta: `npm run addon:export` zapisuje rotację każdej reguły.
 5. **Droga 41-59 to hybryda 33/17/0:** 31 punktów Demonology z levelu 40 plus 2 punkty Demonology i 17 punktów Affliction (Improved Corruption, Improved Drains, Improved Life Tap, Fel Concentration,
    Suppression, Pandemic, Improved Bane of Agony, Malevolence), policzona razem z talentami z levelu 40; średnio 129,2 kills/h ważone XP na levelach 41-59 (też 129,2 na świeżych sesjach).
 6. **2 moby na pull: wyszukiwanie nie jest powtórzone na nowych HP**, ale porównanie wbudowanych buildów (sekcja niżej) pokazuje, że na 40-45 nasz build jest najlepszy także przy 2 mobach, a od levelu 50
