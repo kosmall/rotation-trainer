@@ -1,0 +1,40 @@
+##### rotation A = new (3 DoTs, Shadow Bolt r1), B = 29 Nov search (Drain Life filler); mob health: trend; Life Tap policy: BEST_1MOB
+> tsx scripts/forever-filler-ab.ts --a reports/mob-hp-2026-11-30/discover_L40_m1.json --b reports/forever_discover_L40.json --level 40 --path fel_vitality,improved_life_tap,improved_corruption,improved_corruption,improved_corruption --penalty none --policy BEST_1MOB --sessions 300
+A: Agony, Corruption, Immolate → Shadow Bolt r1; DoTs if TTK ≥ 6 s; Drain Life when HP ≤ 70%
+B: Agony, Corruption → Drain Life; DoTs if TTK ≥ 12 s; Shadow Bolt r2 when TTK ≤ 5 s
+penalty none    level 40: A 112.3 | B 106.5 | A minus B 5.83 (95% 5.55..6.11) significant
+penalty none    level 41: A 113.2 | B 109.4 | A minus B 3.77 (95% 3.48..4.06) significant
+penalty none    level 42: A 113.8 | B 111.2 | A minus B 2.58 (95% 2.27..2.90) significant
+penalty none    level 43: A 115.1 | B 113.3 | A minus B 1.81 (95% 1.55..2.08) significant
+penalty none    level 44: A 119.1 | B 114.8 | A minus B 4.18 (95% 3.81..4.55) significant
+penalty none    level 45: A 122.8 | B 118.4 | A minus B 4.35 (95% 4.12..4.58) significant
+##### rotation A = new (3 DoTs, Shadow Bolt r1), B = 29 Nov search (Drain Life filler); mob health: trend; Life Tap policy: USER
+> tsx scripts/forever-filler-ab.ts --a reports/mob-hp-2026-11-30/discover_L40_m1.json --b reports/forever_discover_L40.json --level 40 --path fel_vitality,improved_life_tap,improved_corruption,improved_corruption,improved_corruption --penalty none --policy USER --sessions 300
+A: Agony, Corruption, Immolate → Shadow Bolt r1; DoTs if TTK ≥ 6 s; Drain Life when HP ≤ 70%
+B: Agony, Corruption → Drain Life; DoTs if TTK ≥ 12 s; Shadow Bolt r2 when TTK ≤ 5 s
+penalty none    level 40: A 111.9 | B 111.6 | A minus B 0.28 (95% 0.16..0.41) significant
+penalty none    level 41: A 112.6 | B 111.9 | A minus B 0.70 (95% 0.54..0.87) significant
+penalty none    level 42: A 113.4 | B 112.7 | A minus B 0.68 (95% 0.50..0.85) significant
+penalty none    level 43: A 113.0 | B 113.3 | A minus B -0.30 (95% -0.49..-0.12) significant
+penalty none    level 44: A 116.0 | B 118.6 | A minus B -2.57 (95% -2.69..-2.46) significant
+penalty none    level 45: A 119.8 | B 119.0 | A minus B 0.85 (95% 0.73..0.96) significant
+##### rotation A = new (3 DoTs, Shadow Bolt r1), B = 29 Nov search (Drain Life filler); mob health: classic; Life Tap policy: BEST_1MOB
+> tsx scripts/forever-filler-ab.ts --a reports/mob-hp-2026-11-30/discover_L40_m1.json --b reports/forever_discover_L40.json --level 40 --path fel_vitality,improved_life_tap,improved_corruption,improved_corruption,improved_corruption --penalty none --policy BEST_1MOB --sessions 300 --param mob_hp_slope=0
+A: Agony, Corruption, Immolate → Shadow Bolt r1; DoTs if TTK ≥ 6 s; Drain Life when HP ≤ 70%
+B: Agony, Corruption → Drain Life; DoTs if TTK ≥ 12 s; Shadow Bolt r2 when TTK ≤ 5 s
+penalty none    level 40: A 125.4 | B 121.4 | A minus B 3.96 (95% 3.68..4.23) significant
+penalty none    level 41: A 126.5 | B 123.7 | A minus B 2.77 (95% 2.45..3.09) significant
+penalty none    level 42: A 126.9 | B 125.3 | A minus B 1.60 (95% 1.28..1.93) significant
+penalty none    level 43: A 128.2 | B 126.9 | A minus B 1.23 (95% 0.98..1.48) significant
+penalty none    level 44: A 129.7 | B 128.8 | A minus B 0.85 (95% 0.53..1.17) significant
+penalty none    level 45: A 133.7 | B 131.1 | A minus B 2.67 (95% 2.42..2.91) significant
+##### rotation A = new (3 DoTs, Shadow Bolt r1), B = 29 Nov search (Drain Life filler); mob health: classic; Life Tap policy: USER
+> tsx scripts/forever-filler-ab.ts --a reports/mob-hp-2026-11-30/discover_L40_m1.json --b reports/forever_discover_L40.json --level 40 --path fel_vitality,improved_life_tap,improved_corruption,improved_corruption,improved_corruption --penalty none --policy USER --sessions 300 --param mob_hp_slope=0
+A: Agony, Corruption, Immolate → Shadow Bolt r1; DoTs if TTK ≥ 6 s; Drain Life when HP ≤ 70%
+B: Agony, Corruption → Drain Life; DoTs if TTK ≥ 12 s; Shadow Bolt r2 when TTK ≤ 5 s
+penalty none    level 40: A 125.3 | B 128.4 | A minus B -3.05 (95% -3.19..-2.91) significant
+penalty none    level 41: A 125.0 | B 126.8 | A minus B -1.82 (95% -2.02..-1.61) significant
+penalty none    level 42: A 124.9 | B 127.4 | A minus B -2.51 (95% -2.69..-2.32) significant
+penalty none    level 43: A 124.8 | B 126.9 | A minus B -2.08 (95% -2.32..-1.83) significant
+penalty none    level 44: A 127.6 | B 133.2 | A minus B -5.63 (95% -5.77..-5.49) significant
+penalty none    level 45: A 131.0 | B 132.1 | A minus B -1.08 (95% -1.20..-0.95) significant
