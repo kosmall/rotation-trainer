@@ -1,154 +1,134 @@
-# Build na levele 40-45 (i dalej): Demonology z Succubusem
+# Build na levele 40-59: Demonology z Succubusem i poświęconym Voidwalkerem
 
-Od 30 XI trzy plany z tego dokumentu są też wbudowanymi buildami aplikacji: `DEMO_VWSAC_SB` (`final_m1`), `DEMO_VWSAC_SP` (`final_A_sp`)
-i `DEMO_IMPSAC_DL` (`final_m2`, pod 2 moby). Mają te same 50 punktów w tej samej kolejności i tę samą rotację, plus 51. punkt na level 60.
+Stan na 2026-11-30, po dwóch pomiarach w grze (Shadow Bolt rank 1 i HP mobów z logu walki). To wynik **symulatora, nie testu w grze**: absolutne kills/h nie są przewidywaniem,
+a porównania buildów między sobą są wiarygodniejsze niż same liczby (zob. `docs/forever-model-limits.md`). Liczby pochodzą z raportów w `reports/mob-hp-2026-11-30/`
+(i, gdzie napisano, z `reports/night-2026-11-30/`) oraz z poleceń na końcu. Ustawienia: profil sprzętu „przeciętny", ziarno 1, 1 mob na pull, Life Tap wg `BEST_1MOB`,
+waga leveli = XP do następnego levelu.
 
-Stan na 2026-11-30. To wynik **symulatora, nie testu w grze**: absolutne kills/h nie są przewidywaniem, a porównania buildów między sobą są wiarygodniejsze niż same liczby
-(zob. `docs/forever-model-limits.md`). Liczby poniżej pochodzą z raportów w `reports/night-2026-11-30/`, z poleceń na końcu tego dokumentu i (kara za niską rangę) z pomiaru w grze z 30.11.
-Ustawienia: profil sprzętu „przeciętny", ziarno 1, Life Tap wg polityki z aplikacji (`BEST_1MOB` przy 1 mobie na pull, `BEST_2MOB` przy 2), waga leveli = XP do następnego levelu.
+**Wbudowany build w aplikacji: `DEMO_SAC_SB1`** (lista buildów, rankingi, kopia do „Własny build" z rotacją i regułami). Plik do importu: `reports/mob-hp-2026-11-30/final_m1.build.json`.
+
+Wbudowane są też trzy starsze plany z `reports/night-2026-11-30/`, policzone przy HP mobów ×1: `DEMO_VWSAC_SB` (`final_m1`),
+`DEMO_VWSAC_SP` (`final_A_sp`) i `DEMO_IMPSAC_DL` (`final_m2`, pod 2 moby). Na zmierzonym HP przy 1 mobie (profil „przeciętny", 200 sesji,
+ziarno 1) `DEMO_SAC_SB1` jest od wszystkich trzech szybszy na levelach 40, 42, 45, 50, 55 i 59.
 
 ## Wniosek
 
-1. **Archetyp się potwierdza.** Demonology 0/31/0, aktywny **Succubus** i **Voidwalker poświęcony w Demonic Sacrifice**. Na levelu 40 przy 1 mobie to 129,6 kills/h, czyli +13,3% (✓ istotnie)
-   nad najlepszym znanym buildem z listy (DT_SS_NOCOE, 114,4). Ten sam archetyp zajmuje **wszystkie 20 miejsc** w powtórkach całego Odkrywania na ziarnie 2 (129,1), przy karze za niską
-   rangę „połowa" (129,5) i „jak w Classic" (129,5) oraz przy 2 mobach na pull (123,8).
-2. **Filler: Shadow Bolt r1, bo kary za niską rangę nie ma (zmierzone w grze).** 30.11 na levelu 36 opis Shadow Bolta rank 1 pokazał 12-17 obrażeń bez spell damage i 64-69 przy Shadow 105,
-   a w logu walki 16 zwykłych trafień (bez krytów) miało zakres 60-75 i średnią 65,0. Model bez kary przewiduje 65,5, przy połowie kary 47,4, przy karze jak w Classic 29,2: współczynnik bonusu
-   to 0,99 ± 0,05, czyli kara nie występuje (dane w `docs/forever-data-ledger.md`, sekcja 7, punkt 7). Zmierzone tylko na levelu 36; kara mogłaby zależeć od różnicy leveli, więc na 40 sprawdź to
-   jeszcze raz (niżej). Przewaga jest jednak mała. Na tych samych talentach i petach (droga punktów 41-45 ułożona pod Shadow Bolt: Bane, Fel Vitality, Demonic Aegis, Improved Life Tap, Bane),
-   300 sesji na komórkę, po poprawce zakresu rank 1 w danych:
+1. **Archetyp się potwierdza.** Demonology 0/31/0, aktywny **Succubus** i **Voidwalker poświęcony w Demonic Sacrifice** (Demonic Pact utrzymuje poświęcenie po przywołaniu innego
+   demona). Na levelu 40 daje 112,5 kills/h, czyli **+18,1%** (✓ istotnie) nad najlepszym znanym buildem (DT_SS_NOCOE, 94,1); 20 z 20 miejsc listy to ten sam archetyp. Ten sam wynik
+   dały wszystkie wcześniejsze przeszukania: inne ziarno, obie kary za niską rangę, 2 moby i trzy różne założenia o HP mobów (×1, ×1,3, zmierzony trend).
+2. **HP mobów zmieniło rotację na trzy DoT-y.** Log walki z 30.11 pokazał, że HP mobów w Forever to tabela Classic × `1 + 0,012 × (60 − level)` (×1,36 na 30, ×1,30 na 35, wzór
+   ekstrapolowany: ×1,24 na 40, ×1,18 na 45). Przy takich HP **Bane of Agony + Corruption + Immolate** (wszystkie trzy, gdy walka ≥ 6 s) wygrywają z dwoma DoT-ami o **2,9-7,1 kills/h
+   (2,7-6,1%) na każdym levelu 40-45** (na tych samych talentach). Przy HP ×1 wygrywały dwa DoT-y: stary wynik z `reports/night-2026-11-30/` jest nieaktualny.
+3. **Filler: Shadow Bolt rank 1, bo kary za niską rangę nie ma (zmierzone), ale różnica jest mała (ok. 1%).** Test w grze na levelu 36: 16 trafień Shadow Bolta r1 przy Shadow 105 miało
+   średnią 65,0, a model bez kary przewiduje 65,5 (połowa kary: 47,4, kara jak w Classic: 29,2), więc współczynnik bonusu to 0,99 ± 0,05. Na nowych HP, na tych samych talentach i
+   petach (droga 41-45 z planu), 300 sesji na komórkę:
 
-   | Kara za niską rangę | level 40 | levele 41-44 | level 45 |
-   |---|---|---|---|
-   | **brak (zmierzone)** | remis (SB r1 +0,2, szum) | SB r1 +1,2…+1,9 kills/h | SB r1 +1,2 (0,9%) |
-   | połowa kary z Classic (gdyby się pojawiła) | Searing Pain +1,2 (0,9%) | SP +0,3 (szum)…+0,9 | SP +1,3 (1,0%) |
-   | cała kara z Classic (gdyby się pojawiła) | Searing Pain +3,4 (2,6%) | SP +2,1…+3,1 | SP +3,7 (2,8%) |
+   | Kara za niską rangę | levele 40-45 |
+   |---|---|
+   | **brak (zmierzone)** | Shadow Bolt r1 lepszy o 0,6-1,6 kills/h (0,5-1,4%) na każdym levelu |
+   | połowa kary (gdyby się pojawiła) | remis (od −0,3 do +0,4) |
+   | kara jak w Classic (gdyby się pojawiła) | Searing Pain lepszy o 0,7-1,7 kills/h |
 
-   Zysk to więc około 1% na levelach 41-45, a kiedy każdy filler dostaje **własną drogę talentów**, na 40-45 wychodzi praktyczny remis (wariant Searing Pain z wyszukiwania z karą jest o 0,2% szybszy,
-   ✓, ale to w praktyce to samo). Przewaga Shadow Bolta r1 rośnie dopiero na całej drodze 41-59:
-
-   | Cała droga 41-59 (kills/h, waga XP, 1 mob) | Shadow Bolt r1 (droga z Bane) | Searing Pain |
-   |---|---|---|
-   | brak kary (zmierzone) | 134,9 | 132,1-132,3 |
-   | połowa kary (gdyby się pojawiła) | 132,4 | 132,1-132,3 |
-   | kara jak w Classic (gdyby się pojawiła) | 129,9 | 132,1-132,3 |
-
-   Searing Pain generuje dużo threatu (model: mnożnik `searing_pain_threat_mult`, domyślnie 2, oznaczony `verify`); przy mnożnikach 1, 2, 3 i 5 i połowie kary wygrywał nadal o 0,5-1,9 kills/h. Shadow Bolt r1 nie ma
-   dodatkowego threatu Searing Pain, więc przy zmierzonym braku kary nie ma powodu go odrzucać.
-   **Wybór:** graj Shadow Bolt r1 z drogą z Bane (`final_m1.build.json`); Searing Pain z `final_A_sp.build.json` zostaje zapasem na wypadek, gdyby kara pojawiła się na 40+.
-3. **2 moby na pull.** Zwycięzca wyszukiwania na 2 moby to też Succubus z poświęconym Voidwalkerem (rotacja z Corruption: Bane of Agony, Corruption, Immolate → Searing Pain; Shadow Bolt r1 przy walce
-   dłuższej niż 20 s), a nasz build z Shadow Boltem r1 jest na levelach 40-45 najlepszy (zwycięzca tego wyszukiwania jest od niego wolniejszy o 0,4%, wariant Searing Pain o 0,5%, pozostałe
-   o 2,5% i więcej). Na **całej** drodze 40-59 przy 2 mobach szybszy o 2,1% jest build Voidwalker z poświęconym Impem (Bane of Agony, Corruption → Drain Life): ma średni żal 1,6% w scenariuszach
-   bez polityk (nasz 4,9%), ale bez Life Tapa traci 64,7%. Jeśli grasz po 2 moby i chcesz zostać w tym buildzie do 59, warto po levelu 45 sprawdzić doradcę respecu w aplikacji.
-4. **Respec nie jest potrzebny na 40-45:** droga talentów 41-59 jest policzona razem z talentami z levelu 40 (średnio 135,1 kills/h dla Shadow Bolta r1 bez kary, 132,6 dla Searing Pain przy połowie kary).
+   Powtórz test na levelu 40 (niżej), bo kara mogłaby zależeć od różnicy leveli. Gdyby się pojawiła, Searing Pain jest zapasem (`reports/mob-hp-2026-11-30/discover_L40_sp.json`, ten sam archetyp, 111,0 kills/h).
+4. **Rotacja zmienia się po levelach (tuner).** Do 48: trzy DoT-y + Shadow Bolt r1. **Od 49:** filler Drain Life (po Improved Drains), zysk 0,6-1,9% na level. **Od 54:** Curse of the Elements +
+   Agony + Corruption + Drain Life, **bez Immolate** (zysk 1,1-5,1% na level). Razem +1,4% na całej drodze 41-59. Reguły są wbudowane w `DEMO_SAC_SB1` i w plik do importu.
+5. **Droga 41-59 to hybryda 33/17/0:** 31 punktów Demonology z levelu 40 plus 2 punkty Demonology i 17 punktów Affliction (Improved Corruption, Improved Drains, Improved Life Tap, Fel Concentration,
+   Suppression, Pandemic, Improved Bane of Agony, Malevolence), policzona razem z talentami z levelu 40; średnio 129,2 kills/h ważone XP na levelach 41-59 (też 129,2 na świeżych sesjach).
+6. **2 moby na pull nie są przeliczone na nowych HP.** Wcześniejszy wynik (HP ×1) mówił, że na 40-45 ten sam archetyp jest najlepszy, a na całej drodze do 59 szybszy o ok. 2% jest build Voidwalker
+   z poświęconym Impem, ale bez Life Tapa traci 65%. Jeśli grasz po 2 moby, daj znać, a policzę to jeszcze raz.
 
 ## Build na level 40 (31 punktów)
 
-Improved Health Funnel 2/2, Improved Imp 2/3, Demonic Embrace 3/5, Unholy Power 5/5, Fel Vitality 2/3, Demonic Energies 2/2, Improved Sayaad 2/3, **Demonic Sacrifice 1/1**,
-Demonic Brand 2/3, **Soul Link 1/1**, Demonic Knowledge 3/3, Master Demonologist 5/5, **Demonic Pact 1/1**. Razem 31, wszystkie w talentach, które model ocenia.
+Improved Health Funnel 2/2, Improved Imp 3/3, Unholy Power 4/5, Improved Voidwalker 1/3, Fel Vitality 2/3, Demonic Energies 2/2, Improved Sayaad 3/3, **Demonic Sacrifice 1/1**, Demonic Brand 3/3,
+**Soul Link 1/1**, Demonic Knowledge 3/3, Master Demonologist 5/5, **Demonic Pact 1/1**. Razem 31, wszystkie w talentach, które model ocenia.
 
-- 20 punktów jest takich samych we wszystkich pięciu przeszukaniach (ziarno 1 i 2, obie kary, 2 moby): Improved Health Funnel 2, Demonic Energies 2, Demonic Knowledge 3, Master Demonologist 5,
-  Unholy Power 5, Soul Link, Demonic Sacrifice, Demonic Pact. Pozostałe 11 (Demonic Embrace, Fel Vitality, Demonic Brand, Improved Imp, Improved Sayaad, a przy karze za rangę też Demonic Aegis
-  i Decimation) przeszukania rozkładały różnie: to w większości punkty o małym wpływie (Improved Imp wzmacnia tylko Firebolt Impa, którego tu nie używasz), a różnica wyników między przeszukaniami
-  to 0,5 kills/h.
-- Demonic Pact (rząd 6, wymaga Soul Link i 30 punktów w drzewku) to talent, który odblokowuje 31. punkt z levelu 40. Z danych: Pact sprawia, że Sacrifice przetrwa przywołanie innego demona,
-  a przywołanie poświęconego jeszcze raz je anuluje. Sacrifice Voidwalkera to 2% many co 4 s przez 2 godziny (dane talentu w `talents.json`), a obrażenia robi Succubus.
+- **23 punkty są wspólne** dla wszystkich ośmiu przeszukań (różne ziarna, kary, HP, 2 moby): Master Demonologist 5, Unholy Power 3, Demonic Knowledge 3, Demonic Brand 2, Fel Vitality 2,
+  Demonic Energies 2, Improved Health Funnel 2, Improved Sayaad 1, Soul Link, Demonic Sacrifice, Demonic Pact. Pozostałe 8 (Unholy Power 4-5, Brand, Fel Vitality, Sayaad, Improved Imp i Voidwalker,
+  Demonic Embrace, Demonic Aegis) przeszukania rozkładały różnie; to punkty o małym wpływie (Improved Imp wzmacnia tylko Firebolt Impa, którego tu nie używasz).
+- Demonic Pact (rząd 6, wymaga Soul Link i 30 punktów w drzewku) odblokowuje 31. punkt z levelu 40. Pact sprawia, że Sacrifice przetrwa przywołanie innego demona, a przywołanie poświęconego jeszcze
+  raz je anuluje. Sacrifice Voidwalkera daje 2% many co 4 s przez 2 godziny (dane talentu), a obrażenia robi Succubus. **Przed levelem 40 ten setup nie działa** (brak Pact).
 
 ## Punkty od 41 do 59
 
-Kolumny nie są porównywalne w kills/h (inne założenia o karze za rangę: Searing Pain policzony przy „połowie kary", Shadow Bolt r1 bez kary, czyli tak, jak zmierzono). Zalecany jest Shadow Bolt r1.
+| Level | Talent | kills/h | Rotacja od tego levelu |
+|---|---|---|---|
+| 41 | Fel Vitality 3/3 | 112,7 | |
+| 42 | Improved Life Tap 1/2 | 114,0 | |
+| 43 | Improved Corruption 1/5 | 114,7 | |
+| 44 | Improved Corruption 2/5 | 119,2 | |
+| 45 | Improved Corruption 3/5 | 122,7 | |
+| 46 | Improved Life Tap 2/2 | 125,4 | |
+| 47 | Unholy Power 5/5 | 126,3 | |
+| 48 | Improved Drains 1/3 | 128,3 | |
+| 49 | Improved Drains 2/3 | 129,3 | **Drain Life jako filler** (Agony, Corruption, Immolate) |
+| 50 | Improved Drains 3/3 | 130,5 | |
+| 51 | Improved Corruption 4/5 | 130,7 | |
+| 52 | Suppression 1/5 | 132,0 | |
+| 53 | Fel Concentration 1/3 | 132,7 | |
+| 54 | Improved Corruption 5/5 | 134,6 | **CoE, Agony, Corruption, filler Drain Life** (bez Immolate) |
+| 55 | Fel Concentration 2/3 | 134,2 | |
+| 56 | Fel Concentration 3/3 | 135,7 | |
+| 57 | Pandemic 1/3 | 137,1 | |
+| 58 | Improved Bane of Agony 1/2 | 136,1 | |
+| 59 | Malevolence 1/5 | 135,3 | |
 
-| Level | Searing Pain: talent | kills/h | Shadow Bolt r1: talent | kills/h |
-|---|---|---|---|---|
-| 41 | Fel Vitality 3/3 | 129,1 | Bane 1/5 | 129,2 |
-| 42 | Improved Life Tap 1/2 | 129,8 | Fel Vitality 3/3 | 129,4 |
-| 43 | Suppression 1/5 | 130,3 | Demonic Aegis 1/2 | 129,0 |
-| 44 | Improved Life Tap 2/2 | 133,0 | Improved Life Tap 1/2 | 132,9 |
-| 45 | Improved Sayaad 3/3 | 134,1 | Bane 2/5 | 133,1 |
-| 46 | Suppression 2/5 | 137,5 | Suppression 1/5 | 136,7 |
-| 47 | Demonic Embrace 4/5 | 136,0 | Bane 3/5 | 135,5 |
-| 48 | Demonic Aegis 1/2 | 137,0 | Improved Sayaad 3/3 | 137,0 |
-| 49 | Demonic Embrace 5/5 | 134,9 | Improved Life Tap 2/2 | 135,9 |
-| 50 | Demonic Aegis 2/2 | 134,8 | Suppression 2/5 | 135,3 |
-| 51 | Improved Shadow Bolt 1/5 | 134,1 | Bane 4/5 | 135,3 |
-| 52 | Demonic Brand 3/3 | 134,0 | Bane 5/5 | 137,7 |
-| 53 | Improved Shadow Bolt 2/5 | 132,3 | Improved Voidwalker 1/3 | 136,2 |
-| 54 | Improved Shadow Bolt 3/5 | 134,6 | Cataclysm 1/3 | 138,1 |
-| 55 | Bane 1/5 | 133,1 | Aftermath 1/5 | 136,6 |
-| 56 | Bane 2/5 | 130,7 | Cataclysm 2/3 | 136,2 |
-| 57 | Cataclysm 1/3 | 129,4 | Aftermath 2/5 | 135,7 |
-| 58 | Improved Shadow Bolt 4/5 | 129,5 | Demonic Aegis 2/2 | 135,9 |
-| 59 | Cataclysm 2/3 | 128,8 | Cataclysm 3/3 | 134,0 |
-
-Pierwsze pięć punktów to w wariancie Searing Pain: **Fel Vitality 3/3, Improved Life Tap (dwa punkty), Suppression, Improved Sayaad 3/3**; w wariancie Shadow Bolt r1: **Bane 1/5, Fel Vitality 3/3,
-Demonic Aegis 1/2, Improved Life Tap 1/2, Bane 2/5** (Bane skraca cast Shadow Bolta i Immolate). Plany do importu w „Własny build": `final_A_sp.build.json` (Searing Pain) i `final_m1.build.json`
-(Shadow Bolt r1). Pełne raporty: `final_A_sp.md` i `final_m1.md`.
+Szczegóły i tabele odporności: `reports/mob-hp-2026-11-30/final_m1.md`.
 
 ## Rotacja, pet i Life Tap
 
-- **Shadow Bolt r1 (zalecany):** Immolate zawsze, Bane of Agony gdy czas zabicia ≥ 12 s, filler Shadow Bolt **rank 1** (nie wyższy), Drain Life gdy HP ≤ 70%.
-- **Searing Pain (zapas):** Bane of Agony zawsze, Immolate gdy oczekiwany czas zabicia ≥ 6 s, filler Searing Pain, Drain Life gdy Twoje HP ≤ 70%.
-- Bez Curse of the Elements (rotacja go nie zawiera). Średni czas zabicia moba w tym buildzie na levelu 40 to 16,9 s, więc progi 6 i 12 s spełnia prawie każda walka.
+- **Do levelu 48:** Bane of Agony, Corruption i Immolate, gdy oczekiwany czas zabicia ≥ 6 s (przy średnim czasie zabicia 19,8 s prawie zawsze), potem filler Shadow Bolt **rank 1** (nie wyższy),
+  Drain Life gdy Twoje HP ≤ 70%. Bez Curse of the Elements. Od 49 i od 54 zmiana wg tabeli wyżej.
 - **Pet:** przywołaj Voidwalkera, użyj Demonic Sacrifice, potem przywołaj Succubusa. Nie przywołuj Voidwalkera ponownie (anuluje poświęcenie), a po 2 godzinach powtórz Sacrifice.
 - **Life Tap** (polityka `BEST_1MOB`): w walce gdy mana < 60% i HP > 80%, albo mana < 20% i HP > 30%; między mobami gdy HP ≥ 65% i mana < 90%; przerwa na jedzenie i picie poniżej 40% HP.
-  Przy 2 mobach (`BEST_2MOB`): w walce gdy mana < 50% i HP > 50%; między mobami przy HP ≥ 65%; przerwa poniżej 50% HP.
-  **Wariant z Searing Pain bardziej zależy od Life Tapa:** bez niego daje 108,5 kills/h wobec 124,8 u Shadow Bolta r1 (całe 41-59, 1 mob).
+  Przy 2 mobach (`BEST_2MOB`): w walce gdy mana < 50% i HP > 50%; między mobami przy HP ≥ 65%; przerwa poniżej 50% HP. **Life Tap jest tu ważny:** bez niego build traci 13% (112,8 zamiast 129,2).
 
-## Test w grze: wynik i powtórka na 40 (2 minuty)
+## Wyniki testów w grze i test na levelu 40
 
-**Wynik z 30.11 (level 36, Shadow spell damage 105):** opis Shadow Bolt rank 1 to 12-17 bez spell damage (spell damage 0 na golasa) i 64-69 w eq, czyli bonus 0,49 na punkt (model: 0,486). W logu walki
-16 zwykłych trafień: 64, 75, 67, 62, 72, 61, 66, 60, 61, 62, 71, 64, 61, 62, 62, 70 (średnia 65,0; jedno trafienie krytyczne 106 = 1,5 × 70 pominięte). Rozrzut 60-75 jest szerszy niż 64-69 z opisu,
-ale średnia zgadza się z modelem bez kary (65,5; odchylenie standardowe średniej 1,2).
-
-**Powtórka na levelu 40 (opcjonalna):** zapisz Shadow spell damage, otwórz opis rank 1, rzuć 5-10 razy w moba i weź trafienia bez krytów i resistów. Oczekiwana średnia to 14,5 + 0,486 × spell damage.
-Jeśli wyjdzie wyraźnie mniej (przy 105: ok. 47 albo ok. 29), kara pojawia się od jakiejś różnicy leveli i wtedy przejdź na Searing Pain (`final_A_sp.build.json`). Talenty z levelu 40 są takie same w obu przypadkach;
-zmienia się filler i kolejność punktów 41-45.
+- **Shadow Bolt rank 1 (level 36, Shadow spell damage 105):** opis 12-17 obrażeń bez spell damage (spell damage 0 na golasa) i 64-69 w eq (bonus 0,49 na punkt, model 0,486); w walce 16 zwykłych
+  trafień: 64, 75, 67, 62, 72, 61, 66, 60, 61, 62, 71, 64, 61, 62, 62, 70 (średnia 65,0, jeden kryt 106 pominięty). Rozrzut 60-75 jest szerszy niż 64-69 z opisu, średnia zgadza się z modelem bez kary.
+- **HP mobów (log walki z 30.11):** wszystkie moby jednego levelu mają to samo HP: 1366, 1439, 1511, 1587, 1663, 1745 na levelach 30-35 (66 mobów w logu); tiki DoT-ów i Drain Life zgadzają się z formułami modelu
+  co do punktu przy talentach z eksportu postaci (dane w `docs/forever-data-ledger.md`, sekcje 7 i 14).
+- **Powtórz test na levelu 40 (2 minuty):** zapisz Shadow spell damage, rzuć 5-10 razy Shadow Bolt rank 1 w moba i weź trafienia bez krytów i resistów. Oczekiwana średnia to 14,5 + 0,486 × spell damage
+  (przy 105: ok. 65,5). Wyraźnie mniej (ok. 47 albo ok. 29) znaczy, że kara pojawia się od jakiejś różnicy leveli: wtedy filler Searing Pain.
+- **Zmierz HP mobów na 40 i 45** (pole „max HP" celu w logu z zaawansowanymi polami albo ramka celu): potwierdzi ekstrapolację wzoru powyżej 35, a to dziś największa niewiadoma.
 
 ## Dlaczego uważam, że się trzyma kupy
 
-- **Szukanie vs świeże sesje:** dla wszystkich dziewięciu kandydatów różnica między wynikiem szukania a wynikiem na 80 świeżych sesjach na level (ziarna spoza szukania) wynosi najwyżej 0,2%; nasz build ma 135,1 w obu.
-- **Replikacja:** ziarno 2, kara „połowa", kara „Classic" i 2 moby dają ten sam archetyp na 20 z 20 miejsc listy. Różnią się tylko punkty elastyczne (wyżej).
-- **Legalność:** talenty legalne, 50 punktów na levelu 59 (tyle ile trzeba), droga 19 punktów (raport `final_m1.md`, sekcja „Kontrole").
-- **Odporność (14 scenariuszy, 9 kandydatów, 1 mob):** wariant Shadow Bolt r1 ma najmniejszy średni żal (1,4%) i najmniejszy maksymalny (4,7%, scenariusz „pesymistyczny"); następny co do średniej
-  (Searing Pain z drogą z wyszukiwania z karą) ma 3,1% i 13,2%. Kolejny co do szybkości na całej drodze (Succubus z poświęconym Felhunterem, Drain Life) jest o 0,9% wolniejszy na 40-59
-  i o 3,2% na 40-45, a bez Life Tapa traci 27,6%.
-- **Scenariusze (kills/h na całej drodze 41-59):**
+- **Szukanie vs świeże sesje:** 129,2 kills/h w obu (levele 41-59, 80 sesji na level, ziarna spoza szukania); różnice dla wszystkich sześciu kandydatów do 0,2%.
+- **Legalność:** talenty legalne, 50 punktów na levelu 59 (tyle ile trzeba), droga 19 punktów (raport, sekcja „Kontrole").
+- **Odporność (14 scenariuszy, 6 kandydatów, 1 mob):** nasz build wygrywa **13 z 14 scenariuszy**, średni żal 0,3%, maksymalny 3,9% (2 moby na pull). Następny co do żalu (Succubus z poświęconym Impem, Agony +
+  Corruption → Drain Life) ma średni 5,1% i maksymalny 18,4% (bez Life Tapa); każdy z pozostałych pięciu jest wolniejszy o 3,2-7,1% na całej drodze i o 4,5-7,9% na 40-45. Kills/h na całej drodze 41-59:
 
-  | Scenariusz | Shadow Bolt r1 | Searing Pain |
+  | Scenariusz | nasz build | Succubus + poświęcony Imp |
   |---|---|---|
-  | Założenia bazowe | 134,9 | 132,3 |
-  | HP mobów ×1,25 | 112,7 | 112,9 |
-  | HP mobów ×1,5 | 97,1 | 97,8 |
-  | Obrażenia peta ×0,7 / ×1,3 | 127,9 / 141,2 | 125,8 / 137,6 |
-  | Drain ×0,7 | 125,4 | 122,3 |
-  | Pesymistyczny (HP ×1,5, pet ×0,7, Drain ×0,7) | 85,2 | 83,9 |
-  | 2 moby na pull | 129,1 | 127,0 |
-  | Sprzęt questowy / dobry | 116,2 / 152,4 | 115,4 / 150,2 |
-  | Bez Life Tapa / reguła użytkownika | 124,8 / 131,5 | 108,5 / 132,3 |
+  | Założenia bazowe | 129,2 | 124,9 |
+  | HP mobów ×1,25 ponad zmierzony trend | 113,4 | 107,9 |
+  | HP mobów jak w Classic | 136,3 | 134,4 |
+  | Obrażenia peta ×0,7 / ×1,3 | 124,6 / 133,7 | 119,8 / 131,4 |
+  | Drain ×0,7 | 122,3 | 112,7 |
+  | Kara za niską rangę: połowa / jak w Classic | 127,8 / 126,3 | 124,9 / 124,9 |
+  | Pesymistyczny (HP ×1,25, pet ×0,7, Drain ×0,7) | 102,2 | 91,2 |
+  | 2 moby na pull | 121,6 | 116,0 |
+  | Sprzęt: questowy / dobry | 112,3 / 143,9 | 110,7 / 138,4 |
+  | Bez Life Tapa / reguła użytkownika | 112,8 / 123,9 | 92,1 / 121,1 |
 
 ## Czego model nie widzi (ryzyka)
 
-- **Kara za niską rangę:** zmierzona na levelu 36 (brak kary); sprawdź jeszcze raz na 40 (wyżej), bo mogłaby zależeć od różnicy leveli i nie jest sprawdzona dla innych niskich rang (np. Shadow Bolt r2 ma w danych 22-27).
-- **HP mobów na Forever** jest szacunkiem (`mob_hp_mult` = 1, Blizzard tylko pisze, że podniósł HP wyższych leveli). Przy ×1,25 kills/h spada o około 16% (112,7), przy ×1,5 o około 28% (97,1). Przy ×1,25 prowadzą
-  buildy z Voidwalkerem (Voidwalker z poświęconym Impem 115,7, Succubus z poświęconym Felhunterem 115,0) przed naszym o 2,0-2,7%; przy ×1,5 górne buildy mieszczą się w przedziale 95,6-97,9 (nasz 97,1; wariant Searing Pain
-  z wyszukiwania z karą 97,9). Zmierz HP kilku mobów (`docs/forever-model-limits.md`) i podstaw `--param mob_hp_mult=...`.
-- **Threat** Searing Pain i pet jako jedyny tank (Soul Link) są w modelu uproszczone.
+- **HP mobów powyżej levelu 35** to ekstrapolacja. Jeśli Forever zmienił trend, wyniki przesuwają się jak w dwóch scenariuszach wyżej (HP jak w Classic: 136,3; ×1,25 ponad trend: 113,4), ale kolejność buildów się nie
+  zmienia w żadnym z nich (nasz wygrywa oba).
+- **Kara za niską rangę** zmierzona tylko na levelu 36 i tylko dla rank 1 (rank 2 ma w danych 22-27, nie sprawdzony).
+- **Threat** w modelu to dwie liczby na moba; pet jest jedynym „tankiem" (Soul Link przekierowuje 30% obrażeń na peta).
 - **Destruction** nie może wygrać, bo jego kluczowe talenty są poza modelem (17 talentów bez efektu). Wynik znaczy „najlepszy z tego, co model umie policzyć".
-- **Nie ma modelu XP z questów**; waga levelu to tylko XP do następnego levelu, a absolutne kills/h zależą od sprzętu (profil „przeciętny"; „dobry" daje około +13%, „questowy" około −14%).
+- **Level 36-39** nie jest liczony: ten build działa od 40.
+- Absolutne liczby kills/h zależą od sprzętu (profil „przeciętny": Shadow spell damage 45 na 40 i 178 na 59; „dobry" 75 i 284; na levelu 36 masz 105, więcej niż oba profile).
 
 ## Jak to odtworzyć
 
 ```bash
-# Odkrywanie na levelu 40 (1 mob), ok. 25-50 min na przebieg przy 4 wątkach
+# Odkrywanie na levelu 40 (1 mob), ok. 30 min przy 4 wątkach
 npm run forever:discover -- --level 40 --profile average --seed 1 --mobs 1 --policy BEST_1MOB --workers 4 --out /tmp/l40_m1 --state /tmp/l40_m1.state.json
-# to samo przy karze „Classic" (--param downrank_penalty_model=classic), na ziarnie 2 (--seed 2) albo przy 2 mobach (--mobs 2 --policy BEST_2MOB)
-
-# Plan 41-59 z odpornością i porównaniem czasu (kilka plików naraz)
-npm run forever:plan -- --discover /tmp/l40_m1.json --discover /tmp/l40_m1_dr_classic.json --level 40 --to 59 --out /tmp/final_m1
-
-# Ten sam build, dwa fillery, trzy modele kary (tabela w punkcie 2)
-npm run forever:filler-ab -- --a /tmp/l40_m1.json --b /tmp/l40_m1_dr_classic.json --level 40 --path bane,fel_vitality,demonic_aegis,improved_life_tap,bane --penalty none,partial,classic
+# Plan 41-59 z tunerem rotacji po levelach i odpornością (kilkanaście minut)
+npm run forever:plan -- --discover /tmp/l40_m1.json --level 40 --to 59 --tune --workers 4 --out /tmp/final_m1
+# Ten sam build, dwa fillery albo dwie rotacje, trzy modele kary (--a, --b to wyniki Odkrywania)
+npm run forever:filler-ab -- --a /tmp/l40_m1.json --b reports/mob-hp-2026-11-30/discover_L40_sp.json --level 40 --path fel_vitality,improved_life_tap,improved_corruption,improved_corruption,improved_corruption --penalty none,partial,classic
 ```
-
-Wariant Searing Pain (`final_A_sp`) to talenty zwycięzcy Shadow Bolta r1 z rotacją Searing Pain, policzone z `--param downrank_penalty_model=partial`; ten plik wejściowy był ułożony ręcznie, więc w
-repozytorium są jego wyniki (`final_A_sp.md`, `.build.json`), nie plik wejściowy.
