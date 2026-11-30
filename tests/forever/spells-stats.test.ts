@@ -11,7 +11,8 @@ const r2 = rankAt('shadow_bolt', 2, 40)!;
 
 describe('Shadow Bolt ranks and Bane', () => {
   it('rank 1 and 2 match the task', () => {
-    expect([r1.castMs, r1.mana, r1.min, r1.max]).toEqual([1700, 25, 12, 16]);
+    // rank 1 damage is 12-17 in game (tooltip with 0 spell damage, 30 Nov 2026); the wiki value was 12-16
+    expect([r1.castMs, r1.mana, r1.min, r1.max]).toEqual([1700, 25, 12, 17]);
     expect([r2.castMs, r2.mana, r2.min, r2.max]).toEqual([2200, 40, 22, 27]);
   });
   it('rank 1 cast is 1.7 s without Bane, 1.2 s with Bane 5/5 at 0.1 s per rank', () => {

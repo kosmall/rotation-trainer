@@ -104,7 +104,12 @@ real value and the report regenerated.
 6. ~~Bane of Agony damage ramp~~ Measured in game on 28 Nov: section 12.
 7. **Downranking spell-power penalty**: the Forever beta notes (1 Oct) say low ranks get "less
    benefit from Spell Damage"; the formula is not published (rankedboost: level-20 rule
-   unconfirmed). Default model `none` (flagged, in sensitivity).
+   unconfirmed). Default model `none` (flagged, in sensitivity). **Measured 30 Nov 2026 at character
+   level 36 (combat log):** Shadow Bolt rank 1 (spell level 1) with Shadow spell damage 105 hit for
+   60-75 (16 non-crit hits, mean 65.0), the tooltip said 64-69 (12-17 with 0 spell damage); no penalty
+   gives 65.5, `partial` 47.4, `classic` 29.2, so the factor on the bonus is 0.99 +- 0.05 (no penalty).
+   Not yet measured at level 40+ or for other low ranks. The raw log is not kept (it holds other
+   players' names).
 8. **Rank levels** for Bane of Agony, Drain Life, Drain Soul, Siphon Life, Life Tap (Classic levels
    assumed; only rank 1 confirmed), and the damage **spread** of Shadow Bolt ranks 3+ (only averages).
 9. **Curse of the Elements** ranks 2-4: **found on 27 Nov** (Wowhead Forever: 4/6/8/10% for 50/100/150/200
@@ -165,7 +170,7 @@ numbers, the item stays open. Blizzard's own text (beta development notes, 3 Nov
 | 5 | Base HP, mana, stats | **Partly, third party only.** Stamina -> 10 health per point (rankedboost, Warcraft Tavern; Blizzard has not confirmed); Intellect -> 15 mana (Tavern) while rankedboost says "not announced"; warlock spell crit about 1% per 60 Intellect at level 60, "far less at low levels" (rankedboost, Tavern). Base health and mana per level: not found. |
 | 6 | Wrack scaling | **RESOLVED.** Blizzard (3 Nov): coefficient doubled to 0.286 per second, base damage per second +2.5 per level, 36 at level 40 and 86 at level 60 (hotfix 10 Nov: -30%, so 60 at level 60 = the wiki/timesaver tooltip). In the model: (36 + 2.5 x (level - 40) + 0.286 x SP) x 0.7 per tick (the -30% on the coefficient is confirmed by Wowhead's SP mod 0.2002, 26 Nov). Until 26 Nov the model kept the DoT tick count fixed under Wrack, so the effects expired early and Wrack added no DoT damage; fixed (tests/forever/wrack.test.ts). guildorder's 124 stays unexplained. |
 | 7 | Bane of Agony ramp | **NOT FOUND.** Blizzard (3 Nov): Bane of Agony "now updates dynamically" and Amplify Curse (+50%, 30 s) now affects it. The 0.5/1.0/1.5 thirds pattern stays an assumption (in the sensitivity analysis). |
-| 8a | Downranking | **Partly.** Blizzard (1 Oct, character sheet): spells at ranks "vastly below" your level "receive less benefit from your Spell Damage and Spell Healing". No formula or threshold published. Blizzard (3 Nov): "various talents no longer have a penalty to their chance to trigger" with low ranks; the penalty stays only for Arcane Concentration, Frostbite and Fingers of Frost (ranks learned more than 12 levels lower), so the warlock procs (Nightfall, Improved Shadow Bolt) are modelled without a penalty. |
+| 8a | Downranking | **Partly.** Blizzard (1 Oct, character sheet): spells at ranks "vastly below" your level "receive less benefit from your Spell Damage and Spell Healing". No formula or threshold published. Blizzard (3 Nov): "various talents no longer have a penalty to their chance to trigger" with low ranks; the penalty stays only for Arcane Concentration, Frostbite and Fingers of Frost (ranks learned more than 12 levels lower), so the warlock procs (Nightfall, Improved Shadow Bolt) are modelled without a penalty. **Measured 30 Nov 2026 (level 36): Shadow Bolt r1 shows no penalty** (hits 60-75, mean 65.0 vs 65.5 expected with none; section 7 item 7). |
 | 8b | Curse of the Elements ranks 2-4 | **NOT FOUND on 25 Nov; found on 27 Nov** (Wowhead Forever: ranks 4/6/8/10% for 50/100/150/200 mana at levels 20/30/40/50, section 3). |
 | 8c | Threat | **Partly.** Searing Pain "causes a high amount of threat" (wiki), Demonic Brand: Searing Pain -50% threat at 3/3, the Brand bonus damage "only does high threat when it deals Shadow damage" (Blizzard, 8 Oct); Torment 5 s cooldown, 20 mana. Factors not published. |
 | - | Spell miss vs same level | Conflict: 4% (Method.gg) vs 3% (Warcraft Tavern); in the sensitivity analysis. |

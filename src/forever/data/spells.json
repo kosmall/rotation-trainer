@@ -8,7 +8,7 @@
    "kind": "direct",
    "onGcd": true,
    "banable": true,
-   "source": "Mana, cast time and SP mod per rank: https://www.wowhead.com/forever/spell=<id> (WoW Forever spell pages, fetched 2026-11-25) ids 686,695,705,1088,1106,7641,11659,11660,11661,25307. Rank 1/2 damage ranges: warcraft.wiki.gg Shadow_Bolt + task statement. Average damage per rank: rankedboost.com/world-of-warcraft/forever/downranking/warlock (summary extraction; ranks 1-2 and the Wowhead values agree). Rank levels: rankedboost. Damage spread of ranks 3+ unknown (min=max=average).",
+   "source": "Mana, cast time and SP mod per rank: https://www.wowhead.com/forever/spell=<id> (WoW Forever spell pages, fetched 2026-11-25) ids 686,695,705,1088,1106,7641,11659,11660,11661,25307. Rank 1/2 damage ranges: warcraft.wiki.gg Shadow_Bolt + task statement. Average damage per rank: rankedboost.com/world-of-warcraft/forever/downranking/warlock (summary extraction; ranks 1-2 and the Wowhead values agree). Rank levels: rankedboost. Damage spread of ranks 3+ unknown (min=max=average). Rank 1 damage 12-17 (not 12-16): in-game tooltip with 0 spell damage, 30 Nov 2026, level 36.",
    "verify": true,
    "ranks": [
     {
@@ -18,7 +18,7 @@
      "castMs": 1700,
      "coeff": 0.486,
      "min": 12,
-     "max": 16
+     "max": 17
     },
     {
      "rank": 2,

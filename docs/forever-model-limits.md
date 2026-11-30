@@ -29,7 +29,7 @@ Kolejność: najpierw założenia, które w scenariuszach odporności (`Sprawdź
 
 | Parametr | Domyślnie | Co to jest | Jak zmierzyć |
 |---|---|---|---|
-| `downrank_penalty_model` | `none` | czy czar niskiej rangi traci spell power (`none`, `partial` = połowa kary z Classic, `classic`: współczynnik ×(1 − (20 − poziom czaru) × 0,0375) dla czarów poniżej levelu 20) | opis Shadow Bolt rank 1 w księdze czarów: bonus z opisu ÷ Twój Shadow spell damage = około 0,49 (`none`), 0,31 (`partial`) albo 0,14 (`classic`); szczegóły w `docs/forever-build-40-45.md` |
+| `downrank_penalty_model` | `none` | czy czar niskiej rangi traci spell power (`none`, `partial` = połowa kary z Classic, `classic`: współczynnik ×(1 − (20 − poziom czaru) × 0,0375) dla czarów poniżej levelu 20) | **Zmierzone 30.11 na levelu 36: brak kary** (Shadow Bolt r1, 16 trafień przy Shadow 105: średnia 65,0, model bez kary 65,5). Nie sprawdzone na 40+ ani dla innych niskich rang; sprawdź opisem i rzutami jak w `docs/forever-build-40-45.md` |
 | `mob_hp_mult` | 1 | HP mobów względem Classic (Forever podniósł je o nieznany czynnik) | zabij kilka zwykłych mobów jednego levelu, zsumuj obrażenia zadane (dziennik walki lub licznik obrażeń), średnia na moba; porównaj z `mob` w `classic_base.json` |
 | `pet_dmg_mult` | 1 | obrażenia peta względem tabel | obrażenia peta z dziennika walki w kilku walkach, na sekundę walki, dla tego samego peta i levelu |
 | `drain_dmg_mult` | 1 | siła Drain Life i Drain Soul | wartość ticka Drain Life z dziennika walki przy znanej mocy zaklęć |

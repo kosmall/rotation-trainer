@@ -57,6 +57,7 @@ describe('rotation genes and parameter overrides (A5-005)', () => {
   const raw = (variant: ReturnType<typeof loadVariant>, params: Params, level: number) => runCell({ variant, level, profile: 'average', params }, 3, 5).raw;
 
   // Pinned without an override: the A5-005 fix does not change a genes build's results (checked by running the old rotation-genes.ts on the same code: identical). Re-pinned after the F-runner fixes (A1-003/004/008, A3-001), which legitimately move every build. Re-pinned on 28 Nov for the Bane of Agony ramp measured in game (spell power no longer ramps). Re-pinned again that day for the Voidwalker measured in game.
+  // Re-pinned 30 Nov 2026 after Shadow Bolt rank 1 went from 12-16 to 12-17 damage (in-game tooltip): only the three demo_alt values (filler sb_r1) changed, the Wrack and Drain cases are identical.
   it('pins the results of genes without overrides', () => {
     const cases: Record<string, RotationGenes> = {
       mimic: g({}),
@@ -68,7 +69,7 @@ describe('rotation genes and parameter overrides (A5-005)', () => {
       'mimic|30|5': 93.89443523676897, 'mimic|30|1234': 91.24957143563495, 'mimic|45|5': 122.41526770107122, 'mimic|45|1234': 116.27563230125133, 'mimic|55|5': 125.35079057193369, 'mimic|55|1234': 120.3819940512414,
       'imm_hp70_t0|30|5': 89.68065803836991, 'imm_hp70_t0|30|1234': 93.2631610513847, 'imm_hp70_t0|45|5': 105.36752979105698, 'imm_hp70_t0|45|1234': 111.31081835430915, 'imm_hp70_t0|55|5': 119.4286167087633, 'imm_hp70_t0|55|1234': 115.53111759909814,
       'draintank_t12|30|5': 97.18204475790421, 'draintank_t12|30|1234': 99.7229916897507, 'draintank_t12|45|5': 126.84408683088037, 'draintank_t12|45|1234': 127.46966366788358, 'draintank_t12|55|5': 122.67584742977725, 'draintank_t12|55|1234': 139.70592902815747,
-      'demo_alt|30|5': 65.6795877978167, 'demo_alt|30|1234': 65.94399213478303, 'demo_alt|45|5': 81.26410835214448, 'demo_alt|45|1234': 81.48483476686283, 'demo_alt|55|5': 84.8789688777114, 'demo_alt|55|1234': 85.63273073263558,
+      'demo_alt|30|5': 66.04912790295238, 'demo_alt|30|1234': 66.63461243168405, 'demo_alt|45|5': 81.17859290438965, 'demo_alt|45|1234': 81.48483476686283, 'demo_alt|55|5': 84.8789688777114, 'demo_alt|55|1234': 85.63273073263558,
     };
     const got: Record<string, number> = {};
     for (const [n, genes] of Object.entries(cases))

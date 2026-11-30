@@ -8,7 +8,7 @@
       "partial"
     ],
     "verify": true,
-    "source": "Players report Shadow Bolt r1 at level 55 hits for ~250 (little or no penalty). Classic: spells below level 20 get coefficient x (1-(20-spellLevel)*0.0375). 'partial' = midpoint."
+    "source": "MEASURED 30 Nov 2026 at character level 36 (combat log, Shadow Bolt r1, 16 non-crit hits at Shadow spell damage 105): mean 65.0, expected 65.5 with no penalty (47.4 'partial', 29.2 'classic'), so the factor on the bonus is 0.99 +- 0.05. Players also report Shadow Bolt r1 at level 55 hits for ~250. Not yet checked at level 40+ (the in-game text says ranks far below your current level benefit less). Classic: spells below level 20 get coefficient x (1-(20-spellLevel)*0.0375). 'partial' = midpoint."
   },
   "bane_per_rank": {
     "value": 0.1,
