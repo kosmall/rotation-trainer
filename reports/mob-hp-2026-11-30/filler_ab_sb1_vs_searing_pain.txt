@@ -1,0 +1,25 @@
+
+> rotation-trainer@0.0.0 forever:filler-ab
+> tsx scripts/forever-filler-ab.ts --a reports/mob-hp-2026-11-30/discover_L40_m1.json --b reports/mob-hp-2026-11-30/discover_L40_sp.json --level 40 --path fel_vitality,improved_life_tap,improved_corruption,improved_corruption,improved_corruption --penalty none,partial,classic --sessions 300
+
+A: Agony, Corruption, Immolate → Shadow Bolt r1; DoTs if TTK ≥ 6 s; Drain Life when HP ≤ 70%
+B: Agony, Corruption, Immolate → Searing Pain; if TTK ≥ Agony 6 s, Corruption 6 s, Immolate 0 s; Drain Life when HP ≤ 70%
+(the talents and demons of A; 300 sessions per cell)
+penalty none    level 40: A 112.3 | B 111.1 | A minus B 1.24 (95% 1.05..1.42) significant
+penalty none    level 41: A 113.2 | B 112.3 | A minus B 0.90 (95% 0.71..1.09) significant
+penalty none    level 42: A 113.8 | B 113.2 | A minus B 0.60 (95% 0.36..0.83) significant
+penalty none    level 43: A 115.1 | B 113.8 | A minus B 1.37 (95% 1.15..1.59) significant
+penalty none    level 44: A 119.1 | B 117.5 | A minus B 1.60 (95% 1.38..1.82) significant
+penalty none    level 45: A 122.8 | B 122.0 | A minus B 0.79 (95% 0.62..0.96) significant
+penalty partial level 40: A 111.2 | B 111.1 | A minus B 0.14 (95% -0.05..0.33) noise
+penalty partial level 41: A 112.3 | B 112.3 | A minus B 0.06 (95% -0.11..0.23) noise
+penalty partial level 42: A 113.2 | B 113.2 | A minus B -0.02 (95% -0.20..0.16) noise
+penalty partial level 43: A 113.9 | B 113.8 | A minus B 0.17 (95% -0.04..0.37) noise
+penalty partial level 44: A 117.9 | B 117.5 | A minus B 0.43 (95% 0.22..0.63) significant
+penalty partial level 45: A 121.7 | B 122.0 | A minus B -0.29 (95% -0.47..-0.12) significant
+penalty classic level 40: A 110.3 | B 111.1 | A minus B -0.82 (95% -1.01..-0.63) significant
+penalty classic level 41: A 111.2 | B 112.3 | A minus B -1.07 (95% -1.25..-0.88) significant
+penalty classic level 42: A 112.0 | B 113.2 | A minus B -1.27 (95% -1.48..-1.06) significant
+penalty classic level 43: A 112.5 | B 113.8 | A minus B -1.22 (95% -1.43..-1.01) significant
+penalty classic level 44: A 116.7 | B 117.5 | A minus B -0.71 (95% -0.93..-0.49) significant
+penalty classic level 45: A 120.3 | B 122.0 | A minus B -1.71 (95% -1.89..-1.53) significant
