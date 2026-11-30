@@ -4,6 +4,7 @@ import { loadVariant, picksAt, ranksAt, VARIANT_IDS } from '../../src/forever/bu
 import { runCell } from '../../src/forever/runner';
 import { validatePicks } from '../../src/forever/talents';
 import { DEFAULT_SETTINGS, paramsOf } from '../../src/forever/web/api';
+import { familyOf } from '../../src/ui/forever/charts/chartModel';
 
 const ID = 'DEMO_SAC_SB1';
 
@@ -27,9 +28,10 @@ describe('DEMO_SAC_SB1: Demonology, Succubus with a sacrificed Voidwalker, three
     expect(picksAt(v, 59).slice(31, 36)).toEqual(['fel_vitality', 'improved_life_tap', 'improved_corruption', 'improved_corruption', 'improved_corruption']);
     expect(validatePicks(picksAt(v, 60)).ok).toBe(true);
   });
-  it('plays Succubus with a sacrificed Voidwalker', () => {
+  it('plays Succubus with a sacrificed Voidwalker and is a demonology build in the charts', () => {
     const v = loadVariant(ID);
     expect([v.pet, v.sacrificed]).toEqual(['succubus', 'voidwalker']);
+    expect(familyOf(ID)).toBe('demonology');
   });
   it('plays the rotation of the search and the two rotation changes of the plan', () => {
     const v = loadVariant(ID);
