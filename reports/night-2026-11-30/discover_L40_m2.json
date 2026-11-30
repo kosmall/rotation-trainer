@@ -1,0 +1,3481 @@
+{
+  "meta": {
+    "level": 40,
+    "points": 31,
+    "profile": "average",
+    "mobs": 2,
+    "seed": 1,
+    "perk": 0,
+    "changedParams": {
+      "lt_combat_mana_pct": 0.5,
+      "lt_combat_hp_pct": 0.5,
+      "lt_low_mana_pct": 0,
+      "lt_between_mana_pct": 0,
+      "break_hp_pct": 0.5,
+      "lt_between_hp_pct": 0.65
+    },
+    "hash": "22929fb0-eaf315c3",
+    "combos": 36288,
+    "mixed": 1189,
+    "searched": 305,
+    "evaluations": 523408
+  },
+  "baseline": [
+    {
+      "id": "DT_SS_NOCOE",
+      "metrics": {
+        "variant": "DT_SS_NOCOE",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 111.58708060751525,
+        "killsPerHourStd": 0.48158565394999553,
+        "ttkMean": 23.423958333333335,
+        "ttkStd": 0.7751310983529334,
+        "manaPerKill": 1115.6833333333334,
+        "netManaPerKill": 131.26733333333334,
+        "hpPerKill": -782.5129749999998,
+        "drinkSecPerKill": 0.011323651018457342,
+        "eatSecPerKill": 0.01200764200298954,
+        "lifeTapSecPerKill": 3.845375,
+        "restSecPerKill": 4.837840975336323,
+        "downtimeShare": 0.14995570857810958,
+        "breaksPerHour": 0.08369031045563644,
+        "killsPerBreak": 1333.3333333333333,
+        "breakFreePullPct": 99.85,
+        "gcdUtil": 0.9954818339485035,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 99.99285853483096,
+        "funnelSecPerKill": 0,
+        "threatSwitchesPerKill": 0.00016666666666666666,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        111.52033624111573,
+        111.65382497391477
+      ]
+    },
+    {
+      "id": "DT_SS",
+      "metrics": {
+        "variant": "DT_SS",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 110.13883208043264,
+        "killsPerHourStd": 0.35497315729329415,
+        "ttkMean": 23.844291666666667,
+        "ttkStd": 0.6054727611335138,
+        "manaPerKill": 1213.4454166666667,
+        "netManaPerKill": 132.86941666666667,
+        "hpPerKill": -850.2373780224658,
+        "drinkSecPerKill": 0.020581483545834098,
+        "eatSecPerKill": 0.021727714499252617,
+        "lifeTapSecPerKill": 4.221,
+        "restSecPerKill": 4.841727714499252,
+        "downtimeShare": 0.1481283988128917,
+        "breaksPerHour": 0.1468517761072435,
+        "killsPerBreak": 750,
+        "breakFreePullPct": 99.73333333333333,
+        "gcdUtil": 0.9998165179296932,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 99.98139598082481,
+        "funnelSecPerKill": 0,
+        "threatSwitchesPerKill": 0.0003333333333333333,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        110.08963531080703,
+        110.18802885005825
+      ]
+    },
+    {
+      "id": "DEMO_PACT_R1_PET",
+      "metrics": {
+        "variant": "DEMO_PACT_R1_PET",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 108.45558397313411,
+        "killsPerHourStd": 0.843590070222666,
+        "ttkMean": 22.56724999999999,
+        "ttkStd": 0.9490965361186787,
+        "manaPerKill": 739.9558333333333,
+        "netManaPerKill": 437.6091666666667,
+        "hpPerKill": 0,
+        "drinkSecPerKill": 5.799082380945682,
+        "eatSecPerKill": 5.827978325859492,
+        "lifeTapSecPerKill": 1.41725,
+        "restSecPerKill": 6.626061659192827,
+        "downtimeShare": 0.19962038519159778,
+        "breaksPerHour": 32.54571315727133,
+        "killsPerBreak": 3.3324076645376284,
+        "breakFreePullPct": 39.983333333333334,
+        "gcdUtil": 0.9963553379343965,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 90.42780021650282,
+        "funnelSecPerKill": 0.0005833333333333334,
+        "threatSwitchesPerKill": 0,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        108.33866835433167,
+        108.57249959193655
+      ]
+    },
+    {
+      "id": "AFF_DRAINTANK_IMMO",
+      "metrics": {
+        "variant": "AFF_DRAINTANK_IMMO",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 107.71204144109612,
+        "killsPerHourStd": 0.49691389537409997,
+        "ttkMean": 23.125458333333334,
+        "ttkStd": 0.671233229912451,
+        "manaPerKill": 1227.8054166666666,
+        "netManaPerKill": 306.68541666666664,
+        "hpPerKill": -559.1990482573306,
+        "drinkSecPerKill": 3.2761504912750996,
+        "eatSecPerKill": 3.473655367434985,
+        "lifeTapSecPerKill": 3.598125,
+        "restSecPerKill": 6.296988700768315,
+        "downtimeShare": 0.1884059744142419,
+        "breaksPerHour": 21.65012032966032,
+        "killsPerBreak": 4.975124378109452,
+        "breakFreePullPct": 59.8,
+        "gcdUtil": 0.999837841051799,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 99.99909132108316,
+        "funnelSecPerKill": 0,
+        "threatSwitchesPerKill": 0.011083333333333334,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        107.64317268881949,
+        107.78091019337275
+      ]
+    },
+    {
+      "id": "DT_SS_IMMO",
+      "metrics": {
+        "variant": "DT_SS_IMMO",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 107.35757924837081,
+        "killsPerHourStd": 0.4810919240471999,
+        "ttkMean": 22.544825000000003,
+        "ttkStd": 0.5980112085983554,
+        "manaPerKill": 1351.2620833333333,
+        "netManaPerKill": 375.1340833333333,
+        "hpPerKill": -547.260713162582,
+        "drinkSecPerKill": 4.546935593320024,
+        "eatSecPerKill": 4.807972825772816,
+        "lifeTapSecPerKill": 3.813,
+        "restSecPerKill": 6.987972825772816,
+        "downtimeShare": 0.20839217956343525,
+        "breaksPerHour": 28.485544360567722,
+        "killsPerBreak": 3.7688442211055277,
+        "breakFreePullPct": 46.93333333333333,
+        "gcdUtil": 0.9960264347435239,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 100,
+        "funnelSecPerKill": 0,
+        "threatSwitchesPerKill": 0.02475,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        107.29090330944472,
+        107.42425518729691
+      ]
+    },
+    {
+      "id": "AFF_DRAINTANK_NOCOE",
+      "metrics": {
+        "variant": "AFF_DRAINTANK_NOCOE",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 106.38405060135017,
+        "killsPerHourStd": 0.5137144839419132,
+        "ttkMean": 25.00325,
+        "ttkStd": 0.9159945115324265,
+        "manaPerKill": 1085.47,
+        "netManaPerKill": 131.87,
+        "hpPerKill": -739.8386216666665,
+        "drinkSecPerKill": 0.006351110416051658,
+        "eatSecPerKill": 0.006659043348281016,
+        "lifeTapSecPerKill": 3.725,
+        "restSecPerKill": 4.83640904334828,
+        "downtimeShare": 0.1429213289989975,
+        "breaksPerHour": 0.04432668775056257,
+        "killsPerBreak": 2400,
+        "breakFreePullPct": 99.91666666666667,
+        "gcdUtil": 0.9998250227470429,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 98.13989546493175,
+        "funnelSecPerKill": 0.0005833333333333334,
+        "threatSwitchesPerKill": 0.00016666666666666666,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        106.31285340629312,
+        106.45524779640722
+      ]
+    },
+    {
+      "id": "AFF_DRAINTANK",
+      "metrics": {
+        "variant": "AFF_DRAINTANK",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 105.89928194191168,
+        "killsPerHourStd": 0.3897632957364176,
+        "ttkMean": 25.152625,
+        "ttkStd": 0.6897640817383991,
+        "manaPerKill": 1178.3133333333333,
+        "netManaPerKill": 132.55333333333334,
+        "hpPerKill": -811.2923483557987,
+        "drinkSecPerKill": 0.02275085057471266,
+        "eatSecPerKill": 0.023606445440956664,
+        "lifeTapSecPerKill": 4.085,
+        "restSecPerKill": 4.84193977877429,
+        "downtimeShare": 0.14243276271616,
+        "breaksPerHour": 0.15884892291286754,
+        "killsPerBreak": 666.6666666666666,
+        "breakFreePullPct": 99.7,
+        "gcdUtil": 0.9965162681827443,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 97.89145239735653,
+        "funnelSecPerKill": 0.0005,
+        "threatSwitchesPerKill": 0.00008333333333333333,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        105.845263505095,
+        105.95330037872836
+      ]
+    },
+    {
+      "id": "DT_SS_WRACK_50_NOCOE",
+      "metrics": {
+        "variant": "DT_SS_WRACK_50_NOCOE",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 104.12176642410095,
+        "killsPerHourStd": 0.6193583890500088,
+        "ttkMean": 19.804093749999996,
+        "ttkStd": 1.842184043830709,
+        "manaPerKill": 1103.9704166666668,
+        "netManaPerKill": 444.7704166666667,
+        "hpPerKill": -281.50355797228303,
+        "drinkSecPerKill": 5.683931904853497,
+        "eatSecPerKill": 6.484809496807677,
+        "lifeTapSecPerKill": 2.575,
+        "restSecPerKill": 10.770809496807676,
+        "downtimeShare": 0.3115210307291936,
+        "breaksPerHour": 30.34281809875675,
+        "killsPerBreak": 3.4315127251930226,
+        "breakFreePullPct": 41.71666666666667,
+        "gcdUtil": 0.9965137679341342,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 98.97092662016459,
+        "funnelSecPerKill": 2.401,
+        "threatSwitchesPerKill": 0.7955,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        104.03592773079208,
+        104.20760511740983
+      ]
+    },
+    {
+      "id": "DT_SS_WRACK_70_NOCOE",
+      "metrics": {
+        "variant": "DT_SS_WRACK_70_NOCOE",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 103.7007796179619,
+        "killsPerHourStd": 0.6950185751726838,
+        "ttkMean": 20.490575000000003,
+        "ttkStd": 1.7633449582962075,
+        "manaPerKill": 1132.2304166666668,
+        "netManaPerKill": 371.59041666666667,
+        "hpPerKill": -417.71014607403356,
+        "drinkSecPerKill": 4.500833713507469,
+        "eatSecPerKill": 5.546356231335843,
+        "lifeTapSecPerKill": 2.97125,
+        "restSecPerKill": 10.21468956466918,
+        "downtimeShare": 0.29453007755773153,
+        "breaksPerHour": 25.812852393237684,
+        "killsPerBreak": 4.017408771342484,
+        "breakFreePullPct": 50.21666666666667,
+        "gcdUtil": 0.9973778594955646,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0.08641731634830159,
+        "petHpStartPct": 96.37398073909688,
+        "funnelSecPerKill": 2.597,
+        "threatSwitchesPerKill": 0.7065833333333333,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        103.60445495784107,
+        103.79710427808273
+      ]
+    },
+    {
+      "id": "DT_SS_WRACK_70",
+      "metrics": {
+        "variant": "DT_SS_WRACK_70",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 99.87839623464106,
+        "killsPerHourStd": 0.8075038941130431,
+        "ttkMean": 21.49248333333333,
+        "ttkStd": 1.7608614460856655,
+        "manaPerKill": 1224.3870833333333,
+        "netManaPerKill": 394.01908333333336,
+        "hpPerKill": -489.0370112113055,
+        "drinkSecPerKill": 5.101682922137727,
+        "eatSecPerKill": 5.733680655256382,
+        "lifeTapSecPerKill": 3.243625,
+        "restSecPerKill": 10.164347321923046,
+        "downtimeShare": 0.2927365690634302,
+        "breaksPerHour": 29.50574288765021,
+        "killsPerBreak": 3.385049365303244,
+        "breakFreePullPct": 40.916666666666664,
+        "gcdUtil": 0.9925764744108214,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 3.221078278567174,
+        "petHpStartPct": 83.17632434042451,
+        "funnelSecPerKill": 3.2596666666666665,
+        "threatSwitchesPerKill": 0.5294166666666666,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        99.76648190468613,
+        99.99031056459599
+      ]
+    },
+    {
+      "id": "AFF_WRACK",
+      "metrics": {
+        "variant": "AFF_WRACK",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 11985,
+        "killsPerHour": 99.4084143730333,
+        "killsPerHourStd": 1.5282719432235494,
+        "ttkMean": 19.50626199415937,
+        "ttkStd": 2.0020004551649766,
+        "manaPerKill": 1194.935753024614,
+        "netManaPerKill": 722.0780141843971,
+        "hpPerKill": -36.603259261078556,
+        "drinkSecPerKill": 9.52710035418836,
+        "eatSecPerKill": 10.324747197819221,
+        "lifeTapSecPerKill": 2.216520650813517,
+        "restSecPerKill": 12.585322917468778,
+        "downtimeShare": 0.35077280643651854,
+        "breaksPerHour": 47.68452016942582,
+        "killsPerBreak": 2.084710384414681,
+        "breakFreePullPct": 4.183333333333334,
+        "gcdUtil": 0.9970846840365115,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0.12441603801380889,
+        "petDeathsPerHour": 0.041472012671269626,
+        "petHpStartPct": 98.50358385444613,
+        "funnelSecPerKill": 2.228035043804756,
+        "threatSwitchesPerKill": 0.7335002085940759,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        99.1966066879414,
+        99.6202220581252
+      ]
+    },
+    {
+      "id": "AFF_WRACK_SH_PET",
+      "metrics": {
+        "variant": "AFF_WRACK_SH_PET",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 11985,
+        "killsPerHour": 99.4084143730333,
+        "killsPerHourStd": 1.5282719432235494,
+        "ttkMean": 19.50626199415937,
+        "ttkStd": 2.0020004551649766,
+        "manaPerKill": 1194.935753024614,
+        "netManaPerKill": 722.0780141843971,
+        "hpPerKill": -36.603259261078556,
+        "drinkSecPerKill": 9.52710035418836,
+        "eatSecPerKill": 10.324747197819221,
+        "lifeTapSecPerKill": 2.216520650813517,
+        "restSecPerKill": 12.585322917468778,
+        "downtimeShare": 0.35077280643651854,
+        "breaksPerHour": 47.68452016942582,
+        "killsPerBreak": 2.084710384414681,
+        "breakFreePullPct": 4.183333333333334,
+        "gcdUtil": 0.9970846840365115,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0.12441603801380889,
+        "petDeathsPerHour": 0.041472012671269626,
+        "petHpStartPct": 98.50358385444613,
+        "funnelSecPerKill": 2.228035043804756,
+        "threatSwitchesPerKill": 0.7335002085940759,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        99.1966066879414,
+        99.6202220581252
+      ]
+    },
+    {
+      "id": "DT_SS_WRACK_50",
+      "metrics": {
+        "variant": "DT_SS_WRACK_50",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 98.27180942481867,
+        "killsPerHourStd": 0.9659511924206649,
+        "ttkMean": 20.738512500000002,
+        "ttkStd": 1.5006782985491793,
+        "manaPerKill": 1208.4354166666667,
+        "netManaPerKill": 475.98741666666666,
+        "hpPerKill": -343.8748755345004,
+        "drinkSecPerKill": 6.435051754312447,
+        "eatSecPerKill": 7.327743768564398,
+        "lifeTapSecPerKill": 2.861125,
+        "restSecPerKill": 11.835577101897726,
+        "downtimeShare": 0.3246948928184738,
+        "breaksPerHour": 36.17221518578534,
+        "killsPerBreak": 2.716776092370387,
+        "breakFreePullPct": 26.383333333333333,
+        "gcdUtil": 0.9902656952855224,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0.48316972967202515,
+        "petHpStartPct": 87.76062485458856,
+        "funnelSecPerKill": 3.5171666666666668,
+        "threatSwitchesPerKill": 0.6051666666666666,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        98.13793541968131,
+        98.40568342995603
+      ]
+    },
+    {
+      "id": "DT_SS_WRACK_50_PET",
+      "metrics": {
+        "variant": "DT_SS_WRACK_50_PET",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 98.27180942481867,
+        "killsPerHourStd": 0.9659511924206649,
+        "ttkMean": 20.738512500000002,
+        "ttkStd": 1.5006782985491793,
+        "manaPerKill": 1208.4354166666667,
+        "netManaPerKill": 475.98741666666666,
+        "hpPerKill": -343.8748755345004,
+        "drinkSecPerKill": 6.435051754312447,
+        "eatSecPerKill": 7.327743768564398,
+        "lifeTapSecPerKill": 2.861125,
+        "restSecPerKill": 11.835577101897726,
+        "downtimeShare": 0.3246948928184738,
+        "breaksPerHour": 36.17221518578534,
+        "killsPerBreak": 2.716776092370387,
+        "breakFreePullPct": 26.383333333333333,
+        "gcdUtil": 0.9902656952855224,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0.48316972967202515,
+        "petHpStartPct": 87.76062485458856,
+        "funnelSecPerKill": 3.5171666666666668,
+        "threatSwitchesPerKill": 0.6051666666666666,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        98.13793541968131,
+        98.40568342995603
+      ]
+    },
+    {
+      "id": "DEMO_PACT_MAXRANK",
+      "metrics": {
+        "variant": "DEMO_PACT_MAXRANK",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 11997,
+        "killsPerHour": 97.14513609613704,
+        "killsPerHourStd": 0.9600281560843028,
+        "ttkMean": 16.8175877302659,
+        "ttkStd": 1.1585836694323843,
+        "manaPerKill": 1119.7271817954488,
+        "netManaPerKill": 694.6609152288072,
+        "hpPerKill": 7.859663479272128,
+        "drinkSecPerKill": 10.076008881427384,
+        "eatSecPerKill": 11.731322498816121,
+        "lifeTapSecPerKill": 1.9924981245311328,
+        "restSecPerKill": 16.159846296432193,
+        "downtimeShare": 0.43821539925599856,
+        "breaksPerHour": 46.940931395291024,
+        "killsPerBreak": 2.06951871657754,
+        "breakFreePullPct": 3.3833333333333333,
+        "gcdUtil": 0.999345759281049,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0.02429235711331259,
+        "petDeathsPerHour": 0.4615547851529392,
+        "petHpStartPct": 94.3896447120271,
+        "funnelSecPerKill": 4.42852379761607,
+        "threatSwitchesPerKill": 0.0762690672668167,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        97.01208298195478,
+        97.2781892103193
+      ]
+    },
+    {
+      "id": "AFF_WRACK_IMMO",
+      "metrics": {
+        "variant": "AFF_WRACK_IMMO",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 11968,
+        "killsPerHour": 95.81417270374985,
+        "killsPerHourStd": 1.7066664720098357,
+        "ttkMean": 20.26161848262032,
+        "ttkStd": 2.832659189028988,
+        "manaPerKill": 1380.2101437165775,
+        "netManaPerKill": 886.9213736631016,
+        "hpPerKill": -52.194732224213574,
+        "drinkSecPerKill": 10.104757568496538,
+        "eatSecPerKill": 10.530947317626058,
+        "lifeTapSecPerKill": 2.3122911096256686,
+        "restSecPerKill": 13.017661889818573,
+        "downtimeShare": 0.35399120725653493,
+        "breaksPerHour": 45.98567914524892,
+        "killsPerBreak": 2.083565459610028,
+        "breakFreePullPct": 4.266666666666667,
+        "gcdUtil": 0.9942843251328245,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0.25618762755013325,
+        "petDeathsPerHour": 0.3362462611595499,
+        "petHpStartPct": 95.80744530750091,
+        "funnelSecPerKill": 2.4658255347593583,
+        "threatSwitchesPerKill": 0.6591744652406417,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        95.5776407983758,
+        96.0507046091239
+      ]
+    },
+    {
+      "id": "DEMO_FIRE",
+      "metrics": {
+        "variant": "DEMO_FIRE",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 10724,
+        "killsPerHour": 78.85784890389057,
+        "killsPerHourStd": 5.080735907905868,
+        "ttkMean": 18.750494218575163,
+        "ttkStd": 10.462312648113537,
+        "manaPerKill": 1077.7003916449087,
+        "netManaPerKill": 809.9495524058187,
+        "hpPerKill": 153.76663896990004,
+        "drinkSecPerKill": 7.311854847938796,
+        "eatSecPerKill": 7.568186281883764,
+        "lifeTapSecPerKill": 1.2550820589332339,
+        "restSecPerKill": 10.951811794752093,
+        "downtimeShare": 0.49122589357371516,
+        "breaksPerHour": 24.42063746827868,
+        "killsPerBreak": 3.229147847034026,
+        "breakFreePullPct": 44.65,
+        "gcdUtil": 0.9688835753676514,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 8.875552371036544,
+        "petDeathsPerHour": 8.831431978139927,
+        "petHpStartPct": 92.95196785312433,
+        "funnelSecPerKill": 3.3836255128683326,
+        "threatSwitchesPerKill": 0.5439201790376725,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        78.15369483236651,
+        79.56200297541463
+      ]
+    },
+    {
+      "id": "DEMO_PACT_R1_NOCOE",
+      "metrics": {
+        "variant": "DEMO_PACT_R1_NOCOE",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 10694,
+        "killsPerHour": 77.05024534160896,
+        "killsPerHourStd": 6.503386038382407,
+        "ttkMean": 21.669506265195448,
+        "ttkStd": 10.747929123437777,
+        "manaPerKill": 612.4467925939779,
+        "netManaPerKill": 444.72657564989714,
+        "hpPerKill": 76.80825129046111,
+        "drinkSecPerKill": 3.262872363440704,
+        "eatSecPerKill": 3.636102360290853,
+        "lifeTapSecPerKill": 0.7861885169253787,
+        "restSecPerKill": 6.9892910642369905,
+        "downtimeShare": 0.440144260142862,
+        "breaksPerHour": 11.650481271496325,
+        "killsPerBreak": 6.613481756338899,
+        "breakFreePullPct": 73.05,
+        "gcdUtil": 0.985888543617091,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 9.395316993216579,
+        "petDeathsPerHour": 16.701184655119654,
+        "petHpStartPct": 87.01706040326772,
+        "funnelSecPerKill": 3.353188703946138,
+        "threatSwitchesPerKill": 0.006171685057041331,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        76.14892202139978,
+        77.95156866181813
+      ]
+    },
+    {
+      "id": "DEMO_PACT_VIDEO_NOCOE",
+      "metrics": {
+        "variant": "DEMO_PACT_VIDEO_NOCOE",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 10694,
+        "killsPerHour": 77.05024534160896,
+        "killsPerHourStd": 6.503386038382407,
+        "ttkMean": 21.669506265195448,
+        "ttkStd": 10.747929123437777,
+        "manaPerKill": 612.4467925939779,
+        "netManaPerKill": 444.72657564989714,
+        "hpPerKill": 76.80825129046111,
+        "drinkSecPerKill": 3.262872363440704,
+        "eatSecPerKill": 3.636102360290853,
+        "lifeTapSecPerKill": 0.7861885169253787,
+        "restSecPerKill": 6.9892910642369905,
+        "downtimeShare": 0.440144260142862,
+        "breaksPerHour": 11.650481271496325,
+        "killsPerBreak": 6.613481756338899,
+        "breakFreePullPct": 73.05,
+        "gcdUtil": 0.985888543617091,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 9.395316993216579,
+        "petDeathsPerHour": 16.701184655119654,
+        "petHpStartPct": 87.01706040326772,
+        "funnelSecPerKill": 3.353188703946138,
+        "threatSwitchesPerKill": 0.006171685057041331,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        76.14892202139978,
+        77.95156866181813
+      ]
+    },
+    {
+      "id": "DEMO_PACT_R2",
+      "metrics": {
+        "variant": "DEMO_PACT_R2",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 10229,
+        "killsPerHour": 68.7502290207704,
+        "killsPerHourStd": 5.4951348803371385,
+        "ttkMean": 22.55828526737706,
+        "ttkStd": 10.798582172615994,
+        "manaPerKill": 831.2498777984163,
+        "netManaPerKill": 620.2419591357904,
+        "hpPerKill": 88.97964189924832,
+        "drinkSecPerKill": 3.2482091010277467,
+        "eatSecPerKill": 3.3214539134613292,
+        "lifeTapSecPerKill": 0.9890996187310588,
+        "restSecPerKill": 6.533107056486064,
+        "downtimeShare": 0.4795831849468828,
+        "breaksPerHour": 10.101827570458296,
+        "killsPerBreak": 6.805721889554225,
+        "breakFreePullPct": 74.95,
+        "gcdUtil": 0.9924649629662056,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 11.876200477045781,
+        "petDeathsPerHour": 17.374068043669126,
+        "petHpStartPct": 88.23390124453582,
+        "funnelSecPerKill": 3.2116531430247335,
+        "threatSwitchesPerKill": 0.008114185159839672,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        67.98864218183587,
+        69.51181585970494
+      ]
+    },
+    {
+      "id": "DEMO_PACT_R1",
+      "metrics": {
+        "variant": "DEMO_PACT_R1",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 9655,
+        "killsPerHour": 60.61877741486895,
+        "killsPerHourStd": 4.9281550591843,
+        "ttkMean": 24.229041947177638,
+        "ttkStd": 12.007401221083647,
+        "manaPerKill": 834.6541688244433,
+        "netManaPerKill": 631.849404453651,
+        "hpPerKill": 109.23767968013594,
+        "drinkSecPerKill": 1.626245492414676,
+        "eatSecPerKill": 1.651816446757984,
+        "lifeTapSecPerKill": 0.9506473329880891,
+        "restSecPerKill": 4.801790553438463,
+        "downtimeShare": 0.5083049432400486,
+        "breaksPerHour": 4.281927104810007,
+        "killsPerBreak": 14.156891495601172,
+        "breakFreePullPct": 88.63333333333334,
+        "gcdUtil": 0.9853563908051672,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 14.697934534252534,
+        "petDeathsPerHour": 18.000417902478436,
+        "petHpStartPct": 89.47089662413778,
+        "funnelSecPerKill": 3.1499741066804763,
+        "threatSwitchesPerKill": 0.0020714655618850335,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        59.9357699700957,
+        61.301784859642204
+      ]
+    },
+    {
+      "id": "DEMO_PACT_VIDEO",
+      "metrics": {
+        "variant": "DEMO_PACT_VIDEO",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 9655,
+        "killsPerHour": 60.61877741486895,
+        "killsPerHourStd": 4.9281550591843,
+        "ttkMean": 24.229041947177638,
+        "ttkStd": 12.007401221083647,
+        "manaPerKill": 834.6541688244433,
+        "netManaPerKill": 631.849404453651,
+        "hpPerKill": 109.23767968013594,
+        "drinkSecPerKill": 1.626245492414676,
+        "eatSecPerKill": 1.651816446757984,
+        "lifeTapSecPerKill": 0.9506473329880891,
+        "restSecPerKill": 4.801790553438463,
+        "downtimeShare": 0.5083049432400486,
+        "breaksPerHour": 4.281927104810007,
+        "killsPerBreak": 14.156891495601172,
+        "breakFreePullPct": 88.63333333333334,
+        "gcdUtil": 0.9853563908051672,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 14.697934534252534,
+        "petDeathsPerHour": 18.000417902478436,
+        "petHpStartPct": 89.47089662413778,
+        "funnelSecPerKill": 3.1499741066804763,
+        "threatSwitchesPerKill": 0.0020714655618850335,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        59.9357699700957,
+        61.301784859642204
+      ]
+    }
+  ],
+  "top": [
+    {
+      "rank": 1,
+      "combo": {
+        "id": "ag+cor+imm/t0/nods/searing_pain/alt:late:sb_r1/ttk:ag6|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 0,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "late",
+            "filler": "sb_r1"
+          },
+          "dotTtk": {
+            "agony": 6
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "improved_imp": 1,
+        "improved_health_funnel": 2,
+        "unholy_power": 5,
+        "demonic_energies": 2,
+        "demonic_aegis": 1,
+        "demonic_sacrifice": 1,
+        "fel_vitality": 3,
+        "improved_sayaad": 3,
+        "demonic_brand": 3,
+        "soul_link": 1,
+        "demonic_knowledge": 3,
+        "master_demonologist": 5,
+        "demonic_pact": 1
+      },
+      "label": "Agony, Corruption, Immolate → Searing Pain; if TTK ≥ Agony 6 s, Corruption 0 s, Immolate 0 s; Shadow Bolt r1 when fight longer than 20 s",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 0,
+      "metrics": {
+        "variant": "ag+cor+imm/t0/nods/searing_pain/alt:late:sb_r1/ttk:ag6|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 123.81039362673228,
+        "killsPerHourStd": 0.8609084352613999,
+        "ttkMean": 16.20734166666667,
+        "ttkStd": 0.6766574668805011,
+        "manaPerKill": 950.9606666666666,
+        "netManaPerKill": 787.254,
+        "hpPerKill": 3.3721924669619368,
+        "drinkSecPerKill": 4.938739271583975,
+        "eatSecPerKill": 4.971627133318735,
+        "lifeTapSecPerKill": 0.767375,
+        "restSecPerKill": 8.869377133318734,
+        "downtimeShare": 0.3050336316944808,
+        "breaksPerHour": 30.467674364978368,
+        "killsPerBreak": 4.063664070436844,
+        "breakFreePullPct": 50.78333333333333,
+        "gcdUtil": 0.9892641246431013,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 96.80317513699744,
+        "funnelSecPerKill": 3.89775,
+        "threatSwitchesPerKill": 0.078,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        123.69107780499169,
+        123.92970944847286
+      ],
+      "gainVsBest": {
+        "mean": 12.227191826382017,
+        "ci95": [
+          12.09093943604949,
+          12.363444216714543
+        ],
+        "significant": true,
+        "pct": 10.957533578092848,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 3
+      },
+      "insensitive": [
+        "demonic_aegis",
+        "improved_imp"
+      ]
+    },
+    {
+      "rank": 2,
+      "combo": {
+        "id": "ag+imm/t12/nods/searing_pain/alt:hp_lt_70:drain_life/ttk:imm0|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 12,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "hp_lt_70",
+            "filler": "drain_life"
+          },
+          "dotTtk": {
+            "agony": 12,
+            "immolate": 0
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "demonic_embrace": 1,
+        "unholy_power": 4,
+        "improved_imp": 1,
+        "improved_health_funnel": 2,
+        "fel_vitality": 3,
+        "demonic_energies": 2,
+        "demonic_aegis": 2,
+        "demonic_sacrifice": 1,
+        "improved_sayaad": 3,
+        "soul_link": 1,
+        "demonic_brand": 3,
+        "demonic_knowledge": 3,
+        "demonic_pact": 1,
+        "master_demonologist": 4
+      },
+      "label": "Agony, Immolate → Searing Pain; if TTK ≥ Agony 12 s, Immolate 0 s; Drain Life when HP ≤ 70%",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 0,
+      "metrics": {
+        "variant": "ag+imm/t12/nods/searing_pain/alt:hp_lt_70:drain_life/ttk:imm0|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 123.29299393109861,
+        "killsPerHourStd": 0.8193527728458558,
+        "ttkMean": 16.730008333333338,
+        "ttkStd": 1.1444488675627393,
+        "manaPerKill": 996.426,
+        "netManaPerKill": 678.0526666666667,
+        "hpPerKill": -168.88711925194684,
+        "drinkSecPerKill": 3.9931682001553916,
+        "eatSecPerKill": 4.436147736253801,
+        "lifeTapSecPerKill": 1.492375,
+        "restSecPerKill": 8.466731069587127,
+        "downtimeShare": 0.29003755787964214,
+        "breaksPerHour": 28.603974592014875,
+        "killsPerBreak": 4.310344827586207,
+        "breakFreePullPct": 53.6,
+        "gcdUtil": 0.9958931082421255,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0.02054883232184977,
+        "petHpStartPct": 96.52371565772413,
+        "funnelSecPerKill": 4.030583333333333,
+        "threatSwitchesPerKill": 0.11358333333333333,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        123.1794374303334,
+        123.40655043186382
+      ],
+      "gainVsBest": {
+        "mean": 11.709254031405749,
+        "ci95": [
+          11.577823505815937,
+          11.84068455699556
+        ],
+        "significant": true,
+        "pct": 10.493377878206758,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 4
+      },
+      "insensitive": [
+        "demonic_embrace",
+        "improved_imp"
+      ]
+    },
+    {
+      "rank": 3,
+      "combo": {
+        "id": "ag+imm/t0/nods/searing_pain/alt:ttk_le_5:drain_life/ttk:ag6|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 0,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "ttk_le_5",
+            "filler": "drain_life"
+          },
+          "dotTtk": {
+            "agony": 6
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "improved_health_funnel": 2,
+        "improved_imp": 3,
+        "demonic_energies": 2,
+        "unholy_power": 5,
+        "demonic_sacrifice": 1,
+        "fel_vitality": 3,
+        "demonic_aegis": 1,
+        "soul_link": 1,
+        "improved_sayaad": 2,
+        "demonic_knowledge": 3,
+        "demonic_brand": 2,
+        "demonic_pact": 1,
+        "master_demonologist": 4,
+        "demonic_embrace": 1
+      },
+      "label": "Agony, Immolate → Searing Pain; if TTK ≥ Agony 6 s, Immolate 0 s; Drain Life when TTK ≤ 5 s",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 0,
+      "metrics": {
+        "variant": "ag+imm/t0/nods/searing_pain/alt:ttk_le_5:drain_life/ttk:ag6|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 123.24483183977664,
+        "killsPerHourStd": 1.0654250840286796,
+        "ttkMean": 16.109858333333335,
+        "ttkStd": 0.6869905792220665,
+        "manaPerKill": 1083.79225,
+        "netManaPerKill": 831.4189166666666,
+        "hpPerKill": -37.209679971998696,
+        "drinkSecPerKill": 5.545698574041938,
+        "eatSecPerKill": 5.664791465727988,
+        "lifeTapSecPerKill": 1.183,
+        "restSecPerKill": 9.100291465727986,
+        "downtimeShare": 0.3115455253851667,
+        "breaksPerHour": 32.31068674732811,
+        "killsPerBreak": 3.814367450731087,
+        "breakFreePullPct": 47.56666666666667,
+        "gcdUtil": 0.9987042095859522,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 97.05557766922368,
+        "funnelSecPerKill": 3.4355,
+        "threatSwitchesPerKill": 0.6290833333333333,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        123.0971714566311,
+        123.39249222292217
+      ],
+      "gainVsBest": {
+        "mean": 11.664843724435139,
+        "ci95": [
+          11.50215023199837,
+          11.827537216871908
+        ],
+        "significant": true,
+        "pct": 10.45357908902003,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_FIRE",
+        "distance": 5
+      },
+      "insensitive": [
+        "demonic_embrace",
+        "improved_imp"
+      ]
+    },
+    {
+      "rank": 4,
+      "combo": {
+        "id": "ag+imm/t6/nods/searing_pain/alt:mana_lt_30:drain_life/ttk:imm0|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 6,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "mana_lt_30",
+            "filler": "drain_life"
+          },
+          "dotTtk": {
+            "agony": 6,
+            "immolate": 0
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "demonic_embrace": 3,
+        "improved_health_funnel": 2,
+        "demonic_energies": 2,
+        "demonic_sacrifice": 1,
+        "fel_vitality": 3,
+        "master_summoner": 2,
+        "soul_link": 1,
+        "demonic_knowledge": 3,
+        "master_demonologist": 5,
+        "demonic_pact": 1,
+        "unholy_power": 5,
+        "demonic_brand": 3
+      },
+      "label": "Agony, Immolate → Searing Pain; if TTK ≥ Agony 6 s, Immolate 0 s; Drain Life when mana < 30%",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 2,
+      "metrics": {
+        "variant": "ag+imm/t6/nods/searing_pain/alt:mana_lt_30:drain_life/ttk:imm0|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 123.06485523172825,
+        "killsPerHourStd": 0.8601732509126093,
+        "ttkMean": 15.884533333333342,
+        "ttkStd": 0.6962589879625131,
+        "manaPerKill": 1043.4705833333333,
+        "netManaPerKill": 809.4439166666667,
+        "hpPerKill": -24.701784586205342,
+        "drinkSecPerKill": 5.637295626592207,
+        "eatSecPerKill": 5.661668280073013,
+        "lifeTapSecPerKill": 1.097,
+        "restSecPerKill": 9.368334946739676,
+        "downtimeShare": 0.3202535511063497,
+        "breaksPerHour": 30.181655745581352,
+        "killsPerBreak": 4.077471967380224,
+        "breakFreePullPct": 50.95,
+        "gcdUtil": 0.9940377012439767,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 96.80341251115651,
+        "funnelSecPerKill": 3.7066666666666666,
+        "threatSwitchesPerKill": 0.15716666666666668,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        122.94564130133999,
+        123.1840691621165
+      ],
+      "gainVsBest": {
+        "mean": 11.481696895959546,
+        "ci95": [
+          11.350974990567275,
+          11.612418801351817
+        ],
+        "significant": true,
+        "pct": 10.289450027233949,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 5
+      },
+      "insensitive": [
+        "demonic_embrace"
+      ]
+    },
+    {
+      "rank": 5,
+      "combo": {
+        "id": "ag+imm/t0/nods/searing_pain/alt:ttk_le_5:drain_life|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 0,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "ttk_le_5",
+            "filler": "drain_life"
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "unholy_power": 5,
+        "demonic_embrace": 3,
+        "improved_health_funnel": 2,
+        "improved_imp": 2,
+        "fel_vitality": 3,
+        "demonic_sacrifice": 1,
+        "demonic_energies": 2,
+        "improved_voidwalker": 1,
+        "soul_link": 1,
+        "master_demonologist": 5,
+        "demonic_pact": 1,
+        "demonic_knowledge": 3,
+        "demonic_brand": 2
+      },
+      "label": "Agony, Immolate → Searing Pain; Drain Life when TTK ≤ 5 s",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 0,
+      "metrics": {
+        "variant": "ag+imm/t0/nods/searing_pain/alt:ttk_le_5:drain_life|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 122.9516120989974,
+        "killsPerHourStd": 1.0863550874151482,
+        "ttkMean": 16.143800000000006,
+        "ttkStd": 0.6806978906017795,
+        "manaPerKill": 1084.761,
+        "netManaPerKill": 833.0276666666666,
+        "hpPerKill": -34.4610743129103,
+        "drinkSecPerKill": 5.573421851226386,
+        "eatSecPerKill": 5.700094622845954,
+        "lifeTapSecPerKill": 1.18,
+        "restSecPerKill": 9.136011289512625,
+        "downtimeShare": 0.3120242545000603,
+        "breaksPerHour": 31.5780723740925,
+        "killsPerBreak": 3.8935756002595716,
+        "breakFreePullPct": 48.63333333333333,
+        "gcdUtil": 0.9984617417625752,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 97.00954926932756,
+        "funnelSecPerKill": 3.4359166666666665,
+        "threatSwitchesPerKill": 0.6455,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        122.8010509653762,
+        123.1021732326186
+      ],
+      "gainVsBest": {
+        "mean": 11.372020428804113,
+        "ci95": [
+          11.214796380045666,
+          11.52924447756256
+        ],
+        "significant": true,
+        "pct": 10.191162244671379,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_FIRE",
+        "distance": 6
+      },
+      "insensitive": [
+        "demonic_embrace",
+        "improved_imp",
+        "improved_voidwalker"
+      ]
+    },
+    {
+      "rank": 6,
+      "combo": {
+        "id": "ag+imm/t0/nods/searing_pain/alt:ttk_le_5:drain_life/ttk:imm12|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 0,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "ttk_le_5",
+            "filler": "drain_life"
+          },
+          "dotTtk": {
+            "immolate": 12
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "unholy_power": 5,
+        "improved_imp": 1,
+        "demonic_embrace": 4,
+        "fel_vitality": 3,
+        "demonic_sacrifice": 1,
+        "improved_health_funnel": 2,
+        "improved_sayaad": 3,
+        "soul_link": 1,
+        "demonic_brand": 2,
+        "demonic_energies": 2,
+        "master_demonologist": 3,
+        "demonic_pact": 1,
+        "demonic_knowledge": 3
+      },
+      "label": "Agony, Immolate → Searing Pain; if TTK ≥ Agony 0 s, Immolate 12 s; Drain Life when TTK ≤ 5 s",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 0,
+      "metrics": {
+        "variant": "ag+imm/t0/nods/searing_pain/alt:ttk_le_5:drain_life/ttk:imm12|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 122.6779490023495,
+        "killsPerHourStd": 0.9925413749049834,
+        "ttkMean": 16.19934166666667,
+        "ttkStd": 0.6894164434040955,
+        "manaPerKill": 1084.86575,
+        "netManaPerKill": 830.70575,
+        "hpPerKill": -39.70755058665208,
+        "drinkSecPerKill": 5.532191764367898,
+        "eatSecPerKill": 5.657868719052037,
+        "lifeTapSecPerKill": 1.191375,
+        "restSecPerKill": 9.145785385718703,
+        "downtimeShare": 0.31166283142656453,
+        "breaksPerHour": 30.843281011674033,
+        "killsPerBreak": 3.9774610540271795,
+        "breakFreePullPct": 49.71666666666667,
+        "gcdUtil": 0.9989814400893862,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 96.93118587846476,
+        "funnelSecPerKill": 3.4879166666666666,
+        "threatSwitchesPerKill": 0.6070833333333333,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        122.540389785936,
+        122.81550821876299
+      ],
+      "gainVsBest": {
+        "mean": 11.096814195615464,
+        "ci95": [
+          10.94804012833895,
+          11.245588262891976
+        ],
+        "significant": true,
+        "pct": 9.944533126237292,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 7
+      }
+    },
+    {
+      "rank": 7,
+      "combo": {
+        "id": "ag+imm/t6/nods/searing_pain/alt:mana_lt_30:drain_life|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 6,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "mana_lt_30",
+            "filler": "drain_life"
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "unholy_power": 5,
+        "demonic_embrace": 2,
+        "improved_health_funnel": 2,
+        "demonic_sacrifice": 1,
+        "demonic_energies": 2,
+        "demonic_brand": 3,
+        "improved_sayaad": 3,
+        "soul_link": 1,
+        "improved_voidwalker": 2,
+        "demonic_knowledge": 3,
+        "demonic_pact": 1,
+        "fel_vitality": 2,
+        "decimation": 1,
+        "master_demonologist": 3
+      },
+      "label": "Agony, Immolate → Searing Pain; DoTs if TTK ≥ 6 s; Drain Life when mana < 30%",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 1,
+      "metrics": {
+        "variant": "ag+imm/t6/nods/searing_pain/alt:mana_lt_30:drain_life|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 122.60652048527263,
+        "killsPerHourStd": 1.0452262797633838,
+        "ttkMean": 16.07989166666667,
+        "ttkStd": 0.7436654117531497,
+        "manaPerKill": 1025.239,
+        "netManaPerKill": 785.079,
+        "hpPerKill": -41.47743296066738,
+        "drinkSecPerKill": 5.40622840249543,
+        "eatSecPerKill": 5.438331368057052,
+        "lifeTapSecPerKill": 1.12575,
+        "restSecPerKill": 9.28233136805705,
+        "downtimeShare": 0.3161317641746598,
+        "breaksPerHour": 29.75251563775949,
+        "killsPerBreak": 4.1208791208791204,
+        "breakFreePullPct": 51.46666666666667,
+        "gcdUtil": 0.9944055385945281,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 96.94518904455946,
+        "funnelSecPerKill": 3.844,
+        "threatSwitchesPerKill": 0.11591666666666667,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        122.46165951357479,
+        122.75138145697046
+      ],
+      "gainVsBest": {
+        "mean": 11.026248519697228,
+        "ci95": [
+          10.877287902732126,
+          11.17520913666233
+        ],
+        "significant": true,
+        "pct": 9.881294913055216,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 7
+      }
+    },
+    {
+      "rank": 8,
+      "combo": {
+        "id": "ag+imm/t12/nods/searing_pain/alt:mana_lt_30:sb_r2/ttk:imm0|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 12,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "mana_lt_30",
+            "filler": "sb_r2"
+          },
+          "dotTtk": {
+            "agony": 12,
+            "immolate": 0
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "unholy_power": 5,
+        "improved_health_funnel": 2,
+        "demonic_energies": 2,
+        "demonic_aegis": 2,
+        "demonic_sacrifice": 1,
+        "improved_sayaad": 3,
+        "decimation": 1,
+        "fel_vitality": 2,
+        "improved_voidwalker": 1,
+        "soul_link": 1,
+        "demonic_brand": 3,
+        "master_demonologist": 4,
+        "demonic_pact": 1,
+        "demonic_knowledge": 3
+      },
+      "label": "Agony, Immolate → Searing Pain; if TTK ≥ Agony 12 s, Immolate 0 s; Shadow Bolt r2 when mana < 30%",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 1,
+      "metrics": {
+        "variant": "ag+imm/t12/nods/searing_pain/alt:mana_lt_30:sb_r2/ttk:imm0|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 122.59090170532959,
+        "killsPerHourStd": 0.8982941451593074,
+        "ttkMean": 15.936058333333337,
+        "ttkStd": 0.7438615025121934,
+        "manaPerKill": 991.46375,
+        "netManaPerKill": 790.42375,
+        "hpPerKill": 9.189646397837983,
+        "drinkSecPerKill": 5.425135129344793,
+        "eatSecPerKill": 5.678238949374331,
+        "lifeTapSecPerKill": 0.942375,
+        "restSecPerKill": 9.429905616040996,
+        "downtimeShare": 0.32111684235183807,
+        "breaksPerHour": 36.807918237025206,
+        "killsPerBreak": 3.330557868442964,
+        "breakFreePullPct": 39.95,
+        "gcdUtil": 0.9935523579387834,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 97.67917194296204,
+        "funnelSecPerKill": 3.7516666666666665,
+        "threatSwitchesPerKill": 0.11475,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        122.4664044885473,
+        122.71539892211187
+      ],
+      "gainVsBest": {
+        "mean": 11.008299755236186,
+        "ci95": [
+          10.871219829515159,
+          11.145379680957213
+        ],
+        "significant": true,
+        "pct": 9.865209928697418,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 4
+      }
+    },
+    {
+      "rank": 9,
+      "combo": {
+        "id": "ag+cor+imm/t0/nods/searing_pain/alt:late:sb_r1|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 0,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "late",
+            "filler": "sb_r1"
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "demonic_embrace": 1,
+        "improved_health_funnel": 2,
+        "unholy_power": 4,
+        "fel_vitality": 3,
+        "demonic_aegis": 2,
+        "demonic_sacrifice": 1,
+        "demonic_energies": 2,
+        "improved_sayaad": 3,
+        "improved_imp": 1,
+        "soul_link": 1,
+        "demonic_brand": 3,
+        "master_demonologist": 4,
+        "demonic_knowledge": 3,
+        "demonic_pact": 1
+      },
+      "label": "Agony, Corruption, Immolate → Searing Pain; Shadow Bolt r1 when fight longer than 20 s",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 0,
+      "metrics": {
+        "variant": "ag+cor+imm/t0/nods/searing_pain/alt:late:sb_r1|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 122.5837247914781,
+        "killsPerHourStd": 0.8962119086104501,
+        "ttkMean": 16.433325,
+        "ttkStd": 0.6687807854582297,
+        "manaPerKill": 956.628,
+        "netManaPerKill": 792.308,
+        "hpPerKill": 4.343186366545765,
+        "drinkSecPerKill": 4.970752731978424,
+        "eatSecPerKill": 5.008524906214207,
+        "lifeTapSecPerKill": 0.77025,
+        "restSecPerKill": 8.93435823954755,
+        "downtimeShare": 0.3042241421181032,
+        "breaksPerHour": 30.257749402696515,
+        "killsPerBreak": 4.051316677920324,
+        "breakFreePullPct": 50.63333333333333,
+        "gcdUtil": 0.9900354919044076,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 96.6555928118129,
+        "funnelSecPerKill": 3.9258333333333333,
+        "threatSwitchesPerKill": 0.10225,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        122.45951615795822,
+        122.70793342499799
+      ],
+      "gainVsBest": {
+        "mean": 11.001081200941494,
+        "ci95": [
+          10.86245300295908,
+          11.139709398923907
+        ],
+        "significant": true,
+        "pct": 9.858740941198693,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 4
+      }
+    },
+    {
+      "rank": 10,
+      "combo": {
+        "id": "ag+imm/t12/nods/searing_pain/alt:ttk_le_5:sb_r1/ttk:ag6|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 12,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "ttk_le_5",
+            "filler": "sb_r1"
+          },
+          "dotTtk": {
+            "agony": 6
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "unholy_power": 5,
+        "improved_health_funnel": 2,
+        "demonic_embrace": 2,
+        "improved_imp": 3,
+        "demonic_energies": 2,
+        "demonic_sacrifice": 1,
+        "improved_sayaad": 1,
+        "demonic_brand": 3,
+        "soul_link": 1,
+        "demonic_knowledge": 3,
+        "demonic_pact": 1,
+        "fel_vitality": 3,
+        "master_demonologist": 3,
+        "master_summoner": 1
+      },
+      "label": "Agony, Immolate → Searing Pain; if TTK ≥ Agony 6 s, Immolate 12 s; Shadow Bolt r1 when TTK ≤ 5 s",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 1,
+      "metrics": {
+        "variant": "ag+imm/t12/nods/searing_pain/alt:ttk_le_5:sb_r1/ttk:ag6|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 122.54177751520771,
+        "killsPerHourStd": 0.847824139266891,
+        "ttkMean": 16.4333,
+        "ttkStd": 0.6913717831170206,
+        "manaPerKill": 954.6688333333333,
+        "netManaPerKill": 794.7755,
+        "hpPerKill": 13.691603026987604,
+        "drinkSecPerKill": 5.000408508062119,
+        "eatSecPerKill": 5.004519424628676,
+        "lifeTapSecPerKill": 0.7495,
+        "restSecPerKill": 8.944436091295346,
+        "downtimeShare": 0.3044630826384745,
+        "breaksPerHour": 28.715623197730338,
+        "killsPerBreak": 4.267425320056899,
+        "breakFreePullPct": 53.13333333333333,
+        "gcdUtil": 0.9911247284477251,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 96.7252817534613,
+        "funnelSecPerKill": 3.9399166666666665,
+        "threatSwitchesPerKill": 0.16466666666666666,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        122.42427508437437,
+        122.65927994604105
+      ],
+      "gainVsBest": {
+        "mean": 10.958469994314578,
+        "ci95": [
+          10.826563837899808,
+          11.090376150729348
+        ],
+        "significant": true,
+        "pct": 9.820554435740421,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_FIRE",
+        "distance": 5
+      }
+    },
+    {
+      "rank": 11,
+      "combo": {
+        "id": "ag+imm/t6/nods/searing_pain|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 6,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain"
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "improved_imp": 2,
+        "improved_health_funnel": 2,
+        "unholy_power": 4,
+        "demonic_embrace": 2,
+        "demonic_energies": 2,
+        "demonic_sacrifice": 1,
+        "improved_sayaad": 3,
+        "soul_link": 1,
+        "fel_vitality": 3,
+        "master_demonologist": 5,
+        "demonic_pact": 1,
+        "demonic_brand": 2,
+        "demonic_knowledge": 3
+      },
+      "label": "Agony, Immolate → Searing Pain; DoTs if TTK ≥ 6 s",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 0,
+      "metrics": {
+        "variant": "ag+imm/t6/nods/searing_pain|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 122.51480356685816,
+        "killsPerHourStd": 0.9234456320153511,
+        "ttkMean": 15.970625,
+        "ttkStd": 0.7629402809877898,
+        "manaPerKill": 1036.9103333333333,
+        "netManaPerKill": 854.9636666666667,
+        "hpPerKill": 57.51526655725745,
+        "drinkSecPerKill": 5.955936143967024,
+        "eatSecPerKill": 6.108912488184133,
+        "lifeTapSecPerKill": 0.852875,
+        "restSecPerKill": 9.412579154850802,
+        "downtimeShare": 0.32036188917156017,
+        "breaksPerHour": 33.69157098088599,
+        "killsPerBreak": 3.6363636363636362,
+        "breakFreePullPct": 45,
+        "gcdUtil": 0.9900285680741987,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0.010209566963904846,
+        "petHpStartPct": 97.1032789606673,
+        "funnelSecPerKill": 3.3036666666666665,
+        "threatSwitchesPerKill": 0.67925,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        122.38682053184095,
+        122.64278660187537
+      ],
+      "gainVsBest": {
+        "mean": 10.932580912470387,
+        "ci95": [
+          10.792112501202075,
+          11.073049323738699
+        ],
+        "significant": true,
+        "pct": 9.797353647886448,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 6
+      }
+    },
+    {
+      "rank": 12,
+      "combo": {
+        "id": "ag+imm/t12/nods/searing_pain/alt:hp_lt_70:drain_life/ttk:ag0|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 12,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "hp_lt_70",
+            "filler": "drain_life"
+          },
+          "dotTtk": {
+            "agony": 0,
+            "immolate": 12
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "unholy_power": 4,
+        "improved_health_funnel": 2,
+        "fel_vitality": 3,
+        "improved_voidwalker": 2,
+        "demonic_sacrifice": 1,
+        "demonic_energies": 2,
+        "demonic_aegis": 1,
+        "decimation": 2,
+        "improved_sayaad": 3,
+        "soul_link": 1,
+        "demonic_brand": 3,
+        "demonic_knowledge": 3,
+        "demonic_pact": 1,
+        "master_demonologist": 3
+      },
+      "label": "Agony, Immolate → Searing Pain; if TTK ≥ Agony 0 s, Immolate 12 s; Drain Life when HP ≤ 70%",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 2,
+      "metrics": {
+        "variant": "ag+imm/t12/nods/searing_pain/alt:hp_lt_70:drain_life/ttk:ag0|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 122.46103596741473,
+        "killsPerHourStd": 0.7597691247115597,
+        "ttkMean": 16.89471666666667,
+        "ttkStd": 1.1222601440964164,
+        "manaPerKill": 1002.5361666666666,
+        "netManaPerKill": 683.5228333333333,
+        "hpPerKill": -170.06245065041458,
+        "drinkSecPerKill": 4.014823785542134,
+        "eatSecPerKill": 4.427972215879175,
+        "lifeTapSecPerKill": 1.495375,
+        "restSecPerKill": 8.498388882545841,
+        "downtimeShare": 0.28922537520955377,
+        "breaksPerHour": 28.666087502705665,
+        "killsPerBreak": 4.271982912068352,
+        "breakFreePullPct": 53.18333333333333,
+        "gcdUtil": 0.9959356130072219,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0.04082034532247158,
+        "petHpStartPct": 96.5382150448103,
+        "funnelSecPerKill": 4.070416666666667,
+        "threatSwitchesPerKill": 0.12025,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        122.35573733897166,
+        122.5663345958578
+      ],
+      "gainVsBest": {
+        "mean": 10.876589759613468,
+        "ci95": [
+          10.754957505909994,
+          10.998222013316942
+        ],
+        "significant": true,
+        "pct": 9.747176555205034,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 6
+      }
+    },
+    {
+      "rank": 13,
+      "combo": {
+        "id": "ag+imm/t12/nods/searing_pain/alt:hp_lt_70:drain_life/ttk:ag0|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 12,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "hp_lt_70",
+            "filler": "drain_life"
+          },
+          "dotTtk": {
+            "agony": 0,
+            "immolate": 12
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "improved_health_funnel": 2,
+        "unholy_power": 5,
+        "improved_imp": 3,
+        "fel_vitality": 3,
+        "demonic_embrace": 2,
+        "demonic_sacrifice": 1,
+        "improved_sayaad": 1,
+        "demonic_brand": 3,
+        "demonic_energies": 2,
+        "soul_link": 1,
+        "demonic_knowledge": 3,
+        "master_demonologist": 3,
+        "improved_felhunter": 1,
+        "demonic_pact": 1
+      },
+      "label": "Agony, Immolate → Searing Pain; if TTK ≥ Agony 0 s, Immolate 12 s; Drain Life when HP ≤ 70%",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 1,
+      "metrics": {
+        "variant": "ag+imm/t12/nods/searing_pain/alt:hp_lt_70:drain_life/ttk:ag0|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 122.33199758930435,
+        "killsPerHourStd": 0.8083724850615367,
+        "ttkMean": 16.90166666666667,
+        "ttkStd": 1.132251836500696,
+        "manaPerKill": 1001.3970833333333,
+        "netManaPerKill": 682.1170833333333,
+        "hpPerKill": -169.22366463478306,
+        "drinkSecPerKill": 4.005879878713459,
+        "eatSecPerKill": 4.453947571163401,
+        "lifeTapSecPerKill": 1.496625,
+        "restSecPerKill": 8.522447571163404,
+        "downtimeShare": 0.2897381565891365,
+        "breaksPerHour": 28.503355438307914,
+        "killsPerBreak": 4.291845493562231,
+        "breakFreePullPct": 53.4,
+        "gcdUtil": 0.9958781185287444,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0.04077733252976812,
+        "petHpStartPct": 96.54864928010409,
+        "funnelSecPerKill": 4.0685,
+        "threatSwitchesPerKill": 0.12366666666666666,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        122.21996287878567,
+        122.44403229982304
+      ],
+      "gainVsBest": {
+        "mean": 10.7481753134423,
+        "ci95": [
+          10.614929741027975,
+          10.881420885856624
+        ],
+        "significant": true,
+        "pct": 9.632096524907583,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_FIRE",
+        "distance": 6
+      }
+    },
+    {
+      "rank": 14,
+      "combo": {
+        "id": "ag+imm/t12/nods/searing_pain/alt:hp_lt_70:drain_life|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 12,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "hp_lt_70",
+            "filler": "drain_life"
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "improved_imp": 3,
+        "improved_health_funnel": 2,
+        "demonic_embrace": 2,
+        "unholy_power": 5,
+        "demonic_energies": 2,
+        "demonic_sacrifice": 1,
+        "fel_vitality": 3,
+        "improved_voidwalker": 1,
+        "demonic_brand": 3,
+        "soul_link": 1,
+        "demonic_knowledge": 3,
+        "master_demonologist": 3,
+        "demonic_pact": 1,
+        "improved_sayaad": 1
+      },
+      "label": "Agony, Immolate → Searing Pain; DoTs if TTK ≥ 12 s; Drain Life when HP ≤ 70%",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 0,
+      "metrics": {
+        "variant": "ag+imm/t12/nods/searing_pain/alt:hp_lt_70:drain_life|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 122.33199758930435,
+        "killsPerHourStd": 0.8083724850615367,
+        "ttkMean": 16.90166666666667,
+        "ttkStd": 1.132251836500696,
+        "manaPerKill": 1001.3970833333333,
+        "netManaPerKill": 682.1170833333333,
+        "hpPerKill": -169.22366463478306,
+        "drinkSecPerKill": 4.005879878713459,
+        "eatSecPerKill": 4.453947571163401,
+        "lifeTapSecPerKill": 1.496625,
+        "restSecPerKill": 8.522447571163404,
+        "downtimeShare": 0.2897381565891365,
+        "breaksPerHour": 28.503355438307914,
+        "killsPerBreak": 4.291845493562231,
+        "breakFreePullPct": 53.4,
+        "gcdUtil": 0.9958781185287444,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0.04077733252976812,
+        "petHpStartPct": 96.54864928010409,
+        "funnelSecPerKill": 4.0685,
+        "threatSwitchesPerKill": 0.12366666666666666,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        122.21996287878567,
+        122.44403229982304
+      ],
+      "gainVsBest": {
+        "mean": 10.7481753134423,
+        "ci95": [
+          10.614929741027975,
+          10.881420885856624
+        ],
+        "significant": true,
+        "pct": 9.632096524907583,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_FIRE",
+        "distance": 6
+      }
+    },
+    {
+      "rank": 15,
+      "combo": {
+        "id": "ag+imm/t6/nods/searing_pain/alt:ttk_le_5:drain_life/ttk:imm12|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 6,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "ttk_le_5",
+            "filler": "drain_life"
+          },
+          "dotTtk": {
+            "immolate": 12
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "improved_imp": 2,
+        "improved_health_funnel": 2,
+        "unholy_power": 4,
+        "fel_vitality": 3,
+        "demonic_sacrifice": 1,
+        "improved_sayaad": 3,
+        "demonic_energies": 2,
+        "soul_link": 1,
+        "demonic_brand": 2,
+        "demonic_pact": 1,
+        "demonic_knowledge": 3,
+        "decimation": 1,
+        "improved_felhunter": 1,
+        "master_demonologist": 3,
+        "demonic_aegis": 2
+      },
+      "label": "Agony, Immolate → Searing Pain; if TTK ≥ Agony 6 s, Immolate 12 s; Drain Life when TTK ≤ 5 s",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 2,
+      "metrics": {
+        "variant": "ag+imm/t6/nods/searing_pain/alt:ttk_le_5:drain_life/ttk:imm12|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 122.28572610279205,
+        "killsPerHourStd": 1.0897833073329515,
+        "ttkMean": 16.292616666666667,
+        "ttkStd": 0.674011895341163,
+        "manaPerKill": 1089.01375,
+        "netManaPerKill": 836.4004166666666,
+        "hpPerKill": -36.57953190544056,
+        "drinkSecPerKill": 5.570772065803092,
+        "eatSecPerKill": 5.695049491587266,
+        "lifeTapSecPerKill": 1.184125,
+        "restSecPerKill": 9.146632824920598,
+        "downtimeShare": 0.31069517677529096,
+        "breaksPerHour": 32.96619366187769,
+        "killsPerBreak": 3.7094281298299845,
+        "breakFreePullPct": 46.083333333333336,
+        "gcdUtil": 0.9986650394810735,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 97.18766359226957,
+        "funnelSecPerKill": 3.4515833333333332,
+        "threatSwitchesPerKill": 0.66525,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        122.1346898421308,
+        122.43676236345331
+      ],
+      "gainVsBest": {
+        "mean": 10.70624951259241,
+        "ci95": [
+          10.551374971974681,
+          10.86112405321014
+        ],
+        "significant": true,
+        "pct": 9.59452425343885,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 6
+      }
+    },
+    {
+      "rank": 16,
+      "combo": {
+        "id": "ag+imm/t12/nods/searing_pain/alt:hp_lt_70:drain_life/ttk:imm0|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 12,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "hp_lt_70",
+            "filler": "drain_life"
+          },
+          "dotTtk": {
+            "agony": 12,
+            "immolate": 0
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "demonic_embrace": 2,
+        "improved_health_funnel": 2,
+        "unholy_power": 4,
+        "improved_imp": 3,
+        "demonic_energies": 2,
+        "fel_vitality": 2,
+        "demonic_sacrifice": 1,
+        "soul_link": 1,
+        "demonic_brand": 3,
+        "demonic_knowledge": 3,
+        "demonic_pact": 1,
+        "improved_felhunter": 1,
+        "master_demonologist": 4,
+        "improved_sayaad": 2
+      },
+      "label": "Agony, Immolate → Searing Pain; if TTK ≥ Agony 12 s, Immolate 0 s; Drain Life when HP ≤ 70%",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 1,
+      "metrics": {
+        "variant": "ag+imm/t12/nods/searing_pain/alt:hp_lt_70:drain_life/ttk:imm0|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 122.2795649789421,
+        "killsPerHourStd": 0.9191687111776048,
+        "ttkMean": 16.89694166666667,
+        "ttkStd": 1.1541453137126139,
+        "manaPerKill": 997.925,
+        "netManaPerKill": 675.605,
+        "hpPerKill": -173.71372323900445,
+        "drinkSecPerKill": 4.116149813719815,
+        "eatSecPerKill": 4.427374471203218,
+        "lifeTapSecPerKill": 1.510875,
+        "restSecPerKill": 8.539791137869887,
+        "downtimeShare": 0.2902030732249085,
+        "breaksPerHour": 28.87835726252683,
+        "killsPerBreak": 4.234297812279464,
+        "breakFreePullPct": 52.766666666666666,
+        "gcdUtil": 0.9961062973427635,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0.0407598549929807,
+        "petHpStartPct": 96.78716209036267,
+        "funnelSecPerKill": 4.112416666666666,
+        "threatSwitchesPerKill": 0.11958333333333333,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        122.15217469491138,
+        122.40695526297283
+      ],
+      "gainVsBest": {
+        "mean": 10.697315347907368,
+        "ci95": [
+          10.557141366495324,
+          10.837489329319412
+        ],
+        "significant": true,
+        "pct": 9.58651780265942,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_FIRE",
+        "distance": 7
+      }
+    },
+    {
+      "rank": 17,
+      "combo": {
+        "id": "ag+cor+imm/t12/nods/sb_r1/alt:hp_lt_70:drain_life/ttk:ag6,cor6,imm0|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 12,
+          "drainSoulFinisher": false,
+          "filler": "sb_r1",
+          "alt": {
+            "when": "hp_lt_70",
+            "filler": "drain_life"
+          },
+          "dotTtk": {
+            "agony": 6,
+            "corruption": 6,
+            "immolate": 0
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "unholy_power": 5,
+        "improved_imp": 2,
+        "demonic_sacrifice": 1,
+        "fel_vitality": 3,
+        "demonic_aegis": 2,
+        "decimation": 1,
+        "improved_sayaad": 1,
+        "soul_link": 1,
+        "demonic_energies": 2,
+        "demonic_knowledge": 3,
+        "demonic_brand": 2,
+        "demonic_pact": 1,
+        "improved_health_funnel": 2,
+        "master_demonologist": 5
+      },
+      "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 6 s, Corruption 6 s, Immolate 0 s; Drain Life when HP ≤ 70%",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 1,
+      "metrics": {
+        "variant": "ag+cor+imm/t12/nods/sb_r1/alt:hp_lt_70:drain_life/ttk:ag6,cor6,imm0|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 122.10211992449985,
+        "killsPerHourStd": 0.939171667177103,
+        "ttkMean": 17.15449999999999,
+        "ttkStd": 0.5811534850870979,
+        "manaPerKill": 901.6776666666667,
+        "netManaPerKill": 714.1043333333333,
+        "hpPerKill": -65.27780841271068,
+        "drinkSecPerKill": 3.8849932187363145,
+        "eatSecPerKill": 4.112100918662808,
+        "lifeTapSecPerKill": 0.87925,
+        "restSecPerKill": 8.329017585329483,
+        "downtimeShare": 0.28249741779365795,
+        "breaksPerHour": 28.470144295729213,
+        "killsPerBreak": 4.288777698355968,
+        "breakFreePullPct": 53.36666666666667,
+        "gcdUtil": 0.9857432937907453,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 96.83814494205001,
+        "funnelSecPerKill": 4.216916666666667,
+        "threatSwitchesPerKill": 0.19458333333333333,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        121.97195737220625,
+        122.23228247679344
+      ],
+      "gainVsBest": {
+        "mean": 10.520175692953591,
+        "ci95": [
+          10.377111519437994,
+          10.663239866469189
+        ],
+        "significant": true,
+        "pct": 9.42777213605593,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_FIRE",
+        "distance": 4
+      }
+    },
+    {
+      "rank": 18,
+      "combo": {
+        "id": "ag+imm/t12/nods/searing_pain/alt:ttk_le_5:sb_r1|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 12,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "ttk_le_5",
+            "filler": "sb_r1"
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "unholy_power": 5,
+        "improved_imp": 1,
+        "demonic_aegis": 1,
+        "demonic_energies": 2,
+        "demonic_sacrifice": 1,
+        "improved_voidwalker": 2,
+        "master_summoner": 2,
+        "improved_health_funnel": 2,
+        "fel_vitality": 2,
+        "soul_link": 1,
+        "demonic_knowledge": 3,
+        "demonic_brand": 3,
+        "demonic_pact": 1,
+        "master_demonologist": 2,
+        "improved_sayaad": 3
+      },
+      "label": "Agony, Immolate → Searing Pain; DoTs if TTK ≥ 12 s; Shadow Bolt r1 when TTK ≤ 5 s",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 2,
+      "metrics": {
+        "variant": "ag+imm/t12/nods/searing_pain/alt:ttk_le_5:sb_r1|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 121.9875403409678,
+        "killsPerHourStd": 0.9399772436438817,
+        "ttkMean": 16.398858333333337,
+        "ttkStd": 0.6708551416170883,
+        "manaPerKill": 950.7285,
+        "netManaPerKill": 786.2485,
+        "hpPerKill": 12.261013827373882,
+        "drinkSecPerKill": 5.040357181823703,
+        "eatSecPerKill": 5.10435231930896,
+        "lifeTapSecPerKill": 0.771,
+        "restSecPerKill": 9.112352319308963,
+        "downtimeShare": 0.30877595726467044,
+        "breaksPerHour": 30.090259950772055,
+        "killsPerBreak": 4.054054054054054,
+        "breakFreePullPct": 50.666666666666664,
+        "gcdUtil": 0.990912985304363,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 97.20751816843277,
+        "funnelSecPerKill": 4.008,
+        "threatSwitchesPerKill": 0.15091666666666667,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        121.85726614147204,
+        122.11781454046356
+      ],
+      "gainVsBest": {
+        "mean": 10.405589719681535,
+        "ci95": [
+          10.26202456564899,
+          10.54915487371408
+        ],
+        "significant": true,
+        "pct": 9.32508464513116,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 5
+      }
+    },
+    {
+      "rank": 19,
+      "combo": {
+        "id": "ag+imm/t12/nods/searing_pain/alt:ttk_le_5:sb_r1/ttk:ag0|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 12,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain",
+          "alt": {
+            "when": "ttk_le_5",
+            "filler": "sb_r1"
+          },
+          "dotTtk": {
+            "agony": 0,
+            "immolate": 12
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "demonic_embrace": 3,
+        "improved_health_funnel": 2,
+        "unholy_power": 5,
+        "improved_voidwalker": 1,
+        "demonic_energies": 2,
+        "demonic_sacrifice": 1,
+        "master_summoner": 2,
+        "fel_vitality": 2,
+        "demonic_brand": 3,
+        "soul_link": 1,
+        "master_demonologist": 4,
+        "demonic_pact": 1,
+        "demonic_knowledge": 3,
+        "fel_domination": 1
+      },
+      "label": "Agony, Immolate → Searing Pain; if TTK ≥ Agony 0 s, Immolate 12 s; Shadow Bolt r1 when TTK ≤ 5 s",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 3,
+      "metrics": {
+        "variant": "ag+imm/t12/nods/searing_pain/alt:ttk_le_5:sb_r1/ttk:ag0|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 121.97164757493799,
+        "killsPerHourStd": 0.9330737866427614,
+        "ttkMean": 16.388758333333335,
+        "ttkStd": 0.6667000498149735,
+        "manaPerKill": 951.6115,
+        "netManaPerKill": 784.5448333333334,
+        "hpPerKill": 14.183820824215903,
+        "drinkSecPerKill": 5.0658802230931,
+        "eatSecPerKill": 5.16304759626864,
+        "lifeTapSecPerKill": 0.783125,
+        "restSecPerKill": 9.125297596268638,
+        "downtimeShare": 0.30920820946557837,
+        "breaksPerHour": 29.59845314485162,
+        "killsPerBreak": 4.1208791208791204,
+        "breakFreePullPct": 51.46666666666667,
+        "gcdUtil": 0.99074111268344,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0.010164303964578167,
+        "petHpStartPct": 97.08194050722804,
+        "funnelSecPerKill": 3.96225,
+        "threatSwitchesPerKill": 0.167,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        121.84233014576901,
+        122.10096500410697
+      ],
+      "gainVsBest": {
+        "mean": 10.389593509131071,
+        "ci95": [
+          10.247049006330766,
+          10.532138011931377
+        ],
+        "significant": true,
+        "pct": 9.310749463617874,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 7
+      }
+    },
+    {
+      "rank": 20,
+      "combo": {
+        "id": "ag+cor+imm/t12/nods/sb_r1/alt:hp_lt_70:drain_life|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 12,
+          "drainSoulFinisher": false,
+          "filler": "sb_r1",
+          "alt": {
+            "when": "hp_lt_70",
+            "filler": "drain_life"
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "ranks": {
+        "improved_imp": 2,
+        "demonic_embrace": 1,
+        "improved_health_funnel": 2,
+        "unholy_power": 5,
+        "fel_vitality": 3,
+        "demonic_sacrifice": 1,
+        "master_summoner": 2,
+        "soul_link": 1,
+        "demonic_knowledge": 3,
+        "demonic_brand": 3,
+        "demonic_energies": 2,
+        "demonic_pact": 1,
+        "master_demonologist": 4,
+        "demonic_aegis": 1
+      },
+      "label": "Agony, Corruption, Immolate → Shadow Bolt r1; DoTs if TTK ≥ 12 s; Drain Life when HP ≤ 70%",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 2,
+      "metrics": {
+        "variant": "ag+cor+imm/t12/nods/sb_r1/alt:hp_lt_70:drain_life|succubus>voidwalker",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 121.91903162345828,
+        "killsPerHourStd": 1.0317250321206495,
+        "ttkMean": 17.140024999999994,
+        "ttkStd": 0.6937286640213979,
+        "manaPerKill": 900.1459166666667,
+        "netManaPerKill": 712.3325833333333,
+        "hpPerKill": -70.46426443377986,
+        "drinkSecPerKill": 3.9096554124955825,
+        "eatSecPerKill": 4.108851919477007,
+        "lifeTapSecPerKill": 0.880375,
+        "restSecPerKill": 8.38776858614367,
+        "downtimeShare": 0.2840635065289723,
+        "breaksPerHour": 28.275055417340365,
+        "killsPerBreak": 4.311893639956881,
+        "breakFreePullPct": 53.61666666666667,
+        "gcdUtil": 0.9871057169792152,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 96.70563203655334,
+        "funnelSecPerKill": 4.2789166666666665,
+        "threatSwitchesPerKill": 0.13566666666666666,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        121.77604182921793,
+        122.06202141769863
+      ],
+      "gainVsBest": {
+        "mean": 10.338582931271203,
+        "ci95": [
+          10.183850560448425,
+          10.493315302093981
+        ],
+        "significant": true,
+        "pct": 9.265035768464143,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_FIRE",
+        "distance": 3
+      }
+    }
+  ],
+  "otherArchetypes": [
+    {
+      "rank": 21,
+      "combo": {
+        "id": "ag+cor+imm/t0/nods/sb_r2/alt:hp_lt_70:drain_life|voidwalker>felhunter",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 0,
+          "drainSoulFinisher": false,
+          "filler": "sb_r2",
+          "alt": {
+            "when": "hp_lt_70",
+            "filler": "drain_life"
+          }
+        },
+        "pets": {
+          "pet": "voidwalker",
+          "sacrificed": "felhunter"
+        }
+      },
+      "ranks": {
+        "improved_imp": 2,
+        "unholy_power": 5,
+        "demonic_embrace": 4,
+        "improved_health_funnel": 2,
+        "demonic_energies": 2,
+        "fel_vitality": 2,
+        "demonic_sacrifice": 1,
+        "improved_voidwalker": 3,
+        "demonic_brand": 2,
+        "soul_link": 1,
+        "demonic_pact": 1,
+        "demonic_knowledge": 3,
+        "master_demonologist": 2,
+        "decimation": 1
+      },
+      "label": "Agony, Corruption, Immolate → Shadow Bolt r2; Drain Life when HP ≤ 70%",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 1,
+      "metrics": {
+        "variant": "ag+cor+imm/t0/nods/sb_r2/alt:hp_lt_70:drain_life|voidwalker>felhunter",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 119.88073369985892,
+        "killsPerHourStd": 1.2792501152170461,
+        "ttkMean": 20.437066666666666,
+        "ttkStd": 0.8216159307599167,
+        "manaPerKill": 1036.3594166666667,
+        "netManaPerKill": 371.1594166666667,
+        "hpPerKill": -359.4407625833333,
+        "drinkSecPerKill": 4.778352027988245,
+        "eatSecPerKill": 4.851112905455895,
+        "lifeTapSecPerKill": 3.118125,
+        "restSecPerKill": 5.592779572122562,
+        "downtimeShare": 0.18624069959100992,
+        "breaksPerHour": 31.168990761963318,
+        "killsPerBreak": 3.8461538461538463,
+        "breakFreePullPct": 48,
+        "gcdUtil": 0.9952610616004907,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 90.51760044376182,
+        "funnelSecPerKill": 0,
+        "threatSwitchesPerKill": 0,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        119.70343867932341,
+        120.05802872039443
+      ],
+      "gainVsBest": {
+        "mean": 8.305156279708198,
+        "ci95": [
+          8.118590930578817,
+          8.49172162883758
+        ],
+        "significant": true,
+        "pct": 7.442757920085648,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_FIRE",
+        "distance": 10
+      }
+    },
+    {
+      "rank": 22,
+      "combo": {
+        "id": "ag+cor/t0/nods/drain_life|voidwalker>imp",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": false,
+          "minTtkSec": 0,
+          "drainSoulFinisher": false,
+          "filler": "drain_life"
+        },
+        "pets": {
+          "pet": "voidwalker",
+          "sacrificed": "imp"
+        }
+      },
+      "ranks": {
+        "unholy_power": 5,
+        "improved_health_funnel": 1,
+        "demonic_embrace": 4,
+        "demonic_sacrifice": 1,
+        "improved_voidwalker": 3,
+        "decimation": 2,
+        "fel_vitality": 2,
+        "soul_link": 1,
+        "demonic_energies": 2,
+        "demonic_brand": 3,
+        "demonic_pact": 1,
+        "demonic_knowledge": 3,
+        "master_demonologist": 2,
+        "improved_felhunter": 1
+      },
+      "label": "Agony, Corruption → Drain Life",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 3,
+      "metrics": {
+        "variant": "ag+cor/t0/nods/drain_life|voidwalker>imp",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 118.12680522534006,
+        "killsPerHourStd": 1.234061984330704,
+        "ttkMean": 20.535416666666666,
+        "ttkStd": 0.7484187875130046,
+        "manaPerKill": 992.4025833333334,
+        "netManaPerKill": 393.01591666666667,
+        "hpPerKill": -326.04240459374995,
+        "drinkSecPerKill": 5.15325651828734,
+        "eatSecPerKill": 5.209474736079974,
+        "lifeTapSecPerKill": 2.809625,
+        "restSecPerKill": 5.940308069413304,
+        "downtimeShare": 0.19491933730391703,
+        "breaksPerHour": 32.10095931998617,
+        "killsPerBreak": 3.6798528058877644,
+        "breakFreePullPct": 45.65,
+        "gcdUtil": 0.9965953129755504,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 90.85964242704011,
+        "funnelSecPerKill": 0,
+        "threatSwitchesPerKill": 0,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        117.9557729602252,
+        118.29783749045492
+      ],
+      "gainVsBest": {
+        "mean": 6.550459877584659,
+        "ci95": [
+          6.376346522266347,
+          6.724573232902971
+        ],
+        "significant": true,
+        "pct": 5.8702672763924735,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 11
+      }
+    },
+    {
+      "rank": 23,
+      "combo": {
+        "id": "ag+imm/t12/nods/searing_pain|voidwalker>succubus",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": false,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 12,
+          "drainSoulFinisher": false,
+          "filler": "searing_pain"
+        },
+        "pets": {
+          "pet": "voidwalker",
+          "sacrificed": "succubus"
+        }
+      },
+      "ranks": {
+        "unholy_power": 5,
+        "improved_health_funnel": 1,
+        "improved_imp": 1,
+        "demonic_energies": 2,
+        "demonic_embrace": 3,
+        "fel_vitality": 3,
+        "demonic_sacrifice": 1,
+        "improved_voidwalker": 2,
+        "improved_sayaad": 2,
+        "demonic_brand": 2,
+        "demonic_aegis": 1,
+        "soul_link": 1,
+        "demonic_knowledge": 3,
+        "demonic_pact": 1,
+        "master_summoner": 1,
+        "master_demonologist": 1,
+        "improved_felhunter": 1
+      },
+      "label": "Agony, Immolate → Searing Pain; DoTs if TTK ≥ 12 s",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 2,
+      "metrics": {
+        "variant": "ag+imm/t12/nods/searing_pain|voidwalker>succubus",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 116.97634862341471,
+        "killsPerHourStd": 0.7922170452863257,
+        "ttkMean": 17.592749999999977,
+        "ttkStd": 0.7116302929042357,
+        "manaPerKill": 1082.7270833333334,
+        "netManaPerKill": 634.9670833333333,
+        "hpPerKill": 0.0595676785135573,
+        "drinkSecPerKill": 9.024523710580121,
+        "eatSecPerKill": 9.090201981234094,
+        "lifeTapSecPerKill": 2.098875,
+        "restSecPerKill": 9.182701981234095,
+        "downtimeShare": 0.29837748562826677,
+        "breaksPerHour": 50.92370376739321,
+        "killsPerBreak": 2.2970903522205206,
+        "breakFreePullPct": 12.933333333333334,
+        "gcdUtil": 0.9970503948122582,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 93.43303248916732,
+        "funnelSecPerKill": 0,
+        "threatSwitchesPerKill": 0.0011666666666666668,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        116.86655294261557,
+        117.08614430421385
+      ],
+      "gainVsBest": {
+        "mean": 5.392534062618748,
+        "ci95": [
+          5.263136812569747,
+          5.521931312667749
+        ],
+        "significant": true,
+        "pct": 4.8325792137047525,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 8
+      }
+    },
+    {
+      "rank": 24,
+      "combo": {
+        "id": "ag+cor+sl/t6/ds/wrack|voidwalker>-",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": true,
+          "immolate": false,
+          "minTtkSec": 6,
+          "drainSoulFinisher": true,
+          "filler": "wrack"
+        },
+        "pets": {
+          "pet": "voidwalker",
+          "sacrificed": null
+        }
+      },
+      "ranks": {
+        "improved_life_tap": 2,
+        "improved_corruption": 5,
+        "suppression": 2,
+        "soul_harvest": 2,
+        "grim_reach": 1,
+        "pandemic": 1,
+        "improved_bane_of_agony": 2,
+        "malevolence": 3,
+        "siphon_life": 1,
+        "soul_siphon": 3,
+        "amplify_curse": 1,
+        "shadow_mastery": 5,
+        "wrack": 1,
+        "fel_concentration": 2
+      },
+      "label": "Agony, Corruption, Siphon Life → Wrack; DoTs if TTK ≥ 6 s",
+      "perTree": {
+        "aff": 31,
+        "demo": 0,
+        "destro": 0
+      },
+      "freePoints": 2,
+      "metrics": {
+        "variant": "ag+cor+sl/t6/ds/wrack|voidwalker>-",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 11999,
+        "killsPerHour": 110.31716898547174,
+        "killsPerHourStd": 0.9385843464274731,
+        "ttkMean": 17.872026835569628,
+        "ttkStd": 0.8528348459862577,
+        "manaPerKill": 1001.273022751896,
+        "netManaPerKill": 599.8955746312192,
+        "hpPerKill": -27.665149027128393,
+        "drinkSecPerKill": 6.908303928828564,
+        "eatSecPerKill": 7.399372720633683,
+        "lifeTapSecPerKill": 1.5678806567213934,
+        "restSecPerKill": 10.753318882813863,
+        "downtimeShare": 0.32975087335316916,
+        "breaksPerHour": 37.62128973152349,
+        "killsPerBreak": 2.9323069403714563,
+        "breakFreePullPct": 31.8,
+        "gcdUtil": 0.9934302946026853,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0.009193863570753542,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 98.29554467767348,
+        "funnelSecPerKill": 2.2396866405533795,
+        "threatSwitchesPerKill": 0.9488290690890907,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        110.18708783168115,
+        110.44725013926232
+      ],
+      "gainVsBest": {
+        "mean": -1.2644705682169117,
+        "ci95": [
+          -1.4052622627937008,
+          -1.1236788736401226
+        ],
+        "significant": true,
+        "pct": -1.1331693250981523,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "AFF_WRACK",
+        "distance": 7
+      }
+    },
+    {
+      "rank": 25,
+      "combo": {
+        "id": "ag+cor/t6/nods/drain_life|succubus>felhunter",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": false,
+          "minTtkSec": 6,
+          "drainSoulFinisher": false,
+          "filler": "drain_life"
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "felhunter"
+        }
+      },
+      "ranks": {
+        "improved_health_funnel": 2,
+        "demonic_embrace": 3,
+        "demonic_energies": 2,
+        "unholy_power": 5,
+        "fel_vitality": 2,
+        "demonic_sacrifice": 1,
+        "improved_sayaad": 2,
+        "demonic_aegis": 1,
+        "decimation": 2,
+        "master_summoner": 1,
+        "soul_link": 1,
+        "demonic_knowledge": 3,
+        "demonic_brand": 3,
+        "improved_felhunter": 1,
+        "demonic_pact": 1,
+        "master_demonologist": 1
+      },
+      "label": "Agony, Corruption → Drain Life; DoTs if TTK ≥ 6 s",
+      "perTree": {
+        "aff": 0,
+        "demo": 31,
+        "destro": 0
+      },
+      "freePoints": 4,
+      "metrics": {
+        "variant": "ag+cor/t6/nods/drain_life|succubus>felhunter",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 11997,
+        "killsPerHour": 109.45917927402279,
+        "killsPerHourStd": 1.4839634216147883,
+        "ttkMean": 19.393098274568647,
+        "ttkStd": 1.978728383093012,
+        "manaPerKill": 940.0822705676419,
+        "netManaPerKill": 327.2623989330666,
+        "hpPerKill": -385.22869322434093,
+        "drinkSecPerKill": 4.2982880371236085,
+        "eatSecPerKill": 4.393682586122721,
+        "lifeTapSecPerKill": 2.8725931482870717,
+        "restSecPerKill": 8.108027839102633,
+        "downtimeShare": 0.28869477101062363,
+        "breaksPerHour": 24.899066453180644,
+        "killsPerBreak": 4.396115793330891,
+        "breakFreePullPct": 54.516666666666666,
+        "gcdUtil": 0.9963766714375972,
+        "gcdWasteSecPerKill": 0,
+        "gcdWasteShare": 0,
+        "deathsPerHour": 0.027371637727937683,
+        "petDeathsPerHour": 12.444971286968999,
+        "petHpStartPct": 94.95155322000912,
+        "funnelSecPerKill": 3.7143452529799115,
+        "threatSwitchesPerKill": 0.05301325331332833,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        109.25351243672529,
+        109.66484611132029
+      ],
+      "gainVsBest": {
+        "mean": -2.1113057622368534,
+        "ci95": [
+          -2.3263295574069285,
+          -1.8962819670667785
+        ],
+        "significant": true,
+        "pct": -1.8920700772367547,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_PACT_R1",
+        "distance": 8
+      }
+    },
+    {
+      "rank": 26,
+      "combo": {
+        "id": "ag+cor+imm/t12/ds/drain_life|voidwalker>-",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 12,
+          "drainSoulFinisher": true,
+          "filler": "drain_life"
+        },
+        "pets": {
+          "pet": "voidwalker",
+          "sacrificed": null
+        }
+      },
+      "ranks": {
+        "improved_life_tap": 2,
+        "suppression": 1,
+        "improved_corruption": 2,
+        "soul_harvest": 1,
+        "unholy_power": 5,
+        "improved_imp": 1,
+        "improved_shadow_bolt": 1,
+        "fel_vitality": 3,
+        "demonic_embrace": 5,
+        "demonic_energies": 1,
+        "master_summoner": 2,
+        "demonic_brand": 3,
+        "demonic_knowledge": 1,
+        "improved_felhunter": 2,
+        "improved_drains": 1
+      },
+      "label": "Agony, Corruption, Immolate → Drain Life; DoTs if TTK ≥ 12 s",
+      "perTree": {
+        "aff": 7,
+        "demo": 23,
+        "destro": 1
+      },
+      "freePoints": 4,
+      "metrics": {
+        "variant": "ag+cor+imm/t12/ds/drain_life|voidwalker>-",
+        "level": 40,
+        "profile": "average",
+        "sessions": 200,
+        "kills": 12000,
+        "killsPerHour": 108.63238190943541,
+        "killsPerHourStd": 0.5235536496622409,
+        "ttkMean": 21.308383333333342,
+        "ttkStd": 0.6735109421682995,
+        "manaPerKill": 1187.5026666666668,
+        "netManaPerKill": 493.96666666666664,
+        "hpPerKill": -266.145874074074,
+        "drinkSecPerKill": 5.7767255908851425,
+        "eatSecPerKill": 5.850073264407911,
+        "lifeTapSecPerKill": 2.709125,
+        "restSecPerKill": 7.8309065977412455,
+        "downtimeShare": 0.2363027878397068,
+        "breaksPerHour": 30.98738693966645,
+        "killsPerBreak": 3.5056967572304996,
+        "breakFreePullPct": 42.95,
+        "gcdUtil": 0.9959957074797631,
+        "gcdWasteSecPerKill": 0.306625,
+        "gcdWasteShare": 0.014447729219045165,
+        "deathsPerHour": 0,
+        "petDeathsPerHour": 0,
+        "petHpStartPct": 99.93070908389159,
+        "funnelSecPerKill": 0,
+        "threatSwitchesPerKill": 0,
+        "timeoutPct": 0,
+        "eurekaPerHour": 0
+      },
+      "kphCi": [
+        108.55982107558114,
+        108.70494274328968
+      ],
+      "gainVsBest": {
+        "mean": -2.9542583538061873,
+        "ci95": [
+          -3.046817954352885,
+          -2.8616987532594895
+        ],
+        "significant": true,
+        "pct": -2.6474913921237775,
+        "vs": "DT_SS_NOCOE"
+      },
+      "tiedWithFirst": false,
+      "nearestKnown": {
+        "id": "DEMO_FIRE",
+        "distance": 15
+      }
+    }
+  ]
+}
