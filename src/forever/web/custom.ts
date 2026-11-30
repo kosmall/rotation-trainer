@@ -46,7 +46,7 @@ export function parseBuild(raw: unknown): CustomBuildData {
   return data;
 }
 
-/** A custom build that plays exactly like the built-in build `id` (talent order, rotation template and its flags). */
+/** A custom build that plays exactly like the built-in build `id` (talent order, rotation template or composed rotation, and its flags). */
 export function copyOfBuiltIn(id: string, name: string): CustomBuildData {
   const v = loadVariant(id);
   const flags = checkFlags({ ...v, ...(v.pet_rules ? { pet_rules: v.pet_rules.map((r) => ({ ...r })) } : {}) });
