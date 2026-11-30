@@ -307,3 +307,27 @@ far off, so comparisons between demons now favour the unmeasured ones.
   `pet_consume_below_pct`; the channel runs alongside Health Funnel and food, only the rest is waited for.
 - **Seen, not modelled:** pet critical strikes as such (they are inside the measured average), pet armor
   (2115 and 2163, following the master's gear; the model has 1911).
+
+## 14. Measured from a combat log (30 Nov 2026)
+
+One session of 51 minutes in Hillsbrad Foothills with advanced combat logging: level 36 warlock, Shadow spell damage 105,
+Voidwalker, an Affliction-style rotation (43 kills, 66 distinct mobs seen, levels 22-35). The raw log is not kept in the repository
+(it holds other players' names); the numbers below are what it gave.
+
+- **Mob health (answers item 1 of section 8 for levels 30-35):** every mob of one level has the **same** health. Levels 30-35:
+  1366, 1439, 1511, 1587, 1663, 1745 (4, 10, 31, 14, 3 mobs at levels 31-35, 1 at 30). Against the model table (`mob.hp`: 1003, 1066, 1131, 1199, 1268, 1342)
+  that is **x1.36, x1.35, x1.34, x1.32, x1.31, x1.30**: the factor falls by about 0.012 per level, which fits `1 + 0.012 x (60 - level)` exactly
+  (Blizzard: "increased the health of higher level creatures to compensate"). Extrapolated: x1.24 at level 40, x1.18 at 45, x1.12 at 50, x1.01 at 59
+  (assumption beyond level 35). Three single mobs at levels 22, 23 and 25 (965, 1039, 927) do not follow it (x1.77, x1.75, x1.33); they may be special creatures.
+  The model still uses `mob_hp_mult` = 1.
+- **Mob melee:** 604 non-crit hits at mob levels 32-34 averaged **44.4** damage before armor (model: 51-52.5), no critical strikes among them.
+  Attack intervals sit in two groups, 1.5 s and 2.0 s (about half each, mean 1.8 s; model: 2.0 s). Mob damage per second is therefore about 4% **below** the model
+  (44.4 / 1.8 = 24.7 vs 51.5 / 2.0 = 25.8). Armor mitigation: Voidwalker 39-40% (armor 2115 as in section 13; the model has 1911), the player 20-22%.
+- **Life Tap:** 286 or 287 mana per cast (49 casts, level 36, Life Tap rank 4 in the model: 220 + Spirit). With coefficient 1.0 that means Spirit of about 67;
+  the Spirit of the character in the log is not known, so the coefficient is not confirmed.
+- **DoT ticks** at spell damage 105 (talents and debuffs of the session unknown, so not usable for calibration yet): Bane of Agony 24 / 32-34 / 42, Corruption 56-60,
+  Siphon Life 17-18, Drain Life (rank 3) 52-57 per tick (the model gives 22 + 0.1 x 105 = 32.5 before talents), Immolate 31-33; periodic critical strikes do about double.
+  The Drain Life gap is large (x1.6-1.7): it needs the talents of the session (Improved Drains, Soul Siphon, Shadow Mastery) before `drain_dmg_mult` can be judged.
+- **Pace of the session:** 43 kills in 44.5 minutes between the first and the last kill (58 per hour including skinning, resting and other activity), median 25 s from the
+  first damage to the kill at mob health about 1587. Not comparable with simulated kills per hour (other build, gear above the `average` profile: Shadow 105 at level 36
+  where the profiles give 6 / 17 / 31).
