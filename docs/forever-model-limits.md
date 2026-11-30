@@ -23,11 +23,13 @@ Incinerate, Health Funnel w trakcie walki, krytyki peta jako takie (są wliczone
 
 ## 2. Co zmierzyć w grze
 
-Kolejność wynika z odporności (`Sprawdź odporność`, `forever:plan`): najpierw to, co przestawia zwycięzcę. Wartości domyślne są z `src/forever/data/params.json`
-(pole `verify: true` = szacunek bez źródła). Nie testowałem tych kroków w grze; to protokół do sprawdzenia.
+Kolejność: najpierw założenia, które w scenariuszach odporności (`Sprawdź odporność`, `forever:plan`) przestawiały zwycięzcę lub kolejność buildów w nocnym przebiegu
+(`docs/forever-build-40-45.md`): kara za niską rangę, HP mobów, obrażenia peta, siła Drain; reszta wg wagi dla wyniku. Wartości domyślne są z `src/forever/data/params.json`
+(pole `verify: true` = szacunek, którego nie potwierdzono w grze; część ma źródło pośrednie). Nie testowałem tych kroków w grze; to protokół do sprawdzenia.
 
 | Parametr | Domyślnie | Co to jest | Jak zmierzyć |
 |---|---|---|---|
+| `downrank_penalty_model` | `none` | czy czar niskiej rangi traci spell power (`none`, `partial` = połowa kary z Classic, `classic`: współczynnik ×(1 − (20 − poziom czaru) × 0,0375) dla czarów poniżej levelu 20) | opis Shadow Bolt rank 1 w księdze czarów: bonus z opisu ÷ Twój Shadow spell damage = około 0,49 (`none`), 0,31 (`partial`) albo 0,14 (`classic`); szczegóły w `docs/forever-build-40-45.md` |
 | `mob_hp_mult` | 1 | HP mobów względem Classic (Forever podniósł je o nieznany czynnik) | zabij kilka zwykłych mobów jednego levelu, zsumuj obrażenia zadane (dziennik walki lub licznik obrażeń), średnia na moba; porównaj z `mob` w `classic_base.json` |
 | `pet_dmg_mult` | 1 | obrażenia peta względem tabel | obrażenia peta z dziennika walki w kilku walkach, na sekundę walki, dla tego samego peta i levelu |
 | `drain_dmg_mult` | 1 | siła Drain Life i Drain Soul | wartość ticka Drain Life z dziennika walki przy znanej mocy zaklęć |
