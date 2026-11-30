@@ -16,7 +16,7 @@ import { planOfCompleted } from '../../forever/plan-export';
 import { PlanText } from './PlanText';
 import { TalentTrees } from './TalentTrees';
 import { routeHref } from '../shell/router';
-import { PET_NAMES, tunedRotationText } from './buildFacts';
+import { PET_NAMES, tunedRotationText, WEIGHTING_NAMES } from './buildFacts';
 import { DiscoverDetails } from './DiscoverDetails';
 import { isStaleDiscovery, type DiscoverRun } from './useDiscover';
 
@@ -36,7 +36,6 @@ const STAGES: Record<string, string> = {
   robust: 'odporność: scenariusze',
 };
 const f1 = (x: number): string => x.toFixed(1);
-const WEIGHTING_NAMES: Record<Weighting, string> = { xp: 'XP do następnego levelu', equal: 'Równa' };
 
 const cardId = (rank: number): string => `fv-completed-${rank}`;
 /** The card of a completed build is far below the table of results. */

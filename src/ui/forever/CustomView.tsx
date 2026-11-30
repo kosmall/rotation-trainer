@@ -6,7 +6,9 @@ import { isAddonExport, parseAddonExport } from '../../forever/web/addon-import'
 import { fetchGear, gearIdsOf, type GearTotals, type MyGear } from '../../forever/web/gear';
 import { GearList } from './GearList';
 import { RulesEditor } from './RulesEditor';
+import { FillPanel } from './FillPanel';
 import { TunePanel } from './TunePanel';
+import type { CharacterRun } from './useCharacter';
 import type { TuneRun } from './useTune';
 import { GeneControls } from './GeneControls';
 import { paramsOf, type RankingResult, type Settings } from '../../forever/web/api';
@@ -17,7 +19,7 @@ import { TalentTrees } from './TalentTrees';
 import type { ForeverRun } from './useForeverRun';
 
 /** Where the player builds their own talent order and picks a rotation template; the build joins the simulations. */
-export function CustomView({ state, onChange, settings, run, ranking, onRun, gear, onGear, itemFetcher, tune, gearTotals }: { state: CustomState; onChange(s: CustomState): void; settings: Settings; run: ForeverRun; ranking: RankingResult | undefined; onRun(): void; gear: MyGear | null; onGear(g: MyGear | null): void; itemFetcher: (id: number) => Promise<unknown>; tune: TuneRun; gearTotals?: GearTotals }) {
+export function CustomView({ state, onChange, settings, run, ranking, onRun, gear, onGear, itemFetcher, tune, fill, gearTotals }: { state: CustomState; onChange(s: CustomState): void; settings: Settings; run: ForeverRun; ranking: RankingResult | undefined; onRun(): void; gear: MyGear | null; onGear(g: MyGear | null): void; itemFetcher: (id: number) => Promise<unknown>; tune: TuneRun; fill: CharacterRun; gearTotals?: GearTotals }) {
   const [message, setMessage] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [fetching, setFetching] = useState(false);
@@ -191,6 +193,7 @@ export function CustomView({ state, onChange, settings, run, ranking, onRun, gea
           </li>
         ))}
       </ol>
+      <FillPanel key={`fill:${build.name}`} build={build} settings={settings} {...(gearTotals ? { gear: gearTotals } : {})} fill={fill} onApply={(picks) => update({ picks })} />
 
       <h2>Rotacja</h2>
       <div className="fv-grid">

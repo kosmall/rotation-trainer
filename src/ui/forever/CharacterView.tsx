@@ -10,7 +10,7 @@ import { uniqueName, type CustomState } from '../../forever/web/custom';
 import { fetchGear, type GearTotals, type MyGear } from '../../forever/web/gear';
 import { WEIGHTINGS, type Weighting } from '../../forever/xp';
 import { routeHref } from '../shell/router';
-import { PET_NAMES, rotationTitle, tunedRotationText } from './buildFacts';
+import { PET_NAMES, rotationTitle, tunedRotationText, WEIGHTING_NAMES } from './buildFacts';
 import { planOfCharacter } from '../../forever/plan-export';
 import { PlanText } from './PlanText';
 import { TalentTrees } from './TalentTrees';
@@ -19,7 +19,6 @@ import { CHARACTER_STAGES, characterKey, type CharacterRun } from './useCharacte
 const f1 = (x: number): string => x.toFixed(1);
 const signed = (x: number): string => `${x >= 0 ? '+' : ''}${f1(x)}%`;
 const DEFAULT_THRESHOLD = 5;
-const WEIGHTING_NAMES: Record<Weighting, string> = { xp: 'XP do następnego levelu', equal: 'Równa' };
 const talentName = (id: string): string => TALENT_BY_ID.get(id)?.name ?? id;
 const customLink = routeHref({ mode: 'forever', view: 'custom' });
 

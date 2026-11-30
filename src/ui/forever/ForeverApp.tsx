@@ -53,6 +53,8 @@ export function ForeverApp({ view, runner, discoverPool, discoverTuning, tuneTun
   const discovery = useDiscover(discoverPool, discoverTuning);
   const tune = useTune(discoverPool, tuneTuning);
   const character = useCharacter(discoverPool, characterTuning);
+  // "Uzupełnij talenty symulacjami" in the custom build tab has its own run (the plan of "Moja postać" is another)
+  const fill = useCharacter(discoverPool, characterTuning);
   const [custom, setCustom] = useState<CustomState>(() => loadCustom(storage()));
   useEffect(() => saveCustom(storage(), custom), [custom]);
   const [gear, setGear] = useState<MyGear | null>(() => loadGear(storage()));
@@ -152,6 +154,7 @@ export function ForeverApp({ view, runner, discoverPool, discoverTuning, tuneTun
           onGear={setGear}
           itemFetcher={itemFetcher}
           tune={tune}
+          fill={fill}
           gearTotals={gearTotals}
           ranking={ranking}
           onRun={() => {
