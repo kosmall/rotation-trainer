@@ -29,7 +29,7 @@ for (const mobs of arg('mobs', '1,2').split(',').map(Number) as (1 | 2)[]) {
   console.log(rows.map((r) => `${r.level}:${r.d >= 0 ? '+' : ''}${r.d.toFixed(1)}${r.sig ? '*' : ''}`).join('  '));
   console.log('time saved by switching to ' + B + ' at level L, share of the time still to play (XP weights, respec cost not included):');
   const out: string[] = [];
-  for (const L of [42, 45, 48, 50, 52, 55]) {
+  for (const L of [42, 45, 46, 48, 50, 52, 55]) {
     const part = rows.filter((r) => r.level >= L);
     const tA = part.reduce((s, r) => s + levelWeight(r.level, 'xp') / r.a, 0);
     const tB = part.reduce((s, r) => s + levelWeight(r.level, 'xp') / r.b, 0);

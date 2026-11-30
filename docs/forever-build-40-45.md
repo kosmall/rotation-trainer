@@ -30,8 +30,8 @@ waga leveli = XP do następnego levelu.
    Agony + Corruption + Drain Life, **bez Immolate** (zysk 1,1-5,1% na level). Razem +1,4% na całej drodze 41-59. Reguły są wbudowane w `DEMO_SAC_SB1` i w plik do importu. Addon LifeTapAdvisor od wersji 1.8.0 też je czyta: `npm run addon:export` zapisuje rotację każdej reguły.
 5. **Droga 41-59 to hybryda 33/17/0:** 31 punktów Demonology z levelu 40 plus 2 punkty Demonology i 17 punktów Affliction (Improved Corruption, Improved Drains, Improved Life Tap, Fel Concentration,
    Suppression, Pandemic, Improved Bane of Agony, Malevolence), policzona razem z talentami z levelu 40; średnio 129,2 kills/h ważone XP na levelach 41-59 (też 129,2 na świeżych sesjach).
-6. **2 moby na pull: wyszukiwanie nie jest powtórzone na nowych HP**, ale porównanie wbudowanych buildów (sekcja niżej) pokazuje, że na 40-45 nasz build jest najlepszy także przy 2 mobach, a od levelu 50
-   prowadzi starszy `DEMO_IMPSAC_DL` (Voidwalker z poświęconym Impem, Drain Life): +3,3 kills/h na 50, +8,4 na 55, +14,3 na 59. Jeśli grasz po 2 moby, po levelu ok. 48 sprawdź ten build albo doradcę respecu.
+6. **Do którego levelu trzymać build, zależy od liczby mobów na pull** (sekcja „Kiedy respec"): przy 1 mobie do 59 bez respecu; przy 2 mobach do 45, a od 46 szybszy jest starszy `DEMO_IMPSAC_DL`. Wyszukiwanie na 2 moby nie jest
+   powtórzone na zmierzonych HP.
 
 ## Wbudowane buildy w aplikacji
 
@@ -126,6 +126,25 @@ Szczegóły i tabele odporności: `reports/mob-hp-2026-11-30/final_m1.md`.
 - **Life Tap** (polityka `BEST_1MOB`): w walce gdy mana < 60% i HP > 80%, albo mana < 20% i HP > 30%; między mobami gdy HP ≥ 65% i mana < 90%; przerwa na jedzenie i picie poniżej 40% HP.
   Przy 2 mobach (`BEST_2MOB`): w walce gdy mana < 50% i HP > 50%; między mobami przy HP ≥ 65%; przerwa poniżej 50% HP. **Life Tap jest tu ważny:** bez niego build traci 13% (112,8 zamiast 129,2), a dawna reguła `USER` o ok. 4% (123,9). Filler zależy od tej reguły (zob. „Zgodność z wcześniejszymi badaniami"): ten dokument zakłada `BEST_1MOB`.
 
+## Kiedy respec: do którego levelu trzymać `DEMO_SAC_SB1`
+
+Pytanie ma dwie części: czy po levelu 40 jakiś inny build wyprzedza `DEMO_SAC_SB1` (wtedy respec do niego) i czy opłaca się przestawić talenty w obrębie tego buildu. Level po levelu, różnica kills/h `DEMO_IMPSAC_DL` (najgroźniejszy
+konkurent, Voidwalker z poświęconym Impem) minus `DEMO_SAC_SB1`, 120 sesji, `*` = istotna (`npm run forever:level-cross`, `reports/mob-hp-2026-11-30/respec_decision_level_cross.txt`):
+
+| Pull | 40 | 42 | 44 | 46 | 48 | 50 | 52 | 54 | 56 | 58 | 59 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 mob | −10,2* | −8,0* | −10,0* | −5,3* | −2,9* | −6,3* | −7,3* | −9,4* | −5,8* | −7,7* | −7,6* |
+| 2 moby | −6,0* | −5,5* | −4,6* | **+1,4*** | +3,8* | +3,3* | +1,2* | +8,9* | +10,9* | +15,0* | +14,3* |
+
+- **1 mob: bierz `DEMO_SAC_SB1` na 40 i trzymaj do końca zakresu modelu (59).** Żaden konkurent nie wygrywa na żadnym levelu, a doradca respecu z „Moja postać" (`npm run forever:respec-check`, `respec_decision_advisor.txt`) dla przestawienia talentów
+  w obrębie buildu daje 0,6% na 40, 1,2% na 45, 1,6% na 50 i 0,2% na 55 (próg rekomendacji to 5%): nie warto.
+- **2 moby: trzymaj do 45, od 46 przechodzi na przewagę `DEMO_IMPSAC_DL`.** Przejście na ten build, liczone jako udział czasu, który jeszcze zostało do zagrania (wagi XP, bez kosztu respecu w złocie), oszczędza 3,6% przy respecu na 42
+  (bo na 42-45 jest wolniejszy), 4,7% na 45, **5,3% na 46**, 5,8% na 48, 6,3% na 50, 7,0% na 52 i 8,9% na 55. Procent rośnie z levelem tylko dlatego, że maleje czas do końca; w absolutnym czasie najwięcej da respec dokładnie na
+  przecięciu, czyli przy wejściu na level 46, bo od niego każdy kolejny level jest z nowym buildem szybszy (wcześniejszy respec dokłada levele 42-45, na których jest wolniejszy). Przestawienie talentów w obrębie `DEMO_SAC_SB1` daje przy 2 mobach najwyżej 0,5%.
+- **Zastrzeżenia:** `DEMO_IMPSAC_DL` to plan z poprzedniego dokumentu (liczony przy HP ×1, nie przeszukany na zmierzonym HP przy 2 mobach), więc to dolna ocena możliwego buildu na 2 moby; model nie wlicza ceny respecu w złocie ani czasu na wrócenie do buildu;
+  przy 1 mobie i dawnej regule Life Tapa (`USER`) wyniki mogą się przesunąć o kilka procent (zob. „Zgodność z wcześniejszymi badaniami").
+- **Przed levelem 40:** zostań przy obecnych talentach i zrób jeden respec na 40, gdy wchodzi Demonic Pact (31. punkt); wcześniej sacrifice z Succubusem nie działa razem.
+
 ## Wyniki testów w grze i test na levelu 40
 
 - **Shadow Bolt rank 1 (level 36, Shadow spell damage 105):** opis 12-17 obrażeń bez spell damage (spell damage 0 na golasa) i 64-69 w eq (bonus 0,49 na punkt, model 0,486); w walce 16 zwykłych
@@ -175,6 +194,9 @@ npm run forever:discover -- --level 40 --profile average --seed 1 --mobs 1 --pol
 npm run forever:plan -- --discover /tmp/l40_m1.json --level 40 --to 59 --tune --workers 4 --out /tmp/final_m1
 # Wbudowane buildy obok siebie (tabela w sekcji „Wbudowane buildy w aplikacji")
 npm run forever:builtin-compare -- --builds DEMO_SAC_SB1,DEMO_VWSAC_SB,DEMO_VWSAC_SP,DEMO_IMPSAC_DL --levels 40,45,50,55,59 --mobs 1,2 --sessions 150
+# Kiedy respec: level po levelu różnica dwóch buildów oraz doradca respecu w obrębie buildu
+npm run forever:level-cross -- --a DEMO_SAC_SB1 --b DEMO_IMPSAC_DL
+npm run forever:respec-check -- --build DEMO_SAC_SB1
 # Czy progi Life Tapa (BEST_1MOB) nadal są najlepsze dla tych buildów na zmierzonym HP
 npm run forever:lifetap-check -- --builds DEMO_SAC_SB1
 # Ten sam build, dwa fillery albo dwie rotacje, trzy modele kary (--a, --b to wyniki Odkrywania);

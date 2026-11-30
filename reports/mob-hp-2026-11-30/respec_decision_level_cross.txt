@@ -1,0 +1,8 @@
+== 1 mob(s) per pull (BEST_1MOB): DEMO_IMPSAC_DL minus DEMO_SAC_SB1, kills/h (* = significant)
+40:-10.2*  41:-9.9*  42:-8.0*  43:-8.7*  44:-10.0*  45:-11.0*  46:-5.3*  47:-3.7*  48:-2.9*  49:-4.6*  50:-6.3*  51:-6.4*  52:-7.3*  53:-8.8*  54:-9.4*  55:-9.3*  56:-5.8*  57:-6.5*  58:-7.7*  59:-7.6*
+time saved by switching to DEMO_IMPSAC_DL at level L, share of the time still to play (XP weights, respec cost not included):
+L42: -5.8%  L45: -5.4%  L46: -5.2%  L48: -5.4%  L50: -5.8%  L52: -5.9%  L55: -5.5%
+== 2 mob(s) per pull (BEST_2MOB): DEMO_IMPSAC_DL minus DEMO_SAC_SB1, kills/h (* = significant)
+40:-6.0*  41:-5.9*  42:-5.5*  43:-4.5*  44:-4.6*  45:-7.6*  46:+1.4*  47:+2.2*  48:+3.8*  49:+3.6*  50:+3.3*  51:+4.1*  52:+1.2*  53:+2.6*  54:+8.9*  55:+8.4*  56:+10.9*  57:+11.2*  58:+15.0*  59:+14.3*
+time saved by switching to DEMO_IMPSAC_DL at level L, share of the time still to play (XP weights, respec cost not included):
+L42: 3.6%  L45: 4.7%  L46: 5.3%  L48: 5.8%  L50: 6.3%  L52: 7.0%  L55: 8.9%
