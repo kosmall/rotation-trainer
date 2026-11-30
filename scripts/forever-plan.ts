@@ -10,6 +10,7 @@ import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Worker } from 'node:worker_threads';
 import { pairedTimeGain } from '../src/forever/character';
+import { planDefaults, planMismatches } from '../src/forever/plan-inputs';
 import { archetypeLabel, archetypeOfRow } from '../src/forever/discover/archetype';
 import { COMPLETE_FULL, COMPLETE_QUICK, completeBuilds, weightedKph, type CompletedBuild, type CompleteResult, type CompleteRunner, type CompleteTask } from '../src/forever/discover/complete';
 import { comboVariant, QUICK_BUDGET, type DiscoverOptions, type DiscoverResult, type TopRow } from '../src/forever/discover/engine';
@@ -47,9 +48,18 @@ const log = (msg: string): void => console.error(`[${new Date().toISOString().sl
 
 const files = all('discover');
 if (files.length === 0) fail('--discover <result.json> is required (from forever:discover --out)');
-const level = int('level', 40, 10, 58);
+// level, gear profile and pull size default to the ones of the first discovery, so a plan is made for what was searched
+const results = files.map((f) => JSON.parse(readFileSync(f, 'utf8')) as DiscoverResult);
+const searched = ((): ReturnType<typeof planDefaults> => {
+  try {
+    return planDefaults((results[0] as DiscoverResult).meta);
+  } catch (e) {
+    return fail(e instanceof Error ? e.message : String(e));
+  }
+})();
+const level = int('level', searched.level, 10, 58);
 const to = int('to', 59, level + 1, 59);
-const mobs = int('mobs', 1, 1, 2) as 1 | 2;
+const mobs = int('mobs', searched.mobs, 1, 2) as 1 | 2;
 const policy = arg('policy') ?? (mobs === 2 ? 'BEST_2MOB' : 'BEST_1MOB');
 if (!(policy in POLICIES)) fail(`unknown --policy ${policy}; valid: ${POLICY_IDS.join(', ')}`);
 const weighting = (arg('weighting') ?? 'xp') as Weighting;
@@ -57,7 +67,7 @@ if (weighting !== 'xp' && weighting !== 'equal') fail(`--weighting must be xp or
 const seed = int('seed', 1, 0, 2 ** 31 - 1);
 const quick = flag('quick');
 const workers = int('workers', cpus().length, 1, 256);
-const settings: Settings = { ...DEFAULT_SETTINGS, level, profile: arg('profile') ?? 'average', mobs, policy, seed };
+const settings: Settings = { ...DEFAULT_SETTINGS, level, profile: arg('profile') ?? searched.profile, mobs, policy, seed };
 // measured values of the model's assumptions (`--param mob_hp_mult=1.3`), applied to the base and to every robustness scenario
 const defaults = loadParams();
 const overrides: Record<string, unknown> = {};
@@ -69,10 +79,12 @@ for (const kv of all('param')) {
 }
 const params: Params = { ...paramsOf(settings), ...(overrides as Partial<Params>) };
 const profile = settings.profile;
+// where the plan is not what the discovery ran on (e.g. another Life Tap policy): said in the report, so a plan is never silently inconsistent
+const notes = files.flatMap((f, i) => planMismatches((results[i] as DiscoverResult).meta, { level, profile, mobs, params }).map((m) => `${basename(f)}: ${m}`));
+for (const n of notes) console.error(`forever:plan: uwaga: ${n}`);
 
 // ---- the candidates: the best row of every archetype of each file (numbers of different files come from different assumptions, so
 // they are never compared with each other), the same build once --------------------------------------------------------------
-const results = files.map((f) => JSON.parse(readFileSync(f, 'utf8')) as DiscoverResult);
 for (const [i, r] of results.entries()) if (r.meta.level !== level) fail(`${files[i]} is a discovery for level ${r.meta.level}, not ${level}`);
 interface Cand { rank: number; label: string; source: string; row: TopRow }
 const perFile = int('max', 6, 1, 50);
@@ -153,7 +165,7 @@ if (flag('tune')) {
 }
 log('robustness');
 const robustCandidates: RobustCandidate[] = completed.map((c) => ({ id: String(c.rank), label: c.label, ctx: { combo: c.combo, baseRanks: c.baseRanks, fromLevel: c.fromLevel, toLevel: c.toLevel, profile, mobs, params, sessions: 1, seed, weighting }, path: c.path }));
-const robust: RobustResult = await evaluateRobustness(robustCandidates, robustScenarios(settings).map((sc) => ({ ...sc, params: { ...sc.params, ...(overrides as Partial<Params>) } })), { sessions: quick ? ROBUST_QUICK.sessions : ROBUST_FULL.sessions, seed }, completeRun, (d, t) => progress('robust')('cells', d, t));
+const robust: RobustResult = await evaluateRobustness(robustCandidates, robustScenarios(settings, overrides as Partial<Params>), { sessions: quick ? ROBUST_QUICK.sessions : ROBUST_FULL.sessions, seed }, completeRun, (d, t) => progress('robust')('cells', d, t));
 for (const w of pool_) void w.terminate();
 
 // ---- verification on fresh sessions, in this process -------------------------------------------------------------------
@@ -192,6 +204,7 @@ const f1 = (x: number): string => x.toFixed(1);
 const out: string[] = [];
 out.push(`# Build na levele ${level}-${to}`, '');
 out.push(`Ustawienia: profil ${profile}, ${mobs} ${mobs === 1 ? 'mob' : 'moby'} na pull, polityka ${POLICIES[policy]?.label}, waga levelów: ${weighting === 'xp' ? 'XP do następnego levelu' : 'równa'}, ziarno ${seed}. Rotacja po levelach z tunera: ${flag('tune') ? 'policzona' : 'nie liczona'}.${Object.keys(overrides).length > 0 ? ` Podstawione wartości założeń: ${Object.entries(overrides).map(([k, v]) => `${k}=${String(v)}`).join(', ')}.` : ''}`, '');
+if (notes.length > 0) out.push('## Uwagi o danych', '', 'Plan liczy na ustawieniach z góry tego raportu. W tych miejscach wyniki szukania były policzone na innych (to zamierzone, gdy łączysz pliki liczone przy różnych założeniach):', '', ...notes.map((n) => `- ${n}`), '');
 out.push(`## Najlepszy build każdego archetypu na levelu ${level} (szukanie, plik ${basename(files[0] as string)})`, '');
 out.push('Luka to różnica kills/h względem najlepszego buildu. „Punkty bez efektu" to punkty w talentach, których model nie ocenia (ich wpływ na wynik jest nieznany, więc im mniej ich ma build, tym pewniejsza ocena; build Destruction jest oceniany najsłabiej).', '');
 out.push('| Archetyp | Build | kills/h | Luka | Punkty bez efektu |', '|---|---|---|---|---|');

@@ -4,7 +4,8 @@
 import { PROFILE_IDS } from '../stats';
 import type { Params } from '../types';
 import type { RobustScenario } from '../robust';
-import { paramsOf, POLICIES, type Settings } from './api';
+import { loadParams } from '../data/load';
+import { overridesOf, POLICIES, type Settings } from './api';
 
 /** Sessions per path and scenario (my proposal; a quick or a full discovery). */
 export const ROBUST_QUICK = { sessions: 6 } as const;
@@ -18,12 +19,19 @@ const PULL_POLICY: Readonly<Record<string, string>> = { BEST_1MOB: 'BEST_2MOB', 
 /**
  * The base settings and the scenarios around them: the uncertain estimates (`mob_hp_mult`, `pet_dmg_mult`, `drain_dmg_mult`,
  * `downrank_penalty_model`) alone, the first three together, the other number of mobs, the first two gear profiles that differ from the base, and the policies "Bez Life Tapa" and
- * "Reguła użytkownika" unless one is the base. Every scenario has its own `params`.
+ * "Reguła użytkownika" unless one is the base. Every scenario has its own `params`. `overrides` are measured values of the model's
+ * assumptions (`forever:plan --param`).
  */
-export function robustScenarios(settings: Settings): RobustScenario[] {
+export function robustScenarios(settings: Settings, overrides: Partial<Params> = {}): RobustScenario[] {
+  const baseOv = overridesOf(settings) as Record<string, unknown>;
   const make = (id: string, label: string, patch: Partial<Settings> = {}, extra: Partial<Params> = {}): RobustScenario => {
     const s: Settings = { ...settings, ...patch };
-    return { id, label, profile: s.profile, mobs: s.mobs, params: { ...paramsOf(s), ...extra } };
+    const own = overridesOf(s) as Record<string, unknown>;
+    // measured values (`overrides`) replace the model's defaults in every scenario, but never the values the scenario is about:
+    // its `extra` parameters and what its settings change (the policy, also when it falls back to the default of a parameter)
+    const changed = new Set([...Object.keys(baseOv), ...Object.keys(own)].filter((k) => JSON.stringify(baseOv[k]) !== JSON.stringify(own[k])));
+    const measured = Object.fromEntries(Object.entries(overrides).filter(([k]) => !changed.has(k)));
+    return { id, label, profile: s.profile, mobs: s.mobs, params: { ...loadParams({ ...own, ...measured } as Partial<Params>), ...extra } };
   };
   const otherMobs: 1 | 2 = settings.mobs === 1 ? 2 : 1;
   return [

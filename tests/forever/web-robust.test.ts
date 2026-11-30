@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import type { Params } from '../../src/forever/types';
 import { DEFAULT_SETTINGS, paramsOf, type Settings } from '../../src/forever/web/api';
 import { ROBUST_FULL, ROBUST_QUICK, robustScenarios } from '../../src/forever/web/robust';
 
@@ -57,6 +58,24 @@ describe('robustScenarios', () => {
     expect(none.params).toEqual(paramsOf({ ...DEFAULT_SETTINGS, policy: 'NO_LIFE_TAP' }));
     expect(none.params.sb_filler_lifetap_when_oom).toBe(false);
     expect(none.label).toBe('Polityka: Bez Life Tapa');
+  });
+  it('measured values given as overrides sit under the values a scenario is about, so they never cancel a scenario', () => {
+    const o = (id: string, ov: Partial<Params>) => robustScenarios(DEFAULT_SETTINGS, ov).find((x) => x.id === id)!;
+    // a measured mob health becomes the base and the other scenarios, but HP x1.25 and x1.5 stay what their labels say
+    expect(o('base', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.3);
+    expect(o('pet70', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.3);
+    expect(o('hp125', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.25);
+    expect(o('hp150', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.5);
+    expect(o('pessimistic', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.5);
+    // the same for the downrank model
+    expect(o('base', { downrank_penalty_model: 'classic' }).params.downrank_penalty_model).toBe('classic');
+    expect(o('downrank-partial', { downrank_penalty_model: 'classic' }).params.downrank_penalty_model).toBe('partial');
+    // a policy scenario keeps its policy: a measured Life Tap threshold applies to the base, not to another policy
+    expect(o('base', { lt_combat_mana_pct: 0.5 }).params.lt_combat_mana_pct).toBe(0.5);
+    expect(o('policy-NO_LIFE_TAP', { lt_combat_mana_pct: 0.5 }).params.lt_combat_mana_pct).toBe(0);
+    expect(o('policy-USER', { lt_combat_mana_pct: 0.5 }).params.lt_combat_mana_pct).toBe(paramsOf({ ...DEFAULT_SETTINGS, policy: 'USER' }).lt_combat_mana_pct);
+    // and without overrides nothing changes
+    expect(robustScenarios(DEFAULT_SETTINGS, {})).toEqual(robustScenarios(DEFAULT_SETTINGS));
   });
   it('keeps the Spellstone and Eureka of the settings in every scenario', () => {
     const s: Settings = { ...DEFAULT_SETTINGS, spellstone: true, eureka: 'pull_start' };
