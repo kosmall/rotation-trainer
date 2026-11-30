@@ -30,7 +30,8 @@ Kolejność: najpierw założenia, które w scenariuszach odporności (`Sprawdź
 | Parametr | Domyślnie | Co to jest | Jak zmierzyć |
 |---|---|---|---|
 | `downrank_penalty_model` | `none` | czy czar niskiej rangi traci spell power (`none`, `partial` = połowa kary z Classic, `classic`: współczynnik ×(1 − (20 − poziom czaru) × 0,0375) dla czarów poniżej levelu 20) | **Zmierzone 30.11 na levelu 36: brak kary** (Shadow Bolt r1, 16 trafień przy Shadow 105: średnia 65,0, model bez kary 65,5). Nie sprawdzone na 40+ ani dla innych niskich rang; sprawdź opisem i rzutami jak w `docs/forever-build-40-45.md` |
-| `mob_hp_mult` | 1 | HP mobów względem Classic (Forever podniósł je o nieznany czynnik) | zabij kilka zwykłych mobów jednego levelu, zsumuj obrażenia zadane (dziennik walki lub licznik obrażeń), średnia na moba; porównaj z `mob` w `classic_base.json` |
+| `mob_hp_slope` | 0,012 | HP mobów Forever względem tabeli Classic: `1 + slope × (60 − level)`. **Zmierzone 30.11 na levelach 30-35** (×1,36 … ×1,30, wszystkie moby jednego levelu mają to samo HP); wyżej to ekstrapolacja | na levelu 40 i 45 zapisz HP kilku zwykłych mobów (log z zaawansowanymi polami: pole „max HP" celu w zdarzeniach obrażeń, albo ramka celu) i porównaj z `mob.hp` w `classic_base.json` × `mobHpFactor`; wynik wpisz w `foreverObserved.mobHp` |
+| `mob_hp_mult` | 1 | dodatkowy mnożnik HP mobów ponad ten trend (oś wrażliwości 0,8 / 1 / 1,25) | jak wyżej |
 | `pet_dmg_mult` | 1 | obrażenia peta względem tabel | obrażenia peta z dziennika walki w kilku walkach, na sekundę walki, dla tego samego peta i levelu |
 | `drain_dmg_mult` | 1 | siła Drain Life i Drain Soul | wartość ticka Drain Life z dziennika walki przy znanej mocy zaklęć |
 | `transition_sec` | 8 | czas między końcem walki a pierwszym czarem w następnym pullu | stoper na własnej trasie, średnia z około 20 pulli |

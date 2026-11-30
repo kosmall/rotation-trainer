@@ -46,8 +46,9 @@ Tap oraz **zabicia na godzinę**. Losowość jest z ziarnem (`--seed`), więc wy
 wartość, której nie da się potwierdzić, ma `verify: true` i notatkę ze źródłem. Lista wszystkich:
 `npm run forever:verify`. Rangi czarów i efekty talentów pochodzą ze stron spelli Wowheada Forever,
 wiki i poradników (25.11.2026), a **co potwierdzone, skąd i czego nie znaleziono** jest w
-`docs/forever-data-ledger.md`. Wciąż przybliżone: HP i obrażenia mobów, damage i HP petów, regeneracja
-Spirit, picie i jedzenie, statystyki sprzętu, skalowanie Wracka z levelem.
+`docs/forever-data-ledger.md`. HP mobów jest **zmierzone na levelach 30-35** (Classic × (1 + 0,012 × (60 − level)), parametr
+`mob_hp_slope`; wyżej to ekstrapolacja). Wciąż przybliżone: damage i HP petów, regeneracja Spirit, picie i jedzenie, statystyki
+sprzętu, skalowanie Wracka z levelem.
 
 **Build na levele 40-45 (i dalej):** wynik nocnego wyszukiwania, weryfikacji i odporności (Demonology 0/31/0, Succubus z poświęconym Voidwalkerem,
 droga talentów do 59, rotacja, test w grze rozstrzygający filler) jest w `docs/forever-build-40-45.md`; surowe raporty i plany do importu w
