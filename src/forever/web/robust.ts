@@ -12,6 +12,8 @@ export const ROBUST_FULL = { sessions: 16 } as const;
 
 const PROFILE_LABEL: Record<string, string> = { quest: 'questowy', average: 'przeciętny', good: 'dobry' };
 const POLICY_ALTERNATIVES = ['NO_LIFE_TAP', 'USER'] as const;
+/** The policy made for the other pull size. */
+const PULL_POLICY: Readonly<Record<string, string>> = { BEST_1MOB: 'BEST_2MOB', BEST_2MOB: 'BEST_1MOB' };
 
 /**
  * The base settings and the scenarios around them: the uncertain estimates (`mob_hp_mult`, `pet_dmg_mult`, `drain_dmg_mult`,
@@ -35,7 +37,8 @@ export function robustScenarios(settings: Settings): RobustScenario[] {
     make('downrank-partial', 'Niska ranga czaru: połowa kary z Classic', {}, { downrank_penalty_model: 'partial' }),
     make('downrank-classic', 'Niska ranga czaru: kara jak w Classic', {}, { downrank_penalty_model: 'classic' }),
     make('pessimistic', 'Pesymistyczny (HP ×1,5, pet ×0,7, Drain ×0,7)', {}, { mob_hp_mult: 1.5, pet_dmg_mult: 0.7, drain_dmg_mult: 0.7 }),
-    make('mobs', otherMobs === 1 ? '1 mob na pull' : '2 moby na pull', { mobs: otherMobs }),
+    // the policies of the two pull sizes go with their pull size: the other pull size is played with its own policy
+    make('mobs', otherMobs === 1 ? '1 mob na pull' : '2 moby na pull', { mobs: otherMobs, ...(PULL_POLICY[settings.policy] ? { policy: PULL_POLICY[settings.policy] as string } : {}) }),
     ...PROFILE_IDS.filter((p) => p !== settings.profile)
       .slice(0, 2)
       .map((p) => make(`profile-${p}`, `Sprzęt: ${PROFILE_LABEL[p] ?? p}`, { profile: p })),

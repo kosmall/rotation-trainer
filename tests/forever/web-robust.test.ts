@@ -34,6 +34,14 @@ describe('robustScenarios', () => {
     const two = by({ ...DEFAULT_SETTINGS, mobs: 2 }, 'mobs');
     expect([two.mobs, two.label]).toEqual([1, '1 mob na pull']);
   });
+  it('the other pull size also takes the Life Tap policy made for it, when the base is one of the two pull-size policies', () => {
+    expect(by(DEFAULT_SETTINGS, 'mobs').params).toEqual(paramsOf({ ...DEFAULT_SETTINGS, mobs: 2, policy: 'BEST_2MOB' }));
+    const two: Settings = { ...DEFAULT_SETTINGS, mobs: 2, policy: 'BEST_2MOB' };
+    expect(by(two, 'mobs').params).toEqual(paramsOf({ ...two, mobs: 1, policy: 'BEST_1MOB' }));
+    // another base policy stays as it is
+    const mine: Settings = { ...DEFAULT_SETTINGS, policy: 'USER' };
+    expect(by(mine, 'mobs').params).toEqual(paramsOf({ ...mine, mobs: 2 }));
+  });
   it('the other gears are the first two profiles that differ from the base', () => {
     expect(ids({ ...DEFAULT_SETTINGS, profile: 'quest' }).filter((i) => i.startsWith('profile-'))).toEqual(['profile-average', 'profile-good']);
     expect(ids({ ...DEFAULT_SETTINGS, profile: 'good' }).filter((i) => i.startsWith('profile-'))).toEqual(['profile-quest', 'profile-average']);
