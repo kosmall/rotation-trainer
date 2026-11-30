@@ -92,6 +92,27 @@ function ranges(levels: number[], keep: (i: number) => boolean): string {
   return out.length ? out.join(', ') : 'none';
 }
 
+/**
+ * The level from which a respec to Demonology pays off: the start of the winning run that reaches the last level. One level without
+ * a significant difference between two wins is noise (the paired interval touches zero): it does not end the run and is returned in `skipped`.
+ */
+export function respecFrom(levels: readonly number[], winners: readonly Side[]): { from: number | null; skipped: number[] } {
+  let from: number | null = null;
+  const skipped: number[] = [];
+  for (let i = levels.length - 1; i >= 0; i--) {
+    if (winners[i] === 'a') from = levels[i] as number;
+    else if (winners[i] === 'tie' && winners[i - 1] === 'a' && winners[i + 1] === 'a') skipped.push(levels[i] as number);
+    else break;
+  }
+  return { from, skipped: skipped.reverse() };
+}
+
+export function respecFromText(from: number | null, last: number, skipped: readonly number[]): string {
+  if (from === null) return 'The respec never pays off at the tested levels in this model.';
+  const noise = skipped.length ? ` The ${skipped.length > 1 ? 'levels' : 'level'} ${skipped.join(', ')} without a significant difference ${skipped.length > 1 ? 'are' : 'is'} noise inside the winning run (the paired interval touches zero).` : '';
+  return `The respec is worth it from level **${from}** on and stays worth it through ${last} in this model (the model does not include the respec cost in gold).${noise}`;
+}
+
 function winnerText(rep: DuelReport, a: string, b: string): string {
   const lv = rep.results.map((r) => r.level);
   const w = rep.winners;
@@ -110,7 +131,7 @@ export function buildReport(o: ReportOptions = DEFAULT_REPORT_OPTIONS): string {
   p();
   p('**Life Tap and break policy (the same for every build):** Life Tap when mana is below 60% and HP above 80%, or mana below 20% and HP above 30%; between mobs also when HP is 100% and mana below 90%. The only break is for food and water when HP falls below 30%; it lasts until HP is full and the warlock drinks only while eating. Life Tap is instant, so casting it on the walk to the next mob costs no time while the walk lasts. Out-of-combat HP regeneration is applied during the walk to the next mob (Classic warlock formula, Spirit x 0.12 + 1.5 per 2 s; see the ledger).');
   p();
-  p('> **Read this first.** Spell ranks (mana, cast, ticks, spell power modifiers), talent effects and pet spells come from Wowhead Forever spell pages, warcraft.wiki.gg, guildorder, allthings, timesaver and Blizzard hotfix notes (25 Nov 2026; see `docs/forever-data-ledger.md`). **Not found anywhere, so still estimates flagged `verify: true`:** mob health and damage by level, pet melee damage and health, Spirit regeneration, drink and food rates, Life Tap\'s exact formula, gear stats and Wrack\'s level scaling. The ranking is only as good as these; the sensitivity section shows which can change the winner. The TODO list is in the ledger.');
+  p('> **Read this first.** Spell ranks (mana, cast, ticks, spell power modifiers), talent effects and pet spells come from Wowhead Forever spell pages, warcraft.wiki.gg, guildorder, allthings, timesaver and Blizzard hotfix notes (25 Nov 2026; see `docs/forever-data-ledger.md`). **Not found anywhere, so still estimates flagged `verify: true`:** mob health above level 35 (measured at levels 30-35 in the combat log of 30 Nov 2026 and extrapolated above, see ledger section 14), mob damage by level (measured at levels 32-34: about 4% less damage per second than modelled, the model is unchanged), pet melee damage and health, Spirit regeneration, drink and food rates, Life Tap\'s exact formula, gear stats and Wrack\'s level scaling. The ranking is only as good as these; the sensitivity section shows which can change the winner. The TODO list is in the ledger.');
   p();
 
   // ---- 1. comparison tables -------------------------------------------------------------------
@@ -158,13 +179,8 @@ export function buildReport(o: ReportOptions = DEFAULT_REPORT_OPTIONS): string {
   for (const r of respecA.results) p(`| ${r.level} | ${f(r.b.killsPerHour)} | ${f(r.a.killsPerHour)} | ${f(r.diff.killsPerHour.mean)} (${f(r.diff.killsPerHour.ci95[0])}..${f(r.diff.killsPerHour.ci95[1])}) | ${f(r.b.restSecPerKill)} / ${f(r.a.restSecPerKill)} |`);
   p();
   const lv = respecA.results.map((r) => r.level);
-  const demoBetter = respecA.winners.map((w: Side) => w === 'a');
-  let from: number | null = null;
-  for (let i = lv.length - 1; i >= 0; i--) {
-    if (demoBetter[i]) from = lv[i] as number;
-    else break;
-  }
-  p(`**Recommendation.** ${winnerText(respecA, 'DEMO_PACT_R1', 'AFF_WRACK')} ${from !== null ? `The respec is worth it from level **${from}** on and stays worth it through ${lv[lv.length - 1]} in this model (the model does not include the respec cost in gold).` : 'The respec never pays off at the tested levels in this model.'} Break-even is not "level": the real decision is the gain in kills per hour times the time you still spend levelling against the respec cost, which this simulator does not price.`);
+  const { from, skipped } = respecFrom(lv, respecA.winners);
+  p(`**Recommendation.** ${winnerText(respecA, 'DEMO_PACT_R1', 'AFF_WRACK')} ${respecFromText(from, lv[lv.length - 1] as number, skipped)} Break-even is not "level": the real decision is the gain in kills per hour times the time you still spend levelling against the respec cost, which this simulator does not price.`);
   p();
 
   p('### Demonology (R1) against the hybrid AFF_DRAINTANK');
@@ -289,7 +305,7 @@ export function buildReport(o: ReportOptions = DEFAULT_REPORT_OPTIONS): string {
     'Gold cost and time of the respec, vendor trips, bags and repairs; elites, rares, quest mobs with special mechanics.',
     'Threat is simplified to two numbers per mob (player and pet) with the 110%/130% overtake rule; Demonic Brand, Searing Pain and Voidwalker Torment feed it.',
     'Pet HP and mana carry over between pulls: they regenerate out of combat (`pet_ooc_regen_pct_per_sec` and `pet_ooc_mana_pct_per_sec`, measured for the Voidwalker and assumed for the others; an Imp has no mana regeneration), a Voidwalker uses Consume Shadows below `pet_consume_below_pct`, Health Funnel heals the demon below `pet_funnel_below_pct`, and a dead pet comes back at full health and mana after `pet_resummon_sec`.',
-    'Mob HP is fixed per level (no variance), same level as the player, melee only, one swing every 2 s.',
+    'Mob HP is fixed per level (no variance; the game does the same, measured), same level as the player, melee only, one swing every 2 s (measured: every 1.5 or 2.0 s, mean 1.8 s, with 14% less damage per swing, about 4% less damage per second than modelled).',
     'Damage multipliers combine multiplicatively (the game may add some of them).',
     'Haste is off by default (`haste_pct` 0); when set it shortens casts and the GCD (confirmed: in Forever haste always shortens the GCD, floor `min_gcd_ms`).',
   ]) p(`- ${line}`);
