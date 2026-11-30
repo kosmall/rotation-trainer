@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { CustomBuildData } from '../../forever/builds';
 import { TALENT_BY_ID } from '../../forever/talents';
 import type { Settings } from '../../forever/web/api';
@@ -21,8 +21,10 @@ export function FillPanel({ build, settings, gear, fill, onApply }: { build: Cus
   const [weighting, setWeighting] = useState<Weighting>('xp');
   // the picks the last "Dodaj do buildu" produced: the note is shown while the build still has exactly them
   const [applied, setApplied] = useState<{ picks: string[]; count: number; from: number; to: number } | null>(null);
-  const running = fill.status === 'running';
-  // leaving the tab (or switching the build) stops a running computation
+  // the hook belongs to the app, not to a build: a status or an error is shown only for a run this panel (this build) started
+  const [started, setStarted] = useState(false);
+  const running = started && fill.status === 'running';
+  // leaving the tab (or switching or renaming the build) stops a running computation
   const cancel = fill.cancel;
   useEffect(() => () => cancel(), [cancel]);
 
@@ -30,9 +32,15 @@ export function FillPanel({ build, settings, gear, fill, onApply }: { build: Cus
   const open = canFill(build.picks);
   // the build is played from the level its points belong to: the settings level is only the level the other tabs simulate at
   const request: CharacterRequest = { build, settings: { ...settings, level }, quick, weighting, talentsOnly: true, ...(gear ? { gear } : {}) };
-  const plan = fill.plan && fill.planFor === characterKey(request) ? fill.plan : null;
+  const key = characterKey(request);
+  const plan = fill.plan && fill.planFor === key ? fill.plan : null;
   const picks = plan ? filledPicks(build, plan) : null;
   const next = Math.max(10, level + 1);
+  // a run is for the build and the settings it started with: when they change under it, it is stopped (its result would be hidden anyway)
+  const runKey = useRef<string | null>(null);
+  useEffect(() => {
+    if (running && runKey.current !== key) cancel();
+  }, [running, key, cancel]);
 
   return (
     <section className="fv-panel" aria-label="Uzupełnij talenty symulacjami">
@@ -70,6 +78,8 @@ export function FillPanel({ build, settings, gear, fill, onApply }: { build: Cus
             disabled={!open}
             onClick={() => {
               setApplied(null);
+              setStarted(true);
+              runKey.current = key;
               fill.run(request);
             }}
           >
@@ -83,8 +93,8 @@ export function FillPanel({ build, settings, gear, fill, onApply }: { build: Cus
           {fill.etaSec !== null ? `, ~${Math.max(1, Math.round(fill.etaSec))} s` : ''}
         </p>
       )}
-      {fill.status === 'aborted' && <p className="fv-note">Przerwano. Build bez zmian.</p>}
-      {fill.status === 'error' && (
+      {started && fill.status === 'aborted' && <p className="fv-note">Przerwano. Build bez zmian.</p>}
+      {started && fill.status === 'error' && (
         <p role="alert" className="fv-error">
           Błąd: {fill.error}
         </p>
@@ -98,7 +108,7 @@ export function FillPanel({ build, settings, gear, fill, onApply }: { build: Cus
         <>
           {picks === null ? (
             <p role="alert" className="fv-error">
-              Wynik nie pasuje do tego buildu (punkty zmieniły się w trakcie liczenia). Policz jeszcze raz.
+              Znaleziony układ nie jest poprawnym układem talentów dla tego buildu, więc go nie dodaję. Policz jeszcze raz.
             </p>
           ) : (
             <>

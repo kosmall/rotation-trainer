@@ -39,8 +39,9 @@ symulatora), nowy silnik.
   efektu w modelu, tabela „Uzupełnione punkty” (level, talent, kills/h), drzewka na levelu 59 nie (są w sekcji Talenty po zastosowaniu), przyciski **Dodaj do buildu**
   i **Odrzuć**. Dodanie ustawia `picks` aktywnego buildu na `filledPicks(...)`, czyści wynik i pokazuje notatkę „Dodano N punktów (levele a–59)”.
 - **Przypadki brzegowe:** build ma już ≥ 50 punktów: przycisk wyłączony z notatką „Build ma już punkty do levelu 59”; pusty build jest dozwolony (od levelu 10); zmiana
-  buildu, ustawień albo sprzętu po policzeniu chowa wynik (klucz); zmiana buildu w trakcie liczenia nie jest możliwa dla panelu (pola wyłączone na czas liczenia),
-  a wynik policzony dla starego klucza i tak się nie pokaże; wyjście z zakładki przerywa liczenie.
+  buildu, ustawień albo sprzętu po policzeniu chowa wynik (klucz); zmiana buildu albo ustawień w trakcie liczenia przerywa je („Przerwano. Build bez zmian.”), bo
+  wynik i tak byłby ukryty; status i błąd pokazuje tylko panel, który uruchomił liczenie (inny build go nie dziedziczy); wyjście z zakładki oraz przełączenie albo
+  zmiana nazwy buildu przerywają liczenie.
 - **Profil „mój sprzęt”:** sumy sprzętu (`gearTotals`) idą do żądania, tak jak w „Moja postać”.
 - **Testy:** helpery (jednostkowe), panel (UI z inline poolem i małymi budżetami: wynik i dodanie, punkty gracza bez zmian, przerwanie, błąd, ≥ 50 punktów, pusty build,
   schowanie wyniku po zmianie buildu, brak zmiany buildu bez „Dodaj do buildu”).

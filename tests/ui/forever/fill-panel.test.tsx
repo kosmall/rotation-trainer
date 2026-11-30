@@ -49,6 +49,8 @@ const store = (b: CustomBuildData) => window.localStorage.setItem(CUSTOM_STORAGE
 const open = (toLevel = 52, pool: Parameters<typeof ForeverApp>[0]['discoverPool'] = inline) => render(<ForeverApp view="custom" runner={runner} discoverPool={pool} characterTuning={tuning(toLevel)} />);
 const stored = () => (JSON.parse(window.localStorage.getItem(CUSTOM_STORAGE_KEY) ?? '{}').builds as CustomBuildData[])[0] as CustomBuildData;
 const button = () => screen.getByRole('button', { name: 'Uzupełnij talenty symulacjami' }) as HTMLButtonElement;
+/** The build picker of the tab (the name field shows the same text, so the select is picked by its tag). */
+const buildSelect = (current: string) => screen.getAllByDisplayValue(current).find((el) => el.tagName === 'SELECT') as HTMLSelectElement;
 const panel = () => screen.getByRole('region', { name: 'Uzupełnij talenty symulacjami' });
 
 describe('Uzupełnij talenty symulacjami', () => {
@@ -192,13 +194,58 @@ describe('Uzupełnij talenty symulacjami', () => {
     expect(window.localStorage.getItem(CUSTOM_STORAGE_KEY)).toBe(before);
   }, 60000);
 
-  it('leaving the tab while it runs aborts the run', async () => {
+  it('leaving the tab while it runs aborts the run (the app stays mounted)', async () => {
+    store(cutAt(36));
+    const { rerender } = open();
+    fireEvent.click(button());
+    await screen.findByRole('button', { name: 'Przerwij' });
+    rerender(<ForeverApp view="character" runner={runner} discoverPool={inline} characterTuning={tuning(52)} />);
+    expect(signals.at(-1)?.aborted).toBe(true);
+    expect(stored().picks).toHaveLength(36);
+  }, 60000);
+
+  it('a point added while it runs stops the run and says so; the build keeps the new point only', async () => {
     store(cutAt(36));
     open();
     fireEvent.click(button());
     await screen.findByRole('button', { name: 'Przerwij' });
-    cleanup();
+    fireEvent.click(screen.getAllByRole('button', { name: /^Dodaj punkt:/ }).find((b) => !(b as HTMLButtonElement).disabled) as HTMLElement);
+    await waitFor(() => expect(panel().textContent).toMatch(/Przerwano\. Build bez zmian\./), wait);
     expect(signals.at(-1)?.aborted).toBe(true);
+    expect(screen.queryByRole('table', { name: 'Uzupełnione punkty' })).toBeNull();
+    expect(stored().picks).toHaveLength(37);
+    expect(button().disabled).toBe(false);
+  }, 60000);
+
+  it('switching the build while it runs stops the run and the other build shows no status of it', async () => {
+    const a = { ...cutAt(36), name: 'A' };
+    const b = { ...cutAt(30), name: 'B' };
+    window.localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify({ builds: [a, b], active: 'A', included: [] }));
+    open();
+    fireEvent.click(button());
+    await screen.findByRole('button', { name: 'Przerwij' });
+    fireEvent.change(buildSelect('A'), { target: { value: 'B' } });
+    expect(signals.at(-1)?.aborted).toBe(true);
+    expect(await screen.findByText('30/51')).toBeTruthy();
+    expect(panel().textContent).not.toMatch(/Przerwano/);
+    expect(screen.queryByRole('button', { name: 'Przerwij' })).toBeNull();
+    expect(panel().textContent).toMatch(/Twoje punkty zostają \(30, level 39\)/);
+  }, 60000);
+
+  it('the error of a run on one build is not shown under another build', async () => {
+    const a = { ...cutAt(36), name: 'A' };
+    const b = { ...cutAt(30), name: 'B' };
+    window.localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify({ builds: [a, b], active: 'A', included: [] }));
+    const failing = (_o: DiscoverOptions, s: AbortSignal) => {
+      signals.push(s);
+      return { runner: () => Promise.reject(new Error('boom')), close: () => undefined };
+    };
+    open(52, failing as never);
+    fireEvent.click(button());
+    expect((await within(panel()).findByRole('alert', undefined, wait)).textContent).toMatch(/boom/);
+    fireEvent.change(buildSelect('A'), { target: { value: 'B' } });
+    expect(await screen.findByText('30/51')).toBeTruthy();
+    expect(within(panel()).queryByRole('alert')).toBeNull();
   }, 60000);
 
   it('the quick range and the XP/equal weighting are choices, locked while it runs', async () => {
