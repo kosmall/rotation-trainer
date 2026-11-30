@@ -27,7 +27,8 @@ describe('a demon before the build’s own one is learned', () => {
   it('lets the builds with a late demon level normally (they died in almost every fight before)', () => {
     for (const [variant, level] of [[loadVariant('DEMO_PACT_R1'), 15], [FELHUNTER, 20], [FELHUNTER, 29], [loadVariant('DEMO_PACT_R2'), 12]] as const) {
       const build = variant.id;
-      const m = runCell({ variant, level, profile: 'average', params: loadParams(), mobs: 1 }, 20, 1).metrics;
+      // Classic mob health: the 40 kills/h bar was set on it, and below level 30 the health trend of Forever is an extrapolation
+      const m = runCell({ variant, level, profile: 'average', params: loadParams({ mob_hp_slope: 0 }), mobs: 1 }, 20, 1).metrics;
       expect(m.killsPerHour, `${build} L${level}`).toBeGreaterThan(40);
       // under 6: the Voidwalker as measured in game (28 Nov) is weaker than the Classic stand-in, 5.3 at level 12
       expect(m.deathsPerHour, `${build} L${level}`).toBeLessThan(6);

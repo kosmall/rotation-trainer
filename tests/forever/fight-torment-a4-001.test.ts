@@ -24,7 +24,8 @@ describe('A4-001: Voidwalker Torment costs mana', () => {
     for (const r of rs) expect(r.endPetMana).toBeLessThan(r.petMaxMana);
   });
   it('without the mana there is no Torment', () => {
-    const r = simulatePull(cfg('AFF_WRACK', 40, { startPetMana: 0 }), 1);
+    // Classic mob health (slope 0): the pull has to end before the pet regenerates the mana for a Torment (it does at about 18 s)
+    const r = simulatePull(cfg('AFF_WRACK', 40, { startPetMana: 0 }, { mob_hp_slope: 0 }), 1);
     expect(r.pullSec).toBeLessThan(30);
     expect(r.trace.filter((l) => l.includes('pet torment'))).toEqual([]);
     const full = simulatePull(cfg('AFF_WRACK', 40), 1);

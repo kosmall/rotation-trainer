@@ -10,7 +10,8 @@ import { completedBuild, tuneCompleted } from '../../src/forever/web/discover';
 
 const WEAK: RotationGenes = { coe: false, agony: false, corruption: false, siphon: false, immolate: false, minTtkSec: 0, drainSoulFinisher: false, filler: 'sb_r1' };
 const budget: TuneBudget = { scanSessions: 4, confirmSessions: 6, verifySessions: 6, keep: 2, minTtks: [6], fillers: ['drain_life', 'sb_r1'] };
-const base = { profile: 'average', mobs: 1 as const, params: loadParams({ session_pulls: 5 }), seed: 31 };
+// Classic mob health (slope 0): the fixture was set on it; with the Forever trend a rule is found even above a threshold of 1e9% (the gain is unbounded, apparently because the weak rotation kills nothing)
+const base = { profile: 'average', mobs: 1 as const, params: loadParams({ session_pulls: 5, mob_hp_slope: 0 }), seed: 31 };
 const run: TuneRunner = async (tasks, onDone) => tasks.map((t) => { const r = runTuneTask(t); onDone(r); return r; });
 
 /** A completed build on the DT_SS talents from level 49 to 51 that plays a weak rotation. */

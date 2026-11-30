@@ -11,7 +11,7 @@ import { estimateOf, evaluateSteps, type DataRotation, type SpecCtx } from './ro
 import { genesAt } from './level-rules';
 import { buildRotation } from './rotation-genes';
 import { averageDirect, castMsOf, downrankFactor, getSpell, rankAt } from './spells';
-import { armorReduction, combatRegenPerSec, demonArmorOf, demonsAt, gcdMs, gcdWasteMs, hastedCastMs, lifeTapGain, lifeTapHealthCost, mobAt, petBaseAt, petData, playerStatsFor, tormentManaAt } from './stats';
+import { armorReduction, combatRegenPerSec, demonArmorOf, demonsAt, gcdMs, gcdWasteMs, hastedCastMs, lifeTapGain, lifeTapHealthCost, mobAt, mobHp, petBaseAt, petData, playerStatsFor, tormentManaAt } from './stats';
 import type { Ranks } from './talents';
 import type { Params, PetKind, SpellRank, StatDelta } from './types';
 
@@ -217,7 +217,7 @@ export function simulatePull(cfg: PullConfig, seed: number): PullResult {
 
   const mobs: Mob[] = [];
   for (let i = 0; i < nMobs; i++) {
-    const hpv = mobBase.hp * params.mob_hp_mult;
+    const hpv = mobHp(level, params);
     mobs.push({
       hp: hpv, maxHp: hpv, alive: true, dots: [], curseUntil: 0, curseVal: 0, vulnUntil: 0, brandCharges: 0, brandUntil: 0,
       swingAt: Math.round(params.mob_swing_sec * 1000 * (0.5 + 0.1 * i)), threatPlayer: 0,
@@ -603,7 +603,7 @@ export function simulatePull(cfg: PullConfig, seed: number): PullResult {
       const b = dotTickBase('drain_soul', dsr);
       ds = ((b.tickDmg * sh) / (b.tickMs / 1000)) * (1 + effectNum('soul_siphon', 'perEffectPerRank') * rk(ranks, 'soul_siphon') * Math.min(effectNum('soul_siphon', 'maxEffects'), 3));
     }
-    res.rates = { mobHp: mobBase.hp * params.mob_hp_mult, fillerDps: (expectedDirect(f.id, f.r) / (fillerCastMs(f.id, f.r) / 1000)) * 0.9, petDps: estPetDps(), dpsEstimate, dotsDps: dots, drainSoulDps: ds };
+    res.rates = { mobHp: mobHp(level, params), fillerDps: (expectedDirect(f.id, f.r) / (fillerCastMs(f.id, f.r) / 1000)) * 0.9, petDps: estPetDps(), dpsEstimate, dotsDps: dots, drainSoulDps: ds };
   }
 
   // ---- rotation context ---------------------------------------------------------------------

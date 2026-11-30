@@ -45,7 +45,8 @@ describe('pairedTimeGain and the verdict', () => {
 
 describe('respecAdvice', () => {
   const options = discoverOptions(DEFAULT_SETTINGS, 'quick');
-  const params = loadParams({ session_pulls: 5 });
+  // The fixtures ("right" and "wasteful" talents) were set on Classic mob health, so the slope stays 0 here
+  const params = loadParams({ session_pulls: 5, mob_hp_slope: 0 });
   const budget: RespecBudget = { evals: 500, searchSessions: 3, confirmSessions: 8 };
   const run = (): { run: CharacterRunner; calls: () => number } => {
     let n = 0;
