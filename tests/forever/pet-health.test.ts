@@ -78,6 +78,33 @@ describe('between pulls', () => {
   });
 });
 
+describe('the health the demon loses per kill', () => {
+  it('a tanking demon loses health, in points and as a share of its maximum', () => {
+    const m = cell(imp, bare);
+    expect(m.petHpPerKill!).toBeGreaterThan(0);
+    expect(m.petHpPctPerKill!).toBeGreaterThan(0);
+    // the share is the points over the demon's maximum health (a pull's maximum is the same for the whole session)
+    const max = simulatePull({ variant: imp, level: 41, profile: 'good', params: loadParams() }, 3).petMaxHp;
+    expect(m.petHpPctPerKill!).toBeCloseTo((100 * m.petHpPerKill!) / max, 4);
+  });
+  it('a pull counts no more than the health the demon had (no overkill)', () => {
+    const r = simulatePull({ variant: imp, level: 41, profile: 'good', params: loadParams(), startPetHp: 1 }, 3);
+    expect(r.petDied).toBe(true);
+    expect(r.petHpLost - r.petHpHealed).toBeLessThanOrEqual(1 + 1e-9);
+  });
+  it('the warlock loses a share of his own maximum health', () => {
+    const m = cell(imp, bare);
+    const maxHp = simulatePull({ variant: imp, level: 41, profile: 'good', params: loadParams() }, 3).maxHp;
+    expect(m.hpPerKill).not.toBe(0);
+    expect(m.hpPctPerKill).toBeCloseTo((100 * m.hpPerKill) / maxHp, 4);
+  });
+  it('a build without a demon has no demon numbers', () => {
+    const m = cell({ ...imp, pet: null, sacrificed: null }, {});
+    expect(m.petHpPerKill).toBeNull();
+    expect(m.petHpPctPerKill).toBeNull();
+  });
+});
+
 describe('Health Funnel', () => {
   it('ranks (Wowhead Forever): health per second and the cost of the channel', () => {
     expect(healthFunnelAt(11, {})).toBeUndefined();
