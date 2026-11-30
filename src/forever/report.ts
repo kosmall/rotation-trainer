@@ -220,7 +220,7 @@ export function buildReport(o: ReportOptions = DEFAULT_REPORT_OPTIONS): string {
     }
   }
   p();
-  p('Same test on quick kills (mob HP x0.5), 1 mob:');
+  p('Same test on quick kills (mob HP x0.5 of the measured trend), 1 mob:');
   p();
   p(`| Level | ${[0, 4, 6, 8, 12].map((t) => `skip < ${t}s`).join(' | ')} |`);
   p('|---:|---:|---:|---:|---:|---:|');

@@ -1353,9 +1353,9 @@
    "order": "DEMO_SAC_SB1",
    "pet": "succubus",
    "sacrificed": "voidwalker",
-   "rotation": "affliction",
-   "filler": "drain_life",
-   "rank": "max",
+   "rotation": "demonology",
+   "filler": "shadow_bolt",
+   "rank": 1,
    "pre_respec_build": null,
    "respec_level": 40,
    "genes": {

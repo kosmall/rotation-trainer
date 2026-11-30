@@ -34,18 +34,20 @@ export function robustScenarios(settings: Settings, overrides: Partial<Params> =
     return { id, label, profile: s.profile, mobs: s.mobs, params: { ...loadParams({ ...own, ...measured } as Partial<Params>), ...extra } };
   };
   const otherMobs: 1 | 2 = settings.mobs === 1 ? 2 : 1;
+  // a measured health multiplier is part of the base: the scenarios are x1.25 of it, and the Classic health (no trend, no multiplier)
+  const hpMult = overrides.mob_hp_mult ?? 1;
   return [
     make('base', 'Założenia bazowe'),
     // the base has the measured trend of mob health (combat log of 30 Nov, levels 30-35, extrapolated above): more of it, and none of it
-    make('hp125', 'HP mobów ×1,25 ponad zmierzony trend', {}, { mob_hp_mult: 1.25 }),
-    make('hpclassic', 'HP mobów jak w Classic', {}, { mob_hp_slope: 0 }),
+    make('hp125', 'HP mobów ×1,25 ponad zmierzony trend', {}, { mob_hp_mult: hpMult * 1.25 }),
+    make('hpclassic', 'HP mobów jak w Classic', {}, { mob_hp_slope: 0, mob_hp_mult: 1 }),
     make('pet70', 'Obrażenia peta ×0,7', {}, { pet_dmg_mult: 0.7 }),
     make('pet130', 'Obrażenia peta ×1,3', {}, { pet_dmg_mult: 1.3 }),
     make('drain70', 'Drain ×0,7', {}, { drain_dmg_mult: 0.7 }),
     // a low rank (Shadow Bolt rank 1 as a filler) loses spell power in the game by a rule nobody has published
     make('downrank-partial', 'Niska ranga czaru: połowa kary z Classic', {}, { downrank_penalty_model: 'partial' }),
     make('downrank-classic', 'Niska ranga czaru: kara jak w Classic', {}, { downrank_penalty_model: 'classic' }),
-    make('pessimistic', 'Pesymistyczny (HP ×1,25, pet ×0,7, Drain ×0,7)', {}, { mob_hp_mult: 1.25, pet_dmg_mult: 0.7, drain_dmg_mult: 0.7 }),
+    make('pessimistic', 'Pesymistyczny (HP ×1,25, pet ×0,7, Drain ×0,7)', {}, { mob_hp_mult: hpMult * 1.25, pet_dmg_mult: 0.7, drain_dmg_mult: 0.7 }),
     // the policies of the two pull sizes go with their pull size: the other pull size is played with its own policy
     make('mobs', otherMobs === 1 ? '1 mob na pull' : '2 moby na pull', { mobs: otherMobs, ...(PULL_POLICY[settings.policy] ? { policy: PULL_POLICY[settings.policy] as string } : {}) }),
     ...PROFILE_IDS.filter((p) => p !== settings.profile)

@@ -67,8 +67,10 @@ describe('robustScenarios', () => {
     // a measured mob health becomes the base and the other scenarios, but HP x1.25 and the Classic health stay what their labels say
     expect(o('base', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.3);
     expect(o('pet70', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.3);
-    expect(o('hp125', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.25);
-    expect(o('pessimistic', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBe(1.25);
+    // the scenarios are about the measured base: x1.25 of it, and the Classic health whatever the measured multiplier is
+    expect(o('hp125', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBeCloseTo(1.3 * 1.25, 9);
+    expect(o('hpclassic', { mob_hp_mult: 1.3 }).params).toMatchObject({ mob_hp_slope: 0, mob_hp_mult: 1 });
+    expect(o('pessimistic', { mob_hp_mult: 1.3 }).params.mob_hp_mult).toBeCloseTo(1.3 * 1.25, 9);
     // a measured slope of the health trend becomes the base, but the Classic-health scenario keeps slope 0
     expect(o('base', { mob_hp_slope: 0.02 }).params.mob_hp_slope).toBe(0.02);
     expect(o('pet70', { mob_hp_slope: 0.02 }).params.mob_hp_slope).toBe(0.02);

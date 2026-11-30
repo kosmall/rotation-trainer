@@ -61,7 +61,7 @@ droga talentów do 59, rotacja, test w grze rozstrzygający filler) jest w `docs
 npm run forever:duel -- --a DEMO_PACT_R1 --b AFF_WRACK --levels 40-59 --profile average --mobs 1 --sessions 200 --seed 1 --detail 50
 # własny build z pliku JSON (51 punktów: [[talent, punkty], ...]) zamiast --a/--b
 npm run forever:duel -- --a-file moj-build.json --b AFF_WRACK --levels 45-55
-# parametry z flagą verify można nadpisać (np. HP mobów ×1,25 względem Classica, kara downranku, progi Life Tapa)
+# parametry z flagą verify można nadpisać (np. HP mobów ×1,25 ponad zmierzony trend, kara downranku, progi Life Tapa)
 npm run forever:duel -- --a DEMO_PACT_R1 --b AFF_DRAINTANK --param mob_hp_mult=1.25 --param downrank_penalty_model=classic --param lt_combat_mana_pct=0.4
 # wszystkie buildy w tabeli, podgląd buildu na levelu, rejestr założeń, analiza wrażliwości, optymalizator, raport
 npm run forever:run -- --levels 40,50,59 --profile quest,average,good --sessions 100
@@ -864,13 +864,13 @@ Czas levelowania nie jest równy na każdym levelu: level 59 potrzebuje 209 800 
 
 ### Odporność drogi na założenia
 
-Model ma 73 parametry, z czego 33 to szacunki oznaczone `verify` (HP mobów, obrażenia peta, siła Drain Life, regeneracja peta i inne), a optymalizator z natury wybiera build, któremu te szacunki najbardziej sprzyjają. **Sprawdź odporność** (w Odkrywaniu, w sekcji „Kompletne buildy", przy co najmniej dwóch uzupełnionych buildach) liczy każdą uzupełnioną drogę w zestawie scenariuszy na tych samych sesjach i ustawia drogi według tego, jak niewiele tracą, gdy założenia się mylą.
+Model ma 74 parametry, z czego 34 to szacunki oznaczone `verify` (HP mobów, obrażenia peta, siła Drain Life, regeneracja peta i inne), a optymalizator z natury wybiera build, któremu te szacunki najbardziej sprzyjają. **Sprawdź odporność** (w Odkrywaniu, w sekcji „Kompletne buildy", przy co najmniej dwóch uzupełnionych buildach) liczy każdą uzupełnioną drogę w zestawie scenariuszy na tych samych sesjach i ustawia drogi według tego, jak niewiele tracą, gdy założenia się mylą.
 
 **Scenariusze** wynikają z ustawień: bazowe (HP mobów wg zmierzonego trendu: Classic × (1 + 0,012 × (60 − level))); HP mobów ×1,25 ponad ten trend; HP mobów jak w Classic; obrażenia peta ×0,7 i ×1,3; Drain ×0,7; kara za niską rangę czaru (połowa kary z Classic i cała kara z Classic: rank 1 Shadow Bolta, filler wielu buildów Demonology, traci wtedy część bonusu ze spell power, a model domyślnie zakłada, że nie traci nic); wszystkie trzy pesymistycznie razem (HP ×1,25, pet ×0,7, Drain ×0,7); inna liczba mobów na pull niż wybrana (z polityką Life Tapa dobraną do tej liczby, gdy bazową jest „Najlepsza, 1 mob" albo „Najlepsza, 2 moby"); dwa inne profile sprzętu niż wybrany; polityki „Bez Life Tapa" i „Reguła użytkownika" (każda, o ile nie jest bazową). Przy ustawieniach domyślnych to 14 scenariuszy. Każdy ma własne parametry modelu, a Spellstone i Eureka! z ustawień zostają we wszystkich.
 
 **Żal** drogi w scenariuszu to `100 × (1 − kills/h ÷ kills/h najlepszej drogi w tym scenariuszu)`. Tabela „Odporność" ustawia drogi według **średniego żalu** (potem maksymalnego) i pokazuje **maksymalny żal**, **wygrane** (w ilu scenariuszach droga jest najlepsza) i **najgorszy scenariusz**. Rozwijana tabela „Wyniki w scenariuszach" pokazuje kills/h każdej drogi w każdym scenariuszu. Kills/h są ważone tak jak droga (domyślnie XP do następnego levelu).
 
-Liczy to samo zadanie, co finalna ocena uzupełnienia (`complete-final`), na świeżych sesjach (ziarno `seed + 8888`) i z rotacją znalezioną w Uzupełnij, bez reguł rotacji po levelach z tunera. Różnice poniżej około 1% to szum symulacji. Ograniczenia: wynik nie jest zapisywany między przeładowaniami strony i znika, gdy uzupełnienia się zmienią; dotyczy uzupełnionych dróg, nie wierszy Odkrywania na jednym levelu ani planu w Mojej postaci; lista scenariuszy jest stała, a dwa bliskie scenariusze (HP ×1,25 i ×1,5) liczą się do średniej po części podwójnie. Do badania jednego założenia naraz na wbudowanych buildach zostaje `npm run forever:sensitivity`.
+Liczy to samo zadanie, co finalna ocena uzupełnienia (`complete-final`), na świeżych sesjach (ziarno `seed + 8888`) i z rotacją znalezioną w Uzupełnij, bez reguł rotacji po levelach z tunera. Różnice poniżej około 1% to szum symulacji. Ograniczenia: wynik nie jest zapisywany między przeładowaniami strony i znika, gdy uzupełnienia się zmienią; dotyczy uzupełnionych dróg, nie wierszy Odkrywania na jednym levelu ani planu w Mojej postaci; lista scenariuszy jest stała, a scenariusze HP (×1,25 ponad zmierzony trend i jak w Classic) oraz pesymistyczny, który też ma HP ×1,25, liczą się do średniej po części podwójnie. Do badania jednego założenia naraz na wbudowanych buildach zostaje `npm run forever:sensitivity`.
 
 ### Plan do skopiowania
 

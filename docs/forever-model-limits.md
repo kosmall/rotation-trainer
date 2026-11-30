@@ -43,7 +43,7 @@ Kolejność: najpierw założenia, które w scenariuszach odporności (`Sprawdź
 ## 3. Pętla: zmierz, podstaw, przelicz
 
 1. Zmierz wartość (tabela wyżej).
-2. Podstaw ją w CLI: `npm run forever:plan -- --discover <wynik.json> --level 40 --to 59 --param transition_sec=4 --param mob_hp_mult=1.3` (to samo `--param`
-   jest w `forever:discover`; w `forever:plan` jest też w każdym scenariuszu odporności).
+2. Podstaw ją w CLI: `npm run forever:plan -- --discover <wynik.json> --level 40 --to 59 --param transition_sec=4 --param mob_hp_slope=0.015` (to samo `--param`
+   jest w `forever:discover`; w `forever:plan` jest też w każdym scenariuszu odporności, a zmierzony `mob_hp_mult` skaluje scenariusze HP).
 3. Porównaj raport z poprzednim: czy zwycięzca albo kolejność dróg się zmieniły. Jeśli nie, ta niepewność nie ma znaczenia dla wyboru i nie warto jej mierzyć dalej.
 4. Jeśli zmieniła, podstaw wartość na stałe w `params.json` (z `verify: false` i źródłem) i przelicz wyszukiwanie (`forever:discover`).

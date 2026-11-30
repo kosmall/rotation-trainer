@@ -32,7 +32,8 @@
     "forever:wrack-thresholds": "tsx scripts/forever-wrack-thresholds.ts",
     "forever:discover": "tsx scripts/forever-discover.ts",
     "forever:plan": "tsx scripts/forever-plan.ts",
-    "forever:filler-ab": "tsx scripts/forever-filler-ab.ts"
+    "forever:filler-ab": "tsx scripts/forever-filler-ab.ts",
+    "forever:builtin-compare": "tsx scripts/forever-builtin-compare.ts"
   },
   "dependencies": {
     "@fontsource/barlow": "5.3.0",

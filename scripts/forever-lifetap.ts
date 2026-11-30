@@ -107,7 +107,7 @@ p();
 const compared: [string, PolicyOverrides][] = [['USER', {}], ['OLD_THRESHOLD', LT_PRESETS.OLD_THRESHOLD!.params], ['NO_LIFE_TAP', LT_PRESETS.NO_LIFE_TAP!.params], ['best for all builds', found['all builds'] as PolicyOverrides]];
 p("Mean kills per hour (all builds, 5 levels) by creature health relative to Classic (Blizzard raised the health of higher-level creatures before launch by an unknown factor):");
 p();
-p('| Strategy | x1.0 (Classic) | x1.25 | x1.5 |');
+p('| Strategy | x1.0 (the measured trend) | x1.25 | x1.5 |');
 p('|---|---:|---:|---:|');
 for (const [name, pol] of compared) p(`| ${name} | ${[1, 1.25, 1.5].map((m) => f(evaluatePolicy({ ...pol, mob_hp_mult: m }, eo).meanKph)).join(' | ')} |`);
 p();
