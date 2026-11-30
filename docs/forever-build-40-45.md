@@ -7,18 +7,14 @@ waga leveli = XP do następnego levelu.
 
 **Wbudowany build w aplikacji: `DEMO_SAC_SB1`** (lista buildów, rankingi, kopia do „Własny build" z rotacją i regułami). Plik do importu: `reports/mob-hp-2026-11-30/final_m1.build.json`.
 
-Wbudowane są też trzy starsze plany z `reports/night-2026-11-30/`, policzone przy HP mobów ×1: `DEMO_VWSAC_SB` (`final_m1`),
-`DEMO_VWSAC_SP` (`final_A_sp`) i `DEMO_IMPSAC_DL` (`final_m2`, pod 2 moby). Na zmierzonym HP przy 1 mobie (profil „przeciętny", 200 sesji,
-ziarno 1) `DEMO_SAC_SB1` jest od wszystkich trzech szybszy na levelach 40, 42, 45, 50, 55 i 59.
-
 ## Wniosek
 
 1. **Archetyp się potwierdza.** Demonology 0/31/0, aktywny **Succubus** i **Voidwalker poświęcony w Demonic Sacrifice** (Demonic Pact utrzymuje poświęcenie po przywołaniu innego
-   demona). Na levelu 40 daje 112,5 kills/h, czyli **+18,1%** (✓ istotnie) nad najlepszym znanym buildem z listy (DT_SS_IMMO, 95,2); 20 z 20 miejsc listy to ten sam archetyp. Ten sam wynik
-   dały wszystkie wcześniejsze przeszukania: inne ziarno, obie kary za niską rangę, 2 moby i trzy różne założenia o HP mobów (×1, ×1,3, zmierzony trend).
+   demona). Na levelu 40 daje 112,5 kills/h, czyli **+18,1%** (✓ istotnie) nad najlepszym znanym buildem z listy (DT_SS_IMMO, 95,2); 20 z 20 miejsc listy to ten sam archetyp. Ten sam archetyp na pierwszym miejscu dało dziewięć przeszukań: to, inne ziarno, obie kary za niską rangę, 2 moby, trzy założenia o HP mobów
+   (×1, ×1,3, zmierzony trend), wariant tylko z Searing Pain i starsze przeszukanie z 29.11 (`reports/forever_discover_L40.md`, HP ×1, dawna reguła Life Tapa).
 2. **HP mobów zmieniło rotację na trzy DoT-y.** Log walki z 30.11 pokazał, że HP mobów w Forever to tabela Classic × `1 + 0,012 × (60 − level)` (×1,36 na 30, ×1,30 na 35, wzór
    ekstrapolowany: ×1,24 na 40, ×1,18 na 45). Przy takich HP **Bane of Agony + Corruption + Immolate** (wszystkie trzy, gdy walka ≥ 6 s) wygrywają z dwoma DoT-ami o **2,9-7,1 kills/h
-   (2,7-6,1%) na każdym levelu 40-45** (na tych samych talentach; `reports/mob-hp-2026-11-30/filler_ab_3dots_vs_2dots.txt`). Przy HP ×1 wygrywały dwa DoT-y: stary wynik z `reports/night-2026-11-30/` jest nieaktualny.
+   (2,7-6,1%) na każdym levelu 40-45** (na tych samych talentach; `reports/mob-hp-2026-11-30/filler_ab_3dots_vs_2dots.txt`). Przy HP ×1 wygrywały dwa DoT-y: stary wynik z `reports/night-2026-11-30/` jest nieaktualny. Jaki filler jest najlepszy, zależy też od reguły Life Tapa: zob. „Zgodność z wcześniejszymi badaniami".
 3. **Filler: Shadow Bolt rank 1, bo kary za niską rangę nie ma (zmierzone), ale różnica jest mała (ok. 1%).** Test w grze na levelu 36: 16 trafień Shadow Bolta r1 przy Shadow 105 miało
    średnią 65,0, a model bez kary przewiduje 65,5 (połowa kary: 47,4, kara jak w Classic: 29,2), więc współczynnik bonusu to 0,99 ± 0,05. Na nowych HP, na tych samych talentach i
    petach (droga 41-45 z planu), 300 sesji na komórkę (`filler_ab_sb1_vs_searing_pain.txt`):
@@ -53,15 +49,45 @@ i nowych HP (150 sesji, kills/h i różnica do `DEMO_SAC_SB1`, `*` = istotna, 95
 | 59 | 140,9 | 133,3 (−7,6*) | 127,6 (−13,3*) | 133,3 (−7,7*) | 122,2 | 124,0 (+1,8*) | 121,2 (−1,0*) | 136,5 (+14,3*) |
 
 Przy 1 mobie `DEMO_SAC_SB1` wygrywa na każdym levelu: dwa starsze buildy Succubusa tracą 2,2-4,8 kills/h na 40-45, `DEMO_IMPSAC_DL` ok. 10-11, a na 50-59 wszystkie trzy 6-13. Tabela mierzy build z jego regułami po levelach (`DEMO_SAC_SB1` od 49 i 54), więc część różnicy
-od 49 to reguły, a nie talenty.
+od 49 to reguły, a nie talenty. Druga sesja sprawdziła to samo przy 1 mobie na levelach 40, 42, 45, 50, 55 i 59 (200 sesji); level 42 potwierdziłem osobno: −2,7 / −1,7 / −8,0 kills/h względem trzech starszych, wszystkie istotne.
+
+## Zgodność z wcześniejszymi badaniami
+
+W repozytorium są badania liczone przy różnych założeniach. Nie wykluczają się, ale odpowiadają na różne pytania, więc przed porównaniem liczb sprawdź ich kolumny „HP" i „reguła Life Tapa":
+
+| Badanie | HP mobów | Reguła Life Tapa | Status |
+|---|---|---|---|
+| `reports/mob-hp-2026-11-30/` (ten dokument) | zmierzony trend | `BEST_1MOB` | **aktualne** |
+| `reports/night-2026-11-30/` | Classic (×1) | `BEST_1MOB` | nieaktualne (dwa DoT-y); ten sam archetyp |
+| `reports/forever_discover_L40.*` (29.11) | Classic (×1) | dawna (`USER`) | migawka: ten sam archetyp, inny filler (niżej); 129,5 kills/h to inna skala niż 112,5 |
+| `forever_leveling_40plus.md`, `forever_ep.md`, `forever_wrack_vs_dt_ss.md` (26-29.11) | Classic (×1) | domyślna | migawki 22 buildów: kolejność buildów i wagi EP nie są przeliczone na zmierzone HP |
+| `forever_lifetap_strategies*.md` (29.11) | Classic (×1) | (to badanie progów) | progi nadal najlepsze (niżej) |
+| `forever_log_validation.md` | pomiar z logów (Voidwalker) | | bez zmian |
+
+**Dlaczego badanie z 29.11 ma filler Drain Life, a ten dokument Shadow Bolt rank 1.** Na tych samych talentach, levele 40-45, różnica kills/h między rotacją z tego dokumentu (A: trzy DoT-y, Shadow Bolt r1) a rotacją
+z 29.11 (B: Agony + Corruption, filler Drain Life; `reports/mob-hp-2026-11-30/rotation_matrix.txt`), średnia z sześciu leveli:
+
+| HP mobów | reguła Life Tapa | A − B |
+|---|---|---|
+| zmierzony trend | `BEST_1MOB` | **+3,8** (A lepszy na każdym levelu: +1,8…+5,8) |
+| zmierzony trend | dawna (`USER`) | −0,1 (remis: od −2,6 do +0,9) |
+| Classic (×1) | `BEST_1MOB` | +2,2 (A lepszy: +0,9…+4,0) |
+| Classic (×1) | dawna (`USER`) | **−2,7** (B lepszy na każdym levelu: −1,1…−5,6) |
+
+Oba wyniki są poprawne dla swoich założeń: o wyborze fillera decyduje **reguła Life Tapa**, a nie HP. Z zalecaną polityką `BEST_1MOB` wygrywa Shadow Bolt r1 przy obu założeniach o HP; przy dawnej regule `USER` Drain Life jest
+nie gorszy (remis na zmierzonym HP, lepszy przy HP ×1). Archetyp i talenty są te same.
+
+**Czy progi Life Tapa z 29.11 przetrwały zmierzone HP.** Tak. `npm run forever:lifetap-check` (`reports/mob-hp-2026-11-30/lifetap_policy_check.txt`) szuka lepszych progów, zaczynając od `BEST_1MOB`, na zmierzonym HP (levele 40/45/50/55/59, świeże ziarna):
+dla `DEMO_SAC_SB1` znajduje jedną zmianę (przerwa przy HP < 30% zamiast 40%), +0,5 kills/h (0,4%, w granicach szumu); dla `DEMO_VWSAC_SB`, `DEMO_IMPSAC_DL`, `DT_SS` i `AFF_WRACK` żadnej. Dawna reguła `USER` jest ok. 3% słabsza
+(126,0 wobec 129,7 oraz 111,4 wobec 115,5).
 
 ## Build na level 40 (31 punktów)
 
 Improved Health Funnel 2/2, Improved Imp 3/3, Unholy Power 4/5, Improved Voidwalker 1/3, Fel Vitality 2/3, Demonic Energies 2/2, Improved Sayaad 3/3, **Demonic Sacrifice 1/1**, Demonic Brand 3/3,
 **Soul Link 1/1**, Demonic Knowledge 3/3, Master Demonologist 5/5, **Demonic Pact 1/1**. Razem 31, wszystkie w talentach, które model ocenia.
 
-- **23 punkty są wspólne** dla wszystkich ośmiu przeszukań (różne ziarna, kary, HP, 2 moby): Master Demonologist 5, Unholy Power 3, Demonic Knowledge 3, Demonic Brand 2, Fel Vitality 2,
-  Demonic Energies 2, Improved Health Funnel 2, Improved Sayaad 1, Soul Link, Demonic Sacrifice, Demonic Pact. Pozostałe 8 (Unholy Power 4-5, Brand, Fel Vitality, Sayaad, Improved Imp i Voidwalker,
+- **22 punkty są wspólne** dla wszystkich dziewięciu przeszukań (różne ziarna, kary, HP, 2 moby, reguły Life Tapa): Master Demonologist 5, Unholy Power 3, Demonic Knowledge 3, Demonic Brand 2,
+  Demonic Energies 2, Improved Health Funnel 2, Fel Vitality 1, Improved Sayaad 1, Soul Link, Demonic Sacrifice, Demonic Pact. Pozostałe 9 (Unholy Power 4-5, Brand, Fel Vitality, Sayaad, Improved Imp i Voidwalker,
   Demonic Embrace, Demonic Aegis) przeszukania rozkładały różnie; to punkty o małym wpływie (Improved Imp wzmacnia tylko Firebolt Impa, którego tu nie używasz).
 - Demonic Pact (rząd 6, wymaga Soul Link i 30 punktów w drzewku) odblokowuje 31. punkt z levelu 40. Pact sprawia, że Sacrifice przetrwa przywołanie innego demona, a przywołanie poświęconego jeszcze
   raz je anuluje. Sacrifice Voidwalkera daje 2% many co 4 s przez 2 godziny (dane talentu), a obrażenia robi Succubus. **Przed levelem 40 ten setup nie działa** (brak Pact).
@@ -98,7 +124,7 @@ Szczegóły i tabele odporności: `reports/mob-hp-2026-11-30/final_m1.md`.
   Drain Life gdy Twoje HP ≤ 70%. Bez Curse of the Elements. Od 49 i od 54 zmiana wg tabeli wyżej.
 - **Pet:** przywołaj Voidwalkera, użyj Demonic Sacrifice, potem przywołaj Succubusa. Nie przywołuj Voidwalkera ponownie (anuluje poświęcenie), a po 2 godzinach powtórz Sacrifice.
 - **Life Tap** (polityka `BEST_1MOB`): w walce gdy mana < 60% i HP > 80%, albo mana < 20% i HP > 30%; między mobami gdy HP ≥ 65% i mana < 90%; przerwa na jedzenie i picie poniżej 40% HP.
-  Przy 2 mobach (`BEST_2MOB`): w walce gdy mana < 50% i HP > 50%; między mobami przy HP ≥ 65%; przerwa poniżej 50% HP. **Life Tap jest tu ważny:** bez niego build traci 13% (112,8 zamiast 129,2).
+  Przy 2 mobach (`BEST_2MOB`): w walce gdy mana < 50% i HP > 50%; między mobami przy HP ≥ 65%; przerwa poniżej 50% HP. **Life Tap jest tu ważny:** bez niego build traci 13% (112,8 zamiast 129,2), a dawna reguła `USER` o ok. 4% (123,9). Filler zależy od tej reguły (zob. „Zgodność z wcześniejszymi badaniami"): ten dokument zakłada `BEST_1MOB`.
 
 ## Wyniki testów w grze i test na levelu 40
 
@@ -149,6 +175,9 @@ npm run forever:discover -- --level 40 --profile average --seed 1 --mobs 1 --pol
 npm run forever:plan -- --discover /tmp/l40_m1.json --level 40 --to 59 --tune --workers 4 --out /tmp/final_m1
 # Wbudowane buildy obok siebie (tabela w sekcji „Wbudowane buildy w aplikacji")
 npm run forever:builtin-compare -- --builds DEMO_SAC_SB1,DEMO_VWSAC_SB,DEMO_VWSAC_SP,DEMO_IMPSAC_DL --levels 40,45,50,55,59 --mobs 1,2 --sessions 150
-# Ten sam build, dwa fillery albo dwie rotacje, trzy modele kary (--a, --b to wyniki Odkrywania)
+# Czy progi Life Tapa (BEST_1MOB) nadal są najlepsze dla tych buildów na zmierzonym HP
+npm run forever:lifetap-check -- --builds DEMO_SAC_SB1
+# Ten sam build, dwa fillery albo dwie rotacje, trzy modele kary (--a, --b to wyniki Odkrywania);
+# macierz „rotacja x reguła Life Tapa x HP" to cztery takie przebiegi z `--policy BEST_1MOB|USER` i `--param mob_hp_slope=0`
 npm run forever:filler-ab -- --a /tmp/l40_m1.json --b reports/mob-hp-2026-11-30/discover_L40_sp.json --level 40 --path fel_vitality,improved_life_tap,improved_corruption,improved_corruption,improved_corruption --penalty none,partial,classic
 ```

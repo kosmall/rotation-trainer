@@ -118,7 +118,7 @@ gdy HP = 100% i mana < 90%. Jedyna przerwa to jedzenie i woda poniżej 30% HP (d
 podczas jedzenia). Pojedynek daje obu buildom te same ziarna i liczy różnice parami z
 przedziałem ufności 95%, a także **level przecięcia**, na którym zwycięzca się zmienia.
 
-Domyślna polityka Life Tapa w symulatorze to Twoja reguła (parametry `lt_*` w `params.json`); najlepsze progi z wyszukiwania są w raportach `reports/forever_lifetap_strategies*.md` i w promptach do addonu (`docs/addon-lifetap-advisor-prompt.md`, `docs/addon-lifetap-advisor-update-prompt.md`).
+Domyślna polityka Life Tapa w symulatorze to Twoja reguła (parametry `lt_*` w `params.json`); najlepsze progi z wyszukiwania są w raportach `reports/forever_lifetap_strategies*.md` (liczone przy HP mobów ×1; na zmierzonym HP nadal najlepsze, zob. `docs/forever-build-40-45.md`, sekcja „Zgodność z wcześniejszymi badaniami") i w promptach do addonu (`docs/addon-lifetap-advisor-prompt.md`, `docs/addon-lifetap-advisor-update-prompt.md`).
 
 ### Odkrywanie buildów (`forever:discover`)
 
@@ -141,7 +141,7 @@ npm run forever:discover -- --level 40 --fillers sb_r1 --pets succubus,voidwalke
 **Od wyniku do planu: `forever:plan`.** Bierze jeden lub kilka plików wyniku (`.json`), z każdego najlepszy build każdego archetypu (do `--max` na plik, bez powtórzeń), uzupełnia je do `--to` (domyślnie 59) z wagą XP (`--weighting xp|equal`), liczy odporność na założenia modelu, mierzy każdą drogę jeszcze raz na świeżych sesjach (sparowane porównanie czasu całej drogi i pierwszych sześciu leveli) i zapisuje raport z planem najszybszej drogi (`--out nazwa` daje `.md`, `.json` i `.build.json`; ten ostatni importujesz w „Własny build"). `--param klucz=wartość` podstawia zmierzone wartości założeń w bazie i w każdym scenariuszu, `--tune` dolicza rotację po levelach, `--quick` skraca budżety. Poziom, profil sprzętu, liczba mobów na pull, polityka i ziarno domyślnie pochodzą z pliku wyniku (każde można nadpisać: `--level`, `--profile`, `--mobs`, `--policy`, `--seed`; raport w „Uwagi o danych" mówi, gdzie plan liczy na innych ustawieniach niż szukanie); `--workers N` ustawia liczbę wątków. Wartości `--param` nie są walidowane: literówka w nazwie opcji (np. `downrank_penalty_model=clasic`) nie daje błędu.
 
 ```bash
-npm run forever:plan -- --discover reports/forever_discover_L40.json --level 40 --to 59 --mobs 1 --policy BEST_1MOB --out reports/plan_L40
+npm run forever:plan -- --discover reports/mob-hp-2026-11-30/discover_L40_m1.json --level 40 --to 59 --mobs 1 --policy BEST_1MOB --out reports/plan_L40
 ```
 
 - **Co jest przeszukiwane:** rozkład punktów talentów na tym levelu (kolejność nie ma znaczenia); rotacja: które

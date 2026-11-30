@@ -1,0 +1,10 @@
+== builds DEMO_SAC_SB1; levels 40/45/50/55/59; 1 mob(s); the model's own mob health
+search from BEST_1MOB: 1 change(s) break_hp_pct 0.4->0.3
+USER (the original rule)                 mean kills/h on fresh seeds: 126.0
+BEST_1MOB (the policy of the app)        mean kills/h on fresh seeds: 129.7
+found now, from the policy of the app    mean kills/h on fresh seeds: 130.2
+== builds DEMO_VWSAC_SB, DEMO_IMPSAC_DL, DT_SS, AFF_WRACK; levels 40/45/50/55/59; 1 mob(s); the model's own mob health
+search from BEST_1MOB: 0 change(s) (none)
+USER (the original rule)                 mean kills/h on fresh seeds: 111.4
+BEST_1MOB (the policy of the app)        mean kills/h on fresh seeds: 115.5
+found now, from the policy of the app    mean kills/h on fresh seeds: 115.5
