@@ -46,8 +46,11 @@ Tap oraz **zabicia na godzinę**. Losowość jest z ziarnem (`--seed`), więc wy
 wartość, której nie da się potwierdzić, ma `verify: true` i notatkę ze źródłem. Lista wszystkich:
 `npm run forever:verify`. Rangi czarów i efekty talentów pochodzą ze stron spelli Wowheada Forever,
 wiki i poradników (25.11.2026), a **co potwierdzone, skąd i czego nie znaleziono** jest w
-`docs/forever-data-ledger.md`. Wciąż przybliżone: HP i obrażenia mobów, damage i HP petów, regeneracja
-Spirit, picie i jedzenie, statystyki sprzętu, skalowanie Wracka z levelem.
+`docs/forever-data-ledger.md`. HP mobów jest **zmierzone na levelach 30-35** (Classic × (1 + 0,012 × (60 − level)), parametr
+`mob_hp_slope`; wyżej to ekstrapolacja). Wciąż przybliżone: damage i HP petów, regeneracja Spirit, picie i jedzenie, statystyki
+sprzętu, skalowanie Wracka z levelem.
+
+**Wbudowany build `DEMO_SAC_SB1`** (Succubus z poświęconym Voidwalkerem, trzy DoT-y, Shadow Bolt r1, reguły rotacji po levelach od 49 i 54) to najlepszy build znaleziony na levelu 40 przy zmierzonym HP mobów; jest na liście buildów i w rankingach, a jego kopia w „Własny build" zachowuje rotację i reguły.
 
 **Build na levele 40-45 (i dalej):** wynik nocnego wyszukiwania, weryfikacji i odporności (Demonology 0/31/0, Succubus z poświęconym Voidwalkerem,
 droga talentów do 59, rotacja, test w grze rozstrzygający filler) jest w `docs/forever-build-40-45.md`; surowe raporty i plany do importu w
@@ -863,7 +866,7 @@ Czas levelowania nie jest równy na każdym levelu: level 59 potrzebuje 209 800 
 
 Model ma 73 parametry, z czego 33 to szacunki oznaczone `verify` (HP mobów, obrażenia peta, siła Drain Life, regeneracja peta i inne), a optymalizator z natury wybiera build, któremu te szacunki najbardziej sprzyjają. **Sprawdź odporność** (w Odkrywaniu, w sekcji „Kompletne buildy", przy co najmniej dwóch uzupełnionych buildach) liczy każdą uzupełnioną drogę w zestawie scenariuszy na tych samych sesjach i ustawia drogi według tego, jak niewiele tracą, gdy założenia się mylą.
 
-**Scenariusze** wynikają z ustawień: bazowe; HP mobów ×1,25 i ×1,5; obrażenia peta ×0,7 i ×1,3; Drain ×0,7; kara za niską rangę czaru (połowa kary z Classic i cała kara z Classic: rank 1 Shadow Bolta, filler wielu buildów Demonology, traci wtedy część bonusu ze spell power, a model domyślnie zakłada, że nie traci nic); wszystkie trzy pesymistycznie razem (HP ×1,5, pet ×0,7, Drain ×0,7); inna liczba mobów na pull niż wybrana (z polityką Life Tapa dobraną do tej liczby, gdy bazową jest „Najlepsza, 1 mob" albo „Najlepsza, 2 moby"); dwa inne profile sprzętu niż wybrany; polityki „Bez Life Tapa" i „Reguła użytkownika" (każda, o ile nie jest bazową). Przy ustawieniach domyślnych to 14 scenariuszy. Każdy ma własne parametry modelu, a Spellstone i Eureka! z ustawień zostają we wszystkich.
+**Scenariusze** wynikają z ustawień: bazowe (HP mobów wg zmierzonego trendu: Classic × (1 + 0,012 × (60 − level))); HP mobów ×1,25 ponad ten trend; HP mobów jak w Classic; obrażenia peta ×0,7 i ×1,3; Drain ×0,7; kara za niską rangę czaru (połowa kary z Classic i cała kara z Classic: rank 1 Shadow Bolta, filler wielu buildów Demonology, traci wtedy część bonusu ze spell power, a model domyślnie zakłada, że nie traci nic); wszystkie trzy pesymistycznie razem (HP ×1,25, pet ×0,7, Drain ×0,7); inna liczba mobów na pull niż wybrana (z polityką Life Tapa dobraną do tej liczby, gdy bazową jest „Najlepsza, 1 mob" albo „Najlepsza, 2 moby"); dwa inne profile sprzętu niż wybrany; polityki „Bez Life Tapa" i „Reguła użytkownika" (każda, o ile nie jest bazową). Przy ustawieniach domyślnych to 14 scenariuszy. Każdy ma własne parametry modelu, a Spellstone i Eureka! z ustawień zostają we wszystkich.
 
 **Żal** drogi w scenariuszu to `100 × (1 − kills/h ÷ kills/h najlepszej drogi w tym scenariuszu)`. Tabela „Odporność" ustawia drogi według **średniego żalu** (potem maksymalnego) i pokazuje **maksymalny żal**, **wygrane** (w ilu scenariuszach droga jest najlepsza) i **najgorszy scenariusz**. Rozwijana tabela „Wyniki w scenariuszach" pokazuje kills/h każdej drogi w każdym scenariuszu. Kills/h są ważone tak jak droga (domyślnie XP do następnego levelu).
 

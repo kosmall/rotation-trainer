@@ -76,7 +76,7 @@ describe('rotation spec equals the rotation code', () => {
       const params = loadParams(over);
       for (const id of VARIANT_IDS) {
         const v = loadVariant(id);
-        // a composed rotation has no rotation code to compare with: the fight plays its steps (tests of rotation-genes)
+        // a build with composed rotation genes does not play the template of the code: there is nothing to compare the spec with
         if (v.genes) continue;
         const spec = rotationSpec(v, params);
         for (let seed = 1; seed <= 60; seed++) {

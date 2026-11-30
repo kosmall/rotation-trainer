@@ -75,6 +75,15 @@ export function mobAt(level: number): MobStats {
   return { hp: m.hp, swing: m.swing, armor: m.armor };
 }
 
+/** Forever mob health over the Classic table: `mob_hp_mult` x (1 + `mob_hp_slope` x (60 - level)); the slope part is 0 from level 60. */
+export function mobHpFactor(level: number, params: Pick<Params, 'mob_hp_mult' | 'mob_hp_slope'>): number {
+  return params.mob_hp_mult * (1 + params.mob_hp_slope * Math.max(0, 60 - level));
+}
+
+export function mobHp(level: number, params: Pick<Params, 'mob_hp_mult' | 'mob_hp_slope'>): number {
+  return mobAt(level).hp * mobHpFactor(level, params);
+}
+
 export interface PlayerStats {
   level: number;
   maxHp: number;

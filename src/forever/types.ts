@@ -67,6 +67,8 @@ export interface Params {
   brand_mult: number;
   wrack_dmg_mult: number;
   mob_hp_mult: number;
+  /** Forever mob health over the Classic table: 1 + slope x (60 - level), measured at levels 30-35 (combat log 30 Nov 2026). */
+  mob_hp_slope: number;
   mob_dmg_mult: number;
   sb_r1_coeff_mult: number;
   sb_r2_coeff_mult: number;

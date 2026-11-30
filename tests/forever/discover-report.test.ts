@@ -45,6 +45,7 @@ describe('discovery report', () => {
     const v = verifyFor(result.top[0]!, 40);
     expect(v).toContain('params.json:wrack_dmg_mult');
     expect(v).toContain('params.json:pet_dmg_mult');
+    expect(v).toContain('params.json:mob_hp_slope');
     expect(v).toContain('spells.json:wrack');
     expect(v).toContain('talents.json:suppression');
     expect(v).toContain('levels.json:levels.pets');

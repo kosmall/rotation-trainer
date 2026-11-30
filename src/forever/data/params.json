@@ -152,7 +152,12 @@
   "mob_hp_mult": {
     "value": 1.0,
     "verify": true,
-    "source": "Forever raised the health of higher-level creatures before launch by an unknown factor (Blizzard dev notes, 3 Nov 2026); Wowhead Forever shows Classic-equal health for the mobs it lists. 1.0 = Classic health. Sensitivity axis."
+    "source": "Extra multiplier on top of the measured level trend (mob_hp_slope); 1.0 = the trend as measured. Sensitivity axis."
+  },
+  "mob_hp_slope": {
+    "value": 0.012,
+    "verify": true,
+    "source": "Combat log 30 Nov 2026, levels 30-35 (mobs of one level all have the same health): Forever health is the Classic table times 1 + 0.012 x (60 - level), x1.36 at level 30 and x1.30 at 35 (1366, 1439, 1511, 1587, 1663, 1745). Levels above 35 are an extrapolation. 0 = Classic health."
   },
   "mob_dmg_mult": {
     "value": 1.0,

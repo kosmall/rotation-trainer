@@ -17,7 +17,7 @@ const POLICY_ALTERNATIVES = ['NO_LIFE_TAP', 'USER'] as const;
 const PULL_POLICY: Readonly<Record<string, string>> = { BEST_1MOB: 'BEST_2MOB', BEST_2MOB: 'BEST_1MOB' };
 
 /**
- * The base settings and the scenarios around them: the uncertain estimates (`mob_hp_mult`, `pet_dmg_mult`, `drain_dmg_mult`,
+ * The base settings and the scenarios around them: the uncertain estimates (`mob_hp_mult`, `mob_hp_slope`, `pet_dmg_mult`, `drain_dmg_mult`,
  * `downrank_penalty_model`) alone, the first three together, the other number of mobs, the first two gear profiles that differ from the base, and the policies "Bez Life Tapa" and
  * "Reguła użytkownika" unless one is the base. Every scenario has its own `params`. `overrides` are measured values of the model's
  * assumptions (`forever:plan --param`).
@@ -36,15 +36,16 @@ export function robustScenarios(settings: Settings, overrides: Partial<Params> =
   const otherMobs: 1 | 2 = settings.mobs === 1 ? 2 : 1;
   return [
     make('base', 'Założenia bazowe'),
-    make('hp125', 'HP mobów ×1,25', {}, { mob_hp_mult: 1.25 }),
-    make('hp150', 'HP mobów ×1,5', {}, { mob_hp_mult: 1.5 }),
+    // the base has the measured trend of mob health (combat log of 30 Nov, levels 30-35, extrapolated above): more of it, and none of it
+    make('hp125', 'HP mobów ×1,25 ponad zmierzony trend', {}, { mob_hp_mult: 1.25 }),
+    make('hpclassic', 'HP mobów jak w Classic', {}, { mob_hp_slope: 0 }),
     make('pet70', 'Obrażenia peta ×0,7', {}, { pet_dmg_mult: 0.7 }),
     make('pet130', 'Obrażenia peta ×1,3', {}, { pet_dmg_mult: 1.3 }),
     make('drain70', 'Drain ×0,7', {}, { drain_dmg_mult: 0.7 }),
     // a low rank (Shadow Bolt rank 1 as a filler) loses spell power in the game by a rule nobody has published
     make('downrank-partial', 'Niska ranga czaru: połowa kary z Classic', {}, { downrank_penalty_model: 'partial' }),
     make('downrank-classic', 'Niska ranga czaru: kara jak w Classic', {}, { downrank_penalty_model: 'classic' }),
-    make('pessimistic', 'Pesymistyczny (HP ×1,5, pet ×0,7, Drain ×0,7)', {}, { mob_hp_mult: 1.5, pet_dmg_mult: 0.7, drain_dmg_mult: 0.7 }),
+    make('pessimistic', 'Pesymistyczny (HP ×1,25, pet ×0,7, Drain ×0,7)', {}, { mob_hp_mult: 1.25, pet_dmg_mult: 0.7, drain_dmg_mult: 0.7 }),
     // the policies of the two pull sizes go with their pull size: the other pull size is played with its own policy
     make('mobs', otherMobs === 1 ? '1 mob na pull' : '2 moby na pull', { mobs: otherMobs, ...(PULL_POLICY[settings.policy] ? { policy: PULL_POLICY[settings.policy] as string } : {}) }),
     ...PROFILE_IDS.filter((p) => p !== settings.profile)

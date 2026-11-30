@@ -7,7 +7,9 @@ import type { Params } from '../../src/forever/types';
 
 const same = (id: string, p: Params, levels: number[]): void => {
   const v = loadVariant(id);
-  for (const level of levels)
+  // an explicit rotation replaces the level rules of a build, so only the levels before its first rule are comparable
+  const firstRule = Math.min(...(v.rules ?? []).map((r) => r.fromLevel ?? 0), Infinity);
+  for (const level of levels.filter((l) => l < firstRule))
     for (const mobs of [1, 2] as const) {
       const a = runCell({ variant: v, level, profile: 'average', params: p, mobs }, 3, 7).raw;
       const b = runCell({ variant: v, level, profile: 'average', params: p, mobs, rotation: dataRotationOf(v, p) }, 3, 7).raw;

@@ -1,5 +1,5 @@
 {
- "_comment": "Orders: one [talent, points] run per entry, in the order points are spent starting at level 10. Source: user's unified build lists (2026-11-25). Improved Shadow Bolt and Suppression picks late in the DEMO orders are flagged verify in talents.json. DT_SS_WRACK_70 and DT_SS_WRACK_50 (26 Nov 2026, order DT_SS_WRACK): the DT_SS talents with Amplify Curse and Malevolence before Unholy Power so Wrack comes at level 40; Wrack is the filler while health is above 70% (resp. 50%), Drain Life below (reports/forever_wrack_vs_dt_ss.md). DEMO_VWSAC_SB, DEMO_VWSAC_SP and DEMO_IMPSAC_DL (30 Nov 2026): the builds of docs/forever-build-40-45.md (reports/night-2026-11-30/final_m1, final_A_sp and final_m2.build.json: the same 50 points in the same order and the same composed rotation), with a 51st point for level 60 chosen by simulation (Demonic Embrace, Cataclysm, Malevolence). Their points below level 40 follow the search order and were not optimised for leveling there.",
+ "_comment": "Orders: one [talent, points] run per entry, in the order points are spent starting at level 10. Source: user's unified build lists (2026-11-25). Improved Shadow Bolt and Suppression picks late in the DEMO orders are flagged verify in talents.json. DT_SS_WRACK_70 and DT_SS_WRACK_50 (26 Nov 2026, order DT_SS_WRACK): the DT_SS talents with Amplify Curse and Malevolence before Unholy Power so Wrack comes at level 40; Wrack is the filler while health is above 70% (resp. 50%), Drain Life below (reports/forever_wrack_vs_dt_ss.md). DEMO_SAC_SB1 (30 Nov 2026): found by forever:discover at level 40 on the measured mob health and completed to level 59 by forever:plan with the rotation tuner (reports/mob-hp-2026-11-30/final_m1.*); its 51st point (level 60) is a filler that the simulation never plays; it is a build for levels 40 and up (Demonic Pact comes with the 31st point). DEMO_VWSAC_SB, DEMO_VWSAC_SP and DEMO_IMPSAC_DL (30 Nov 2026): the builds of docs/forever-build-40-45.md (reports/night-2026-11-30/final_m1, final_A_sp and final_m2.build.json: the same 50 points in the same order and the same composed rotation), with a 51st point for level 60 chosen by simulation (Demonic Embrace, Cataclysm, Malevolence). Their points below level 40 follow the search order and were not optimised for leveling there.",
  "orders": {
   "AFF_WRACK": [
    [
@@ -603,6 +603,116 @@
    [
     "demonic_embrace",
     5
+   ]
+  ],
+  "DEMO_SAC_SB1": [
+   [
+    "improved_health_funnel",
+    2
+   ],
+   [
+    "improved_imp",
+    3
+   ],
+   [
+    "unholy_power",
+    4
+   ],
+   [
+    "improved_voidwalker",
+    1
+   ],
+   [
+    "fel_vitality",
+    2
+   ],
+   [
+    "demonic_energies",
+    2
+   ],
+   [
+    "improved_sayaad",
+    3
+   ],
+   [
+    "demonic_sacrifice",
+    1
+   ],
+   [
+    "demonic_brand",
+    3
+   ],
+   [
+    "soul_link",
+    1
+   ],
+   [
+    "demonic_knowledge",
+    3
+   ],
+   [
+    "master_demonologist",
+    5
+   ],
+   [
+    "demonic_pact",
+    1
+   ],
+   [
+    "fel_vitality",
+    1
+   ],
+   [
+    "improved_life_tap",
+    1
+   ],
+   [
+    "improved_corruption",
+    3
+   ],
+   [
+    "improved_life_tap",
+    1
+   ],
+   [
+    "unholy_power",
+    1
+   ],
+   [
+    "improved_drains",
+    3
+   ],
+   [
+    "improved_corruption",
+    1
+   ],
+   [
+    "suppression",
+    1
+   ],
+   [
+    "fel_concentration",
+    1
+   ],
+   [
+    "improved_corruption",
+    1
+   ],
+   [
+    "fel_concentration",
+    2
+   ],
+   [
+    "pandemic",
+    1
+   ],
+   [
+    "improved_bane_of_agony",
+    1
+   ],
+   [
+    "malevolence",
+    2
    ]
   ],
   "DEMO_VWSAC_SB": [
@@ -1237,6 +1347,64 @@
    "rank": "max",
    "pre_respec_build": null,
    "respec_level": 40
+  },
+  {
+   "id": "DEMO_SAC_SB1",
+   "order": "DEMO_SAC_SB1",
+   "pet": "succubus",
+   "sacrificed": "voidwalker",
+   "rotation": "affliction",
+   "filler": "drain_life",
+   "rank": "max",
+   "pre_respec_build": null,
+   "respec_level": 40,
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": true,
+    "minTtkSec": 6,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    }
+   },
+   "rules": [
+    {
+     "fromLevel": 49,
+     "toLevel": 53,
+     "minMobs": 1,
+     "maxMobs": 1,
+     "genes": {
+      "coe": false,
+      "agony": true,
+      "corruption": true,
+      "siphon": false,
+      "immolate": true,
+      "minTtkSec": 0,
+      "drainSoulFinisher": false,
+      "filler": "drain_life"
+     }
+    },
+    {
+     "fromLevel": 54,
+     "minMobs": 1,
+     "maxMobs": 1,
+     "genes": {
+      "coe": true,
+      "agony": true,
+      "corruption": true,
+      "siphon": false,
+      "immolate": false,
+      "minTtkSec": 0,
+      "drainSoulFinisher": false,
+      "filler": "drain_life"
+     }
+    }
+   ]
   },
   {
    "id": "DEMO_VWSAC_SB",
