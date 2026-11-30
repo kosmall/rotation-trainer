@@ -1,5 +1,8 @@
 # Build na levele 40-45 (i dalej): Demonology z Succubusem
 
+Od 30 XI trzy plany z tego dokumentu są też wbudowanymi buildami aplikacji: `DEMO_VWSAC_SB` (`final_m1`), `DEMO_VWSAC_SP` (`final_A_sp`)
+i `DEMO_IMPSAC_DL` (`final_m2`, pod 2 moby). Mają te same 50 punktów w tej samej kolejności i tę samą rotację, plus 51. punkt na level 60.
+
 Stan na 2026-11-30. To wynik **symulatora, nie testu w grze**: absolutne kills/h nie są przewidywaniem, a porównania buildów między sobą są wiarygodniejsze niż same liczby
 (zob. `docs/forever-model-limits.md`). Liczby poniżej pochodzą z raportów w `reports/night-2026-11-30/`, z poleceń na końcu tego dokumentu i (kara za niską rangę) z pomiaru w grze z 30.11.
 Ustawienia: profil sprzętu „przeciętny", ziarno 1, Life Tap wg polityki z aplikacji (`BEST_1MOB` przy 1 mobie na pull, `BEST_2MOB` przy 2), waga leveli = XP do następnego levelu.

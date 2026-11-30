@@ -34,7 +34,7 @@ describe('ForeverApp', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Uruchom symulację' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Tabela' }));
     const table = screen.getByRole('table', { name: 'Ranking buildów' });
-    expect(table.querySelectorAll('tbody tr')).toHaveLength(22);
+    expect(table.querySelectorAll('tbody tr')).toHaveLength(25);
     expect(screen.getByText(/Level 45/)).toBeTruthy();
     expect(within(table).getByText('najlepszy')).toBeTruthy();
   });
