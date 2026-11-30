@@ -17,7 +17,21 @@ export interface CharacterRequest {
   quick: boolean;
   /** How the levels of the path are weighted. */
   weighting: Weighting;
+  /** Only the talents are searched (no rotation-per-level stage): "Uzupełnij talenty symulacjami" in the custom build tab. */
+  talentsOnly?: boolean;
 }
+
+/** The names of the stages of a run, as the views show them. */
+export const CHARACTER_STAGES: Record<string, string> = {
+  greedy: 'droga zachłanna',
+  improve: 'poprawianie drogi',
+  final: 'przeliczenie drogi',
+  plan: 'Twój plan',
+  'tune-scan': 'rotacja po levelach (przegląd)',
+  'tune-walk': 'rotacja po levelach (decyzje)',
+  'tune-verify': 'rotacja po levelach (sprawdzenie)',
+  respec: 'doradca respecu',
+};
 
 /** Test hooks: small budgets and an earlier last level. */
 export interface CharacterTuning {
@@ -50,8 +64,8 @@ export interface CharacterRun {
 }
 
 /** What a plan depends on: the build, the level, the settings that shape the simulation and the items. A plan made for another key is not shown. */
-export const characterKey = (r: Pick<CharacterRequest, 'build' | 'settings' | 'gear' | 'weighting'>): string =>
-  JSON.stringify({ build: r.build, level: r.settings.level, profile: r.settings.profile, mobs: r.settings.mobs, policy: r.settings.policy, spellstone: r.settings.spellstone, eureka: r.settings.eureka, seed: r.settings.seed, gear: r.gear ?? null, weighting: r.weighting });
+export const characterKey = (r: Pick<CharacterRequest, 'build' | 'settings' | 'gear' | 'weighting' | 'talentsOnly'>): string =>
+  JSON.stringify({ build: r.build, level: r.settings.level, profile: r.settings.profile, mobs: r.settings.mobs, policy: r.settings.policy, spellstone: r.settings.spellstone, eureka: r.settings.eureka, seed: r.settings.seed, gear: r.gear ?? null, weighting: r.weighting, talentsOnly: r.talentsOnly ?? false });
 
 function inputOf(r: CharacterRequest, tuning: CharacterTuning): CharacterInput {
   return {
@@ -62,7 +76,13 @@ function inputOf(r: CharacterRequest, tuning: CharacterTuning): CharacterInput {
     mobs: r.settings.mobs,
     params: paramsOf(r.settings, r.gear),
     seed: r.settings.seed,
-    budget: tuning.budget ? { complete: tuning.budget.complete, ...(tuning.budget.tune ? { tune: tuning.budget.tune } : {}) } : r.quick ? CHARACTER_QUICK : CHARACTER_FULL,
+    budget: tuning.budget
+      ? { complete: tuning.budget.complete, ...(tuning.budget.tune && !r.talentsOnly ? { tune: tuning.budget.tune } : {}) }
+      : r.talentsOnly
+        ? { complete: (r.quick ? CHARACTER_QUICK : CHARACTER_FULL).complete }
+        : r.quick
+          ? CHARACTER_QUICK
+          : CHARACTER_FULL,
     ...(r.gear ? { gear: r.gear } : {}),
     weighting: r.weighting,
   };

@@ -14,18 +14,8 @@ import { PET_NAMES, rotationTitle, tunedRotationText } from './buildFacts';
 import { planOfCharacter } from '../../forever/plan-export';
 import { PlanText } from './PlanText';
 import { TalentTrees } from './TalentTrees';
-import { characterKey, type CharacterRun } from './useCharacter';
+import { CHARACTER_STAGES, characterKey, type CharacterRun } from './useCharacter';
 
-const STAGES: Record<string, string> = {
-  greedy: 'droga zachłanna',
-  improve: 'poprawianie drogi',
-  final: 'przeliczenie drogi',
-  plan: 'Twój plan',
-  'tune-scan': 'rotacja po levelach (przegląd)',
-  'tune-walk': 'rotacja po levelach (decyzje)',
-  'tune-verify': 'rotacja po levelach (sprawdzenie)',
-  respec: 'doradca respecu',
-};
 const f1 = (x: number): string => x.toFixed(1);
 const signed = (x: number): string => `${x >= 0 ? '+' : ''}${f1(x)}%`;
 const DEFAULT_THRESHOLD = 5;
@@ -205,7 +195,7 @@ export function CharacterView({ settings, onSettings, builds, custom, onCustom, 
         )}
         {running && (
           <p role="status" aria-live="polite" className="fv-progress">
-            <progress value={character.done} max={Math.max(1, character.total)} /> Etap: {STAGES[character.stage] ?? 'przygotowanie'}, {character.done}/{character.total}
+            <progress value={character.done} max={Math.max(1, character.total)} /> Etap: {CHARACTER_STAGES[character.stage] ?? 'przygotowanie'}, {character.done}/{character.total}
             {character.etaSec !== null ? `, ~${Math.max(1, Math.round(character.etaSec))} s` : ''}
           </p>
         )}
