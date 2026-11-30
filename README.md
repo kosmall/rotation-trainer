@@ -49,6 +49,10 @@ wiki i poradników (25.11.2026), a **co potwierdzone, skąd i czego nie znalezio
 `docs/forever-data-ledger.md`. Wciąż przybliżone: HP i obrażenia mobów, damage i HP petów, regeneracja
 Spirit, picie i jedzenie, statystyki sprzętu, skalowanie Wracka z levelem.
 
+**Build na levele 40-45 (i dalej):** wynik nocnego wyszukiwania, weryfikacji i odporności (Demonology 0/31/0, Succubus z poświęconym Voidwalkerem,
+droga talentów do 59, rotacja, test w grze rozstrzygający filler) jest w `docs/forever-build-40-45.md`; surowe raporty i plany do importu w
+`reports/night-2026-11-30/`. Ślepe plamy modelu i co zmierzyć w grze: `docs/forever-model-limits.md`.
+
 ```bash
 # pojedynek dwóch buildów na levelach 40-59 (główne użycie)
 npm run forever:duel -- --a DEMO_PACT_R1 --b AFF_WRACK --levels 40-59 --profile average --mobs 1 --sessions 200 --seed 1 --detail 50
