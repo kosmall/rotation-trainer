@@ -50,7 +50,9 @@ export function parseBuild(raw: unknown): CustomBuildData {
 export function copyOfBuiltIn(id: string, name: string): CustomBuildData {
   const v = loadVariant(id);
   const flags = checkFlags({ ...v, ...(v.pet_rules ? { pet_rules: v.pet_rules.map((r) => ({ ...r })) } : {}) });
-  return { name, picks: picksAt(v, 60), rotation: v.rotation, filler: v.filler, rank: v.rank, pet: v.pet, sacrificed: v.sacrificed, ...flags };
+  // a composed rotation (genes) and the level rules belong to the build: a copy without them would play another rotation
+  const own = JSON.parse(JSON.stringify({ ...(v.genes ? { genes: v.genes } : {}), ...(v.rules ? { rules: v.rules } : {}) })) as Pick<CustomBuildData, 'genes' | 'rules'>;
+  return { name, picks: picksAt(v, 60), rotation: v.rotation, filler: v.filler, rank: v.rank, pet: v.pet, sacrificed: v.sacrificed, ...flags, ...own };
 }
 
 export const exportBuild = (b: CustomBuildData): string => JSON.stringify(b, null, 2);

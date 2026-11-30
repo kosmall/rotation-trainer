@@ -50,6 +50,8 @@ wiki i poradników (25.11.2026), a **co potwierdzone, skąd i czego nie znalezio
 `mob_hp_slope`; wyżej to ekstrapolacja). Wciąż przybliżone: damage i HP petów, regeneracja Spirit, picie i jedzenie, statystyki
 sprzętu, skalowanie Wracka z levelem.
 
+**Wbudowany build `DEMO_SAC_SB1`** (Succubus z poświęconym Voidwalkerem, trzy DoT-y, Shadow Bolt r1, reguły rotacji po levelach od 49 i 54) to najlepszy build znaleziony na levelu 40 przy zmierzonym HP mobów; jest na liście buildów i w rankingach, a jego kopia w „Własny build" zachowuje rotację i reguły.
+
 **Build na levele 40-45 (i dalej):** wynik nocnego wyszukiwania, weryfikacji i odporności (Demonology 0/31/0, Succubus z poświęconym Voidwalkerem,
 droga talentów do 59, rotacja, test w grze rozstrzygający filler) jest w `docs/forever-build-40-45.md`; surowe raporty i plany do importu w
 `reports/night-2026-11-30/`. Ślepe plamy modelu i co zmierzyć w grze: `docs/forever-model-limits.md`.

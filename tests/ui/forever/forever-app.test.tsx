@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { VARIANT_IDS } from '../../../src/forever/builds';
 import { runJob, type JobRequest } from '../../../src/forever/web/api';
 import { CUSTOM_STORAGE_KEY } from '../../../src/forever/web/custom';
 import type { JobRunner } from '../../../src/forever/web/client';
@@ -34,7 +35,7 @@ describe('ForeverApp', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Uruchom symulację' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Tabela' }));
     const table = screen.getByRole('table', { name: 'Ranking buildów' });
-    expect(table.querySelectorAll('tbody tr')).toHaveLength(22);
+    expect(table.querySelectorAll('tbody tr')).toHaveLength(VARIANT_IDS.length);
     expect(screen.getByText(/Level 45/)).toBeTruthy();
     expect(within(table).getByText('najlepszy')).toBeTruthy();
   });

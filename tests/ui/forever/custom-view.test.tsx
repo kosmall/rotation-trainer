@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { VARIANT_IDS } from '../../../src/forever/builds';
 import { runJob } from '../../../src/forever/web/api';
 import type { JobRunner } from '../../../src/forever/web/client';
 import { CUSTOM_STORAGE_KEY } from '../../../src/forever/web/custom';
@@ -55,7 +56,7 @@ describe('custom build tab', () => {
     fireEvent.click(screen.getByRole('button', { name: /Sprawdź na levelu/ }));
     const table = await screen.findByRole('table', { name: 'Ranking buildów' });
     await waitFor(() => expect(within(table).getByText('★ Własny build')).toBeTruthy());
-    expect(table.querySelectorAll('tbody tr')).toHaveLength(23);
+    expect(table.querySelectorAll('tbody tr')).toHaveLength(VARIANT_IDS.length + 1);
     expect(table.querySelector('.fv-mine')).toBeTruthy();
   });
 
