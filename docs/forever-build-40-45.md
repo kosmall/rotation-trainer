@@ -14,14 +14,14 @@ ziarno 1) `DEMO_SAC_SB1` jest od wszystkich trzech szybszy na levelach 40, 42, 4
 ## Wniosek
 
 1. **Archetyp się potwierdza.** Demonology 0/31/0, aktywny **Succubus** i **Voidwalker poświęcony w Demonic Sacrifice** (Demonic Pact utrzymuje poświęcenie po przywołaniu innego
-   demona). Na levelu 40 daje 112,5 kills/h, czyli **+18,1%** (✓ istotnie) nad najlepszym znanym buildem (DT_SS_NOCOE, 94,1); 20 z 20 miejsc listy to ten sam archetyp. Ten sam wynik
+   demona). Na levelu 40 daje 112,5 kills/h, czyli **+18,1%** (✓ istotnie) nad najlepszym znanym buildem z listy (DT_SS_IMMO, 95,2); 20 z 20 miejsc listy to ten sam archetyp. Ten sam wynik
    dały wszystkie wcześniejsze przeszukania: inne ziarno, obie kary za niską rangę, 2 moby i trzy różne założenia o HP mobów (×1, ×1,3, zmierzony trend).
 2. **HP mobów zmieniło rotację na trzy DoT-y.** Log walki z 30.11 pokazał, że HP mobów w Forever to tabela Classic × `1 + 0,012 × (60 − level)` (×1,36 na 30, ×1,30 na 35, wzór
    ekstrapolowany: ×1,24 na 40, ×1,18 na 45). Przy takich HP **Bane of Agony + Corruption + Immolate** (wszystkie trzy, gdy walka ≥ 6 s) wygrywają z dwoma DoT-ami o **2,9-7,1 kills/h
-   (2,7-6,1%) na każdym levelu 40-45** (na tych samych talentach). Przy HP ×1 wygrywały dwa DoT-y: stary wynik z `reports/night-2026-11-30/` jest nieaktualny.
+   (2,7-6,1%) na każdym levelu 40-45** (na tych samych talentach; `reports/mob-hp-2026-11-30/filler_ab_3dots_vs_2dots.txt`). Przy HP ×1 wygrywały dwa DoT-y: stary wynik z `reports/night-2026-11-30/` jest nieaktualny.
 3. **Filler: Shadow Bolt rank 1, bo kary za niską rangę nie ma (zmierzone), ale różnica jest mała (ok. 1%).** Test w grze na levelu 36: 16 trafień Shadow Bolta r1 przy Shadow 105 miało
    średnią 65,0, a model bez kary przewiduje 65,5 (połowa kary: 47,4, kara jak w Classic: 29,2), więc współczynnik bonusu to 0,99 ± 0,05. Na nowych HP, na tych samych talentach i
-   petach (droga 41-45 z planu), 300 sesji na komórkę:
+   petach (droga 41-45 z planu), 300 sesji na komórkę (`filler_ab_sb1_vs_searing_pain.txt`):
 
    | Kara za niską rangę | levele 40-45 |
    |---|---|
@@ -31,11 +31,29 @@ ziarno 1) `DEMO_SAC_SB1` jest od wszystkich trzech szybszy na levelach 40, 42, 4
 
    Powtórz test na levelu 40 (niżej), bo kara mogłaby zależeć od różnicy leveli. Gdyby się pojawiła, Searing Pain jest zapasem (`reports/mob-hp-2026-11-30/discover_L40_sp.json`, ten sam archetyp, 111,0 kills/h).
 4. **Rotacja zmienia się po levelach (tuner).** Do 48: trzy DoT-y + Shadow Bolt r1. **Od 49:** filler Drain Life (po Improved Drains), zysk 0,6-1,9% na level. **Od 54:** Curse of the Elements +
-   Agony + Corruption + Drain Life, **bez Immolate** (zysk 1,1-5,1% na level). Razem +1,4% na całej drodze 41-59. Reguły są wbudowane w `DEMO_SAC_SB1` i w plik do importu.
+   Agony + Corruption + Drain Life, **bez Immolate** (zysk 1,1-5,1% na level). Razem +1,4% na całej drodze 41-59. Reguły są wbudowane w `DEMO_SAC_SB1` i w plik do importu. Addon czyta jedną rotację na build, więc `npm run addon:export` pomija `DEMO_SAC_SB1` (ostrzeżenie w konsoli), dopóki addon nie czyta reguł po levelach.
 5. **Droga 41-59 to hybryda 33/17/0:** 31 punktów Demonology z levelu 40 plus 2 punkty Demonology i 17 punktów Affliction (Improved Corruption, Improved Drains, Improved Life Tap, Fel Concentration,
    Suppression, Pandemic, Improved Bane of Agony, Malevolence), policzona razem z talentami z levelu 40; średnio 129,2 kills/h ważone XP na levelach 41-59 (też 129,2 na świeżych sesjach).
-6. **2 moby na pull nie są przeliczone na nowych HP.** Wcześniejszy wynik (HP ×1) mówił, że na 40-45 ten sam archetyp jest najlepszy, a na całej drodze do 59 szybszy o ok. 2% jest build Voidwalker
-   z poświęconym Impem, ale bez Life Tapa traci 65%. Jeśli grasz po 2 moby, daj znać, a policzę to jeszcze raz.
+6. **2 moby na pull: wyszukiwanie nie jest powtórzone na nowych HP**, ale porównanie wbudowanych buildów (sekcja niżej) pokazuje, że na 40-45 nasz build jest najlepszy także przy 2 mobach, a od levelu 50
+   prowadzi starszy `DEMO_IMPSAC_DL` (Voidwalker z poświęconym Impem, Drain Life): +3,3 kills/h na 50, +8,4 na 55, +14,3 na 59. Jeśli grasz po 2 moby, po levelu ok. 48 sprawdź ten build albo doradcę respecu.
+
+## Wbudowane buildy w aplikacji
+
+W aplikacji są cztery buildy Demonology z poświęconym demonem: `DEMO_SAC_SB1` (ten dokument) oraz trzy z poprzedniej wersji dokumentu, liczone jeszcze przy HP mobów ×1 i wbudowane 30.11:
+`DEMO_VWSAC_SB` (Succubus z poświęconym Voidwalkerem, dwa DoT-y, Shadow Bolt r1), `DEMO_VWSAC_SP` (to samo z Searing Pain) i `DEMO_IMPSAC_DL` (Voidwalker z poświęconym Impem, Agony + Corruption,
+Drain Life, pod 2 moby). Punkty trzech starszych przed levelem 40 idą w kolejności z wyszukiwania (nie są ułożone pod levelowanie), a ich rotacje nie mają reguł po levelach. Porównanie na tym samym kodzie
+i nowych HP (150 sesji, kills/h i różnica do `DEMO_SAC_SB1`, `*` = istotna, 95% sparowany; `reports/mob-hp-2026-11-30/builtin_compare.txt`):
+
+| Level | 1 mob: `DEMO_SAC_SB1` | `DEMO_VWSAC_SB` | `DEMO_VWSAC_SP` | `DEMO_IMPSAC_DL` | 2 moby: `DEMO_SAC_SB1` | `DEMO_VWSAC_SB` | `DEMO_VWSAC_SP` | `DEMO_IMPSAC_DL` |
+|---|---|---|---|---|---|---|---|---|
+| 40 | 112,3 | 109,4 (−3,0*) | 110,1 (−2,2*) | 102,1 (−10,3*) | 107,8 | 99,7 (−8,0*) | 103,9 (−3,9*) | 101,8 (−6,0*) |
+| 45 | 122,8 | 118,0 (−4,8*) | 119,4 (−3,4*) | 111,8 (−11,1*) | 121,2 | 117,4 (−3,8*) | 117,8 (−3,4*) | 113,6 (−7,6*) |
+| 50 | 132,0 | 125,8 (−6,2*) | 125,1 (−6,9*) | 125,5 (−6,4*) | 123,1 | 121,4 (−1,7*) | 119,2 (−3,9*) | 126,4 (+3,3*) |
+| 55 | 140,9 | 131,2 (−9,7*) | 127,7 (−13,2*) | 131,6 (−9,3*) | 126,2 | 123,9 (−2,3*) | 124,8 (−1,4*) | 134,6 (+8,4*) |
+| 59 | 140,9 | 133,3 (−7,6*) | 127,6 (−13,3*) | 133,3 (−7,7*) | 122,2 | 124,0 (+1,8*) | 121,2 (−1,0*) | 136,5 (+14,3*) |
+
+Przy 1 mobie `DEMO_SAC_SB1` wygrywa na każdym levelu: dwa starsze buildy Succubusa tracą 2,2-4,8 kills/h na 40-45, `DEMO_IMPSAC_DL` ok. 10-11, a na 50-59 wszystkie trzy 6-13. Tabela mierzy build z jego regułami po levelach (`DEMO_SAC_SB1` od 49 i 54), więc część różnicy
+od 49 to reguły, a nie talenty.
 
 ## Build na level 40 (31 punktów)
 
@@ -129,6 +147,8 @@ Szczegóły i tabele odporności: `reports/mob-hp-2026-11-30/final_m1.md`.
 npm run forever:discover -- --level 40 --profile average --seed 1 --mobs 1 --policy BEST_1MOB --workers 4 --out /tmp/l40_m1 --state /tmp/l40_m1.state.json
 # Plan 41-59 z tunerem rotacji po levelach i odpornością (kilkanaście minut)
 npm run forever:plan -- --discover /tmp/l40_m1.json --level 40 --to 59 --tune --workers 4 --out /tmp/final_m1
+# Wbudowane buildy obok siebie (tabela w sekcji „Wbudowane buildy w aplikacji")
+npm run forever:builtin-compare -- --builds DEMO_SAC_SB1,DEMO_VWSAC_SB,DEMO_VWSAC_SP,DEMO_IMPSAC_DL --levels 40,45,50,55,59 --mobs 1,2 --sessions 150
 # Ten sam build, dwa fillery albo dwie rotacje, trzy modele kary (--a, --b to wyniki Odkrywania)
 npm run forever:filler-ab -- --a /tmp/l40_m1.json --b reports/mob-hp-2026-11-30/discover_L40_sp.json --level 40 --path fel_vitality,improved_life_tap,improved_corruption,improved_corruption,improved_corruption --penalty none,partial,classic
 ```

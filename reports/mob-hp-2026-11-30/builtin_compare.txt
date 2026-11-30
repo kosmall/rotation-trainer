@@ -1,0 +1,22 @@
+
+> rotation-trainer@0.0.0 forever:builtin-compare
+> tsx scripts/forever-builtin-compare.ts --builds DEMO_SAC_SB1,DEMO_VWSAC_SB,DEMO_VWSAC_SP,DEMO_IMPSAC_DL --levels 40,45,50,55,59 --mobs 1,2 --sessions 150
+
+
+== 1 mob(s) per pull, policy BEST_1MOB, profile average, 150 sessions
+level | DEMO_SAC_SB1            | DEMO_VWSAC_SB           | DEMO_VWSAC_SP           | DEMO_IMPSAC_DL          
+   40 | 112.3 (reference)       | 109.4 (-3.0*)           | 110.1 (-2.2*)           | 102.1 (-10.3*)          
+   45 | 122.8 (reference)       | 118.0 (-4.8*)           | 119.4 (-3.4*)           | 111.8 (-11.1*)          
+   50 | 132.0 (reference)       | 125.8 (-6.2*)           | 125.1 (-6.9*)           | 125.5 (-6.4*)           
+   55 | 140.9 (reference)       | 131.2 (-9.7*)           | 127.7 (-13.2*)          | 131.6 (-9.3*)           
+   59 | 140.9 (reference)       | 133.3 (-7.6*)           | 127.6 (-13.3*)          | 133.3 (-7.7*)           
+
+== 2 mob(s) per pull, policy BEST_2MOB, profile average, 150 sessions
+level | DEMO_SAC_SB1            | DEMO_VWSAC_SB           | DEMO_VWSAC_SP           | DEMO_IMPSAC_DL          
+   40 | 107.8 (reference)       | 99.7 (-8.0*)            | 103.9 (-3.9*)           | 101.8 (-6.0*)           
+   45 | 121.2 (reference)       | 117.4 (-3.8*)           | 117.8 (-3.4*)           | 113.6 (-7.6*)           
+   50 | 123.1 (reference)       | 121.4 (-1.7*)           | 119.2 (-3.9*)           | 126.4 (+3.3*)           
+   55 | 126.2 (reference)       | 123.9 (-2.3*)           | 124.8 (-1.4*)           | 134.6 (+8.4*)           
+   59 | 122.2 (reference)       | 124.0 (+1.8*)           | 121.2 (-1.0*)           | 136.5 (+14.3*)          
+
+(* = difference to the first build significant, 95% paired interval)
