@@ -125,6 +125,16 @@ poprzednim.
 npm run forever:discover -- --level 40                       # pełne wyszukiwanie (ok. 15-20 min na 4 rdzeniach dla levelu 40)
 npm run forever:discover -- --level 40 --quick               # szybki przebieg do sprawdzenia (kilka minut)
 npm run forever:discover -- --level 45 --param wrack_dmg_mult=1.3 --mobs 2 --profile good
+npm run forever:discover -- --level 40 --mobs 2 --policy BEST_2MOB --out /tmp/l40_m2 --state /tmp/l40_m2.state.json
+npm run forever:discover -- --level 40 --fillers sb_r1 --pets succubus,voidwalker   # tylko ten filler i ci demoni
+```
+
+`--policy ID` ustawia politykę Life Tapa jak w aplikacji (`BEST_1MOB`, `BEST_2MOB`, `USER`, `NO_LIFE_TAP`; bez niej CLI liczy na parametrach domyślnych), `--fillers a,b` i `--pets a,b` (`none` = bez peta) zawężają przestrzeń, a `--out` nadaje nazwę plikom raportu (domyślnie nadpisują zapisane `reports/forever_discover_L<level>.*`).
+
+**Od wyniku do planu: `forever:plan`.** Bierze jeden lub kilka plików wyniku (`.json`), z każdego najlepszy build każdego archetypu (do `--max` na plik, bez powtórzeń), uzupełnia je do `--to` (domyślnie 59) z wagą XP (`--weighting xp|equal`), liczy odporność na założenia modelu, mierzy każdą drogę jeszcze raz na świeżych sesjach (sparowane porównanie czasu całej drogi i pierwszych sześciu leveli) i zapisuje raport z planem najszybszej drogi (`--out nazwa` daje `.md`, `.json` i `.build.json`; ten ostatni importujesz w „Własny build"). `--param klucz=wartość` podstawia zmierzone wartości założeń w bazie i w każdym scenariuszu, `--tune` dolicza rotację po levelach, `--quick` skraca budżety.
+
+```bash
+npm run forever:plan -- --discover reports/forever_discover_L40.json --level 40 --to 59 --mobs 1 --policy BEST_1MOB --out reports/plan_L40
 ```
 
 - **Co jest przeszukiwane:** rozkład punktów talentów na tym levelu (kolejność nie ma znaczenia); rotacja: które
