@@ -33,7 +33,8 @@ describe('the demon in the ranking table', () => {
       const m = row.metrics;
       const tr = within(table).getByRole('row', { name: new RegExp(`\\b${m.variant}\\b`) });
       const cells = [...tr.children].map((c) => c.textContent);
-      expect(cells[at('HP%/zab.')]).toBe(`${m.hpPctPerKill.toFixed(1)}%`);
+      expect(cells[at('HP%/zab.')]).toBe(`${(-m.hpPctPerKill).toFixed(1)}%`);
+      expect(Number(cells[at('HP/zab.')])).toBeCloseTo(-m.hpPerKill, 0);
       expect(cells[at('HP Peta/zab.')]).toBe(m.petHpPerKill == null ? '–' : (-m.petHpPerKill).toFixed(0));
       expect(cells[at('HP% Peta/zab.')]).toBe(m.petHpPctPerKill == null ? '–' : `${(-m.petHpPctPerKill).toFixed(1)}%`);
       // the demon loses health in a fight, and a loss is shown below zero

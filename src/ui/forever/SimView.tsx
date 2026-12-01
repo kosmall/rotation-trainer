@@ -55,8 +55,8 @@ export function RankingTable({ ranking, highlight, onOpenBuild, selected, onTogg
               <th scope="col">vs najlepszy (95% CI)</th>
               <th scope="col">TTK s</th>
               <th scope="col">Mana/zab.</th>
-              <th scope="col">HP/zab.</th>
-              <th scope="col" title="Strata HP na zabicie jako procent maksymalnego HP postaci">HP%/zab.</th>
+              <th scope="col" title="Zmiana HP postaci na zabicie, po odjęciu leczenia (Drain Life itp.): strata jest ujemna">HP/zab.</th>
+              <th scope="col" title="Zmiana HP postaci na zabicie jako procent jej maksymalnego HP: strata jest ujemna">HP%/zab.</th>
               <th scope="col" title="Zmiana HP demona na zabicie, po odjęciu leczenia w walce: strata jest ujemna">HP Peta/zab.</th>
               <th scope="col" title="Zmiana HP demona na zabicie jako procent jego maksymalnego HP: strata jest ujemna">HP% Peta/zab.</th>
               <th scope="col">Picie s</th>
@@ -96,8 +96,8 @@ export function RankingTable({ ranking, highlight, onOpenBuild, selected, onTogg
                   <td>{r.vsBest ? `${f(r.vsBest.mean)} (${f(r.vsBest.ci95[0])}…${f(r.vsBest.ci95[1])})${r.vsBest.significant ? '' : ' ≈'}` : 'najlepszy'}</td>
                   <td>{f(m.ttkMean)}</td>
                   <td>{f(m.manaPerKill, 0)}</td>
-                  <td>{f(m.hpPerKill, 0)}</td>
-                  <td>{m.hpPctPerKill == null ? '–' : `${f(m.hpPctPerKill, 1)}%`}</td>
+                  <td>{change(m.hpPerKill, 0)}</td>
+                  <td>{m.hpPctPerKill == null ? '–' : `${change(m.hpPctPerKill, 1)}%`}</td>
                   <td>{m.petHpPerKill == null ? '–' : change(m.petHpPerKill, 0)}</td>
                   <td>{m.petHpPctPerKill == null ? '–' : `${change(m.petHpPctPerKill, 1)}%`}</td>
                   <td>{f(m.drinkSecPerKill)}</td>
