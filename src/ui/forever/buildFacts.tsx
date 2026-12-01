@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
-import type { BuildVariant } from '../../forever/builds';
+import { ranksAt, type BuildVariant } from '../../forever/builds';
+import { sacrificeDemon, summonDemon } from '../../forever/effects';
 import type { LevelRule } from '../../forever/level-rules';
 import { FILLER_NAME, rotationLabel, WRACK_FLOOR, type FillerGene } from '../../forever/rotation-genes';
 import { getSpell } from '../../forever/spells';
+import { demonsAt } from '../../forever/stats';
 import type { Params, Tree } from '../../forever/types';
 import { IconTile } from './IconTile';
 import type { TunePlan } from '../../forever/tune';
@@ -111,18 +113,52 @@ const GENE_FILLER_SPELL: Record<FillerGene, string> = {
 
 const pctText = (f: number): string => `${String(Math.round(f * 1000) / 10).replace('.', ',')}%`;
 
-/** What a build fights with: pet, Shadow Bolt rank, filler and talent order. */
-export function LoadoutRows({ v, petNote = '', params }: { v: BuildVariant; petNote?: string; params?: Params }) {
+/**
+ * Whether the Demonic Sacrifice effect lasts at a level and pull size, as in the fight: the talent is taken, the demon
+ * to sacrifice is learned, and no demon is summoned after it (with Demonic Pact only the same demon ends it).
+ */
+function sacrificeLiveAt(v: BuildVariant, level: number, mobs: number): boolean {
+  const demons = demonsAt(v, level, mobs);
+  const ranks = ranksAt(v, level);
+  if (!demons.sacrificed || !ranks.demonic_sacrifice) return false;
+  const after = sacrificeDemon({ out: demons.sacrificed, sacrificed: null });
+  return (demons.pet ? summonDemon(after, demons.pet, Boolean(ranks.demonic_pact)) : after).sacrificed !== null;
+}
+
+/** When the sacrifice of a build works, in words: at the chosen level, or from which level on. */
+function sacrificeText(v: BuildVariant, level: number | undefined, mobs: number): string {
+  const name = PET_NAMES[v.sacrificed as string] ?? (v.sacrificed as string);
+  let first: number | undefined;
+  let now = false;
+  try {
+    now = level !== undefined && sacrificeLiveAt(v, level, mobs);
+    for (let l = 10; l <= 60 && first === undefined; l++) if (sacrificeLiveAt(v, l, mobs)) first = l;
+  } catch {
+    return name; // a build found by Discover has no talent order; it only names a sacrifice that works
+  }
+  if (now) return `${name}: działa`;
+  if (first === undefined) return `${name}: nie działa w tym buildzie (potrzebne Demonic Sacrifice i Demonic Pact)`;
+  if (level !== undefined && level >= first) return `${name}: na levelu ${level} nie działa`;
+  const pact = v.pet ? ' (Demonic Pact)' : '';
+  return `${name}: działa od levelu ${first}${pact}${level === undefined ? '' : `, na levelu ${level} jeszcze nie`}`;
+}
+
+/** What a build fights with: pet, the sacrificed demon (with when it works), Shadow Bolt rank, filler and talent order. */
+export function LoadoutRows({ v, petNote = '', params, level, mobs = 1 }: { v: BuildVariant; petNote?: string; params?: Params; level?: number; mobs?: number }) {
   const floor = wrackFloor(v, params);
   const fillerSpells = floor > 0 ? ['wrack', 'drain_life'] : FILLER_SPELLS[v.filler];
   return (
     <>
       <FactRow label="Pet" icons={v.pet ? <IconTile kind="pet" id={v.pet} name={PET_NAMES[v.pet] ?? v.pet} size={28} /> : null}>
         {v.pet ? (PET_NAMES[v.pet] ?? v.pet) : 'brak'}
-        {v.sacrificed ? `, poświęcony: ${PET_NAMES[v.sacrificed] ?? v.sacrificed}` : ''}
         {v.pet_rules ? `; zamiast niego: ${petRulesText(v)}` : ''}
         {petNote}
       </FactRow>
+      {v.sacrificed && (
+        <FactRow label="Poświęcony" icons={<IconTile kind="pet" id={v.sacrificed} name={PET_NAMES[v.sacrificed] ?? v.sacrificed} size={28} />}>
+          {sacrificeText(v, level, mobs)}
+        </FactRow>
+      )}
       {v.genes ? (
         <FactRow label="Filler" icons={<IconTile kind="spell" id={GENE_FILLER_SPELL[v.genes.filler]} name={spellName(GENE_FILLER_SPELL[v.genes.filler])} size={28} />}>
           {FILLER_NAME[v.genes.filler]}

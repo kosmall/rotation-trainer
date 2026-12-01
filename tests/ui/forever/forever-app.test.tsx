@@ -202,7 +202,8 @@ describe('ForeverApp', () => {
     window.localStorage.setItem('wow-forever-sim:settings:v1', JSON.stringify({ level: 10 }));
     render(<ForeverApp view="builds" runner={runner} />);
     fireEvent.change(screen.getByLabelText('Build'), { target: { value: 'DEMO_PACT_R1' } });
-    expect(screen.getByText('Succubus, poświęcony: Imp; na levelu 10 jeszcze niedostępny, walczy Voidwalker')).toBeTruthy();
+    expect(screen.getByText('Succubus; na levelu 10 jeszcze niedostępny, walczy Voidwalker')).toBeTruthy();
+    expect(screen.getByText('Imp: działa od levelu 40 (Demonic Pact), na levelu 10 jeszcze nie')).toBeTruthy();
   });
 
   it('names the demon a pet rule picks for the pull size', () => {

@@ -11,7 +11,7 @@ import { TalentWowheadLink } from './WowheadLink';
 
 const TREE_NAMES: Record<Tree, string> = { aff: 'Affliction', demo: 'Demonology', destro: 'Destruction' };
 
-/** What differs at this level: the build's own demon (or the one to sacrifice) is not learned yet. */
+/** What differs at this level: the build's own demon is not learned yet, or a pet rule picks another. */
 function petNote(v: BuildVariant, level: number, mobs: number): string {
   const at = demonsAt(v, level, mobs);
   let standIn = '';
@@ -20,8 +20,7 @@ function petNote(v: BuildVariant, level: number, mobs: number): string {
     const why = v.pet && !demonLearned(v.pet, level) ? 'jeszcze niedostępny' : `przy ${mobs} ${mobs === 1 ? 'mobie' : 'mobach'}`;
     standIn = `; na levelu ${level} ${why}, walczy ${PET_NAMES[at.pet] ?? at.pet}`;
   }
-  const noSacrifice = v.sacrificed && at.sacrificed === null ? `; na levelu ${level} nie ma jeszcze kogo poświęcić` : '';
-  return standIn + noSacrifice;
+  return standIn;
 }
 
 /** One build: talent points per tree at the level, the order points were spent, the next pick; a button to its rotation. */
@@ -54,7 +53,7 @@ export function BuildsView({ level, mobs = 1, ids = VARIANT_IDS, id, onIdChange:
         <FactRow label="Rotacja" icons={<IconTile {...rotationIcon(v)} name={rotationTitle(v)} size={28} />}>
           {rotationTitle(v)}
         </FactRow>
-        <LoadoutRows v={v} petNote={petNote(own, level, mobs)} />
+        <LoadoutRows v={v} petNote={petNote(own, level, mobs)} level={level} mobs={mobs} />
         <FactRow label={`Punkty na levelu ${level}`}>{snap.points}</FactRow>
         {(Object.keys(TREE_NAMES) as Tree[]).map((t) => (
           <FactRow key={t} label={TREE_NAMES[t]} icons={<IconTile {...TREE_ICONS[t]} name={TREE_NAMES[t]} size={28} />}>

@@ -101,7 +101,7 @@ export function RotationFlow({ v: build, params, level, mobs }: { v: BuildVarian
     <section className="fv-panel">
       <h2>{rotationTitle(v)}</h2>
       <dl className="fv-facts fv-facts-icons">
-        <LoadoutRows v={v} params={params} petNote={v.pet ? standInNote(v.pet) : ''} />
+        <LoadoutRows v={v} params={params} petNote={v.pet ? standInNote(v.pet) : ''} level={level} mobs={mobs} />
       </dl>
       <p className="fv-note">Po każdym rzucie (GCD) sprawdzasz warunki od góry. Pierwszy spełniony krok, na którego czar Cię stać, jest rzucany, po czym wracasz na początek.</p>
       <ol className="fv-flow" aria-label={`Diagram rotacji ${id}`}>
