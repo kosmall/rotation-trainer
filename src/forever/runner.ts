@@ -106,6 +106,10 @@ export interface SessionResult {
   manaFromLifeTap: number;
   damageTaken: number;
   healed: number;
+  /** Net health lost (damage taken minus healed) as a fraction of maximum health, summed over the pulls: the player's, and the demon's (pulls with a demon). */
+  hpLostFrac: number;
+  petHpLost: number;
+  petHpLostFrac: number;
   gcdBusyMs: number;
   castWasteMs: number;
   castCount: number;
@@ -144,7 +148,7 @@ export function runSession(cfg: CellConfig, seed: number): SessionResult {
   const ltRank = rankAt('life_tap', 'max', level);
   const out: SessionResult = {
     seed, totalSec: 0, kills: 0, pulls: 0, pullSec: 0, restSec: 0, drinkSec: 0, eatSec: 0, lifeTapSec: 0, transitionSec: 0, resummonSec: 0, deathSec: 0, breaks: 0,
-    pullsWithoutBreak: 0, deaths: 0, petDeaths: 0, funnelSec: 0, consumeUses: 0, consumeSec: 0, petStartHpSum: 0, petPulls: 0, manaSpent: 0, manaFromLifeTap: 0, damageTaken: 0, healed: 0, gcdBusyMs: 0, castWasteMs: 0, castCount: 0, ttkPerMob: [],
+    pullsWithoutBreak: 0, deaths: 0, petDeaths: 0, funnelSec: 0, consumeUses: 0, consumeSec: 0, petStartHpSum: 0, petPulls: 0, manaSpent: 0, manaFromLifeTap: 0, damageTaken: 0, healed: 0, hpLostFrac: 0, petHpLost: 0, petHpLostFrac: 0, gcdBusyMs: 0, castWasteMs: 0, castCount: 0, ttkPerMob: [],
     threatSwitches: 0, timeouts: 0, eurekaUses: 0,
   };
   let mana = stats.maxMana * params.rest_to_mana_pct;
@@ -291,6 +295,11 @@ export function runSession(cfg: CellConfig, seed: number): SessionResult {
     out.lifeTapSec += (r.lifeTapCount * gcd) / 1000;
     out.damageTaken += r.damageTaken;
     out.healed += r.healed;
+    if (r.maxHp > 0) out.hpLostFrac += (r.damageTaken - r.healed) / r.maxHp;
+    if (r.petMaxHp > 0) {
+      out.petHpLost += r.petHpLost - r.petHpHealed;
+      out.petHpLostFrac += (r.petHpLost - r.petHpHealed) / r.petMaxHp;
+    }
     out.gcdBusyMs += r.gcdBusyMs;
     out.castWasteMs += r.castWasteMs;
     out.castCount += r.castCount;
@@ -351,6 +360,11 @@ export interface CellMetrics {
   manaPerKill: number;
   netManaPerKill: number;
   hpPerKill: number;
+  /** Net health lost per kill as a percent of the warlock's maximum health. */
+  hpPctPerKill: number;
+  /** The same for the demon (health, percent of its maximum); null without a demon. */
+  petHpPerKill: number | null;
+  petHpPctPerKill: number | null;
   drinkSecPerKill: number;
   eatSecPerKill: number;
   lifeTapSecPerKill: number;
@@ -396,6 +410,9 @@ export function aggregate(cfg: CellConfig, sessions: readonly SessionResult[]): 
     manaPerKill: perKill(sum((s) => s.manaSpent)),
     netManaPerKill: perKill(sum((s) => s.manaSpent - s.manaFromLifeTap)),
     hpPerKill: perKill(sum((s) => s.damageTaken - s.healed)),
+    hpPctPerKill: perKill(100 * sum((s) => s.hpLostFrac)),
+    petHpPerKill: sum((s) => s.petPulls) > 0 ? perKill(sum((s) => s.petHpLost)) : null,
+    petHpPctPerKill: sum((s) => s.petPulls) > 0 ? perKill(100 * sum((s) => s.petHpLostFrac)) : null,
     drinkSecPerKill: perKill(sum((s) => s.drinkSec)),
     eatSecPerKill: perKill(sum((s) => s.eatSec)),
     lifeTapSecPerKill: perKill(sum((s) => s.lifeTapSec)),

@@ -85,6 +85,9 @@ export interface PullResult {
   threatSwitches: number;
   playerDamage: number;
   petDamage: number;
+  /** Demon health lost in the pull (damage it took, an overkill not counted) and health it got back in the pull (Demonic Energies). */
+  petHpLost: number;
+  petHpHealed: number;
   trace: string[];
 }
 
@@ -246,7 +249,7 @@ export function simulatePull(cfg: PullConfig, seed: number): PullResult {
   let res: PullResult = {
     pullSec: 0, mobsKilled: 0, mobsInPull: nMobs, killTimesSec: [], manaSpent: 0, manaFromLifeTap: 0, lifeTapCount: 0, lifeTapHpSpent: 0, damageTaken: 0, healed: 0,
     startMana, endMana: 0, startHp, endHp: 0, maxMana, maxHp, gcdBusyMs: 0, castWasteMs: 0, castCount: 0, petDied: false, endPetHp: 0, petMaxHp: pet.maxHp, endPetMana: 0, petMaxMana, petKind, playerDied: false, timedOut: false,
-    soulHarvestProcs: 0, soulHarvestLeftMs: 0, eurekaUses: 0, eurekaCdLeftMs: 0, eurekaBuffLeftMs: 0, rates: { mobHp: 0, fillerDps: 0, petDps: 0, dpsEstimate: 0, dotsDps: 0, drainSoulDps: 0 }, nightfallProcs: 0, brandHits: 0, threatSwitches: 0, playerDamage: 0, petDamage: 0, trace,
+    soulHarvestProcs: 0, soulHarvestLeftMs: 0, eurekaUses: 0, eurekaCdLeftMs: 0, eurekaBuffLeftMs: 0, rates: { mobHp: 0, fillerDps: 0, petDps: 0, dpsEstimate: 0, dotsDps: 0, drainSoulDps: 0 }, nightfallProcs: 0, brandHits: 0, threatSwitches: 0, playerDamage: 0, petDamage: 0, petHpLost: 0, petHpHealed: 0, trace,
   };
 
   const firstAlive = (): Mob | undefined => mobs.find((m) => m.alive);
@@ -339,7 +342,11 @@ export function simulatePull(cfg: PullConfig, seed: number): PullResult {
       res.playerDamage += amount;
       m.threatPlayer += amount * threatMult;
       const heal = effectNum('demonic_energies', 'petHealFracAtMax') * (rk(ranks, 'demonic_energies') / 2);
-      if (heal > 0 && petAlive) pet.hp = Math.min(pet.maxHp, pet.hp + amount * heal);
+      if (heal > 0 && petAlive) {
+        const before = pet.hp;
+        pet.hp = Math.min(pet.maxHp, pet.hp + amount * heal);
+        res.petHpHealed += pet.hp - before;
+      }
     } else {
       res.petDamage += amount;
       m.threatPet += amount * threatMult;
@@ -765,7 +772,9 @@ export function simulatePull(cfg: PullConfig, seed: number): PullResult {
     m.swingAt += Math.round(params.mob_swing_sec * 1000);
     if (m.target === 'pet' && petAlive) {
       const red = armorReduction(pet.armor, level) + (petKind === 'voidwalker' ? effectNum('master_demonologist', 'voidwalkerPhysReduce') * (rk(ranks, 'master_demonologist') / 5) : 0);
-      pet.hp -= swing * (1 - Math.min(0.9, red));
+      const hit = swing * (1 - Math.min(0.9, red));
+      res.petHpLost += Math.min(hit, Math.max(0, pet.hp));
+      pet.hp -= hit;
       if (pet.hp <= 0) petDies();
       return;
     }
@@ -773,6 +782,7 @@ export function simulatePull(cfg: PullConfig, seed: number): PullResult {
     if (soulLink && petAlive) {
       const share = dmg * effectNum('soul_link', 'petShare');
       dmg -= share;
+      res.petHpLost += Math.min(share, Math.max(0, pet.hp));
       pet.hp -= share;
       if (pet.hp <= 0) petDies();
     }

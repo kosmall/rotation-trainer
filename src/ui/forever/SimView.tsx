@@ -51,6 +51,9 @@ export function RankingTable({ ranking, highlight, onOpenBuild, selected, onTogg
               <th scope="col">TTK s</th>
               <th scope="col">Mana/zab.</th>
               <th scope="col">HP/zab.</th>
+              <th scope="col" title="Strata HP na zabicie jako procent maksymalnego HP postaci">HP%/zab.</th>
+              <th scope="col" title="Strata HP demona na zabicie (obrażenia minus leczenie w walce)">HP Peta/zab.</th>
+              <th scope="col" title="Strata HP demona na zabicie jako procent jego maksymalnego HP">HP% Peta/zab.</th>
               <th scope="col">Picie s</th>
               <th scope="col">Jedzenie s</th>
               <th scope="col">Life Tap s</th>
@@ -89,6 +92,9 @@ export function RankingTable({ ranking, highlight, onOpenBuild, selected, onTogg
                   <td>{f(m.ttkMean)}</td>
                   <td>{f(m.manaPerKill, 0)}</td>
                   <td>{f(m.hpPerKill, 0)}</td>
+                  <td>{m.hpPctPerKill == null ? '–' : `${f(m.hpPctPerKill, 1)}%`}</td>
+                  <td>{m.petHpPerKill == null ? '–' : f(m.petHpPerKill, 0)}</td>
+                  <td>{m.petHpPctPerKill == null ? '–' : `${f(m.petHpPctPerKill, 1)}%`}</td>
                   <td>{f(m.drinkSecPerKill)}</td>
                   <td>{f(m.eatSecPerKill)}</td>
                   <td>{f(m.lifeTapSecPerKill)}</td>
