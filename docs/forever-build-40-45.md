@@ -122,6 +122,9 @@ Szczegóły i tabele odporności: `reports/mob-hp-2026-11-30/final_m1.md`.
 
 - **Do levelu 48:** Bane of Agony, Corruption i Immolate, gdy oczekiwany czas zabicia ≥ 6 s (przy średnim czasie zabicia 19,8 s prawie zawsze), potem filler Shadow Bolt **rank 1** (nie wyższy),
   Drain Life gdy Twoje HP ≤ 70%. Bez Curse of the Elements. Od 49 i od 54 zmiana wg tabeli wyżej.
+- **Searing Pain (Demonic Brand) po DoT-ach** (od 1 XII, kolejność właściciela buildu: Eureka! obejmuje wtedy dłużej Shadow Bolty): najpierw DoT-y, potem Searing Pain, odświeżany po wygaśnięciu Brandu.
+  W symulatorze z Eureką wobec Searing Pain na początku (400 sesji): +2,7 kills/h na 37, +1,1 na 40, −1,0 na 45, −0,1 na 50, +1,6 na 55, +2,6 na 59 (1 mob; przy 2 mobach +0,5 na 37 i −1,2 na 45).
+  Pozostałe liczby w tym dokumencie i plik do importu pochodzą sprzed tej zmiany (Searing Pain na początku).
 - **Pet:** przywołaj Voidwalkera, użyj Demonic Sacrifice, potem przywołaj Succubusa. Nie przywołuj Voidwalkera ponownie (anuluje poświęcenie), a po 2 godzinach powtórz Sacrifice.
 - **Life Tap** (polityka `BEST_1MOB`): w walce gdy mana < 60% i HP > 80%, albo mana < 20% i HP > 30%; między mobami gdy HP ≥ 65% i mana < 90%; przerwa na jedzenie i picie poniżej 40% HP.
   Przy 2 mobach (`BEST_2MOB`): w walce gdy mana < 50% i HP > 50%; między mobami przy HP ≥ 65%; przerwa poniżej 50% HP. **Life Tap jest tu ważny:** bez niego build traci 13% (112,8 zamiast 129,2), a dawna reguła `USER` o ok. 4% (123,9). Filler zależy od tej reguły (zob. „Zgodność z wcześniejszymi badaniami"): ten dokument zakłada `BEST_1MOB`.

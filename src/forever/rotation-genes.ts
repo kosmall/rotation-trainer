@@ -44,6 +44,8 @@ export interface RotationGenes {
   alt?: { when: AltWhen; filler: FillerGene };
   /** Per-effect time-to-kill floors that replace `minTtkSec` for those effects. */
   dotTtk?: Partial<Record<DotKey, MinTtk>>;
+  /** Searing Pain for Demonic Brand comes after the damage over time effects; absent = before them. */
+  brandAfterDots?: boolean;
 }
 
 export const DOT_KEYS = ['coe', 'agony', 'corruption', 'siphon', 'immolate'] as const;
@@ -69,6 +71,7 @@ export function rotationId(g: RotationGenes): string {
   if (g.alt) id += `/alt:${g.alt.when}:${g.alt.filler}`;
   const per = DOT_KEYS.filter((k) => g[k] && g.dotTtk?.[k] !== undefined && g.dotTtk[k] !== g.minTtkSec).map((k) => `${DOT_SHORT[k]}${g.dotTtk?.[k]}`);
   if (per.length) id += `/ttk:${per.join(',')}`;
+  if (g.brandAfterDots) id += '/brandlast';
   return id;
 }
 
@@ -83,6 +86,7 @@ export function rotationLabel(g: RotationGenes): string {
   if (floors.some((k) => ttkOf(g, k) !== g.minTtkSec)) s += `; if TTK ≥ ${floors.map((k) => `${DOT_NAME[k]} ${ttkOf(g, k)} s`).join(', ')}`;
   else if (dots.length && g.minTtkSec > 0) s += `; DoTs if TTK ≥ ${g.minTtkSec} s`;
   if (g.alt) s += `; ${FILLER_NAME[g.alt.filler]} when ${ALT_WHEN_NAME[g.alt.when]}`;
+  if (g.brandAfterDots) s += '; Searing Pain after the DoTs';
   return s;
 }
 
@@ -146,17 +150,20 @@ export function buildRotation(g: RotationGenes, p: Params): DataRotation {
   const sbRank = SB_RANK[g.filler];
 
   step('trance_shadow_bolt', 'shadow_bolt', sbRank ?? 'max', { op: 'proc', id: 'shadow_trance' });
-  step(
-    'brand_refresh',
-    'searing_pain',
-    'max',
-    all({ op: 'talent_rank_at_least', id: 'demonic_brand', rank: 1 }, { op: 'pet_alive' }, knows('searing_pain'), { op: 'brand_needs_refresh', marginSec: 1.5 }),
-  );
+  const brand = (): void =>
+    step(
+      'brand_refresh',
+      'searing_pain',
+      'max',
+      all({ op: 'talent_rank_at_least', id: 'demonic_brand', rank: 1 }, { op: 'pet_alive' }, knows('searing_pain'), { op: 'brand_needs_refresh', marginSec: 1.5 }),
+    );
+  if (!g.brandAfterDots) brand();
   if (on.coe) step('curse_of_elements', 'curse_of_elements', 'max', all(skip, not({ op: 'target_has_curse' }), knows('curse_of_elements'), ttkCond(floorOf('coe'))));
   if (on.agony) step('bane_of_agony', 'bane_of_agony', 'max', all(skip, lacksDot('bane_of_agony'), knows('bane_of_agony'), ttkCond(floorOf('agony'))));
   if (on.corruption) step('corruption', 'corruption', 'max', all(lacksDot('corruption'), knows('corruption'), ttkCond(floorOf('corruption'))));
   if (on.siphon) step('siphon_life', 'siphon_life', 'max', all(knows('siphon_life'), lacksDot('siphon_life'), ttkCond(floorOf('siphon'))));
   if (on.immolate) step('immolate', 'immolate', 'max', all(knows('immolate'), lacksDot('immolate'), ttkCond(floorOf('immolate'))));
+  if (g.brandAfterDots) brand();
   if (on.drainSoulFinisher)
     step(
       'drain_soul_finisher',
@@ -229,9 +236,11 @@ export function parseGenes(raw: unknown): RotationGenes | undefined {
       dotTtk[k as DotKey] = v as MinTtk;
     }
   }
+  if (o.brandAfterDots !== undefined && typeof o.brandAfterDots !== 'boolean') return undefined;
   return {
     ...(alt ? { alt } : {}),
     ...(dotTtk ? { dotTtk } : {}),
+    ...(o.brandAfterDots ? { brandAfterDots: true } : {}),
     coe: o.coe as boolean,
     agony: o.agony as boolean,
     corruption: o.corruption as boolean,
