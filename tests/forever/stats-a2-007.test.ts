@@ -10,10 +10,10 @@ import { demonArmorOf, lifeTapGain, playerStatsFor } from '../../src/forever/sta
 describe('pinned effective values of the stats.ts talent constants (no value change)', () => {
   it('Demonic Embrace: +3% Stamina per rank', () => {
     const exact: [number, number, number, number][] = [
-      // level, stamina at 5/5, max HP at 0/5, max HP at 5/5
-      [40, 97.75, 1304, 1432],
-      [50, 125.35, 1889, 2053],
-      [59, 151.225, 2501, 2698],
+      // level, stamina at 5/5, max HP at 0/5, max HP at 5/5 (re-pinned 2 Dec 2026: 15 health per Stamina above 20 since the 1 Dec hotfix, was 10)
+      [40, 97.75, 1629, 1820],
+      [50, 125.35, 2334, 2579],
+      [59, 151.225, 3059, 3354],
     ];
     for (const [L, sta5, hp0, hp5] of exact) {
       const a = playerStatsFor(L, 'average', {});

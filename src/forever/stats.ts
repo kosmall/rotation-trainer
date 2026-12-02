@@ -22,7 +22,7 @@ const BASE = baseJson as unknown as {
 };
 const LV = levelsJson as unknown as {
   profiles: Record<string, Record<string, Pair> | string | boolean>;
-  consumables: { drink: { fromLevel: number; manaPerSec: number }[]; food: { fromLevel: number; hpPerSec: number }[] };
+  consumables: { drinkMult: number; foodMult: number; drink: { fromLevel: number; manaPerSec: number }[]; food: { fromLevel: number; hpPerSec: number }[] };
   demonArmor: { ranks: [number, number][] };
   pets: Record<string, Record<string, unknown>>;
 };
@@ -110,9 +110,13 @@ const prof = (profile: string, key: string, level: number): number => {
   return Math.max(0, at40 + per * (level - 40));
 };
 
-/** Classic Stamina to health: the first 20 points give 1 each, the rest 10 each. */
+/**
+ * Stamina to health: the first 20 points give 1 each, the rest 15 each (Blizzard hotfix 1 Dec 2026: "now provides 15 health
+ * per point (was 10 health per point) of Stamina above 20 points"; Classic and Forever until 30 Nov: 10).
+ */
+export const HEALTH_PER_STAMINA = 15;
 export function healthFromStamina(sta: number): number {
-  return Math.min(sta, 20) + 10 * Math.max(sta - 20, 0);
+  return Math.min(sta, 20) + HEALTH_PER_STAMINA * Math.max(sta - 20, 0);
 }
 
 /** Classic Intellect to mana: the first 20 points give 1 each, the rest 15 each. */
@@ -172,8 +176,8 @@ export function playerStatsFor(level: number, profile: string, ranks: Ranks, del
     critPct: prof(profile, 'critPct', lv) + (delta.critPct ?? 0),
     hitPct: prof(profile, 'hitPct', lv) + (delta.hitPct ?? 0),
     armor: base.agi * 2 + prof(profile, 'armor', lv),
-    foodHpPerSec: consumableRate(LV.consumables.food, lv, 'hpPerSec'),
-    drinkManaPerSec: consumableRate(LV.consumables.drink, lv, 'manaPerSec'),
+    foodHpPerSec: consumableRate(LV.consumables.food, lv, 'hpPerSec') * LV.consumables.foodMult,
+    drinkManaPerSec: consumableRate(LV.consumables.drink, lv, 'manaPerSec') * LV.consumables.drinkMult,
   };
 }
 

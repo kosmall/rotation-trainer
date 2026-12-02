@@ -35,7 +35,7 @@ Kolejność: najpierw założenia, które w scenariuszach odporności (`Sprawdź
 | `pet_dmg_mult` | 1 | obrażenia peta względem tabel | obrażenia peta z dziennika walki w kilku walkach, na sekundę walki, dla tego samego peta i levelu |
 | `drain_dmg_mult` | 1 | siła Drain Life i Drain Soul | wartość ticka Drain Life z dziennika walki przy znanej mocy zaklęć |
 | `transition_sec` | 8 | czas między końcem walki a pierwszym czarem w następnym pullu | stoper na własnej trasie, średnia z około 20 pulli |
-| `mob_swing_sec`, `mob_dmg_mult` | 2, 1 | atak mobów (decyduje o odpoczynku i zgonach) | obrażenia i odstęp ataków z dziennika walki |
+| `mob_swing_sec`, `mob_dmg_mult` | 2, 1,15 (od hotfixu z 1.12: obrażenia mobów w świecie +20%, wartość to nasz szacunek 0,96 x 1,20) | atak mobów (decyduje o odpoczynku i zgonach) | obrażenia i odstęp ataków z dziennika walki |
 | `pet_hit_chance` | 0.92 | trafienie peta | trafienia i pudła z dziennika walki |
 | `life_tap_spirit_coeff`, `life_tap_mana_per_health` | 1, 1 | siła Life Tapa | mana zyskana na Life Tap przy znanym Spirit |
 | `pet_ooc_regen_pct_per_sec` | 0.0063 | regeneracja HP peta poza walką (zmierzona dla Voidwalkera) | tylko dla innych demonów |

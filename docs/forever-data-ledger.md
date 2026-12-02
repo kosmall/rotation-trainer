@@ -191,7 +191,7 @@ use Classic for items 1-4 below and to treat them as valid for Forever.
 |---|---|
 | Mob health | Wowhead Forever NPC pages show Health for 46 of the 292 mobs sampled in levels 38-60 (only "discovered" NPCs have stats). **44 of 46 equal the Classic value exactly**, so the pages carry Classic health, not Blizzard's pre-launch increase ("increased the health of higher level creatures", no number). Model: Classic health = class-1 base health x (1.15 + 0.01 x (level-40)) (fits the Classic medians at levels 38, 40, 45, 50, 55); `mob_hp_mult` (default 1.0) is the unknown Forever factor, tested at 1.25 and 1.5. |
 | Mob damage and armor | Classic only: median melee damage per swing of normal mobs by level (line through the medians: -49.5 + 2.97 x level; 65 at 40, 99 at 50, about 126 at 59; levels 13, 27, 32 and 33 corrected on 28 Nov, section 11), attack speed 2.0 s, armor from `creature_template_classlevelstats` (class 1: 1964 at 40, 2999 at 50, 3489 at 59). |
-| Warlock base health and mana | `player_classlevelstats` (class 9): e.g. level 40: 634 health, 923 mana; level 50: 979, 1163; level 59: 1366, 1352. Stamina gives 1 health per point for the first 20 and 10 after; Intellect 1 mana for the first 20 and 15 after (cmangos StatSystem.cpp). Third-party Forever guides say the same (10 per Stamina, 15 per Intellect). (Checked in game, see section 9: health matches, mana does not.) |
+| Warlock base health and mana | `player_classlevelstats` (class 9): e.g. level 40: 634 health, 923 mana; level 50: 979, 1163; level 59: 1366, 1352. Stamina gives 1 health per point for the first 20 and 10 after (**15 after, since the 1 Dec 2026 hotfix**, section 15); Intellect 1 mana for the first 20 and 15 after (cmangos StatSystem.cpp). Third-party Forever guides say the same (10 per Stamina, 15 per Intellect). (Checked in game, see section 9: health matched at 10 per Stamina, **before the 1 Dec 2026 hotfix, which made it 15**, see section 15; mana does not match.) |
 | Gnome warlock base stats | `player_levelstats` (race 7, class 9): level 40: Str 29, Agi 40, Sta 45, Int 79, Spi 75; level 50: 34/46/54/98/93; level 59: 39/52/63/117/111. (Gnome Expansion was first applied as +5% Intellect: wrong in Forever, see section 9.) |
 | Spirit mana regeneration | Classic warlock: (Spirit/5 + 15) per 2 s tick outside the five-second rule (cmangos `OCTRegenMPPerSpirit`). That is 15 mana/s at Spirit 75: much more than the 5.8/s the first versions assumed. After a cast the regeneration waits 5 s (`fsr_sec`). Forever has not published a formula (rankedboost: untested). |
 | Out-of-combat health regeneration | Classic warlock: (Spirit x 0.12 + 1.5) per 2 s tick (cmangos `OCTRegenHPPerSpirit`), about 5 health/s at Spirit 75. Replaces the earlier zero assumption. |
@@ -333,3 +333,27 @@ Voidwalker, an Affliction-style rotation (43 kills, 66 distinct mobs seen, level
 - **Pace of the session:** 43 kills in 44.5 minutes between the first and the last kill (58 per hour including skinning, resting and other activity), median 25 s from the
   first damage to the kill at mob health about 1587. Not comparable with simulated kills per hour (other build, gear above the `average` profile: Shadow 105 at level 36
   where the profiles give 6 / 17 / 31).
+
+## 15. Hotfix of 1 Dec 2026 (Blizzard, "WoW: Forever Hotfixes", entry of 1 Dec)
+
+Read in full on 2 Dec 2026 (https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-1-2026). It is the only entry after 25 Nov. Quotes are Blizzard's.
+Changes that reach the simulation, and what the model does with them:
+
+| Blizzard | Model |
+|---|---|
+| "Stamina now provides 15 health per point (was 10 health per point) of Stamina above 20 points of Stamina." | `HEALTH_PER_STAMINA = 15` in `stats.ts`. Maximum health of a level 40 gnome with the `quest` profile: 1104 -> 1329 (+20%). The developers say about +25% health for a leveling character. |
+| "Health granted by bandages, food, and healing potions ... increased by 25%." | `consumables.foodMult = 1.25` in `levels.json` (the tooltip rows were read on 25 Nov, before the hotfix). Durations unchanged. |
+| "Mana gained from drinks increased by 25%." | `consumables.drinkMult = 1.25`. |
+| "Damage done by all outdoor world enemies increased by 20%." | `mob_dmg_mult` 1.0 -> **1.15** = 0.96 (measured 30 Nov: damage per second about 4% below the model, section 14) x 1.20. **Our estimate**: the notes do not say which levels it covers or how it applies to the 1.5 s / 2.0 s attack mix. Not measured since the hotfix. The sensitivity axis is now 0.9 / 1.15 / 1.4. |
+| "Damage done by enemies in high-level (50+) dungeons increased by 10%." | Dungeons are not modelled: no effect. |
+| Succubus and Incubus "not getting the correct spell critical strike chance" fixed (25 Nov: pets had 0% melee crit, Succubus and Incubus 5% too much crit) | Pet crits are not modelled separately (they are inside the measured averages): no change. |
+| Demonic Sacrifice buff lost at login, Bane of Havoc, Wrack on the action bars | No effect on the numbers. |
+
+**What moved.** Every result of every build: more health (Life Tap costs relatively less, fewer food breaks), faster eating and drinking, harder mobs. Pinned values in
+the tests were re-pinned (variant-genes, Demonic Embrace health, gnome level 40 health). In the pet rules test the Voidwalker rule at level 24 with 2 mobs went from
+15 against 0 kills per hour to 0.1 against 0.0: two mobs at that level are too much for either build now. The respec advisor test no longer finds DT_SS "already right"
+at level 50-54 (a respec gains about 9%: Fel Concentration, Improved Voidwalker, Wrack), so that test uses DEMO_SAC_SB1. The Imp health test is pinned to `mob_dmg_mult` 1 (with 1.15 the Imp dies in almost every pull whatever it regenerates).
+
+**To measure now:** the maximum health of a character with a known Stamina (the old measurements at levels 1 and 31 are void); the damage of a few normal mobs in the combat log
+(is the +20% there, at which levels); the tooltips of the vendor drinks and food (do they already show the +25%, in which case `drinkMult` and `foodMult` go back to 1).
+

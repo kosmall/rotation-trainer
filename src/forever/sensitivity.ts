@@ -17,7 +17,7 @@ export const DEFAULT_AXES: SensitivityAxis[] = [
   { param: 'sb_r2_coeff_mult', values: [0.5, 1, 1.5], note: 'spell power coefficient of Shadow Bolt rank 2' },
   { param: 'mob_hp_mult', values: [0.8, 1, 1.25], note: 'extra multiplier on the measured mob health trend' },
   { param: 'mob_hp_slope', values: [0, 0.012, 0.02], note: 'Forever mob health over Classic per level below 60 (0 = Classic health; measured 0.012 at levels 30-35)' },
-  { param: 'mob_dmg_mult', values: [0.8, 1, 1.25], note: 'normal mob damage' },
+  { param: 'mob_dmg_mult', values: [0.9, 1.15, 1.4], note: 'normal mob damage (default 1.15 = measured 0.96 x the 1 Dec hotfix +20%)' },
   { param: 'brand_scale', values: ['fixed_60', 'level_scaled'], note: 'Demonic Brand scaling with level' },
   { param: 'brand_mult', values: [0.5, 1, 1.5], note: 'Demonic Brand damage' },
   { param: 'wrack_dmg_mult', values: [0.7, 1, 1.5, 2, 3], note: 'placeholder Wrack damage (Wowhead data missing)' },
