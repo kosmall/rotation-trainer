@@ -66,6 +66,9 @@ describe('respecAdvice', () => {
   // Demonology talents under the affliction rotation and Voidwalker of DT_SS: about 107 against 125 kills/h at level 50
   const wasteful: CustomBuildData = { ...copyOfBuiltIn('DT_SS', 'RS waste'), picks: picksAt(loadVariant('DEMO_PACT_MAXRANK'), 60) };
   const good = copyOfBuiltIn('DT_SS', 'RS good');
+  // A build already close to the best at level 50-54. DT_SS was that until the 1 Dec 2026 hotfix (Stamina 15 health per point, food and drink +25%, mobs +15% in the model);
+  // since then a respec gains about 9% over it (Fel Concentration, Improved Voidwalker, Wrack), so the "no respec" case uses the Demonic Sacrifice build.
+  const right = copyOfBuiltIn('DEMO_SAC_SB1', 'RS right');
   const advise = async (build: CustomBuildData, level: number, toLevel: number, r = run(), weighting?: Weighting, b: RespecBudget = budget) => {
     const inp: CharacterInput = { ...input(build, level, toLevel), ...(weighting ? { weighting } : {}) };
     const plan = await characterPlan(inp, r.run);
@@ -84,7 +87,7 @@ describe('respecAdvice', () => {
     expect(respecVerdict(row, 5)).toBe(true);
   }, 120000);
   it('does not advise a respec for a build that already has the right talents', async () => {
-    const { rows } = await advise({ ...good, picks: good.picks.slice(0, 41) }, 50, 54);
+    const { rows } = await advise({ ...right, picks: right.picks.slice(0, 41) }, 50, 54);
     expect(respecVerdict(rows[0] as RespecRow, 5)).toBe(false);
   }, 120000);
   it('gives one row per level of respecLevels, in order, and the same rows for the same input', async () => {

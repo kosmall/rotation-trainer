@@ -237,6 +237,9 @@
  },
  "consumables": {
   "source": "Wowhead Forever item pages (tooltips, fetched 25 Nov 2026): vendor drinks Sweet Nectar 1708 (req 25): 1345 mana over 27 s; Moonberry Juice 1645 / Bottled Winterspring Water 19300 (req 35): 1915 over 30 s; Morning Glory Dew 8766 (req 45): 2821 over 30 s. Vendor food: req 25 (e.g. Stormwind Brie 1707): 841 health over 27 s; req 35 (Cured Ham Steak 4599): 1338 over 30 s; req 45 (Roasted Quail 8952, Homemade Cherry Pie 8950): 2065 over 30 s. Levels 1-24 (Wowhead Forever item tooltips, 25 Nov 2026; food durations 18/21/24 s are the Classic ones, the tooltip text could not be parsed for them): Refreshing Spring Water 159: 151 mana over 18 s; Ice Cold Milk 1179 (req 5): 437 over 21 s; Melon Juice 1205 (req 15): 835 over 24 s; Tough Hunk of Bread 4540: 61 health over 18 s; Freshly Baked Bread 4541 (req 5): 243 over 21 s; Moist Cornbread 4542 (req 15): 552 over 24 s. UNCONFIRMED: the food durations 18/21/24 s of the levels 1-24 rows (61/18, 243/21, 552/24) are Classic guesses and are flagged `verify` on those food rows; the drink rows are tooltips. Best vendor item for the level; Alterac Manna Biscuit (req 51) is not general vendor stock. Whether drinking adds Spirit regeneration on top of the tooltip is unknown (assumed not).",
+  "drinkMult": 1.25,
+  "foodMult": 1.25,
+  "multSource": "Blizzard hotfix 1 Dec 2026: 'Health granted by bandages, food, and healing potions ... increased by 25%' and 'Mana gained from drinks increased by 25%'. The tooltip rows below were read on 25 Nov 2026 (before the hotfix), so they are multiplied by these factors; durations are not mentioned and stay. Set both to 1 for the pre-hotfix numbers.",
   "drink": [
    {
     "fromLevel": 1,

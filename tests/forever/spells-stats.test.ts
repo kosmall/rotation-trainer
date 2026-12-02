@@ -132,23 +132,23 @@ describe('Improved Corruption', () => {
 });
 
 describe('Classic base data and formulas (cmangos)', () => {
-  it('Classic Stamina and Intellect conversion: first 20 points give 1, then 10 health and 15 mana', () => {
+  it('Stamina and Intellect conversion: first 20 points give 1, then 15 health (hotfix 1 Dec 2026, was 10) and 15 mana', () => {
     expect(healthFromStamina(20)).toBe(20);
-    expect(healthFromStamina(45)).toBe(20 + 250);
+    expect(healthFromStamina(45)).toBe(20 + 25 * 15);
     expect(manaFromIntellect(79)).toBe(20 + 59 * 15);
   });
   it('Classic warlock regeneration: mana (Spirit/5 + 15) per 2 s, health (Spirit x 0.12 + 1.5) per 2 s', () => {
     expect(spiritManaRegenPerSec(75)).toBeCloseTo(15, 6);
     expect(healthRegenPerSec(75)).toBeCloseTo(5.25, 6);
   });
-  it('level 1 measured in game: gnome (Sta 20, Int 25) 43 health and 194 mana; human (Sta 21, Int 22) 53 health and 140 mana', () => {
+  it('level 1 measured in game before the 1 Dec hotfix (10 health per Stamina): gnome (Sta 20, Int 25) 43 health and 194 mana; human (Sta 21, Int 22) 53 health (now 58) and 140 mana', () => {
     expect(maxHealthOf(1, 20)).toBe(43);
-    expect(maxHealthOf(1, 21)).toBe(53);
+    expect(maxHealthOf(1, 21)).toBe(58);
     expect(maxManaOf(1, 25, 1.05)).toBe(194);
     expect(maxManaOf(1, 22)).toBe(140);
   });
-  it('level 31 measured in game: gnome Stamina 72 gives 938 health, Intellect 89 gives 1815 mana (no base mana offset)', () => {
-    expect(maxHealthOf(31, 72)).toBe(938);
+  it('level 31 measured in game before the 1 Dec hotfix: gnome Stamina 72 gave 938 health (now 938 + 5 x 52 = 1198), Intellect 89 gives 1815 mana (no base mana offset)', () => {
+    expect(maxHealthOf(31, 72)).toBe(938 + 5 * 52);
     expect(maxManaOf(31, 89, 1.05)).toBe(1815);
     expect(manaBaseOffset(1)).toBe(31);
     expect(manaBaseOffset(31)).toBe(0);
@@ -157,8 +157,8 @@ describe('Classic base data and formulas (cmangos)', () => {
   });
   it('gnome warlock at level 40: base stats from player_levelstats and warlock base health and mana', () => {
     const s = playerStatsFor(40, 'quest', {});
-    // base HP 634 + stamina (45 + 20 gear); mana (923 + Intellect (79 + 20)) x 1.05 (no Forever offset above level 31)
-    expect(s.maxHp).toBe(Math.round(634 + 20 + 10 * (65 - 20)));
+    // base HP 634 + stamina (45 + 20 gear, 15 health per point above 20 since the 1 Dec 2026 hotfix); mana (923 + Intellect (79 + 20)) x 1.05 (no Forever offset above level 31)
+    expect(s.maxHp).toBe(Math.round(634 + 20 + 15 * (65 - 20)));
     expect(s.maxMana).toBe(Math.round((923 + 20 + 15 * (99 - 20)) * 1.05));
     expect(s.spirit).toBe(75 + 10);
   });
@@ -167,10 +167,10 @@ describe('Classic base data and formulas (cmangos)', () => {
     expect(playerStatsFor(50, 'average', { demonic_embrace: 5 }).maxHp).toBeGreaterThan(a.maxHp);
     expect(playerStatsFor(50, 'average', { fel_vitality: 3 }).maxMana).toBeCloseTo(a.maxMana * 1.15, -1);
   });
-  it('vendor drink and food rates follow the Forever tooltips by level', () => {
-    expect(playerStatsFor(40, 'average', {}).drinkManaPerSec).toBeCloseTo(1915 / 30, 1);
-    expect(playerStatsFor(50, 'average', {}).drinkManaPerSec).toBeCloseTo(2821 / 30, 1);
-    expect(playerStatsFor(50, 'average', {}).foodHpPerSec).toBeCloseTo(2065 / 30, 1);
+  it('vendor drink and food rates follow the Forever tooltips of 25 Nov by level, times 1.25 (hotfix 1 Dec 2026)', () => {
+    expect(playerStatsFor(40, 'average', {}).drinkManaPerSec).toBeCloseTo((1.25 * 1915) / 30, 1);
+    expect(playerStatsFor(50, 'average', {}).drinkManaPerSec).toBeCloseTo((1.25 * 2821) / 30, 1);
+    expect(playerStatsFor(50, 'average', {}).foodHpPerSec).toBeCloseTo((1.25 * 2065) / 30, 1);
   });
   it('normal mobs: Classic health at level 40 and 50, armor from class level stats', () => {
     expect(mobAt(40).hp).toBe(1753);

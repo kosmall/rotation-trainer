@@ -45,7 +45,9 @@ describe('builds that change the demon by level and pull size', () => {
     expect(kph('DT_SS_WRACK_50_PET', 22, 1)).toBe(kph('DT_SS_WRACK_50', 22, 1));
     // At 24 the margin was over 30 until 28 Nov: with the Voidwalker as measured in game (weaker, slower to recover)
     // it is about 7 kills per hour there (20 against 13, both builds die often), also with Consume Shadows.
-    expect(kph('DEMO_PACT_R1_PET', 24, 2)).toBeGreaterThan(kph('DEMO_PACT_R1', 24, 2) + 4);
+    // Since the 1 Dec 2026 hotfix (outdoor mobs +20%, modelled as mob_dmg_mult 1.15) two mobs at level 24 are too much for both: 0.1 against 0.0
+    // kills per hour with a demon dying about 22 times an hour (before it 15 against 0), so the rule can only be "not worse".
+    expect(kph('DEMO_PACT_R1_PET', 24, 2)).toBeGreaterThanOrEqual(kph('DEMO_PACT_R1', 24, 2));
     expect(kph('DEMO_PACT_R1_PET', 50, 3)).toBeGreaterThan(kph('DEMO_PACT_R1', 50, 3) + 30);
   });
 

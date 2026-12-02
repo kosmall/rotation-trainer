@@ -160,9 +160,9 @@
     "source": "Combat log 30 Nov 2026, levels 30-35 (mobs of one level all have the same health): Forever health is the Classic table times 1 + 0.012 x (60 - level), x1.36 at level 30 and x1.30 at 35 (1366, 1439, 1511, 1587, 1663, 1745). Levels above 35 are an extrapolation. 0 = Classic health."
   },
   "mob_dmg_mult": {
-    "value": 1.0,
+    "value": 1.15,
     "verify": true,
-    "source": "Sensitivity multiplier on mob damage."
+    "source": "Multiplier on the mob damage of the model (Classic swing x this). Combat log 30 Nov 2026 (levels 32-34): damage per second about 4% below the model (0.96); Blizzard hotfix 1 Dec 2026: 'Damage done by all outdoor world enemies increased by 20%' -> 0.96 x 1.20 = 1.15 (our estimate; the hotfix does not say which levels it covers or whether it applies to the 1.5 s / 2.0 s attack mix equally). Not measured since the hotfix."
   },
   "sb_r1_coeff_mult": {
     "value": 1.0,

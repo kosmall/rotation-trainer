@@ -23,8 +23,11 @@ vi.mock('../../src/forever/fight', async (orig) => {
 });
 
 const imp: BuildVariant = { ...loadVariant('DEMO_PACT_R1_NOCOE'), pet: 'imp', sacrificed: 'voidwalker', pet_rules: undefined };
-/** No regeneration and no Health Funnel: every wound stays. */
-const bare: Partial<Params> = { pet_ooc_regen_pct_per_sec: 0, pet_funnel_below_pct: 0 };
+/**
+ * No regeneration and no Health Funnel: every wound stays. Mob damage 1: these tests are about how the demon's health
+ * carries over, and with the default 1.15 (1 Dec 2026 hotfix) the Imp dies in nearly every pull whatever it regenerates.
+ */
+const bare: Partial<Params> = { pet_ooc_regen_pct_per_sec: 0, pet_funnel_below_pct: 0, mob_dmg_mult: 1 };
 const cell = (variant: BuildVariant, params: Partial<Params>, level = 41) => runCell({ variant, level, profile: 'good', params: loadParams(params) }, 20, 1).metrics;
 
 describe('a pull starts with the health the demon has', () => {
