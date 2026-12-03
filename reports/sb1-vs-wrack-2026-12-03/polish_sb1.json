@@ -1,0 +1,160 @@
+{
+  "plan": "reports/sb1-vs-wrack-2026-12-03/plan_sb1_L40_50.json",
+  "rank": 5,
+  "own": true,
+  "required": {
+    "demonic_sacrifice": 1,
+    "demonic_pact": 1
+  },
+  "original": {
+    "base": {
+      "unholy_power": 5,
+      "demonic_energies": 2,
+      "fel_vitality": 3,
+      "demonic_sacrifice": 1,
+      "improved_sayaad": 3,
+      "improved_health_funnel": 2,
+      "decimation": 1,
+      "demonic_brand": 3,
+      "soul_link": 1,
+      "master_demonologist": 5,
+      "demonic_pact": 1,
+      "demonic_knowledge": 3,
+      "demonic_aegis": 1
+    },
+    "path": [
+      "improved_life_tap",
+      "improved_life_tap",
+      "suppression",
+      "improved_corruption",
+      "suppression",
+      "improved_drains",
+      "improved_drains",
+      "improved_drains",
+      "bane",
+      "improved_corruption"
+    ]
+  },
+  "polished": {
+    "base": {
+      "unholy_power": 5,
+      "demonic_energies": 2,
+      "fel_vitality": 3,
+      "demonic_sacrifice": 1,
+      "improved_sayaad": 3,
+      "improved_health_funnel": 2,
+      "demonic_brand": 3,
+      "soul_link": 1,
+      "master_demonologist": 5,
+      "demonic_pact": 1,
+      "demonic_knowledge": 3,
+      "demonic_aegis": 2
+    },
+    "path": [
+      "improved_life_tap",
+      "improved_life_tap",
+      "improved_corruption",
+      "suppression",
+      "suppression",
+      "improved_drains",
+      "improved_drains",
+      "improved_drains",
+      "bane",
+      "improved_corruption"
+    ]
+  },
+  "accepted": [
+    {
+      "desc": "L40: Decimation → Demonic Aegis",
+      "confirm": {
+        "pct": -0.05018017039023988,
+        "lo": -0.06157087195581631,
+        "hi": -0.03878946882466346
+      }
+    },
+    {
+      "desc": "swap L43 Suppression ↔ L44 Improved Corruption",
+      "confirm": {
+        "pct": -0.01629745992900607,
+        "lo": -0.02126807386568121,
+        "hi": -0.011326845992330926
+      }
+    }
+  ],
+  "final": {
+    "sessions": 2000,
+    "seed": 8000000,
+    "pct": -0.053567700972604326,
+    "lo": -0.06536411711110657,
+    "hi": -0.04177128483410208
+  },
+  "perLevel": [
+    {
+      "level": 40,
+      "pick": null,
+      "kph": 113.34551554103017,
+      "origKph": 113.29675988915933
+    },
+    {
+      "level": 41,
+      "pick": "improved_life_tap",
+      "kph": 114.23571583162527,
+      "origKph": 114.19660015425778
+    },
+    {
+      "level": 42,
+      "pick": "improved_life_tap",
+      "kph": 115.31745611211267,
+      "origKph": 115.2582525971694
+    },
+    {
+      "level": 43,
+      "pick": "improved_corruption",
+      "kph": 116.06143889927975,
+      "origKph": 115.80213308161362
+    },
+    {
+      "level": 44,
+      "pick": "suppression",
+      "kph": 120.18816690567725,
+      "origKph": 120.15257911109703
+    },
+    {
+      "level": 45,
+      "pick": "suppression",
+      "kph": 122.58353277911054,
+      "origKph": 122.57151730299161
+    },
+    {
+      "level": 46,
+      "pick": "improved_drains",
+      "kph": 126.20419790070936,
+      "origKph": 126.14942602457447
+    },
+    {
+      "level": 47,
+      "pick": "improved_drains",
+      "kph": 127.15833675665816,
+      "origKph": 127.12315885738971
+    },
+    {
+      "level": 48,
+      "pick": "improved_drains",
+      "kph": 130.18922218814893,
+      "origKph": 130.10213171239758
+    },
+    {
+      "level": 49,
+      "pick": "bane",
+      "kph": 130.5044000672299,
+      "origKph": 130.46810108335242
+    },
+    {
+      "level": 50,
+      "pick": "improved_corruption",
+      "kph": 131.63635732189118,
+      "origKph": 131.5835014808154
+    }
+  ],
+  "sims": 331200
+}

@@ -1,0 +1,33 @@
+[0.0 min] #5 Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs (own rotation)
+required {"demonic_sacrifice":1,"demonic_pact":1}
+L40: decimation 1, demonic_aegis 1, demonic_brand 3, demonic_energies 2, demonic_knowledge 3, demonic_pact 1, demonic_sacrifice 1, fel_vitality 3, improved_health_funnel 2, improved_sayaad 3, master_demonologist 5, soul_link 1, unholy_power 5
+path: Improved Life Tap, Improved Life Tap, Suppression, Improved Corruption, Suppression, Improved Drains, Improved Drains, Improved Drains, Bane, Improved Corruption
+screen 200 sessions, confirm 2000, sanity ok
+[4.6 min] iteration 1: 141 moves screened (131000 new sessions); best: L40: Decimation → Demonic Aegis -0.051%; swap L43 Suppression ↔ L44 Improved Corruption -0.015%; move Improved Life Tap L41 → L44 -0.002%; L40: Decimation → Improved Imp 0.000%; L40: Decimation → Improved Voidwalker 0.000%; move Improved Life Tap L41 → L45 0.005%; swap L42 Improved Life Tap ↔ L44 Improved Corruption 0.008%; move Improved Corruption L44 → L42 0.010%
+[6.0 min]   confirm L40: Decimation → Demonic Aegis: -0.050% [-0.062, -0.039]
+[6.1 min]   confirm swap L43 Suppression ↔ L44 Improved Corruption: -0.019% [-0.024, -0.014]
+[6.2 min]   confirm move Improved Life Tap L41 → L44: 0.010% [0.002, 0.017]
+[6.2 min] accepted L40: Decimation → Demonic Aegis (-0.050%)
+L40: demonic_aegis 2, demonic_brand 3, demonic_energies 2, demonic_knowledge 3, demonic_pact 1, demonic_sacrifice 1, fel_vitality 3, improved_health_funnel 2, improved_sayaad 3, master_demonologist 5, soul_link 1, unholy_power 5
+path: Improved Life Tap, Improved Life Tap, Suppression, Improved Corruption, Suppression, Improved Drains, Improved Drains, Improved Drains, Bane, Improved Corruption
+[8.6 min] iteration 2: 124 moves screened (72800 new sessions); best: swap L43 Suppression ↔ L44 Improved Corruption -0.016%; move Improved Corruption L44 → L42 -0.001%; swap L44 Improved Corruption ↔ L45 Suppression 0.010%; swap L42 Improved Life Tap ↔ L44 Improved Corruption 0.014%; move Improved Life Tap L41 → L44 0.016%; swap L42 Improved Life Tap ↔ L43 Suppression 0.017%; move Improved Corruption L44 → L41 0.020%; move Suppression L45 → L42 0.028%
+[9.4 min]   confirm swap L43 Suppression ↔ L44 Improved Corruption: -0.016% [-0.021, -0.011]
+[9.4 min]   confirm move Improved Corruption L44 → L42: 0.023% [0.016, 0.031]
+[9.4 min] accepted swap L43 Suppression ↔ L44 Improved Corruption (-0.016%)
+L40: demonic_aegis 2, demonic_brand 3, demonic_energies 2, demonic_knowledge 3, demonic_pact 1, demonic_sacrifice 1, fel_vitality 3, improved_health_funnel 2, improved_sayaad 3, master_demonologist 5, soul_link 1, unholy_power 5
+path: Improved Life Tap, Improved Life Tap, Improved Corruption, Suppression, Suppression, Improved Drains, Improved Drains, Improved Drains, Bane, Improved Corruption
+[9.7 min] iteration 3: 122 moves screened (7400 new sessions); best: swap L42 Improved Life Tap ↔ L43 Improved Corruption 0.015%; swap L43 Improved Corruption ↔ L44 Suppression 0.016%; swap L43 Improved Corruption ↔ L45 Suppression 0.026%; move Improved Life Tap L41 → L44 0.030%; swap L42 Improved Life Tap ↔ L44 Suppression 0.032%; move Suppression L44 → L42 0.033%; swap L41 Improved Life Tap ↔ L43 Improved Corruption 0.036%; move Improved Life Tap L41 → L45 0.050%
+[9.7 min] no significant improvement: done
+[11.1 min] FINAL polished vs plan build over L40-50 (2000 sessions/level): -0.054% [-0.065, -0.042]
+[11.1 min]   L40: 113.35 (plan 113.30)
+[11.1 min]   L41 +Improved Life Tap: 114.24 (plan 114.20)
+[11.1 min]   L42 +Improved Life Tap: 115.32 (plan 115.26)
+[11.1 min]   L43 +Improved Corruption: 116.06 (plan 115.80)
+[11.1 min]   L44 +Suppression: 120.19 (plan 120.15)
+[11.1 min]   L45 +Suppression: 122.58 (plan 122.57)
+[11.1 min]   L46 +Improved Drains: 126.20 (plan 126.15)
+[11.1 min]   L47 +Improved Drains: 127.16 (plan 127.12)
+[11.1 min]   L48 +Improved Drains: 130.19 (plan 130.10)
+[11.1 min]   L49 +Bane: 130.50 (plan 130.47)
+[11.1 min]   L50 +Improved Corruption: 131.64 (plan 131.58)
+[11.1 min] done, 331200 sessions simulated
