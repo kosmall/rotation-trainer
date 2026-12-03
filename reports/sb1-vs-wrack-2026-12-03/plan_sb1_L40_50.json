@@ -1,0 +1,3699 @@
+{
+  "settings": {
+    "level": 40,
+    "profile": "average",
+    "mobs": 1,
+    "policy": "BEST_1MOB",
+    "spellstone": false,
+    "eureka": "off",
+    "sessions": 60,
+    "seed": 1
+  },
+  "weighting": "xp",
+  "completed": [
+    {
+      "rank": 1,
+      "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 0 s, Corruption 0 s, Immolate 6 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+      "combo": {
+        "id": "ag+cor+imm/t0/nods/sb_r1/alt:hp_lt_70:drain_life/ttk:imm6/brandlast|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 0,
+          "drainSoulFinisher": false,
+          "filler": "sb_r1",
+          "alt": {
+            "when": "hp_lt_70",
+            "filler": "drain_life"
+          },
+          "brandAfterDots": true,
+          "dotTtk": {
+            "immolate": 6
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "baseRanks": {
+        "demonic_embrace": 2,
+        "unholy_power": 3,
+        "improved_voidwalker": 1,
+        "demonic_energies": 2,
+        "fel_vitality": 3,
+        "demonic_sacrifice": 1,
+        "improved_health_funnel": 2,
+        "decimation": 1,
+        "soul_link": 1,
+        "demonic_knowledge": 3,
+        "improved_felhunter": 1,
+        "demonic_pact": 1,
+        "demonic_brand": 3,
+        "master_demonologist": 5,
+        "improved_sayaad": 1,
+        "improved_imp": 1
+      },
+      "fromLevel": 40,
+      "toLevel": 50,
+      "path": [
+        "improved_life_tap",
+        "improved_life_tap",
+        "suppression",
+        "suppression",
+        "improved_corruption",
+        "improved_drains",
+        "improved_drains",
+        "bane",
+        "improved_drains",
+        "improved_corruption"
+      ],
+      "perLevel": [
+        {
+          "level": 41,
+          "pick": "improved_life_tap",
+          "kph": 112.37959871775851
+        },
+        {
+          "level": 42,
+          "pick": "improved_life_tap",
+          "kph": 113.57846262562995
+        },
+        {
+          "level": 43,
+          "pick": "suppression",
+          "kph": 114.87636944162493
+        },
+        {
+          "level": 44,
+          "pick": "suppression",
+          "kph": 117.68353335339853
+        },
+        {
+          "level": 45,
+          "pick": "improved_corruption",
+          "kph": 120.48213576082074
+        },
+        {
+          "level": 46,
+          "pick": "improved_drains",
+          "kph": 123.61995698994946
+        },
+        {
+          "level": 47,
+          "pick": "improved_drains",
+          "kph": 124.38068063472592
+        },
+        {
+          "level": 48,
+          "pick": "bane",
+          "kph": 126.38321594307192
+        },
+        {
+          "level": 49,
+          "pick": "improved_drains",
+          "kph": 128.65177244926446
+        },
+        {
+          "level": 50,
+          "pick": "improved_corruption",
+          "kph": 130.0239136407864
+        }
+      ],
+      "avgKph": 121.72916557953623,
+      "greedyPath": [
+        "unholy_power",
+        "improved_corruption",
+        "bane",
+        "improved_life_tap",
+        "improved_life_tap",
+        "unholy_power",
+        "suppression",
+        "suppression",
+        "improved_drains",
+        "improved_drains"
+      ],
+      "greedyAvgKph": 120.38118951312157,
+      "searchCost": 0.09909852170477135,
+      "greedySearchCost": 0.0999893259779031,
+      "weighting": "xp",
+      "tune": {
+        "mobs": 1,
+        "minGainPct": 1,
+        "fromLevel": 41,
+        "toLevel": 50,
+        "levels": [
+          {
+            "level": 41,
+            "genes": null,
+            "changed": false,
+            "kph": 112.42741466263985,
+            "baseKph": 112.42741466263985
+          },
+          {
+            "level": 42,
+            "genes": null,
+            "changed": false,
+            "kph": 113.12645019295576,
+            "baseKph": 113.12645019295576
+          },
+          {
+            "level": 43,
+            "genes": null,
+            "changed": false,
+            "kph": 114.35540494512007,
+            "baseKph": 114.35540494512007
+          },
+          {
+            "level": 44,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            },
+            "changed": true,
+            "kph": 120.23370149435125,
+            "baseKph": 116.96115689675388
+          },
+          {
+            "level": 45,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 120.91458448206852,
+            "baseKph": 120.16768755413167
+          },
+          {
+            "level": 46,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 125.14217363594395,
+            "baseKph": 123.69678506696913
+          },
+          {
+            "level": 47,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 125.68885038959307,
+            "baseKph": 124.40087618338356
+          },
+          {
+            "level": 48,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 128.35782788553163,
+            "baseKph": 126.41774996610063
+          },
+          {
+            "level": 49,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 129.01059016340471,
+            "baseKph": 128.76432304757287
+          },
+          {
+            "level": 50,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 129.4100999468312,
+            "baseKph": 129.9187631425533
+          }
+        ],
+        "rules": [
+          {
+            "fromLevel": 44,
+            "toLevel": 50,
+            "minMobs": 1,
+            "maxMobs": 1,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            }
+          }
+        ],
+        "verify": [
+          {
+            "level": 41,
+            "baseKph": 112.77367287268603,
+            "planKph": 112.77367287268603
+          },
+          {
+            "level": 42,
+            "baseKph": 113.28136979338876,
+            "planKph": 113.28136979338876
+          },
+          {
+            "level": 43,
+            "baseKph": 114.8065990863657,
+            "planKph": 114.8065990863657
+          },
+          {
+            "level": 44,
+            "baseKph": 117.50658731938475,
+            "planKph": 120.29271226651518
+          },
+          {
+            "level": 45,
+            "baseKph": 120.47765176729303,
+            "planKph": 120.77092104601036
+          },
+          {
+            "level": 46,
+            "baseKph": 123.594664337256,
+            "planKph": 124.943060827316
+          },
+          {
+            "level": 47,
+            "baseKph": 124.04650283209718,
+            "planKph": 125.56415436337751
+          },
+          {
+            "level": 48,
+            "baseKph": 126.53688524271428,
+            "planKph": 127.75017374742305
+          },
+          {
+            "level": 49,
+            "baseKph": 128.7928337723026,
+            "planKph": 129.1406467196183
+          },
+          {
+            "level": 50,
+            "baseKph": 129.9417869185736,
+            "planKph": 129.68949098280154
+          }
+        ],
+        "baseAvgKph": 120.87352416640513,
+        "planAvgKph": 121.58337003036868,
+        "gainPct": 0.5872633141615902
+      }
+    },
+    {
+      "rank": 2,
+      "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 0 s, Corruption 0 s, Immolate 12 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+      "combo": {
+        "id": "ag+cor+imm/t12/nods/sb_r1/alt:hp_lt_70:drain_life/ttk:ag0,cor0/brandlast|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 12,
+          "drainSoulFinisher": false,
+          "filler": "sb_r1",
+          "alt": {
+            "when": "hp_lt_70",
+            "filler": "drain_life"
+          },
+          "brandAfterDots": true,
+          "dotTtk": {
+            "agony": 0,
+            "corruption": 0,
+            "immolate": 12
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "baseRanks": {
+        "improved_health_funnel": 2,
+        "demonic_embrace": 2,
+        "improved_imp": 3,
+        "demonic_energies": 2,
+        "demonic_sacrifice": 1,
+        "unholy_power": 3,
+        "master_summoner": 2,
+        "fel_vitality": 3,
+        "soul_link": 1,
+        "demonic_brand": 3,
+        "demonic_pact": 1,
+        "master_demonologist": 5,
+        "demonic_knowledge": 3
+      },
+      "fromLevel": 40,
+      "toLevel": 50,
+      "path": [
+        "improved_life_tap",
+        "suppression",
+        "improved_life_tap",
+        "improved_sayaad",
+        "suppression",
+        "bane",
+        "improved_corruption",
+        "improved_drains",
+        "improved_drains",
+        "improved_drains"
+      ],
+      "perLevel": [
+        {
+          "level": 41,
+          "pick": "improved_life_tap",
+          "kph": 112.40959881488203
+        },
+        {
+          "level": 42,
+          "pick": "suppression",
+          "kph": 113.17452602839897
+        },
+        {
+          "level": 43,
+          "pick": "improved_life_tap",
+          "kph": 114.46132926129766
+        },
+        {
+          "level": 44,
+          "pick": "improved_sayaad",
+          "kph": 116.8214300578542
+        },
+        {
+          "level": 45,
+          "pick": "suppression",
+          "kph": 120.14084784600189
+        },
+        {
+          "level": 46,
+          "pick": "bane",
+          "kph": 121.69909118121494
+        },
+        {
+          "level": 47,
+          "pick": "improved_corruption",
+          "kph": 122.24646885643364
+        },
+        {
+          "level": 48,
+          "pick": "improved_drains",
+          "kph": 125.66775596089266
+        },
+        {
+          "level": 49,
+          "pick": "improved_drains",
+          "kph": 126.41639794730614
+        },
+        {
+          "level": 50,
+          "pick": "improved_drains",
+          "kph": 129.03183482789456
+        }
+      ],
+      "avgKph": 120.70604782785703,
+      "greedyPath": [
+        "improved_life_tap",
+        "suppression",
+        "improved_life_tap",
+        "improved_sayaad",
+        "suppression",
+        "bane",
+        "improved_corruption",
+        "improved_drains",
+        "improved_drains",
+        "improved_drains"
+      ],
+      "greedyAvgKph": 120.70604782785703,
+      "searchCost": 0.09986483739653156,
+      "greedySearchCost": 0.09986483739653156,
+      "weighting": "xp",
+      "tune": {
+        "mobs": 1,
+        "minGainPct": 1,
+        "fromLevel": 41,
+        "toLevel": 50,
+        "levels": [
+          {
+            "level": 41,
+            "genes": null,
+            "changed": false,
+            "kph": 112.05762370376036,
+            "baseKph": 112.05762370376036
+          },
+          {
+            "level": 42,
+            "genes": null,
+            "changed": false,
+            "kph": 112.91196768582427,
+            "baseKph": 112.91196768582427
+          },
+          {
+            "level": 43,
+            "genes": null,
+            "changed": false,
+            "kph": 114.04183039744126,
+            "baseKph": 114.04183039744126
+          },
+          {
+            "level": 44,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 0,
+                "corruption": 0,
+                "immolate": 12
+              },
+              "brandAfterDots": true
+            },
+            "changed": true,
+            "kph": 119.54039705621918,
+            "baseKph": 115.99045156619084
+          },
+          {
+            "level": 45,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 0,
+                "corruption": 0,
+                "immolate": 12
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 119.79900389346763,
+            "baseKph": 119.99955081026044
+          },
+          {
+            "level": 46,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 0,
+                "corruption": 0,
+                "immolate": 12
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 122.33069736263502,
+            "baseKph": 121.54590894720593
+          },
+          {
+            "level": 47,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 0,
+                "corruption": 0,
+                "immolate": 12
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 122.92841883223214,
+            "baseKph": 122.13511785944542
+          },
+          {
+            "level": 48,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 0,
+                "corruption": 0,
+                "immolate": 12
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 126.40671634651004,
+            "baseKph": 125.77663723336654
+          },
+          {
+            "level": 49,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 0,
+                "corruption": 0,
+                "immolate": 12
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 127.29155044864922,
+            "baseKph": 126.65243863395466
+          },
+          {
+            "level": 50,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 0,
+                "corruption": 0,
+                "immolate": 12
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 129.016913099442,
+            "baseKph": 129.1001491189945
+          }
+        ],
+        "rules": [
+          {
+            "fromLevel": 44,
+            "toLevel": 50,
+            "minMobs": 1,
+            "maxMobs": 1,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 0,
+                "corruption": 0,
+                "immolate": 12
+              },
+              "brandAfterDots": true
+            }
+          }
+        ],
+        "verify": [
+          {
+            "level": 41,
+            "baseKph": 111.98529979460756,
+            "planKph": 111.98529979460756
+          },
+          {
+            "level": 42,
+            "baseKph": 112.9171706918648,
+            "planKph": 112.9171706918648
+          },
+          {
+            "level": 43,
+            "baseKph": 114.16758230921515,
+            "planKph": 114.16758230921515
+          },
+          {
+            "level": 44,
+            "baseKph": 116.75737384069471,
+            "planKph": 119.72430153895614
+          },
+          {
+            "level": 45,
+            "baseKph": 119.96404414534116,
+            "planKph": 119.64405892469905
+          },
+          {
+            "level": 46,
+            "baseKph": 121.68864550388439,
+            "planKph": 122.52148644778205
+          },
+          {
+            "level": 47,
+            "baseKph": 122.17111613599201,
+            "planKph": 122.97960466602343
+          },
+          {
+            "level": 48,
+            "baseKph": 125.49746869258517,
+            "planKph": 126.63303543560404
+          },
+          {
+            "level": 49,
+            "baseKph": 126.53871445628556,
+            "planKph": 127.75456076460485
+          },
+          {
+            "level": 50,
+            "baseKph": 128.85585553789178,
+            "planKph": 129.38135644692923
+          }
+        ],
+        "baseAvgKph": 119.7891726376173,
+        "planAvgKph": 120.47874965871583,
+        "gainPct": 0.5756588896265402
+      }
+    },
+    {
+      "rank": 3,
+      "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+      "combo": {
+        "id": "ag+cor+imm/t0/nods/sb_r1/alt:hp_lt_70:drain_life/ttk:ag12,cor12/brandlast|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 0,
+          "drainSoulFinisher": false,
+          "filler": "sb_r1",
+          "alt": {
+            "when": "hp_lt_70",
+            "filler": "drain_life"
+          },
+          "brandAfterDots": true,
+          "dotTtk": {
+            "agony": 12,
+            "corruption": 12,
+            "immolate": 0
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "baseRanks": {
+        "unholy_power": 4,
+        "demonic_embrace": 2,
+        "improved_health_funnel": 2,
+        "demonic_sacrifice": 1,
+        "demonic_energies": 2,
+        "fel_vitality": 2,
+        "improved_sayaad": 3,
+        "demonic_brand": 3,
+        "soul_link": 1,
+        "decimation": 2,
+        "demonic_knowledge": 3,
+        "demonic_pact": 1,
+        "master_demonologist": 5
+      },
+      "fromLevel": 40,
+      "toLevel": 50,
+      "path": [
+        "improved_life_tap",
+        "improved_life_tap",
+        "fel_vitality",
+        "unholy_power",
+        "suppression",
+        "suppression",
+        "improved_corruption",
+        "improved_drains",
+        "improved_drains",
+        "improved_corruption"
+      ],
+      "perLevel": [
+        {
+          "level": 41,
+          "pick": "improved_life_tap",
+          "kph": 112.73285193811573
+        },
+        {
+          "level": 42,
+          "pick": "improved_life_tap",
+          "kph": 113.24408420092162
+        },
+        {
+          "level": 43,
+          "pick": "fel_vitality",
+          "kph": 114.6498595396408
+        },
+        {
+          "level": 44,
+          "pick": "unholy_power",
+          "kph": 118.81672393565327
+        },
+        {
+          "level": 45,
+          "pick": "suppression",
+          "kph": 121.05685363874035
+        },
+        {
+          "level": 46,
+          "pick": "suppression",
+          "kph": 124.39080907842965
+        },
+        {
+          "level": 47,
+          "pick": "improved_corruption",
+          "kph": 124.19906961917542
+        },
+        {
+          "level": 48,
+          "pick": "improved_drains",
+          "kph": 125.93867469776097
+        },
+        {
+          "level": 49,
+          "pick": "improved_drains",
+          "kph": 127.91407568515034
+        },
+        {
+          "level": 50,
+          "pick": "improved_corruption",
+          "kph": 129.72593771933188
+        }
+      ],
+      "avgKph": 121.77648213372528,
+      "greedyPath": [
+        "improved_life_tap",
+        "improved_life_tap",
+        "fel_vitality",
+        "unholy_power",
+        "suppression",
+        "suppression",
+        "improved_corruption",
+        "improved_corruption",
+        "improved_drains",
+        "improved_drains"
+      ],
+      "greedyAvgKph": 121.5541916129682,
+      "searchCost": 0.09897188932987508,
+      "greedySearchCost": 0.09903318539667402,
+      "weighting": "xp",
+      "tune": {
+        "mobs": 1,
+        "minGainPct": 1,
+        "fromLevel": 41,
+        "toLevel": 50,
+        "levels": [
+          {
+            "level": 41,
+            "genes": null,
+            "changed": false,
+            "kph": 112.43296237002718,
+            "baseKph": 112.43296237002718
+          },
+          {
+            "level": 42,
+            "genes": null,
+            "changed": false,
+            "kph": 113.42968733044098,
+            "baseKph": 113.42968733044098
+          },
+          {
+            "level": 43,
+            "genes": null,
+            "changed": false,
+            "kph": 114.7692876037772,
+            "baseKph": 114.7692876037772
+          },
+          {
+            "level": 44,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            },
+            "changed": true,
+            "kph": 121.30958765900526,
+            "baseKph": 118.33309452673402
+          },
+          {
+            "level": 45,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 121.28120113308086,
+            "baseKph": 120.66400087409589
+          },
+          {
+            "level": 46,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 123.84359062842836,
+            "baseKph": 124.16369278688208
+          },
+          {
+            "level": 47,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 124.79030865579776,
+            "baseKph": 123.98865489701168
+          },
+          {
+            "level": 48,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 127.7358424633132,
+            "baseKph": 126.25157175453398
+          },
+          {
+            "level": 49,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 128.38954338496652,
+            "baseKph": 127.5050221874078
+          },
+          {
+            "level": 50,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 130.12401447085247,
+            "baseKph": 129.85430337965659
+          }
+        ],
+        "rules": [
+          {
+            "fromLevel": 44,
+            "toLevel": 50,
+            "minMobs": 1,
+            "maxMobs": 1,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            }
+          }
+        ],
+        "verify": [
+          {
+            "level": 41,
+            "baseKph": 113.13150686860585,
+            "planKph": 113.13150686860585
+          },
+          {
+            "level": 42,
+            "baseKph": 113.86357256907621,
+            "planKph": 113.86357256907621
+          },
+          {
+            "level": 43,
+            "baseKph": 114.7725487377654,
+            "planKph": 114.7725487377654
+          },
+          {
+            "level": 44,
+            "baseKph": 118.76725065095043,
+            "planKph": 121.31832580710385
+          },
+          {
+            "level": 45,
+            "baseKph": 120.82238086131181,
+            "planKph": 121.2577119343412
+          },
+          {
+            "level": 46,
+            "baseKph": 124.12245260412851,
+            "planKph": 124.24322523241403
+          },
+          {
+            "level": 47,
+            "baseKph": 124.17402799193297,
+            "planKph": 124.66156778966949
+          },
+          {
+            "level": 48,
+            "baseKph": 125.82894467423941,
+            "planKph": 128.13591898962457
+          },
+          {
+            "level": 49,
+            "baseKph": 127.43586071538357,
+            "planKph": 128.2736504543025
+          },
+          {
+            "level": 50,
+            "baseKph": 129.8196660981993,
+            "planKph": 129.99320605819324
+          }
+        ],
+        "baseAvgKph": 121.00943241809091,
+        "planAvgKph": 121.67304159367623,
+        "gainPct": 0.5483945857150507
+      }
+    },
+    {
+      "rank": 4,
+      "label": "Agony, Corruption, Immolate → Shadow Bolt r1; DoTs if TTK ≥ 6 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+      "combo": {
+        "id": "ag+cor+imm/t6/nods/sb_r1/alt:hp_lt_70:drain_life/brandlast|imp>felhunter",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 6,
+          "drainSoulFinisher": false,
+          "filler": "sb_r1",
+          "alt": {
+            "when": "hp_lt_70",
+            "filler": "drain_life"
+          },
+          "brandAfterDots": true
+        },
+        "pets": {
+          "pet": "imp",
+          "sacrificed": "felhunter"
+        }
+      },
+      "baseRanks": {
+        "unholy_power": 5,
+        "demonic_embrace": 3,
+        "improved_imp": 2,
+        "demonic_energies": 2,
+        "demonic_sacrifice": 1,
+        "demonic_aegis": 2,
+        "demonic_brand": 3,
+        "soul_link": 1,
+        "demonic_knowledge": 3,
+        "improved_felhunter": 1,
+        "demonic_pact": 1,
+        "improved_health_funnel": 2,
+        "master_demonologist": 5
+      },
+      "fromLevel": 40,
+      "toLevel": 50,
+      "path": [
+        "improved_life_tap",
+        "improved_life_tap",
+        "improved_imp",
+        "improved_corruption",
+        "improved_corruption",
+        "bane",
+        "improved_corruption",
+        "improved_drains",
+        "improved_drains",
+        "improved_drains"
+      ],
+      "perLevel": [
+        {
+          "level": 41,
+          "pick": "improved_life_tap",
+          "kph": 108.83332270095576
+        },
+        {
+          "level": 42,
+          "pick": "improved_life_tap",
+          "kph": 109.66819537546313
+        },
+        {
+          "level": 43,
+          "pick": "improved_imp",
+          "kph": 110.88297975204696
+        },
+        {
+          "level": 44,
+          "pick": "improved_corruption",
+          "kph": 114.29683940655401
+        },
+        {
+          "level": 45,
+          "pick": "improved_corruption",
+          "kph": 116.20849044884
+        },
+        {
+          "level": 46,
+          "pick": "bane",
+          "kph": 118.66790559858687
+        },
+        {
+          "level": 47,
+          "pick": "improved_corruption",
+          "kph": 118.49569606024416
+        },
+        {
+          "level": 48,
+          "pick": "improved_drains",
+          "kph": 124.60985249229996
+        },
+        {
+          "level": 49,
+          "pick": "improved_drains",
+          "kph": 125.00986424882456
+        },
+        {
+          "level": 50,
+          "pick": "improved_drains",
+          "kph": 125.63065604618117
+        }
+      ],
+      "avgKph": 117.73479050800272,
+      "greedyPath": [
+        "improved_life_tap",
+        "improved_life_tap",
+        "improved_imp",
+        "improved_corruption",
+        "improved_corruption",
+        "bane",
+        "improved_corruption",
+        "improved_drains",
+        "improved_drains",
+        "improved_drains"
+      ],
+      "greedyAvgKph": 117.73479050800272,
+      "searchCost": 0.1022354540690984,
+      "greedySearchCost": 0.1022354540690984,
+      "weighting": "xp",
+      "tune": {
+        "mobs": 1,
+        "minGainPct": 1,
+        "fromLevel": 41,
+        "toLevel": 50,
+        "levels": [
+          {
+            "level": 41,
+            "genes": null,
+            "changed": false,
+            "kph": 108.64227103534905,
+            "baseKph": 108.64227103534905
+          },
+          {
+            "level": 42,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": false,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              }
+            },
+            "changed": true,
+            "kph": 111.19841677285326,
+            "baseKph": 109.5248687650648
+          },
+          {
+            "level": 43,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": false,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              }
+            },
+            "changed": false,
+            "kph": 112.14865927835451,
+            "baseKph": 110.86539901908347
+          },
+          {
+            "level": 44,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": false,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              }
+            },
+            "changed": false,
+            "kph": 115.04810704382275,
+            "baseKph": 114.0661515384308
+          },
+          {
+            "level": 45,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              }
+            },
+            "changed": true,
+            "kph": 117.60367783489806,
+            "baseKph": 116.17240652130526
+          },
+          {
+            "level": 46,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              }
+            },
+            "changed": false,
+            "kph": 119.18005854600399,
+            "baseKph": 118.93415473701486
+          },
+          {
+            "level": 47,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              }
+            },
+            "changed": false,
+            "kph": 118.92531039444292,
+            "baseKph": 118.7075507647551
+          },
+          {
+            "level": 48,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "brandAfterDots": true
+            },
+            "changed": true,
+            "kph": 124.34518397450968,
+            "baseKph": 124.34518397450968
+          },
+          {
+            "level": 49,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 124.9583530671405,
+            "baseKph": 124.9654203976466
+          },
+          {
+            "level": 50,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": false,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              }
+            },
+            "changed": true,
+            "kph": 127.15755763298564,
+            "baseKph": 125.24215224099025
+          }
+        ],
+        "rules": [
+          {
+            "fromLevel": 42,
+            "toLevel": 44,
+            "minMobs": 1,
+            "maxMobs": 1,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": false,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              }
+            }
+          },
+          {
+            "fromLevel": 45,
+            "toLevel": 47,
+            "minMobs": 1,
+            "maxMobs": 1,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              }
+            }
+          },
+          {
+            "fromLevel": 48,
+            "toLevel": 49,
+            "minMobs": 1,
+            "maxMobs": 1,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "brandAfterDots": true
+            }
+          },
+          {
+            "fromLevel": 50,
+            "toLevel": 50,
+            "minMobs": 1,
+            "maxMobs": 1,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": false,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              }
+            }
+          }
+        ],
+        "verify": [
+          {
+            "level": 41,
+            "baseKph": 108.95062799381999,
+            "planKph": 108.95062799381999
+          },
+          {
+            "level": 42,
+            "baseKph": 109.64070478343837,
+            "planKph": 111.1848102067415
+          },
+          {
+            "level": 43,
+            "baseKph": 111.36001843563048,
+            "planKph": 112.16496558456902
+          },
+          {
+            "level": 44,
+            "baseKph": 114.66381460098978,
+            "planKph": 115.22919139515344
+          },
+          {
+            "level": 45,
+            "baseKph": 116.54875590981072,
+            "planKph": 117.7036358217329
+          },
+          {
+            "level": 46,
+            "baseKph": 119.28118655188675,
+            "planKph": 119.35419097370266
+          },
+          {
+            "level": 47,
+            "baseKph": 118.97180640863957,
+            "planKph": 119.18911428545847
+          },
+          {
+            "level": 48,
+            "baseKph": 124.52334041122602,
+            "planKph": 124.52334041122602
+          },
+          {
+            "level": 49,
+            "baseKph": 124.90966710771353,
+            "planKph": 124.90966710771353
+          },
+          {
+            "level": 50,
+            "baseKph": 125.57898380616169,
+            "planKph": 127.20248751531142
+          }
+        ],
+        "baseAvgKph": 117.13891118091489,
+        "planAvgKph": 117.74602642634787,
+        "gainPct": 0.5182865704593365
+      }
+    },
+    {
+      "rank": 5,
+      "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+      "combo": {
+        "id": "ag+cor+imm/t0/nods/sb_r1/alt:hp_lt_70:drain_life/ttk:ag12,cor12/brandlast|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 0,
+          "drainSoulFinisher": false,
+          "filler": "sb_r1",
+          "alt": {
+            "when": "hp_lt_70",
+            "filler": "drain_life"
+          },
+          "brandAfterDots": true,
+          "dotTtk": {
+            "agony": 12,
+            "corruption": 12,
+            "immolate": 0
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "baseRanks": {
+        "unholy_power": 5,
+        "demonic_energies": 2,
+        "fel_vitality": 3,
+        "demonic_sacrifice": 1,
+        "improved_sayaad": 3,
+        "improved_health_funnel": 2,
+        "decimation": 1,
+        "demonic_brand": 3,
+        "soul_link": 1,
+        "master_demonologist": 5,
+        "demonic_pact": 1,
+        "demonic_knowledge": 3,
+        "demonic_aegis": 1
+      },
+      "fromLevel": 40,
+      "toLevel": 50,
+      "path": [
+        "improved_life_tap",
+        "improved_life_tap",
+        "suppression",
+        "improved_corruption",
+        "suppression",
+        "improved_drains",
+        "improved_drains",
+        "improved_drains",
+        "bane",
+        "improved_corruption"
+      ],
+      "perLevel": [
+        {
+          "level": 41,
+          "pick": "improved_life_tap",
+          "kph": 114.3333914432213
+        },
+        {
+          "level": 42,
+          "pick": "improved_life_tap",
+          "kph": 115.08785057337221
+        },
+        {
+          "level": 43,
+          "pick": "suppression",
+          "kph": 115.95068747590679
+        },
+        {
+          "level": 44,
+          "pick": "improved_corruption",
+          "kph": 120.20544885856259
+        },
+        {
+          "level": 45,
+          "pick": "suppression",
+          "kph": 122.80751412072263
+        },
+        {
+          "level": 46,
+          "pick": "improved_drains",
+          "kph": 126.22833169628956
+        },
+        {
+          "level": 47,
+          "pick": "improved_drains",
+          "kph": 126.96120603856552
+        },
+        {
+          "level": 48,
+          "pick": "improved_drains",
+          "kph": 130.25608491176092
+        },
+        {
+          "level": 49,
+          "pick": "bane",
+          "kph": 130.750095010817
+        },
+        {
+          "level": 50,
+          "pick": "improved_corruption",
+          "kph": 131.59308604890273
+        }
+      ],
+      "avgKph": 123.94921166105253,
+      "greedyPath": [
+        "improved_life_tap",
+        "improved_life_tap",
+        "suppression",
+        "improved_corruption",
+        "improved_corruption",
+        "improved_drains",
+        "improved_drains",
+        "improved_drains",
+        "improved_corruption",
+        "suppression"
+      ],
+      "greedyAvgKph": 123.42567590578047,
+      "searchCost": 0.09737279500926482,
+      "greedySearchCost": 0.09768591340407018,
+      "weighting": "xp",
+      "tune": {
+        "mobs": 1,
+        "minGainPct": 1,
+        "fromLevel": 41,
+        "toLevel": 50,
+        "levels": [
+          {
+            "level": 41,
+            "genes": null,
+            "changed": false,
+            "kph": 113.77996895853975,
+            "baseKph": 113.77996895853975
+          },
+          {
+            "level": 42,
+            "genes": null,
+            "changed": false,
+            "kph": 114.97202503766398,
+            "baseKph": 114.97202503766398
+          },
+          {
+            "level": 43,
+            "genes": null,
+            "changed": false,
+            "kph": 115.7857778942021,
+            "baseKph": 115.7857778942021
+          },
+          {
+            "level": 44,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            },
+            "changed": true,
+            "kph": 122.53519504187398,
+            "baseKph": 119.59789427003768
+          },
+          {
+            "level": 45,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 122.81868891049587,
+            "baseKph": 122.6267481222927
+          },
+          {
+            "level": 46,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 125.52582228113405,
+            "baseKph": 126.61980124998824
+          },
+          {
+            "level": 47,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 126.38413059635224,
+            "baseKph": 127.05660263652348
+          },
+          {
+            "level": 48,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 129.7437291986529,
+            "baseKph": 129.95416520623112
+          },
+          {
+            "level": 49,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 129.38115251790683,
+            "baseKph": 130.496084276509
+          },
+          {
+            "level": 50,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 131.79334796024185,
+            "baseKph": 131.50502805794218
+          }
+        ],
+        "rules": [
+          {
+            "fromLevel": 44,
+            "toLevel": 50,
+            "minMobs": 1,
+            "maxMobs": 1,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "agony": 12,
+                "corruption": 12,
+                "immolate": 0
+              },
+              "brandAfterDots": true
+            }
+          }
+        ],
+        "verify": [
+          {
+            "level": 41,
+            "baseKph": 113.90953371975453,
+            "planKph": 113.90953371975453
+          },
+          {
+            "level": 42,
+            "baseKph": 114.86431304185001,
+            "planKph": 114.86431304185001
+          },
+          {
+            "level": 43,
+            "baseKph": 115.83433771215881,
+            "planKph": 115.83433771215881
+          },
+          {
+            "level": 44,
+            "baseKph": 120.13057958533227,
+            "planKph": 122.31006912203183
+          },
+          {
+            "level": 45,
+            "baseKph": 122.34898953117862,
+            "planKph": 122.77087033747782
+          },
+          {
+            "level": 46,
+            "baseKph": 126.08449023182934,
+            "planKph": 125.79703010863312
+          },
+          {
+            "level": 47,
+            "baseKph": 127.1392393150928,
+            "planKph": 126.17540931697634
+          },
+          {
+            "level": 48,
+            "baseKph": 130.03675675433746,
+            "planKph": 129.60844699068116
+          },
+          {
+            "level": 49,
+            "baseKph": 130.47269768315599,
+            "planKph": 129.42484954589975
+          },
+          {
+            "level": 50,
+            "baseKph": 131.47031476127316,
+            "planKph": 132.18025814010414
+          }
+        ],
+        "baseAvgKph": 122.89105248584316,
+        "planAvgKph": 122.96903147772319,
+        "gainPct": 0.06345375867702341
+      }
+    },
+    {
+      "rank": 6,
+      "label": "Agony, Corruption, Immolate → Shadow Bolt r1; DoTs if TTK ≥ 6 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+      "combo": {
+        "id": "ag+cor+imm/t6/nods/sb_r1/alt:ttk_ge_15:drain_life/brandlast|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 6,
+          "drainSoulFinisher": false,
+          "filler": "sb_r1",
+          "alt": {
+            "when": "ttk_ge_15",
+            "filler": "drain_life"
+          },
+          "brandAfterDots": true
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "baseRanks": {
+        "improved_imp": 1,
+        "improved_health_funnel": 2,
+        "demonic_embrace": 2,
+        "improved_voidwalker": 2,
+        "fel_vitality": 3,
+        "demonic_sacrifice": 1,
+        "demonic_aegis": 1,
+        "unholy_power": 3,
+        "demonic_energies": 2,
+        "soul_link": 1,
+        "demonic_knowledge": 3,
+        "demonic_brand": 3,
+        "demonic_pact": 1,
+        "master_demonologist": 5,
+        "decimation": 1
+      },
+      "fromLevel": 40,
+      "toLevel": 50,
+      "path": [
+        "improved_life_tap",
+        "improved_life_tap",
+        "suppression",
+        "suppression",
+        "suppression",
+        "improved_drains",
+        "improved_drains",
+        "improved_drains",
+        "unholy_power",
+        "improved_shadow_bolt"
+      ],
+      "perLevel": [
+        {
+          "level": 41,
+          "pick": "improved_life_tap",
+          "kph": 112.35429252304125
+        },
+        {
+          "level": 42,
+          "pick": "improved_life_tap",
+          "kph": 113.59772490350275
+        },
+        {
+          "level": 43,
+          "pick": "suppression",
+          "kph": 114.97462293793807
+        },
+        {
+          "level": 44,
+          "pick": "suppression",
+          "kph": 117.06116253012796
+        },
+        {
+          "level": 45,
+          "pick": "suppression",
+          "kph": 119.77145806932575
+        },
+        {
+          "level": 46,
+          "pick": "improved_drains",
+          "kph": 123.70191362976334
+        },
+        {
+          "level": 47,
+          "pick": "improved_drains",
+          "kph": 125.03599992605713
+        },
+        {
+          "level": 48,
+          "pick": "improved_drains",
+          "kph": 129.16867025057644
+        },
+        {
+          "level": 49,
+          "pick": "unholy_power",
+          "kph": 128.74205386296708
+        },
+        {
+          "level": 50,
+          "pick": "improved_shadow_bolt",
+          "kph": 128.99201528344054
+        }
+      ],
+      "avgKph": 121.86122609242683,
+      "greedyPath": [
+        "improved_life_tap",
+        "improved_life_tap",
+        "suppression",
+        "suppression",
+        "improved_corruption",
+        "improved_drains",
+        "improved_drains",
+        "improved_drains",
+        "unholy_power",
+        "improved_corruption"
+      ],
+      "greedyAvgKph": 121.31574780951047,
+      "searchCost": 0.09873966767833424,
+      "greedySearchCost": 0.09920601318675919,
+      "weighting": "xp",
+      "tune": {
+        "mobs": 1,
+        "minGainPct": 1,
+        "fromLevel": 41,
+        "toLevel": 50,
+        "levels": [
+          {
+            "level": 41,
+            "genes": null,
+            "changed": false,
+            "kph": 112.65425126703246,
+            "baseKph": 112.65425126703246
+          },
+          {
+            "level": 42,
+            "genes": null,
+            "changed": false,
+            "kph": 113.32184472136791,
+            "baseKph": 113.32184472136791
+          },
+          {
+            "level": 43,
+            "genes": null,
+            "changed": false,
+            "kph": 114.2226671721556,
+            "baseKph": 114.2226671721556
+          },
+          {
+            "level": 44,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "ttk_ge_15",
+                "filler": "drain_life"
+              },
+              "brandAfterDots": true
+            },
+            "changed": true,
+            "kph": 119.00039666798891,
+            "baseKph": 116.85962830417917
+          },
+          {
+            "level": 45,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "ttk_ge_15",
+                "filler": "drain_life"
+              },
+              "brandAfterDots": true
+            },
+            "changed": true,
+            "kph": 119.61791892801232,
+            "baseKph": 119.61150454542673
+          },
+          {
+            "level": 46,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "ttk_ge_15",
+                "filler": "drain_life"
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 124.1373434348052,
+            "baseKph": 124.12104724256818
+          },
+          {
+            "level": 47,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "ttk_ge_15",
+                "filler": "drain_life"
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 125.10258076922462,
+            "baseKph": 125.0743274487114
+          },
+          {
+            "level": 48,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "ttk_ge_15",
+                "filler": "drain_life"
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 129.10968146394512,
+            "baseKph": 129.10968146394512
+          },
+          {
+            "level": 49,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "ttk_ge_15",
+                "filler": "drain_life"
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 128.37912475824234,
+            "baseKph": 128.37912475824234
+          },
+          {
+            "level": 50,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "ttk_ge_15",
+                "filler": "drain_life"
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 128.9147393826592,
+            "baseKph": 128.92958244688074
+          }
+        ],
+        "rules": [
+          {
+            "fromLevel": 44,
+            "toLevel": 44,
+            "minMobs": 1,
+            "maxMobs": 1,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 12,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "ttk_ge_15",
+                "filler": "drain_life"
+              },
+              "brandAfterDots": true
+            }
+          },
+          {
+            "fromLevel": 45,
+            "toLevel": 50,
+            "minMobs": 1,
+            "maxMobs": 1,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": true,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "ttk_ge_15",
+                "filler": "drain_life"
+              },
+              "brandAfterDots": true
+            }
+          }
+        ],
+        "verify": [
+          {
+            "level": 41,
+            "baseKph": 112.68703001829056,
+            "planKph": 112.68703001829056
+          },
+          {
+            "level": 42,
+            "baseKph": 113.41332082664385,
+            "planKph": 113.41332082664385
+          },
+          {
+            "level": 43,
+            "baseKph": 114.70685191594823,
+            "planKph": 114.70685191594823
+          },
+          {
+            "level": 44,
+            "baseKph": 116.83671859918877,
+            "planKph": 118.9882691889242
+          },
+          {
+            "level": 45,
+            "baseKph": 119.94365859440529,
+            "planKph": 119.70257149504263
+          },
+          {
+            "level": 46,
+            "baseKph": 123.6817007856626,
+            "planKph": 123.67544848526934
+          },
+          {
+            "level": 47,
+            "baseKph": 125.06823547344183,
+            "planKph": 124.98831099031747
+          },
+          {
+            "level": 48,
+            "baseKph": 129.0651348777793,
+            "planKph": 129.0651348777793
+          },
+          {
+            "level": 49,
+            "baseKph": 129.10305428039737,
+            "planKph": 129.10305428039737
+          },
+          {
+            "level": 50,
+            "baseKph": 128.69718760084737,
+            "planKph": 128.69718760084737
+          }
+        ],
+        "baseAvgKph": 120.9915830645568,
+        "planAvgKph": 121.18578748016606,
+        "gainPct": 0.1605106823882263
+      }
+    },
+    {
+      "rank": 7,
+      "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 0 s, Corruption 0 s, Immolate 6 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+      "combo": {
+        "id": "ag+cor+imm/t0/nods/sb_r1/alt:hp_lt_70:drain_life/ttk:imm6/brandlast|succubus>voidwalker",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 0,
+          "drainSoulFinisher": false,
+          "filler": "sb_r1",
+          "alt": {
+            "when": "hp_lt_70",
+            "filler": "drain_life"
+          },
+          "brandAfterDots": true,
+          "dotTtk": {
+            "immolate": 6
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "voidwalker"
+        }
+      },
+      "baseRanks": {
+        "unholy_power": 3,
+        "improved_imp": 2,
+        "improved_health_funnel": 2,
+        "demonic_embrace": 2,
+        "fel_vitality": 3,
+        "demonic_energies": 2,
+        "demonic_sacrifice": 1,
+        "improved_sayaad": 3,
+        "soul_link": 1,
+        "demonic_brand": 3,
+        "demonic_knowledge": 3,
+        "master_demonologist": 4,
+        "demonic_pact": 1,
+        "master_summoner": 1
+      },
+      "fromLevel": 40,
+      "toLevel": 50,
+      "path": [
+        "improved_life_tap",
+        "improved_life_tap",
+        "master_demonologist",
+        "unholy_power",
+        "unholy_power",
+        "suppression",
+        "improved_corruption",
+        "bane",
+        "suppression",
+        "improved_drains"
+      ],
+      "perLevel": [
+        {
+          "level": 41,
+          "pick": "improved_life_tap",
+          "kph": 112.28303888711254
+        },
+        {
+          "level": 42,
+          "pick": "improved_life_tap",
+          "kph": 113.40943166985522
+        },
+        {
+          "level": 43,
+          "pick": "master_demonologist",
+          "kph": 114.49222838550877
+        },
+        {
+          "level": 44,
+          "pick": "unholy_power",
+          "kph": 118.07332385385722
+        },
+        {
+          "level": 45,
+          "pick": "unholy_power",
+          "kph": 120.37386882923359
+        },
+        {
+          "level": 46,
+          "pick": "suppression",
+          "kph": 123.62739693911327
+        },
+        {
+          "level": 47,
+          "pick": "improved_corruption",
+          "kph": 123.82920423206383
+        },
+        {
+          "level": 48,
+          "pick": "bane",
+          "kph": 125.09015010390215
+        },
+        {
+          "level": 49,
+          "pick": "suppression",
+          "kph": 125.05996346772194
+        },
+        {
+          "level": 50,
+          "pick": "improved_drains",
+          "kph": 127.44707573365554
+        }
+      ],
+      "avgKph": 120.84091239055529,
+      "greedyPath": [
+        "improved_life_tap",
+        "improved_life_tap",
+        "master_demonologist",
+        "unholy_power",
+        "unholy_power",
+        "suppression",
+        "improved_corruption",
+        "bane",
+        "suppression",
+        "improved_drains"
+      ],
+      "greedyAvgKph": 120.84091239055529,
+      "searchCost": 0.09956885103370888,
+      "greedySearchCost": 0.09956885103370888,
+      "weighting": "xp",
+      "tune": {
+        "mobs": 1,
+        "minGainPct": 1,
+        "fromLevel": 41,
+        "toLevel": 50,
+        "levels": [
+          {
+            "level": 41,
+            "genes": null,
+            "changed": false,
+            "kph": 111.95417365518364,
+            "baseKph": 111.95417365518364
+          },
+          {
+            "level": 42,
+            "genes": null,
+            "changed": false,
+            "kph": 113.03112881521533,
+            "baseKph": 113.03112881521533
+          },
+          {
+            "level": 43,
+            "genes": null,
+            "changed": false,
+            "kph": 114.37423274568513,
+            "baseKph": 114.37423274568513
+          },
+          {
+            "level": 44,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            },
+            "changed": true,
+            "kph": 120.54867536298927,
+            "baseKph": 117.73107528129648
+          },
+          {
+            "level": 45,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 120.83409087730585,
+            "baseKph": 120.2091344786057
+          },
+          {
+            "level": 46,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 123.31598484293849,
+            "baseKph": 123.37212991017901
+          },
+          {
+            "level": 47,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 124.14327025163557,
+            "baseKph": 123.4294313479764
+          },
+          {
+            "level": 48,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 126.12780455580035,
+            "baseKph": 125.1887639636464
+          },
+          {
+            "level": 49,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 126.61879905089798,
+            "baseKph": 125.21291389644962
+          },
+          {
+            "level": 50,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            },
+            "changed": false,
+            "kph": 127.98829717191259,
+            "baseKph": 127.76251118137625
+          }
+        ],
+        "rules": [
+          {
+            "fromLevel": 44,
+            "toLevel": 50,
+            "minMobs": 1,
+            "maxMobs": 1,
+            "genes": {
+              "coe": false,
+              "agony": true,
+              "corruption": true,
+              "siphon": false,
+              "immolate": false,
+              "minTtkSec": 0,
+              "drainSoulFinisher": false,
+              "filler": "sb_r1",
+              "alt": {
+                "when": "hp_lt_70",
+                "filler": "drain_life"
+              },
+              "dotTtk": {
+                "immolate": 6
+              },
+              "brandAfterDots": true
+            }
+          }
+        ],
+        "verify": [
+          {
+            "level": 41,
+            "baseKph": 112.63577341872863,
+            "planKph": 112.63577341872863
+          },
+          {
+            "level": 42,
+            "baseKph": 113.09899868456806,
+            "planKph": 113.09899868456806
+          },
+          {
+            "level": 43,
+            "baseKph": 114.5261046641816,
+            "planKph": 114.5261046641816
+          },
+          {
+            "level": 44,
+            "baseKph": 118.15745327749278,
+            "planKph": 120.72535819381449
+          },
+          {
+            "level": 45,
+            "baseKph": 120.45022597364458,
+            "planKph": 120.714563150203
+          },
+          {
+            "level": 46,
+            "baseKph": 123.60033799325505,
+            "planKph": 123.1538260128906
+          },
+          {
+            "level": 47,
+            "baseKph": 123.79046402581282,
+            "planKph": 124.24807245084621
+          },
+          {
+            "level": 48,
+            "baseKph": 125.08101792530164,
+            "planKph": 126.6196379979832
+          },
+          {
+            "level": 49,
+            "baseKph": 125.29963937599746,
+            "planKph": 126.79702496609939
+          },
+          {
+            "level": 50,
+            "baseKph": 127.58401292367279,
+            "planKph": 128.24329334978447
+          }
+        ],
+        "baseAvgKph": 120.19302127565985,
+        "planAvgKph": 120.81789357917346,
+        "gainPct": 0.5198906699254158
+      }
+    },
+    {
+      "rank": 8,
+      "label": "Agony, Corruption, Immolate → Shadow Bolt r1; DoTs if TTK ≥ 6 s; Shadow Bolt when more than 1 mob in the pull",
+      "combo": {
+        "id": "ag+cor+imm/t6/nods/sb_r1/alt:pack:sb_max|succubus>felhunter",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": false,
+          "immolate": true,
+          "minTtkSec": 6,
+          "drainSoulFinisher": false,
+          "filler": "sb_r1",
+          "alt": {
+            "when": "pack",
+            "filler": "sb_max"
+          }
+        },
+        "pets": {
+          "pet": "succubus",
+          "sacrificed": "felhunter"
+        }
+      },
+      "baseRanks": {
+        "unholy_power": 5,
+        "improved_health_funnel": 2,
+        "demonic_sacrifice": 1,
+        "demonic_energies": 2,
+        "master_summoner": 2,
+        "demonic_brand": 3,
+        "improved_voidwalker": 3,
+        "soul_link": 1,
+        "master_demonologist": 5,
+        "demonic_knowledge": 3,
+        "fel_vitality": 3,
+        "demonic_pact": 1
+      },
+      "fromLevel": 40,
+      "toLevel": 50,
+      "path": [
+        "suppression",
+        "suppression",
+        "improved_life_tap",
+        "improved_life_tap",
+        "improved_sayaad",
+        "improved_sayaad",
+        "improved_sayaad",
+        "improved_shadow_bolt",
+        "demonic_embrace",
+        "bane"
+      ],
+      "perLevel": [
+        {
+          "level": 41,
+          "pick": "suppression",
+          "kph": 107.60843571010797
+        },
+        {
+          "level": 42,
+          "pick": "suppression",
+          "kph": 108.6801464093859
+        },
+        {
+          "level": 43,
+          "pick": "improved_life_tap",
+          "kph": 110.35773339252921
+        },
+        {
+          "level": 44,
+          "pick": "improved_life_tap",
+          "kph": 115.09951739623294
+        },
+        {
+          "level": 45,
+          "pick": "improved_sayaad",
+          "kph": 119.79761099468087
+        },
+        {
+          "level": 46,
+          "pick": "improved_sayaad",
+          "kph": 119.75989899059752
+        },
+        {
+          "level": 47,
+          "pick": "improved_sayaad",
+          "kph": 119.38304921884173
+        },
+        {
+          "level": 48,
+          "pick": "improved_shadow_bolt",
+          "kph": 121.46396111310506
+        },
+        {
+          "level": 49,
+          "pick": "demonic_embrace",
+          "kph": 121.07761552920181
+        },
+        {
+          "level": 50,
+          "pick": "bane",
+          "kph": 122.33181452040871
+        }
+      ],
+      "avgKph": 116.99732571528095,
+      "greedyPath": [
+        "suppression",
+        "bane",
+        "improved_life_tap",
+        "improved_life_tap",
+        "suppression",
+        "improved_sayaad",
+        "improved_sayaad",
+        "improved_sayaad",
+        "demonic_embrace",
+        "improved_shadow_bolt"
+      ],
+      "greedyAvgKph": 116.81172443487769,
+      "searchCost": 0.10276917078097138,
+      "greedySearchCost": 0.10292734034687653,
+      "weighting": "xp",
+      "tune": {
+        "mobs": 1,
+        "minGainPct": 1,
+        "fromLevel": 41,
+        "toLevel": 50,
+        "levels": [
+          {
+            "level": 41,
+            "genes": null,
+            "changed": false,
+            "kph": 107.78302444054152,
+            "baseKph": 107.78302444054152
+          },
+          {
+            "level": 42,
+            "genes": null,
+            "changed": false,
+            "kph": 108.86410915106062,
+            "baseKph": 108.86410915106062
+          },
+          {
+            "level": 43,
+            "genes": null,
+            "changed": false,
+            "kph": 110.06876459543976,
+            "baseKph": 110.06876459543976
+          },
+          {
+            "level": 44,
+            "genes": null,
+            "changed": false,
+            "kph": 115.41390021197437,
+            "baseKph": 115.41390021197437
+          },
+          {
+            "level": 45,
+            "genes": null,
+            "changed": false,
+            "kph": 119.70927108026108,
+            "baseKph": 119.70927108026108
+          },
+          {
+            "level": 46,
+            "genes": null,
+            "changed": false,
+            "kph": 119.72471936558115,
+            "baseKph": 119.72471936558115
+          },
+          {
+            "level": 47,
+            "genes": null,
+            "changed": false,
+            "kph": 119.50087874351911,
+            "baseKph": 119.50087874351911
+          },
+          {
+            "level": 48,
+            "genes": null,
+            "changed": false,
+            "kph": 121.39410396171368,
+            "baseKph": 121.39410396171368
+          },
+          {
+            "level": 49,
+            "genes": null,
+            "changed": false,
+            "kph": 121.18905346000997,
+            "baseKph": 121.18905346000997
+          },
+          {
+            "level": 50,
+            "genes": null,
+            "changed": false,
+            "kph": 122.51858768220087,
+            "baseKph": 122.51858768220087
+          }
+        ],
+        "rules": [],
+        "verify": [],
+        "baseAvgKph": 116.36188333516417,
+        "planAvgKph": 116.36188333516417,
+        "gainPct": 0
+      }
+    }
+  ],
+  "robust": {
+    "scenarios": [
+      {
+        "id": "base",
+        "label": "Założenia bazowe"
+      },
+      {
+        "id": "hp125",
+        "label": "HP mobów ×1,25 ponad zmierzony trend"
+      },
+      {
+        "id": "hpclassic",
+        "label": "HP mobów jak w Classic"
+      },
+      {
+        "id": "pet70",
+        "label": "Obrażenia peta ×0,7"
+      },
+      {
+        "id": "pet130",
+        "label": "Obrażenia peta ×1,3"
+      },
+      {
+        "id": "drain70",
+        "label": "Drain ×0,7"
+      },
+      {
+        "id": "downrank-partial",
+        "label": "Niska ranga czaru: połowa kary z Classic"
+      },
+      {
+        "id": "downrank-classic",
+        "label": "Niska ranga czaru: kara jak w Classic"
+      },
+      {
+        "id": "pessimistic",
+        "label": "Pesymistyczny (HP ×1,25, pet ×0,7, Drain ×0,7)"
+      },
+      {
+        "id": "mobs",
+        "label": "2 moby na pull"
+      },
+      {
+        "id": "profile-quest",
+        "label": "Sprzęt: questowy"
+      },
+      {
+        "id": "profile-good",
+        "label": "Sprzęt: dobry"
+      },
+      {
+        "id": "policy-NO_LIFE_TAP",
+        "label": "Polityka: Bez Life Tapa"
+      },
+      {
+        "id": "policy-USER",
+        "label": "Polityka: Reguła użytkownika"
+      }
+    ],
+    "bestKph": [
+      123.7160678383795,
+      105.56599501888469,
+      136.1818433514578,
+      118.16515279174752,
+      128.65804107495993,
+      117.25638258546394,
+      122.63617537822759,
+      121.79984828356058,
+      97.74458566807945,
+      114.663461983502,
+      109.02040317629545,
+      137.6304089414892,
+      113.18161946971293,
+      119.8148598164827
+    ],
+    "rows": [
+      {
+        "id": "5",
+        "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+        "kph": [
+          123.7160678383795,
+          105.56599501888469,
+          136.1818433514578,
+          118.16515279174752,
+          128.65804107495993,
+          116.45872798214474,
+          122.63617537822759,
+          121.15768474776561,
+          94.45882246922609,
+          114.663461983502,
+          109.02040317629545,
+          137.6304089414892,
+          113.18161946971293,
+          119.8148598164827
+        ],
+        "regretPct": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.6802654028132071,
+          0,
+          0.5272285186266878,
+          3.3615807733956116,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "wins": 11,
+        "meanRegretPct": 0.3263624782025362,
+        "maxRegretPct": 3.3615807733956116,
+        "worstScenario": "pessimistic"
+      },
+      {
+        "id": "3",
+        "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+        "kph": [
+          121.57083840067548,
+          103.33170622130207,
+          133.72088790474308,
+          115.94864859125826,
+          126.95774673586635,
+          114.77557094904599,
+          120.5164973552335,
+          119.07445875818915,
+          92.9564419897634,
+          112.77712476726377,
+          107.53939504400371,
+          135.6261433329546,
+          112.33402744736499,
+          117.99252246407585
+        ],
+        "regretPct": [
+          1.733994197509181,
+          2.1164853295636776,
+          1.8071098071153813,
+          1.8757680653919917,
+          1.3215608794346023,
+          2.115715649516803,
+          1.7284280241590233,
+          2.2375968145924796,
+          4.898628037133024,
+          1.6451075029547235,
+          1.3584687720305078,
+          1.4562665503571104,
+          0.7488778004053454,
+          1.5209610520749095
+        ],
+        "wins": 0,
+        "meanRegretPct": 1.89749774873134,
+        "maxRegretPct": 4.898628037133024,
+        "worstScenario": "pessimistic"
+      },
+      {
+        "id": "1",
+        "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 0 s, Corruption 0 s, Immolate 6 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+        "kph": [
+          121.3916209982816,
+          103.32715498000555,
+          133.6843996079233,
+          116.6029506425177,
+          126.33221686938833,
+          114.37206873390487,
+          120.26929209777926,
+          118.77838227263955,
+          88.88152747568202,
+          113.07083617563502,
+          108.05076182406982,
+          134.83020809678274,
+          111.85466191199319,
+          117.7264958678384
+        ],
+        "regretPct": [
+          1.8788560618775207,
+          2.1207966054586413,
+          1.8339036115769813,
+          1.3220497856783697,
+          1.807756581818698,
+          2.4598352669261248,
+          1.930004155094145,
+          2.480681259870532,
+          9.06756945340641,
+          1.3889566740066916,
+          0.8894127374099225,
+          2.034580051198509,
+          1.1724143583886626,
+          1.7429924400387375
+        ],
+        "wins": 0,
+        "meanRegretPct": 2.2949863601964253,
+        "maxRegretPct": 9.06756945340641,
+        "worstScenario": "pessimistic"
+      },
+      {
+        "id": "6",
+        "label": "Agony, Corruption, Immolate → Shadow Bolt r1; DoTs if TTK ≥ 6 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+        "kph": [
+          121.68947518239914,
+          104.52234636082508,
+          129.18316297649312,
+          117.72260070029164,
+          123.70352110227932,
+          114.76540680693468,
+          121.74653798783315,
+          121.79984828356058,
+          91.34336306379004,
+          111.36726264318793,
+          108.14914088284557,
+          131.8221277996044,
+          105.98487058761002,
+          118.05472459378241
+        ],
+        "regretPct": [
+          1.6380997968896582,
+          0.9886220064263207,
+          5.139216948989656,
+          0.374519967181719,
+          3.8509213503367112,
+          2.124383955571607,
+          0.7254281924975792,
+          0,
+          6.548928066488157,
+          2.8746727887810852,
+          0.7991736116045756,
+          4.220201906363641,
+          6.358584473187134,
+          1.4690458473984314
+        ],
+        "wins": 1,
+        "meanRegretPct": 2.6508427794083054,
+        "maxRegretPct": 6.548928066488157,
+        "worstScenario": "pessimistic"
+      },
+      {
+        "id": "7",
+        "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 0 s, Corruption 0 s, Immolate 6 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+        "kph": [
+          120.73022437595274,
+          102.71996646008151,
+          132.32109805133598,
+          115.05972700985156,
+          126.00175022885234,
+          114.14381403558538,
+          119.68347694378878,
+          118.1981502489152,
+          89.00402770337091,
+          112.46143816316814,
+          107.40567312398817,
+          134.42553735985157,
+          112.06038609656353,
+          117.63989419675875
+        ],
+        "regretPct": [
+          2.413464568181567,
+          2.695970950014781,
+          2.834992687063287,
+          2.628038561731405,
+          2.0646131589707184,
+          2.6544981870048057,
+          2.4076895951233523,
+          2.957062825119716,
+          8.942242585578786,
+          1.9204232823972212,
+          1.4811264729007845,
+          2.328607177938502,
+          0.9906496994853797,
+          1.815272014719449
+        ],
+        "wins": 0,
+        "meanRegretPct": 2.7239036975878395,
+        "maxRegretPct": 8.942242585578786,
+        "worstScenario": "pessimistic"
+      },
+      {
+        "id": "2",
+        "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 0 s, Corruption 0 s, Immolate 12 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+        "kph": [
+          120.42650529960558,
+          103.02886528575019,
+          132.41923510898076,
+          115.58562457252995,
+          125.04790186095043,
+          113.69911006391088,
+          119.32045761315258,
+          117.82875505261741,
+          88.50750912231796,
+          112.66950977820127,
+          107.17464937604339,
+          133.78576462099684,
+          111.47698411198027,
+          117.40243307961987
+        ],
+        "regretPct": [
+          2.6589614398926376,
+          2.403358896660468,
+          2.762929440429518,
+          2.1829855573103574,
+          2.805995788406357,
+          3.0337559825029503,
+          2.703702846936362,
+          3.2603433312150876,
+          9.450218119629373,
+          1.7389604070977893,
+          1.693035199353754,
+          2.7934555670228622,
+          1.5061061731748815,
+          2.0134620535031122
+        ],
+        "wins": 0,
+        "meanRegretPct": 2.929090771652536,
+        "maxRegretPct": 9.450218119629373,
+        "worstScenario": "pessimistic"
+      },
+      {
+        "id": "8",
+        "label": "Agony, Corruption, Immolate → Shadow Bolt r1; DoTs if TTK ≥ 6 s; Shadow Bolt when more than 1 mob in the pull",
+        "kph": [
+          117.25638258546394,
+          101.33161743298777,
+          127.57988432624234,
+          112.43682959010015,
+          121.46663102163707,
+          117.25638258546394,
+          112.69140100419575,
+          108.16041671931086,
+          97.74458566807945,
+          105.46441081057802,
+          103.7663032690294,
+          130.0936101004835,
+          99.99085210035288,
+          114.88771002651076
+        ],
+        "regretPct": [
+          5.221379377620039,
+          4.011118907314271,
+          6.316524151472624,
+          4.84772631043171,
+          5.589553511958833,
+          0,
+          8.109168720698213,
+          11.198233623818599,
+          0,
+          8.022652564116338,
+          4.819373029440843,
+          5.476114543995747,
+          11.654513719773963,
+          4.112302762377484
+        ],
+        "wins": 2,
+        "meanRegretPct": 5.669904373072761,
+        "maxRegretPct": 11.654513719773963,
+        "worstScenario": "policy-NO_LIFE_TAP"
+      },
+      {
+        "id": "4",
+        "label": "Agony, Corruption, Immolate → Shadow Bolt r1; DoTs if TTK ≥ 6 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+        "kph": [
+          117.58308477732105,
+          101.76374832371606,
+          128.94074144529873,
+          110.29988420720895,
+          123.6250242937804,
+          111.72469661261619,
+          116.5940146673001,
+          115.50316655057252,
+          86.54877782747623,
+          62.17477160263596,
+          104.89329379993929,
+          132.5603363849452,
+          38.069416351727135,
+          114.66212643216544
+        ],
+        "regretPct": [
+          4.957305197470774,
+          3.6017722321363577,
+          5.317230056485023,
+          6.656165882000931,
+          3.91193332272729,
+          4.717599034590636,
+          4.92689917334147,
+          5.169695875424118,
+          11.454146297803014,
+          45.77630002870332,
+          3.7856302637977457,
+          3.6838316441386465,
+          66.36431204104267,
+          4.3005795710228
+        ],
+        "wins": 0,
+        "meanRegretPct": 12.473100044334629,
+        "maxRegretPct": 66.36431204104267,
+        "worstScenario": "policy-NO_LIFE_TAP"
+      }
+    ]
+  },
+  "verified": [
+    {
+      "rank": 5,
+      "kph": {
+        "40": 113.4936111617311,
+        "41": 114.23769334530064,
+        "42": 115.57042915297679,
+        "43": 115.49768312188304,
+        "44": 120.23632559133071,
+        "45": 122.49347886094732,
+        "46": 125.9952070143143,
+        "47": 127.09804766540041,
+        "48": 130.05208885385852,
+        "49": 130.28857237960165,
+        "50": 131.39065546904513
+      },
+      "meanTime": 0.10559862632633561
+    },
+    {
+      "rank": 6,
+      "kph": {
+        "40": 112.12179868623946,
+        "41": 112.70280625709478,
+        "42": 113.55665152036502,
+        "43": 114.53903683492084,
+        "44": 116.77735824833262,
+        "45": 119.71440337040379,
+        "46": 123.87414705852993,
+        "47": 125.1312236831503,
+        "48": 128.70422672410592,
+        "49": 128.89041925843148,
+        "50": 128.63743031571664
+      },
+      "meanTime": 0.10733551969842607
+    },
+    {
+      "rank": 3,
+      "kph": {
+        "40": 112.06266586104435,
+        "41": 112.84384879003196,
+        "42": 113.80655157280738,
+        "43": 115.0142855197675,
+        "44": 118.9040853122134,
+        "45": 120.87007232259775,
+        "46": 123.68921765802853,
+        "47": 124.1570481565549,
+        "48": 125.99034793600144,
+        "49": 127.67841800247749,
+        "50": 129.6052630039395
+      },
+      "meanTime": 0.107345408347859
+    },
+    {
+      "rank": 1,
+      "kph": {
+        "40": 112.16414267139652,
+        "41": 112.76045820260556,
+        "42": 113.33395165839566,
+        "43": 114.58727612051014,
+        "44": 117.28075995386159,
+        "45": 120.36207658656217,
+        "46": 123.39680776236733,
+        "47": 124.50381878330046,
+        "48": 126.50823248188074,
+        "49": 128.43604245104905,
+        "50": 129.64370803913735
+      },
+      "meanTime": 0.10746912063475603
+    },
+    {
+      "rank": 7,
+      "kph": {
+        "40": 111.3710481066726,
+        "41": 112.50716439966959,
+        "42": 113.37369226020556,
+        "43": 114.70739556812008,
+        "44": 118.34801665254687,
+        "45": 120.53409582145329,
+        "46": 123.34881230189391,
+        "47": 123.48303739238031,
+        "48": 125.18521519091396,
+        "49": 125.01324567764775,
+        "50": 127.6329751066147
+      },
+      "meanTime": 0.10811580468016073
+    },
+    {
+      "rank": 2,
+      "kph": {
+        "40": 112.06593091981384,
+        "41": 112.31226811241939,
+        "42": 113.07686170993931,
+        "43": 114.23653611647572,
+        "44": 116.50403973594351,
+        "45": 120.01333481225896,
+        "46": 121.58424643079317,
+        "47": 121.91448982354132,
+        "48": 125.4183227337874,
+        "49": 126.12201021977465,
+        "50": 128.82861656363164
+      },
+      "meanTime": 0.108386343205309
+    },
+    {
+      "rank": 4,
+      "kph": {
+        "40": 107.52035706889933,
+        "41": 108.4129286620375,
+        "42": 109.73132974745768,
+        "43": 110.9680998282866,
+        "44": 114.36634543939337,
+        "45": 116.22496505240086,
+        "46": 118.8042745396563,
+        "47": 118.98060248404812,
+        "48": 124.39717710014652,
+        "49": 125.18511059434532,
+        "50": 125.75349346496893
+      },
+      "meanTime": 0.11103060587959909
+    },
+    {
+      "rank": 8,
+      "kph": {
+        "40": 107.11357721790603,
+        "41": 107.67899556473849,
+        "42": 109.05355216740914,
+        "43": 110.57547477465494,
+        "44": 115.38501440196974,
+        "45": 119.75064539152037,
+        "46": 119.77980155533686,
+        "47": 119.28650401043386,
+        "48": 121.37504782767152,
+        "49": 121.21249939289717,
+        "50": 122.53989699761102
+      },
+      "meanTime": 0.11166553668566168
+    }
+  ]
+}
