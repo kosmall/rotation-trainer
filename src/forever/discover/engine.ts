@@ -16,7 +16,7 @@ import { pointsAtLevel, TALENT_BY_ID, TALENTS, validatePicks, type Ranks } from 
 import type { Params, Tree } from '../types';
 import { SIM_VERSION } from '../version';
 import { archetypeOfRow, pickOtherArchetypes } from './archetype';
-import { buildRotation, effectiveKey, enumerateCombos, mixVariants, playedLabel, requiredRanks, type Combo, type FillerGene, type SpaceFilter } from './space';
+import { buildRotation, effectiveKey, enumerateCombos, mixVariants, playedLabel, spaceRequired, type Combo, type FillerGene, type SpaceFilter } from './space';
 import { canonicalPicks, hillClimb, isLegal, modelledDistance, modelledKey, pointDistance, type Scored } from './talent-search';
 
 export interface StageBudget {
@@ -114,6 +114,8 @@ export interface DiscoverResult {
     mixed?: number;
     searched: number;
     evaluations: number;
+    /** The narrower space searched (fillers, demons, required talents); absent for the whole space. */
+    space?: SpaceFilter;
   };
   baseline: BaselineRow[];
   top: TopRow[];
@@ -173,7 +175,7 @@ export function runTask(o: DiscoverOptions, t: Task): TaskResult {
       return runCell({ variant, level: o.level, profile: o.profile, params: o.params, mobs: o.mobs, ranks, rotation }, b.sessions, seed).metrics.killsPerHour;
     };
     const found = hillClimb({
-      space: { points: pointsAtLevel(o.level, o.perk), required: requiredRanks(t.combo) },
+      space: { points: pointsAtLevel(o.level, o.perk), required: spaceRequired(t.combo, o.space) },
       evaluate,
       starts: b.starts,
       evals: b.evals,
@@ -419,7 +421,7 @@ export async function discover(o: DiscoverOptions, run: Runner, io: DiscoverIo =
   const insTasks: Task[] = [];
   const insOwner: { row: number; talent: string }[] = [];
   top.slice(0, 5).forEach((row, ri) => {
-    const required = requiredRanks(row.combo);
+    const required = spaceRequired(row.combo, o.space);
     for (const id of Object.keys(row.ranks).sort()) {
       if (TALENT_BY_ID.get(id)?.status !== 'modelled' || (row.ranks[id] ?? 0) <= (required[id] ?? 0)) continue;
       const r = deadPointVariant(row.ranks, id, points, required);
@@ -442,7 +444,7 @@ export async function discover(o: DiscoverOptions, run: Runner, io: DiscoverIo =
   const evaluations =
     [...Object.values(state.screen), ...Object.values(state.search)].reduce((a, r) => a + (r.kind === 'search' ? r.evals : 0), 0) + finalTasks.length + insTasks.length;
   return {
-    meta: { level: o.level, points, profile: o.profile, mobs: o.mobs, seed: o.seed, perk: o.perk, changedParams: changedParams(o.params), hash, combos: combos.length, mixed: screenedExtra, searched: searched.length, evaluations },
+    meta: { level: o.level, points, profile: o.profile, mobs: o.mobs, seed: o.seed, perk: o.perk, changedParams: changedParams(o.params), hash, combos: combos.length, mixed: screenedExtra, searched: searched.length, evaluations, ...(o.space ? { space: o.space } : {}) },
     baseline: baselineRaw.map((b) => ({ id: b.id, metrics: b.metrics, kphCi: ci(b.metrics) })).sort((a, b) => b.metrics.killsPerHour - a.metrics.killsPerHour),
     top,
     ...(otherRows.length > 0 ? { otherArchetypes: otherRows } : {}),

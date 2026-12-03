@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadParams } from '../../src/forever/data/load';
 import { discover, inlineRunner, QUICK_BUDGET, type DiscoverOptions } from '../../src/forever/discover/engine';
+import { renderDiscoverReport } from '../../src/forever/discover/report';
 import { buildRotation, effectiveKey, enumerateCombos, mixVariants, playedGenes, requiredRanks, rotationId, rotationLabel, type Combo } from '../../src/forever/discover/space';
 import { evalCond, type SpecCtx, type SpecStep } from '../../src/forever/rotation-spec';
 import { parseGenes, type RotationGenes } from '../../src/forever/rotation-genes';
@@ -122,6 +123,19 @@ describe('discovery mix stage', () => {
     expect(stages.has('mix-search')).toBe(true);
     expect(res.meta.mixed).toBeGreaterThan(10);
     expect(res.meta.searched).toBeGreaterThan(2);
+  });
+  it('keeps the talents the space requires in every build and names them in the report', async () => {
+    const w: DiscoverOptions = {
+      ...o,
+      level: 40,
+      budget: { ...o.budget, mixBases: 0 },
+      space: { fillers: ['wrack_single_then_drain_life'], minTtk: [6], pets: ['voidwalker'], sacrifice: false, maxDots: 2, require: { wrack: 1 } },
+    };
+    const res = await discover(w, inlineRunner(w));
+    expect(res.top.length).toBeGreaterThan(0);
+    expect([...res.top, ...(res.otherArchetypes ?? [])].every((r) => (r.ranks.wrack ?? 0) >= 1)).toBe(true);
+    expect(res.meta.space?.require).toEqual({ wrack: 1 });
+    expect(renderDiscoverReport(res, 1)).toContain('every build has Wrack');
   });
   it('is skipped with no bases to mix', async () => {
     const off = { ...o, budget: { ...o.budget, mixBases: 0 } };

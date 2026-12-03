@@ -32,6 +32,8 @@ export interface SpaceFilter {
   sacrifice?: boolean;
   /** At most this many maintained effects (curse and DoTs). */
   maxDots?: number;
+  /** Talents every build keeps with at least these ranks, e.g. `{ wrack: 1 }`: only Wrack builds (without it a Wrack filler can fall back to another spell). */
+  require?: Ranks;
 }
 
 const PET_KINDS: readonly PetKind[] = ['imp', 'voidwalker', 'succubus', 'felhunter'];
@@ -63,6 +65,13 @@ export function enumerateCombos(level: number, f: SpaceFilter = {}): Combo[] {
         }
   }
   return out.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+/** The talents the search keeps for a combination in a space: the ones it is named after and the ones the space requires. */
+export function spaceRequired(c: Combo, f: SpaceFilter = {}): Ranks {
+  const r = requiredRanks(c);
+  for (const [id, n] of Object.entries(f.require ?? {})) r[id] = Math.max(r[id] ?? 0, n);
+  return r;
 }
 
 /** The talents a combination is named after: the search never drops them. */

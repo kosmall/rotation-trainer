@@ -7,7 +7,7 @@ import { TALENT_BY_ID, TALENTS } from '../talents';
 import type { Params, Tree } from '../types';
 import { collectVerify } from '../verify';
 import type { DiscoverResult, TopRow } from './engine';
-import { buildRotation, liveSteps, sacrificeLive } from './space';
+import { buildRotation, liveSteps, sacrificeLive, type SpaceFilter } from './space';
 
 const VERIFY = collectVerify();
 const flagged = (file: string, name: string): boolean => VERIFY.some((a) => a.file === file && a.name === name);
@@ -109,6 +109,19 @@ function condText(c: Cond): string {
   }
 }
 
+/** A narrower space in words: its fillers, demons and required talents. */
+function spaceText(f: SpaceFilter): string {
+  const parts: string[] = [];
+  if (f.fillers) parts.push(`fillers ${f.fillers.join(', ')}`);
+  if (f.pets) parts.push(`demons ${f.pets.map((p) => p ?? 'none').join(', ')}`);
+  if (f.minTtk) parts.push(`time-to-kill floors ${f.minTtk.join(', ')} s`);
+  if (f.sacrifice === false) parts.push('no Demonic Sacrifice');
+  if (f.maxDots !== undefined) parts.push(`at most ${f.maxDots} effects`);
+  const req = Object.entries(f.require ?? {});
+  if (req.length) parts.push(`every build has ${req.map(([id, n]) => `${TALENT_BY_ID.get(id)?.name ?? id}${n > 1 ? ` ${n}` : ''}`).join(', ')}`);
+  return parts.join('; ') || 'the whole space';
+}
+
 export function renderDiscoverReport(r: DiscoverResult, runSec: number): string {
   const m = r.meta;
   const params = loadParams(m.changedParams as Partial<Params>);
@@ -118,6 +131,7 @@ export function renderDiscoverReport(r: DiscoverResult, runSec: number): string 
   L.push(`- Gear profile: ${m.profile}; mobs per pull: ${m.mobs}; seed: ${m.seed}; Talented perk: ${m.perk}`);
   const changed = Object.entries(m.changedParams);
   L.push(`- Changed parameters: ${changed.length ? changed.map(([k, v]) => `${k} = ${JSON.stringify(v)}`).join(', ') : 'none (params.json defaults)'}`);
+  if (m.space) L.push(`- Space: ${spaceText(m.space)}`);
   L.push(`- Searched: ${m.combos} rotation × pet combinations screened${m.mixed ? ` plus ${m.mixed} mixed variants (second filler, other effect floors) of the best ones` : ''}, ${m.searched} searched in depth, ${m.evaluations} simulations; run time ${duration(runSec)}`);
   L.push(`- Data and settings hash: \`${m.hash}\``, '');
   L.push('How to read: **✓** the difference to the best known build is significant (95% CI on paired sessions), **~** it is within the noise; **≈#1** the row is not significantly worse than row 1. "Nearest known" is the known build with the fewest talent points moved (in brackets).', '');

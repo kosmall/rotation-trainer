@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadVariant } from '../../src/forever/builds';
 import { loadParams } from '../../src/forever/data/load';
-import { buildRotation, effectiveKey, enumerateCombos, playedLabel, requiredRanks, rotationLabel, type Combo, type RotationGenes } from '../../src/forever/discover/space';
+import { buildRotation, effectiveKey, enumerateCombos, playedLabel, requiredRanks, rotationLabel, spaceRequired, type Combo, type RotationGenes } from '../../src/forever/discover/space';
 import { dataRotationOf } from '../../src/forever/rotation-spec';
 
 const genes = (over: Partial<RotationGenes> = {}): RotationGenes => ({
@@ -53,6 +53,14 @@ describe('discovery space', () => {
     // with no demon summoned afterwards the sacrifice holds without Demonic Pact
     expect(requiredRanks({ ...c, pets: { pet: null, sacrificed: 'imp' } }).demonic_pact).toBeUndefined();
     expect(requiredRanks({ ...c, genes: genes({ siphon: false, drainSoulFinisher: false, filler: 'wrack_single_then_drain_life' }), pets: { pet: null, sacrificed: null } })).toEqual({});
+  });
+  it('adds the talents a narrower space requires, keeping the higher rank', () => {
+    const single: Combo = { id: 's', genes: genes({ siphon: false, drainSoulFinisher: false, filler: 'wrack_single_then_drain_life' }), pets: { pet: null, sacrificed: null } };
+    expect(spaceRequired(single)).toEqual({});
+    expect(spaceRequired(single, { require: { wrack: 1 } })).toEqual({ wrack: 1 });
+    const c: Combo = { id: 'x', genes: genes({ filler: 'wrack_hp70' }), pets: { pet: 'succubus', sacrificed: 'imp' } };
+    expect(spaceRequired(c, { require: { wrack: 1, demonic_brand: 2 } })).toEqual({ ...requiredRanks(c), demonic_brand: 2 });
+    expect(spaceRequired(c, { require: { siphon_life: 1 } })).toEqual(requiredRanks(c));
   });
   it('treats rotations that play the same as one', () => {
     const a: Combo = { id: 'a', genes: genes({ filler: 'wrack_hp50' }), pets: { pet: 'voidwalker', sacrificed: 'imp' } };

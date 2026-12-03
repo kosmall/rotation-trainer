@@ -1,5 +1,5 @@
 // `npm run forever:discover -- --level 40 [--profile average] [--mobs 1] [--seed 1] [--perk 0] [--top 20]
-//   [--policy ID] [--fillers a,b] [--pets a,b] [--out path] [--param key=value ...] [--quick] [--workers N] [--screen-sessions N] [--search-sessions N]
+//   [--policy ID] [--fillers a,b] [--pets a,b] [--require talent[:rank],...] [--out path] [--param key=value ...] [--quick] [--workers N] [--screen-sessions N] [--search-sessions N]
 //   [--final-sessions N] [--keep N] [--mix-bases N] [--mix-keep N] [--state path] [--fresh]`
 // Searches talents × generated rotations × pet setups for one level and writes
 // reports/forever_discover_L<level>.md and .json (resumable: the state file is saved as it goes).
@@ -14,6 +14,7 @@ import { renderDiscoverReport, toJson } from '../src/forever/discover/report';
 import { enumerateCombos } from '../src/forever/discover/space';
 import { FILLERS, type FillerGene } from '../src/forever/rotation-genes';
 import type { SpaceFilter } from '../src/forever/discover/space';
+import { TALENT_BY_ID, type Ranks } from '../src/forever/talents';
 import type { Params, PetKind } from '../src/forever/types';
 import { POLICIES, POLICY_IDS } from '../src/forever/web/api';
 
@@ -53,7 +54,21 @@ for (const f of fillers ?? []) if (!(FILLERS as readonly string[]).includes(f)) 
 const pets = listOf('pets');
 const PETS = ['imp', 'voidwalker', 'succubus', 'felhunter', 'none'];
 for (const p of pets ?? []) if (!PETS.includes(p)) fail(`unknown pet ${p}; valid: ${PETS.join(', ')}`);
-const space: SpaceFilter | undefined = fillers || pets ? { ...(fillers ? { fillers: fillers as FillerGene[] } : {}), ...(pets ? { pets: pets.map((p) => (p === 'none' ? null : (p as PetKind))) } : {}) } : undefined;
+// talents every build keeps (`--require wrack` or `--require wrack:1,siphon_life:1`): e.g. only Wrack builds, where a Wrack filler could fall back to Drain Life
+const requiredTalents: Ranks = {};
+for (const item of listOf('require') ?? []) {
+  const [id = '', rank = '1'] = item.split(':');
+  const max = TALENT_BY_ID.get(id)?.maxRank;
+  if (max === undefined) fail(`unknown talent ${id} in --require`);
+  const n = Number(rank);
+  if (!Number.isInteger(n) || n < 1 || n > (max ?? 0)) fail(`--require ${id}: rank must be 1-${max}, got ${rank}`);
+  requiredTalents[id] = n;
+}
+const required = Object.keys(requiredTalents).length > 0;
+const space: SpaceFilter | undefined =
+  fillers || pets || required
+    ? { ...(fillers ? { fillers: fillers as FillerGene[] } : {}), ...(pets ? { pets: pets.map((p) => (p === 'none' ? null : (p as PetKind))) } : {}), ...(required ? { require: requiredTalents } : {}) }
+    : undefined;
 const quick = flag('quick');
 const base = quick ? QUICK_BUDGET : DEFAULT_BUDGET;
 const budget = {
