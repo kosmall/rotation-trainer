@@ -1,5 +1,5 @@
 {
- "_comment": "Orders: one [talent, points] run per entry, in the order points are spent starting at level 10. Source: user's unified build lists (2026-11-25). Improved Shadow Bolt and Suppression picks late in the DEMO orders are flagged verify in talents.json. DT_SS_WRACK_70 and DT_SS_WRACK_50 (26 Nov 2026, order DT_SS_WRACK): the DT_SS talents with Amplify Curse and Malevolence before Unholy Power so Wrack comes at level 40; Wrack is the filler while health is above 70% (resp. 50%), Drain Life below (reports/forever_wrack_vs_dt_ss.md). DEMO_SAC_SB1 (30 Nov 2026): found by forever:discover at level 40 on the measured mob health and completed to level 59 by forever:plan with the rotation tuner (reports/mob-hp-2026-11-30/final_m1.*); its 51st point (level 60) is a filler that the simulation never plays; it is a build for levels 40 and up (Demonic Pact comes with the 31st point). DEMO_VWSAC_SB, DEMO_VWSAC_SP and DEMO_IMPSAC_DL (30 Nov 2026): the builds of docs/forever-build-40-45.md (reports/night-2026-11-30/final_m1, final_A_sp and final_m2.build.json: the same 50 points in the same order and the same composed rotation), with a 51st point for level 60 chosen by simulation (Demonic Embrace, Cataclysm, Malevolence). Their points below level 40 follow the search order and were not optimised for leveling there. These three were computed on Classic mob health and are superseded by DEMO_SAC_SB1 for 1 mob at every level; for 2 mobs DEMO_IMPSAC_DL leads from about level 50 (reports/mob-hp-2026-11-30/builtin_compare.txt). Since 1 Dec 2026 DEMO_SAC_SB1 casts its damage over time effects before Searing Pain (brandAfterDots in its rotations), the order its player uses. A_SB_R1 and A_WRACK (3 Dec 2026): the best Shadow Bolt rank 1 build and the best Affliction build with Wrack for levels 40-50 of reports/sb1-vs-wrack-2026-12-03 (forever:discover at level 40 with mixed rotations, forever:plan to 50, the talents at 40 and the points of levels 41-50 polished on paired sessions, forever:plan-duel: A_SB_R1 is 6.4% faster over 40-50 as built in), completed to level 59 by the plan's completion search and polished the same way, with a 51st point for level 60 chosen by simulation. A_SB_R1 drops Immolate at 44, 51-52 and from 58 with 1 mob (the levels where that is faster on paired sessions); A_WRACK has no rotation rules (the tuner found none for 51-59). Their points below level 40 follow the search order and were not optimised for leveling there.",
+ "_comment": "Orders: one [talent, points] run per entry, in the order points are spent starting at level 10. Source: user's unified build lists (2026-11-25). Improved Shadow Bolt and Suppression picks late in the DEMO orders are flagged verify in talents.json. DT_SS_WRACK_70 and DT_SS_WRACK_50 (26 Nov 2026, order DT_SS_WRACK): the DT_SS talents with Amplify Curse and Malevolence before Unholy Power so Wrack comes at level 40; Wrack is the filler while health is above 70% (resp. 50%), Drain Life below (reports/forever_wrack_vs_dt_ss.md). DEMO_SAC_SB1 (30 Nov 2026): found by forever:discover at level 40 on the measured mob health and completed to level 59 by forever:plan with the rotation tuner (reports/mob-hp-2026-11-30/final_m1.*); its 51st point (level 60) is a filler that the simulation never plays; it is a build for levels 40 and up (Demonic Pact comes with the 31st point). DEMO_VWSAC_SB, DEMO_VWSAC_SP and DEMO_IMPSAC_DL (30 Nov 2026): the builds of docs/forever-build-40-45.md (reports/night-2026-11-30/final_m1, final_A_sp and final_m2.build.json: the same 50 points in the same order and the same composed rotation), with a 51st point for level 60 chosen by simulation (Demonic Embrace, Cataclysm, Malevolence). Their points below level 40 follow the search order and were not optimised for leveling there. These three were computed on Classic mob health and are superseded by DEMO_SAC_SB1 for 1 mob at every level; for 2 mobs DEMO_IMPSAC_DL leads from about level 50 (reports/mob-hp-2026-11-30/builtin_compare.txt). Since 1 Dec 2026 DEMO_SAC_SB1 casts its damage over time effects before Searing Pain (brandAfterDots in its rotations), the order its player uses. A_SB_R1 and A_WRACK (3 Dec 2026): the best Shadow Bolt rank 1 build and the best Affliction build with Wrack for levels 40-50 of reports/sb1-vs-wrack-2026-12-03 (forever:discover at level 40 with mixed rotations, forever:plan to 50, the talents at 40 and the points of levels 41-50 polished on paired sessions, forever:plan-duel: A_SB_R1 is 6.4% faster over 40-50 as built in), completed to level 59 by the plan's completion search and polished the same way, with a 51st point for level 60 chosen by simulation. A_SB_R1 drops Immolate at 44, 51-52 and from 58 with 1 mob (the levels where that is faster on paired sessions); A_WRACK has no rotation rules (the tuner found none for 51-59). Their points below level 40 follow the search order and were not optimised for leveling there. A_SB_R1_DL (3 Dec 2026): A_SB_R1 retuned for levels 40-59 in reports/a-sb-r1-tuning-2026-12-03 (a per-level rotation search at 1 and 2 mobs per pull, rules chosen by dynamic programming, the points of levels 41-60 polished on paired sessions). The same points to level 40, then Improved Corruption 3/5 and Improved Drains before Suppression, Nightfall and a second Improved Bane of Agony point instead of Bane; Shadow Bolt rank 1 to level 45 (without Immolate at 44-45 with 1 mob), from 46 Drain Life after Agony and Corruption, with Shadow Bolt rank 1 when the target dies within 5 seconds (not at 49-57 with 1 mob), and its own rules for 2 mobs. Over 40-59 it is 2.4% faster than A_SB_R1 with 1 mob and 5.2% with 2 mobs, and faster in 13 of the 14 robustness scenarios of forever:plan (slower only without Life Tap).",
  "orders": {
   "AFF_WRACK": [
    [
@@ -1171,6 +1171,104 @@
     1
    ]
   ],
+  "A_SB_R1_DL": [
+   [
+    "improved_health_funnel",
+    2
+   ],
+   [
+    "unholy_power",
+    5
+   ],
+   [
+    "demonic_aegis",
+    2
+   ],
+   [
+    "fel_vitality",
+    3
+   ],
+   [
+    "demonic_energies",
+    2
+   ],
+   [
+    "improved_sayaad",
+    3
+   ],
+   [
+    "demonic_sacrifice",
+    1
+   ],
+   [
+    "demonic_brand",
+    3
+   ],
+   [
+    "soul_link",
+    1
+   ],
+   [
+    "demonic_knowledge",
+    3
+   ],
+   [
+    "master_demonologist",
+    5
+   ],
+   [
+    "demonic_pact",
+    1
+   ],
+   [
+    "improved_life_tap",
+    2
+   ],
+   [
+    "improved_corruption",
+    3
+   ],
+   [
+    "improved_drains",
+    3
+   ],
+   [
+    "suppression",
+    2
+   ],
+   [
+    "fel_concentration",
+    1
+   ],
+   [
+    "improved_corruption",
+    1
+   ],
+   [
+    "fel_concentration",
+    1
+   ],
+   [
+    "improved_corruption",
+    1
+   ],
+   [
+    "fel_concentration",
+    1
+   ],
+   [
+    "nightfall",
+    1
+   ],
+   [
+    "improved_bane_of_agony",
+    2
+   ],
+   [
+    "pandemic",
+    2
+   ]
+  ],
   "A_WRACK": [
    [
     "improved_life_tap",
@@ -1776,6 +1874,187 @@
        "immolate": 0
       },
       "brandAfterDots": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "A_SB_R1_DL",
+   "order": "A_SB_R1_DL",
+   "pet": "succubus",
+   "sacrificed": "voidwalker",
+   "rotation": "demonology",
+   "filler": "shadow_bolt",
+   "rank": 1,
+   "pre_respec_build": null,
+   "respec_level": 40,
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": true,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "rules": [
+    {
+     "fromLevel": 44,
+     "toLevel": 45,
+     "minMobs": 1,
+     "maxMobs": 1,
+     "genes": {
+      "coe": false,
+      "agony": true,
+      "corruption": true,
+      "siphon": false,
+      "immolate": false,
+      "minTtkSec": 0,
+      "drainSoulFinisher": false,
+      "filler": "sb_r1",
+      "alt": {
+       "when": "hp_lt_70",
+       "filler": "drain_life"
+      },
+      "dotTtk": {
+       "agony": 12,
+       "corruption": 12,
+       "immolate": 0
+      },
+      "brandAfterDots": true
+     }
+    },
+    {
+     "fromLevel": 49,
+     "toLevel": 57,
+     "minMobs": 1,
+     "maxMobs": 1,
+     "genes": {
+      "coe": false,
+      "agony": true,
+      "corruption": true,
+      "siphon": false,
+      "immolate": false,
+      "minTtkSec": 0,
+      "drainSoulFinisher": false,
+      "filler": "drain_life",
+      "brandAfterDots": true,
+      "dotTtk": {
+       "agony": 12,
+       "corruption": 12,
+       "immolate": 0
+      }
+     }
+    },
+    {
+     "fromLevel": 46,
+     "minMobs": 1,
+     "maxMobs": 1,
+     "genes": {
+      "coe": false,
+      "agony": true,
+      "corruption": true,
+      "siphon": false,
+      "immolate": false,
+      "minTtkSec": 0,
+      "drainSoulFinisher": false,
+      "filler": "drain_life",
+      "brandAfterDots": true,
+      "dotTtk": {
+       "agony": 12,
+       "corruption": 12,
+       "immolate": 0
+      },
+      "alt": {
+       "when": "ttk_le_5",
+       "filler": "sb_r1"
+      }
+     }
+    },
+    {
+     "fromLevel": 44,
+     "toLevel": 45,
+     "minMobs": 2,
+     "maxMobs": 2,
+     "genes": {
+      "coe": false,
+      "agony": true,
+      "corruption": true,
+      "siphon": false,
+      "immolate": true,
+      "minTtkSec": 0,
+      "drainSoulFinisher": false,
+      "filler": "sb_r1",
+      "alt": {
+       "when": "hp_lt_70",
+       "filler": "drain_life"
+      },
+      "dotTtk": {
+       "agony": 12,
+       "corruption": 12,
+       "immolate": 0
+      }
+     }
+    },
+    {
+     "fromLevel": 46,
+     "toLevel": 55,
+     "minMobs": 2,
+     "maxMobs": 2,
+     "genes": {
+      "coe": false,
+      "agony": true,
+      "corruption": true,
+      "siphon": false,
+      "immolate": false,
+      "minTtkSec": 0,
+      "drainSoulFinisher": false,
+      "filler": "drain_life",
+      "dotTtk": {
+       "agony": 12,
+       "corruption": 12,
+       "immolate": 0
+      },
+      "alt": {
+       "when": "ttk_le_5",
+       "filler": "sb_r1"
+      }
+     }
+    },
+    {
+     "fromLevel": 56,
+     "minMobs": 2,
+     "maxMobs": 2,
+     "genes": {
+      "coe": false,
+      "agony": true,
+      "corruption": true,
+      "siphon": false,
+      "immolate": false,
+      "minTtkSec": 0,
+      "drainSoulFinisher": false,
+      "filler": "drain_life",
+      "brandAfterDots": true,
+      "dotTtk": {
+       "agony": 12,
+       "corruption": 12,
+       "immolate": 0
+      },
+      "alt": {
+       "when": "ttk_le_5",
+       "filler": "sb_r1"
+      }
      }
     }
    ]

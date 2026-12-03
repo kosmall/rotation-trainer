@@ -16,6 +16,8 @@ Ustawienia:
 - od 46 gra Agony, Corruption i Drain Life, a Shadow Bolta r1 tylko na dobicie (TTK ≤ 5 s) na 46-48 i 58-59;
 - przy 2 mobach ma własne reguły.
 
+Hybryda jest w aplikacji jako wbudowany build **`A_SB_R1_DL`**, obok niezmienionego `A_SB_R1`.
+
 Hybryda wobec obecnego `A_SB_R1`, czas, 600 sparowanych sesji na level:
 
 | | 40-50 | 51-59 | 40-59 |
@@ -153,7 +155,7 @@ Wnioski:
 ## Pliki
 
 - `builds/`: buildy w formacie `builds.json` (kolejność talentów w pliku): `hybf.json` (hybryda), `opt1.json`, `opt2.json`, `opt3.json`, `opt3f.json` (wariant 3 z regułami dla 2 mobów), `builtin_sb.json` (`A_SB_R1` sprzed zmian), plany pośrednie.
-- `hybryda.build.json`, `wariant3_dl40.build.json`, `wariant2.build.json`: hybryda i warianty 3 i 2 do importu w aplikacji („Własny build” → Importuj), z talentami do 60 i regułami po levelach.
+- `hybryda.build.json`, `wariant3_dl40.build.json`, `wariant2.build.json`: hybryda i warianty 3 i 2 do importu w aplikacji („Własny build” → Importuj), z talentami do 60 i regułami po levelach. Wbudowany `A_SB_R1_DL` gra dokładnie tak jak zaimportowany `hybryda.build.json` (sprawdza to `tests/forever/builds-a.test.ts`).
 - `scripts/`: skrypty wyszukiwania (tsx, pule wątków). Mają ścieżki bezwzględne z sesji, w której były uruchamiane.
 - Logi i wyniki każdego kroku: `*.log` i `*.json` o nazwach z sekcji „Jak szukane”.
 
