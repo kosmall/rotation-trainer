@@ -1,6 +1,8 @@
-// `npx tsx scripts/forever-plan-duel.ts --plan a.json --plan b.json [--candidates 3] [--sessions 400] [--robust-sessions 40] [--seed 900000] [--out path]`
+// `npx tsx scripts/forever-plan-duel.ts --plan a.json --plan b.json [--candidates 3] [--sessions 400] [--robust-sessions 40] [--seed 900000]
+//   [--rotation tuned|own|both] [--out path]`
 // Head to head of `forever:plan` results (`--out` .json of each plan). The paths of each plan are played the way the app plays the exported
-// build (talent path, demons, the tuner's rotation rules), all on the same sessions at every level of the plans. Per plan file the fastest of
+// build (talent path, demons, the tuner's rotation rules; `--rotation own` without the rules, `both` each path both ways, as two
+// candidates), all on the same sessions at every level of the plans. Per plan file the fastest of
 // its first `--candidates` paths (by the plan's own verification) wins; the winners of the first two files are then compared per level and over
 // the whole path (paired per session, time = Σ level weight / kills per hour, the plan's weighting), and again in the robustness scenarios of
 // the plan (`robustScenarios`). Writes `<out>.md` and each winner as `<out>.<file number>.build.json` (importable in "Własny build").
@@ -67,22 +69,34 @@ const sessions = int('sessions', 400, 2, 10000);
 const robustSessions = int('robust-sessions', 40, 2, 10000);
 const seed = int('seed', 900_000, 0, 2 ** 31 - 1);
 const params: Params = paramsOf(settings);
+// the rotation a path is played with: the tuner's rules (as exported), the build's own genes at every level, or each path both ways
+const rotationMode = arg('rotation') ?? 'tuned';
+if (rotationMode !== 'tuned' && rotationMode !== 'own' && rotationMode !== 'both') fail(`--rotation must be tuned, own or both, got ${rotationMode}`);
 const levels = Array.from({ length: toLevel - fromLevel + 1 }, (_, i) => fromLevel + i);
 
 // ---- the candidates as the app plays them --------------------------------------------------------------------------
-interface Cand { file: number; c: CompletedBuild; data: CustomBuildData; variant: BuildVariant; raw: Map<number, SessionResult[]>; time: number[] }
+/** `c` is the path as played: without its tuner plan when `own` (the rules dropped). */
+interface Cand { file: number; c: CompletedBuild; own: boolean; data: CustomBuildData; variant: BuildVariant; raw: Map<number, SessionResult[]>; time: number[] }
 const names: string[] = [];
 const cands: Cand[] = [];
 for (const [fi, p] of plans.entries()) {
   const order = [...p.verified].sort((a, b) => a.meanTime - b.meanTime).slice(0, K);
   for (const v of order) {
-    const c = p.completed.find((x) => x.rank === v.rank);
-    if (!c) fail(`${files[fi]}: no completed build #${v.rank}`);
-    const data = completedBuild(c as CompletedBuild, names);
-    names.push(data.name);
-    cands.push({ file: fi, c: c as CompletedBuild, data, variant: customVariant(data), raw: new Map(), time: [] });
+    const found = p.completed.find((x) => x.rank === v.rank);
+    if (!found) fail(`${files[fi]}: no completed build #${v.rank}`);
+    const c = found as CompletedBuild;
+    // a path without rules plays the same both ways: once
+    const hasRules = (c.tune?.rules.length ?? 0) > 0;
+    const versions = rotationMode === 'both' ? (hasRules ? [false, true] : [false]) : [rotationMode === 'own' && hasRules];
+    for (const own of versions) {
+      const played: CompletedBuild = own ? { ...c, tune: undefined } : c;
+      const data = completedBuild(played, names);
+      names.push(data.name);
+      cands.push({ file: fi, c: played, own, data, variant: customVariant(data), raw: new Map(), time: [] });
+    }
   }
 }
+const nameOf = (x: Cand): string => `${basename(files[x.file] as string, '.json')} #${x.c.rank}${x.own ? ' (bez reguł tunera)' : ''}`;
 const sessionTimes = (raw: Map<number, SessionResult[]>, n: number): number[] =>
   Array.from({ length: n }, (_, i) => levels.reduce((t, L) => t + levelWeight(L, weighting) / Math.max(killsPerHour((raw.get(L) as SessionResult[])[i]!.kills, (raw.get(L) as SessionResult[])[i]!.totalSec), 1e-9), 0));
 const mean = (xs: readonly number[]): number => xs.reduce((a, x) => a + x, 0) / Math.max(1, xs.length);
@@ -90,7 +104,7 @@ log(`${cands.length} paths from ${files.length} plans, levels ${fromLevel}-${toL
 for (const [ci, x] of cands.entries()) {
   for (const L of levels) x.raw.set(L, runCell({ variant: x.variant, level: L, profile: settings.profile, params, mobs: settings.mobs }, sessions, seed).raw);
   x.time = sessionTimes(x.raw, sessions);
-  log(`path ${ci + 1}/${cands.length} (${basename(files[x.file] as string)} #${x.c.rank}): mean time ${mean(x.time).toFixed(4)}`);
+  log(`path ${ci + 1}/${cands.length} (${nameOf(x)}): mean time ${mean(x.time).toFixed(4)}`);
 }
 const winners = plans.map((_, fi) => cands.filter((x) => x.file === fi).sort((a, b) => mean(a.time) - mean(b.time))[0] as Cand);
 const metricsOf = (x: Cand, L: number): CellMetrics => aggregate({ variant: x.variant, level: L, profile: settings.profile, params, mobs: settings.mobs }, x.raw.get(L) as SessionResult[]);
@@ -114,10 +128,9 @@ const robust = scenarios.map((s) => {
 const f1 = (x: number): string => x.toFixed(1);
 const f2 = (x: number): string => x.toFixed(2);
 const sign = (x: number, d = 1): string => `${x >= 0 ? '+' : ''}${x.toFixed(d)}`;
-const nameOf = (x: Cand): string => `${basename(files[x.file] as string, '.json')} #${x.c.rank}`;
 const out: string[] = [];
 out.push(`# Pojedynek planów: levele ${fromLevel}-${toLevel}`, '');
-out.push(`Ustawienia: profil ${settings.profile}, ${settings.mobs} ${settings.mobs === 1 ? 'mob' : 'moby'} na pull, polityka ${POLICIES[settings.policy]?.label ?? settings.policy}, waga levelów: ${weighting === 'xp' ? 'XP do następnego levelu' : 'równa'}. ${sessions} sesji na level i build, te same ziarna dla wszystkich (od ${seed + 1}), spoza szukania i weryfikacji planów. Buildy grane tak jak eksportowany build w aplikacji: talenty z drogi planu, pety, rotacja z regułami tunera.`, '');
+out.push(`Ustawienia: profil ${settings.profile}, ${settings.mobs} ${settings.mobs === 1 ? 'mob' : 'moby'} na pull, polityka ${POLICIES[settings.policy]?.label ?? settings.policy}, waga levelów: ${weighting === 'xp' ? 'XP do następnego levelu' : 'równa'}. ${sessions} sesji na level i build, te same ziarna dla wszystkich (od ${seed + 1}), spoza szukania i weryfikacji planów. Buildy grane tak jak eksportowany build w aplikacji: talenty z drogi planu, pety, ${rotationMode === 'tuned' ? 'rotacja z regułami tunera' : rotationMode === 'own' ? 'własna rotacja buildu na każdym levelu (bez reguł tunera)' : 'rotacja z regułami tunera albo bez nich (droga z regułami gra w obu wersjach, jako dwóch kandydatów)'}.`, '');
 const mid = Math.round((fromLevel + toLevel) / 2);
 out.push('## Kandydaci', '', `Z każdego planu do ${K} najszybszych dróg (wg weryfikacji planu). Czas = suma waga/kills/h po levelach ${fromLevel}-${toLevel}; „Dłużej" = względem najszybszej drogi swojego pliku, sparowane po sesjach (✓ = istotne, 95%).`, '');
 out.push(`| Plik | # | Build | kills/h L${fromLevel} | L${mid} | L${toLevel} | Reguły tunera | Dłużej niż najlepsza z pliku |`, '|---|---|---|---|---|---|---|---|');
@@ -127,7 +140,7 @@ for (const x of cands) {
     const r = pairedTimeGain(x.time, w.time);
     return `+${f1(Math.max(0, r.gainPct))}% ${r.significant ? '✓' : '~'}`;
   })();
-  out.push(`| ${basename(files[x.file] as string, '.json')} | ${x.c.rank} | ${x.c.label} | ${f1(metricsOf(x, fromLevel).killsPerHour)} | ${f1(metricsOf(x, mid).killsPerHour)} | ${f1(metricsOf(x, toLevel).killsPerHour)} | ${x.data.rules?.length ?? 0} | ${g} |`);
+  out.push(`| ${basename(files[x.file] as string, '.json')} | ${x.c.rank}${x.own ? ' (bez reguł)' : ''} | ${x.c.label} | ${f1(metricsOf(x, fromLevel).killsPerHour)} | ${f1(metricsOf(x, mid).killsPerHour)} | ${f1(metricsOf(x, toLevel).killsPerHour)} | ${x.data.rules?.length ?? 0} | ${g} |`);
 }
 const whole = pairedTimeGain(A.time, B.time);
 const faster = whole.gainPct < 0 ? A : B;
