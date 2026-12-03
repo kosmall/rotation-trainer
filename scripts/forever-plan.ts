@@ -1,7 +1,8 @@
 // `npm run forever:plan -- --discover reports/forever_discover_L40.json [--discover other.json ...] --level 40 [--to 59]
-//   [--profile average] [--mobs 1] [--policy BEST_1MOB] [--weighting xp|equal] [--seed 1] [--workers N] [--max N per file] [--param key=value ...] [--quick] [--tune]
+//   [--profile average] [--mobs 1] [--policy BEST_1MOB] [--weighting xp|equal] [--seed 1] [--workers N] [--max N per file] [--per-archetype N]
+//   [--param key=value ...] [--quick] [--tune]
 //   [--tune-fillers a,b] [--out path]`
-// From one or more discovery results (`forever:discover --out`): the best build of every archetype of each file is
+// From one or more discovery results (`forever:discover --out`): the best build (or `--per-archetype` best) of every archetype of each file is
 // completed to the last level, the paths are tested in the robustness scenarios, re-measured on fresh sessions and compared in time
 // (paired, weighted); the report (Markdown and JSON, `--out` without extension) ends with the plan of the fastest path, which
 // is also written as a custom build (`.build.json`, importable in the app).
@@ -95,21 +96,26 @@ for (const n of notes) console.error(`forever:plan: uwaga: ${n}`);
 for (const [i, r] of results.entries()) if (r.meta.level !== level) fail(`${files[i]} is a discovery for level ${r.meta.level}, not ${level}`);
 interface Cand { rank: number; label: string; source: string; row: TopRow }
 const perFile = int('max', 6, 1, 50);
+// rows of one archetype a file may give (`--per-archetype 3`): where one archetype leads by far, its next rows (other talents,
+// other effect floors) are the real rivals of its best one over the whole path
+const perArchetype = int('per-archetype', 1, 1, 20);
 const seen = new Set<string>();
 const best = new Map<string, TopRow>();
 const cands: Cand[] = [];
 let rows = 0;
+const byKphDesc = (a: TopRow, b: TopRow): number => b.metrics.killsPerHour - a.metrics.killsPerHour;
 for (const [fi, r] of results.entries()) {
-  const own = new Map<string, TopRow>();
+  const own = new Map<string, TopRow[]>();
   for (const row of [...r.top, ...(r.otherArchetypes ?? [])]) {
     rows++;
     const a = archetypeOfRow(row);
-    const cur = own.get(a);
-    if (!cur || row.metrics.killsPerHour > cur.metrics.killsPerHour) own.set(a, row);
+    own.set(a, [...(own.get(a) ?? []), row]);
   }
-  if (fi === 0) for (const [a, row] of own) best.set(a, row);
+  // stable sorts: on a tie the row listed first wins, as before
+  for (const list of own.values()) list.sort(byKphDesc);
+  if (fi === 0) for (const [a, list] of own) best.set(a, list[0] as TopRow);
   let taken = 0;
-  for (const row of [...own.values()].sort((a, b) => b.metrics.killsPerHour - a.metrics.killsPerHour)) {
+  for (const row of [...own.values()].flatMap((list) => list.slice(0, perArchetype)).sort(byKphDesc)) {
     const key = `${row.combo.id}#${modelledKey(row.ranks)}`;
     if (taken >= perFile || seen.has(key)) continue;
     seen.add(key);
