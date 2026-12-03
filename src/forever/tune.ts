@@ -8,7 +8,7 @@ import { customVariant, ranksAt, type BuildVariant, type CustomBuildData } from 
 import { harmonicKph } from './discover/complete';
 import { pairedDiff, type MetricDiff } from './duel';
 import type { LevelRule } from './level-rules';
-import { buildRotation, FILLERS, rotationId, WRACK_FLOOR, type FillerGene, type MinTtk, type RotationGenes, MIN_TTKS } from './rotation-genes';
+import { buildRotation, FILLERS, rotationId, withBrandOrder, WRACK_FLOOR, type FillerGene, type MinTtk, type RotationGenes, MIN_TTKS } from './rotation-genes';
 import { runCell, type SessionResult } from './runner';
 import { MY_GEAR, registerGearProfile } from './stats';
 import type { Ranks } from './talents';
@@ -67,37 +67,45 @@ const WRACK_FAMILY = (f: FillerGene): boolean => WRACK_FLOOR[f] !== undefined ||
 
 /**
  * Every rotation worth trying at a level with these talents: the four effects that need no talent (Siphon Life only with
- * its talent) in every combination, each time-to-kill floor and each filler (the Wrack ones only with Wrack). The finisher,
- * per-effect floors and second filler stay as the base has them (a second filler equal to the candidate's filler is dropped).
+ * its talent) in every combination, each time-to-kill floor and each filler (the Wrack ones only with Wrack), and with
+ * Demonic Brand both orders of its Searing Pain and the effects. The finisher, per-effect floors, second filler and (without
+ * Demonic Brand) the order stay as the base has them (a second filler equal to the candidate's filler is dropped).
  */
 export function tuneGrid(base: RotationGenes | undefined, ranks: Ranks, b: TuneBudget): RotationGenes[] {
   const wrack = (ranks.wrack ?? 0) > 0;
   const siphons = (ranks.siphon_life ?? 0) > 0 ? [false, true] : [false];
   const fillers = (b.fillers === 'all' ? FILLERS : b.fillers).filter((f) => wrack || !WRACK_FAMILY(f));
   const finisher = base?.drainSoulFinisher ?? (ranks.soul_harvest ?? 0) > 0;
+  // Searing Pain for Demonic Brand before or after the effects: both with the talent, otherwise the base's order (it plays the same)
+  const own = base?.brandAfterDots === true;
+  const orders = (ranks.demonic_brand ?? 0) > 0 ? [own, !own] : [own];
   const out: RotationGenes[] = [];
   const seen = new Set<string>();
   for (let m = 0; m < 16; m++)
     for (const siphon of siphons)
       for (const minTtkSec of b.minTtks)
-        for (const filler of fillers) {
-          const g: RotationGenes = {
-            coe: (m & 1) !== 0,
-            agony: (m & 2) !== 0,
-            corruption: (m & 4) !== 0,
-            siphon,
-            immolate: (m & 8) !== 0,
-            minTtkSec,
-            drainSoulFinisher: finisher,
-            filler,
-            ...(base?.alt && base.alt.filler !== filler ? { alt: base.alt } : {}),
-            ...(base?.dotTtk ? { dotTtk: base.dotTtk } : {}),
-          };
-          const id = rotationId(g);
-          if (seen.has(id)) continue;
-          seen.add(id);
-          out.push(g);
-        }
+        for (const filler of fillers)
+          for (const after of orders) {
+            const g: RotationGenes = withBrandOrder(
+              {
+                coe: (m & 1) !== 0,
+                agony: (m & 2) !== 0,
+                corruption: (m & 4) !== 0,
+                siphon,
+                immolate: (m & 8) !== 0,
+                minTtkSec,
+                drainSoulFinisher: finisher,
+                filler,
+                ...(base?.alt && base.alt.filler !== filler ? { alt: base.alt } : {}),
+                ...(base?.dotTtk ? { dotTtk: base.dotTtk } : {}),
+              },
+              after,
+            );
+            const id = rotationId(g);
+            if (seen.has(id)) continue;
+            seen.add(id);
+            out.push(g);
+          }
   return out;
 }
 

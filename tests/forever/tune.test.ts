@@ -25,6 +25,16 @@ describe('tuneGrid', () => {
     expect(grid.filter((g) => g.filler !== 'sb_max').every((g) => g.alt?.filler === 'sb_max')).toBe(true);
     expect(new Set(grid.map(rotationId)).size).toBe(grid.length);
   });
+  it('keeps the order of Searing Pain and the effects of the base, and with Demonic Brand tries both orders', () => {
+    const late: RotationGenes = { ...WEAK, brandAfterDots: true };
+    expect(tuneGrid(late, {}, TUNE_FULL).every((g) => g.brandAfterDots === true)).toBe(true);
+    expect(tuneGrid(WEAK, {}, TUNE_FULL).every((g) => g.brandAfterDots === undefined)).toBe(true);
+    const both = tuneGrid(late, { demonic_brand: 3 }, TUNE_FULL);
+    expect(both).toHaveLength(480);
+    expect(both.filter((g) => g.brandAfterDots === true)).toHaveLength(240);
+    expect(both.filter((g) => g.brandAfterDots === undefined)).toHaveLength(240);
+    expect(new Set(both.map(rotationId)).size).toBe(both.length);
+  });
 });
 
 describe('tuneBase', () => {

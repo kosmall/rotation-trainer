@@ -3,7 +3,7 @@
 // Framework-free.
 
 import type { Cond, SpecStep } from '../rotation-spec';
-import { ALT_FILLERS, ALT_WHENS, buildRotation, DOT_KEYS, FILLERS, MIN_TTKS, rotationId, rotationLabel, WRACK_FLOOR, type DotKey, type FillerGene, type MinTtk, type RotationGenes } from '../rotation-genes';
+import { ALT_FILLERS, ALT_WHENS, buildRotation, DOT_KEYS, FILLERS, MIN_TTKS, rotationId, rotationLabel, withBrandOrder, WRACK_FLOOR, type DotKey, type FillerGene, type MinTtk, type RotationGenes } from '../rotation-genes';
 
 export { buildRotation, FILLERS, MIN_TTKS, rotationId, rotationLabel, type FillerGene, type MinTtk, type RotationGenes };
 import { getSpell, rankAt } from '../spells';
@@ -166,6 +166,13 @@ export function mixVariants(base: Combo, level: number, ranks: Ranks): Combo[] {
     put({ ...Object.fromEntries(quick.map((k) => [k, 0])), ...Object.fromEntries(slow.map((k) => [k, 12])) });
     put({ ...Object.fromEntries(quick.map((k) => [k, 6])), ...Object.fromEntries(slow.map((k) => [k, 0])) });
     put({ ...Object.fromEntries(quick.map((k) => [k, 12])), ...Object.fromEntries(slow.map((k) => [k, 0])) });
+  }
+  // Searing Pain for Demonic Brand before or after the effects changes what the other genes are worth (either way by a few
+  // kills per hour), so the base and every variant are also tried with the other order; it needs a demon to brand with
+  // (without the talent the variants play the same as their twins and are left out below)
+  if (base.pets.pet !== null) {
+    const flip = (x: RotationGenes): RotationGenes => withBrandOrder(x, !g.brandAfterDots);
+    variants.push(flip(g), ...variants.map(flip));
   }
   const seen = new Set([effectiveKey(base, level, ranks)]);
   const out: Combo[] = [];

@@ -80,7 +80,32 @@ describe('mix variants', () => {
     expect(again.some((c) => c.genes.alt && c.genes.dotTtk)).toBe(true);
   });
   it('leave the enumerated space unchanged', () => {
-    expect(enumerateCombos(40).every((c) => c.genes.alt === undefined && c.genes.dotTtk === undefined)).toBe(true);
+    expect(enumerateCombos(40).every((c) => c.genes.alt === undefined && c.genes.dotTtk === undefined && c.genes.brandAfterDots === undefined)).toBe(true);
+  });
+});
+
+describe('mix variants with Demonic Brand', () => {
+  const brand = { demonic_brand: 3 };
+  const base = combo(genes({ immolate: true }), 'succubus');
+  const vs = mixVariants(base, 40, brand);
+  const plainOf = (g: RotationGenes): string => rotationId({ ...g, brandAfterDots: false });
+  it('try the other order of Searing Pain and the effects: for the base and for every other variant', () => {
+    const late = vs.filter((c) => c.genes.brandAfterDots === true);
+    const early = vs.filter((c) => c.genes.brandAfterDots === undefined);
+    expect(late.some((c) => rotationId(c.genes) === rotationId({ ...base.genes, brandAfterDots: true }))).toBe(true);
+    expect(early.length).toBeGreaterThan(40);
+    expect(new Set(late.map((c) => plainOf(c.genes)))).toEqual(new Set([rotationId(base.genes), ...early.map((c) => rotationId(c.genes))]));
+    expect(vs.every((c) => c.genes.brandAfterDots === undefined || c.genes.brandAfterDots === true)).toBe(true);
+  });
+  it('turn a late Searing Pain back to the early one', () => {
+    const lateBase = combo(genes({ immolate: true, brandAfterDots: true }), 'succubus');
+    const back = mixVariants(lateBase, 40, brand);
+    expect(back.some((c) => rotationId(c.genes) === rotationId({ ...lateBase.genes, brandAfterDots: false }))).toBe(true);
+    expect(back.some((c) => c.genes.alt && c.genes.brandAfterDots)).toBe(true);
+  });
+  it('are left out where the order changes nothing: no Demonic Brand, or no demon to brand with', () => {
+    expect(mixVariants(base, 40, {}).some((c) => c.genes.brandAfterDots)).toBe(false);
+    expect(mixVariants(combo(genes(), null), 40, brand).some((c) => c.genes.brandAfterDots)).toBe(false);
   });
 });
 

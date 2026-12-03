@@ -48,6 +48,12 @@ export interface RotationGenes {
   brandAfterDots?: boolean;
 }
 
+/** The genes with Searing Pain for Demonic Brand after the effects (`after`) or before them (the gene left out, as `parseGenes` writes it). */
+export function withBrandOrder(g: RotationGenes, after: boolean): RotationGenes {
+  const { brandAfterDots: _b, ...rest } = g;
+  return after ? { ...rest, brandAfterDots: true } : rest;
+}
+
 export const DOT_KEYS = ['coe', 'agony', 'corruption', 'siphon', 'immolate'] as const;
 const DOT_SHORT: Record<(typeof DOT_KEYS)[number], string> = { coe: 'coe', agony: 'ag', corruption: 'cor', siphon: 'sl', immolate: 'imm' };
 const DOT_NAME: Record<(typeof DOT_KEYS)[number], string> = { coe: 'CoE', agony: 'Agony', corruption: 'Corruption', siphon: 'Siphon Life', immolate: 'Immolate' };
