@@ -1,0 +1,11 @@
+[0.0 min] greedy: 1/1
+[0.6 min] improve: 4/4
+[0.7 min] final: 2/2
+[0.7 min] #5 Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs
+ranks at 50: {"unholy_power":5,"demonic_energies":2,"fel_vitality":3,"demonic_sacrifice":1,"improved_sayaad":3,"improved_health_funnel":2,"demonic_brand":3,"soul_link":1,"master_demonologist":5,"demonic_pact":1,"demonic_knowledge":3,"demonic_aegis":2,"improved_life_tap":2,"improved_corruption":2,"suppression":2,"improved_drains":3,"bane":1}
+path 51-59: Improved Corruption, Improved Corruption, Fel Concentration, Fel Concentration, Fel Concentration, Improved Corruption, Improved Bane of Agony, Improved Shadow Bolt, Pandemic (avg 136.63; greedy Improved Corruption, Improved Bane of Agony, Improved Corruption, Fel Concentration, Improved Corruption, Fel Concentration, Fel Concentration, Improved Shadow Bolt, Pandemic, avg 135.73)
+[0.7 min] wrote c60_sb1.json
+
+real	0m40.463s
+user	0m40.274s
+sys	0m0.446s

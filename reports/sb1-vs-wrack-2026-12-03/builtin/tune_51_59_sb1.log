@@ -1,0 +1,20 @@
+[0.3 min] scan: 9/9
+[0.3 min] walk: 1/1
+[0.3 min] verify: 9/9
+[0.3 min] tuner: 1 rule(s), verified gain 0.50%
+[0.3 min]   rule L52-end (1-1 mobs): Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs
+[0.3 min]   L51: own rotation 131.4 (own 131.4)
+[0.3 min]   L52: Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs 133.3 (own 131.5)
+[0.3 min]   L53: Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs 132.5 (own 133.0)
+[0.3 min]   L54: Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs 135.7 (own 136.8)
+[0.3 min]   L55: Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs 137.5 (own 137.2)
+[0.3 min]   L56: Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs 139.6 (own 140.2)
+[0.3 min]   L57: Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs 139.6 (own 140.3)
+[0.3 min]   L58: Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs 142.6 (own 138.7)
+[0.3 min]   L59: Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs 142.9 (own 140.2)
+[1.0 min] check over 51-59 (1000 paired sessions per level): with the rules -0.57% time (significant)
+[1.0 min] keeping the rules; wrote t60_sb1.json
+
+real	1m0.649s
+user	1m2.016s
+sys	0m0.805s

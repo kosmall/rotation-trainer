@@ -1,0 +1,162 @@
+{
+  "plan": "c60_wrack.json",
+  "rank": 1,
+  "own": true,
+  "required": {
+    "suppression": 2,
+    "improved_life_tap": 2,
+    "improved_corruption": 5,
+    "grim_reach": 1,
+    "fel_concentration": 3,
+    "improved_bane_of_agony": 2,
+    "pandemic": 3,
+    "siphon_life": 1,
+    "soul_siphon": 3,
+    "malevolence": 5,
+    "shadow_mastery": 5,
+    "wrack": 1,
+    "unholy_power": 5,
+    "demonic_energies": 1,
+    "improved_voidwalker": 2
+  },
+  "original": {
+    "base": {
+      "suppression": 2,
+      "improved_life_tap": 2,
+      "improved_corruption": 5,
+      "grim_reach": 1,
+      "fel_concentration": 3,
+      "improved_bane_of_agony": 2,
+      "pandemic": 3,
+      "siphon_life": 1,
+      "soul_siphon": 3,
+      "malevolence": 5,
+      "shadow_mastery": 5,
+      "wrack": 1,
+      "unholy_power": 5,
+      "demonic_energies": 1,
+      "improved_voidwalker": 2
+    },
+    "path": [
+      "improved_voidwalker",
+      "fel_vitality",
+      "fel_vitality",
+      "improved_health_funnel",
+      "demonic_aegis",
+      "demonic_aegis",
+      "demonic_embrace",
+      "improved_shadow_bolt",
+      "fel_vitality"
+    ]
+  },
+  "polished": {
+    "base": {
+      "suppression": 2,
+      "improved_life_tap": 2,
+      "improved_corruption": 5,
+      "grim_reach": 1,
+      "fel_concentration": 3,
+      "improved_bane_of_agony": 2,
+      "pandemic": 3,
+      "siphon_life": 1,
+      "soul_siphon": 3,
+      "malevolence": 5,
+      "shadow_mastery": 5,
+      "wrack": 1,
+      "unholy_power": 5,
+      "demonic_energies": 1,
+      "improved_voidwalker": 2
+    },
+    "path": [
+      "improved_voidwalker",
+      "fel_vitality",
+      "fel_vitality",
+      "fel_vitality",
+      "demonic_aegis",
+      "demonic_aegis",
+      "demonic_embrace",
+      "improved_shadow_bolt",
+      "improved_health_funnel"
+    ]
+  },
+  "accepted": [
+    {
+      "desc": "swap L54 Improved Health Funnel ↔ L59 Fel Vitality",
+      "confirm": {
+        "pct": -0.1760911846023167,
+        "lo": -0.18951279372852944,
+        "hi": -0.16266957547610394
+      }
+    }
+  ],
+  "final": {
+    "sessions": 2000,
+    "seed": 8000000,
+    "pct": -0.17427526970077883,
+    "lo": -0.18796020154982354,
+    "hi": -0.16059033785173413
+  },
+  "perLevel": [
+    {
+      "level": 50,
+      "pick": null,
+      "kph": 125.89372887235588,
+      "origKph": 125.89372887235588
+    },
+    {
+      "level": 51,
+      "pick": "improved_voidwalker",
+      "kph": 126.75597445988004,
+      "origKph": 126.75597445988004
+    },
+    {
+      "level": 52,
+      "pick": "fel_vitality",
+      "kph": 126.2501247325627,
+      "origKph": 126.2501247325627
+    },
+    {
+      "level": 53,
+      "pick": "fel_vitality",
+      "kph": 126.18279563871724,
+      "origKph": 126.18279563871724
+    },
+    {
+      "level": 54,
+      "pick": "fel_vitality",
+      "kph": 127.75766114693722,
+      "origKph": 127.6255848690052
+    },
+    {
+      "level": 55,
+      "pick": "demonic_aegis",
+      "kph": 127.74724478526072,
+      "origKph": 127.42570854226575
+    },
+    {
+      "level": 56,
+      "pick": "demonic_aegis",
+      "kph": 127.40170425201796,
+      "origKph": 126.7579048858917
+    },
+    {
+      "level": 57,
+      "pick": "demonic_embrace",
+      "kph": 127.50363390144523,
+      "origKph": 126.85792416466575
+    },
+    {
+      "level": 58,
+      "pick": "improved_shadow_bolt",
+      "kph": 130.73726065739646,
+      "origKph": 130.40477755323653
+    },
+    {
+      "level": 59,
+      "pick": "improved_health_funnel",
+      "kph": 130.7261290923923,
+      "origKph": 130.7261290923923
+    }
+  ],
+  "sims": 217400
+}

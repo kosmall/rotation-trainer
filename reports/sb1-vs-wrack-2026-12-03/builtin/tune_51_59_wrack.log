@@ -1,0 +1,18 @@
+[1.0 min] scan: 9/9
+[1.0 min] walk: 1/1
+[1.0 min] verify: 0/0
+[1.0 min] tuner: 0 rule(s), verified gain 0.00%
+[1.0 min]   L51: own rotation 126.9 (own 126.9)
+[1.0 min]   L52: own rotation 126.6 (own 126.6)
+[1.0 min]   L53: own rotation 126.1 (own 126.1)
+[1.0 min]   L54: own rotation 127.9 (own 127.9)
+[1.0 min]   L55: own rotation 127.7 (own 127.7)
+[1.0 min]   L56: own rotation 127.3 (own 127.3)
+[1.0 min]   L57: own rotation 127.5 (own 127.5)
+[1.0 min]   L58: own rotation 131.0 (own 131.0)
+[1.0 min]   L59: own rotation 130.8 (own 130.8)
+[1.0 min] dropping the rules; wrote t60_wrack.json
+
+real	0m57.801s
+user	0m58.476s
+sys	0m0.597s

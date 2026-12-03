@@ -1,0 +1,11 @@
+[0.0 min] greedy: 1/1
+[0.6 min] improve: 4/4
+[0.6 min] final: 2/2
+[0.6 min] #1 Agony, Corruption, Siphon Life → Wrack; if TTK ≥ Agony 6 s, Corruption 6 s, Siphon Life 12 s; Shadow Bolt when pet dead
+ranks at 50: {"suppression":2,"improved_life_tap":2,"improved_corruption":5,"grim_reach":1,"fel_concentration":3,"improved_bane_of_agony":2,"pandemic":3,"siphon_life":1,"soul_siphon":3,"malevolence":5,"shadow_mastery":5,"wrack":1,"unholy_power":5,"demonic_energies":1,"improved_voidwalker":2}
+path 51-59: Improved Voidwalker, Fel Vitality, Fel Vitality, Improved Health Funnel, Demonic Aegis, Demonic Aegis, Demonic Embrace, Improved Shadow Bolt, Fel Vitality (avg 127.61; greedy Improved Voidwalker, Demonic Aegis, Demonic Aegis, Improved Health Funnel, Fel Vitality, Fel Vitality, Improved Health Funnel, Improved Shadow Bolt, Fel Vitality, avg 127.46)
+[0.6 min] wrote c60_wrack.json
+
+real	0m35.323s
+user	0m35.254s
+sys	0m0.434s

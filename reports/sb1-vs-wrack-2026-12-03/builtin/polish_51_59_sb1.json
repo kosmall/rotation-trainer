@@ -1,0 +1,176 @@
+{
+  "plan": "c60_sb1.json",
+  "rank": 5,
+  "own": true,
+  "required": {
+    "unholy_power": 5,
+    "demonic_energies": 2,
+    "fel_vitality": 3,
+    "demonic_sacrifice": 1,
+    "improved_sayaad": 3,
+    "improved_health_funnel": 2,
+    "demonic_brand": 3,
+    "soul_link": 1,
+    "master_demonologist": 5,
+    "demonic_pact": 1,
+    "demonic_knowledge": 3,
+    "demonic_aegis": 2,
+    "improved_life_tap": 2,
+    "improved_corruption": 2,
+    "suppression": 2,
+    "improved_drains": 3,
+    "bane": 1
+  },
+  "original": {
+    "base": {
+      "unholy_power": 5,
+      "demonic_energies": 2,
+      "fel_vitality": 3,
+      "demonic_sacrifice": 1,
+      "improved_sayaad": 3,
+      "improved_health_funnel": 2,
+      "demonic_brand": 3,
+      "soul_link": 1,
+      "master_demonologist": 5,
+      "demonic_pact": 1,
+      "demonic_knowledge": 3,
+      "demonic_aegis": 2,
+      "improved_life_tap": 2,
+      "improved_corruption": 2,
+      "suppression": 2,
+      "improved_drains": 3,
+      "bane": 1
+    },
+    "path": [
+      "improved_corruption",
+      "improved_corruption",
+      "fel_concentration",
+      "fel_concentration",
+      "fel_concentration",
+      "improved_corruption",
+      "improved_bane_of_agony",
+      "improved_shadow_bolt",
+      "pandemic"
+    ]
+  },
+  "polished": {
+    "base": {
+      "unholy_power": 5,
+      "demonic_energies": 2,
+      "fel_vitality": 3,
+      "demonic_sacrifice": 1,
+      "improved_sayaad": 3,
+      "improved_health_funnel": 2,
+      "demonic_brand": 3,
+      "soul_link": 1,
+      "master_demonologist": 5,
+      "demonic_pact": 1,
+      "demonic_knowledge": 3,
+      "demonic_aegis": 2,
+      "improved_life_tap": 2,
+      "improved_corruption": 2,
+      "suppression": 2,
+      "improved_drains": 3,
+      "bane": 1
+    },
+    "path": [
+      "improved_corruption",
+      "fel_concentration",
+      "fel_concentration",
+      "fel_concentration",
+      "improved_corruption",
+      "improved_corruption",
+      "improved_bane_of_agony",
+      "pandemic",
+      "pandemic"
+    ]
+  },
+  "accepted": [
+    {
+      "desc": "L58: Improved Shadow Bolt → Pandemic",
+      "confirm": {
+        "pct": -0.08087217281118646,
+        "lo": -0.09214001252100552,
+        "hi": -0.06960433310136739
+      }
+    },
+    {
+      "desc": "swap L52 Improved Corruption ↔ L55 Fel Concentration",
+      "confirm": {
+        "pct": -0.013008236263558548,
+        "lo": -0.02325889623091755,
+        "hi": -0.0027575762961995483
+      }
+    }
+  ],
+  "final": {
+    "sessions": 2000,
+    "seed": 8000000,
+    "pct": -0.09346931832233214,
+    "lo": -0.10886552036301805,
+    "hi": -0.07807311628164622
+  },
+  "perLevel": [
+    {
+      "level": 50,
+      "pick": null,
+      "kph": 131.63635732189118,
+      "origKph": 131.63635732189118
+    },
+    {
+      "level": 51,
+      "pick": "improved_corruption",
+      "kph": 131.33436642171984,
+      "origKph": 131.33436642171984
+    },
+    {
+      "level": 52,
+      "pick": "fel_concentration",
+      "kph": 131.59202683933935,
+      "origKph": 131.753542794692
+    },
+    {
+      "level": 53,
+      "pick": "fel_concentration",
+      "kph": 132.89758433785394,
+      "origKph": 132.85346787127637
+    },
+    {
+      "level": 54,
+      "pick": "fel_concentration",
+      "kph": 136.59966977365173,
+      "origKph": 136.35180460310863
+    },
+    {
+      "level": 55,
+      "pick": "improved_corruption",
+      "kph": 137.46271038272934,
+      "origKph": 137.46271038272934
+    },
+    {
+      "level": 56,
+      "pick": "improved_corruption",
+      "kph": 140.0458895169754,
+      "origKph": 140.0458895169754
+    },
+    {
+      "level": 57,
+      "pick": "improved_bane_of_agony",
+      "kph": 140.21400124356234,
+      "origKph": 140.21400124356234
+    },
+    {
+      "level": 58,
+      "pick": "pandemic",
+      "kph": 138.93907107000067,
+      "origKph": 138.5671361916189
+    },
+    {
+      "level": 59,
+      "pick": "pandemic",
+      "kph": 139.9537579046376,
+      "origKph": 139.2917058974389
+    }
+  ],
+  "sims": 221000
+}

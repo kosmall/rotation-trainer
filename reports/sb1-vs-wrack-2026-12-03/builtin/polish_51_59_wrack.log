@@ -1,0 +1,33 @@
+[0.0 min] #1 Agony, Corruption, Siphon Life → Wrack; if TTK ≥ Agony 6 s, Corruption 6 s, Siphon Life 12 s; Shadow Bolt when pet dead (own rotation)
+required {"suppression":2,"improved_life_tap":2,"improved_corruption":5,"grim_reach":1,"fel_concentration":3,"improved_bane_of_agony":2,"pandemic":3,"siphon_life":1,"soul_siphon":3,"malevolence":5,"shadow_mastery":5,"wrack":1,"unholy_power":5,"demonic_energies":1,"improved_voidwalker":2}
+L50: demonic_energies 1, fel_concentration 3, grim_reach 1, improved_bane_of_agony 2, improved_corruption 5, improved_life_tap 2, improved_voidwalker 2, malevolence 5, pandemic 3, shadow_mastery 5, siphon_life 1, soul_siphon 3, suppression 2, unholy_power 5, wrack 1
+path: Improved Voidwalker, Fel Vitality, Fel Vitality, Improved Health Funnel, Demonic Aegis, Demonic Aegis, Demonic Embrace, Improved Shadow Bolt, Fel Vitality
+screen 200 sessions, confirm 2000, sanity ok
+[2.7 min] iteration 1: 179 moves screened (88400 new sessions); best: swap L54 Improved Health Funnel ↔ L59 Fel Vitality -0.196%; move Fel Vitality L59 → L52 -0.143%; move Fel Vitality L59 → L55 -0.113%; swap L55 Demonic Aegis ↔ L59 Fel Vitality -0.107%; move Fel Vitality L59 → L51 -0.100%; move Fel Vitality L59 → L56 -0.092%; swap L56 Demonic Aegis ↔ L59 Fel Vitality -0.087%; swap L57 Demonic Embrace ↔ L59 Fel Vitality -0.066%
+[3.7 min]   confirm swap L54 Improved Health Funnel ↔ L59 Fel Vitality: -0.176% [-0.190, -0.163]
+[3.9 min]   confirm move Fel Vitality L59 → L52: -0.129% [-0.142, -0.115]
+[3.9 min]   confirm move Fel Vitality L59 → L55: -0.112% [-0.124, -0.099]
+[4.1 min]   confirm swap L55 Demonic Aegis ↔ L59 Fel Vitality: -0.100% [-0.113, -0.087]
+[4.1 min]   confirm move Fel Vitality L59 → L51: -0.081% [-0.096, -0.067]
+[4.1 min]   confirm move Fel Vitality L59 → L56: -0.100% [-0.111, -0.089]
+[4.1 min]   confirm swap L56 Demonic Aegis ↔ L59 Fel Vitality: -0.088% [-0.100, -0.076]
+[4.2 min]   confirm swap L57 Demonic Embrace ↔ L59 Fel Vitality: -0.066% [-0.076, -0.057]
+[4.2 min] accepted swap L54 Improved Health Funnel ↔ L59 Fel Vitality (-0.176%)
+L50: demonic_energies 1, fel_concentration 3, grim_reach 1, improved_bane_of_agony 2, improved_corruption 5, improved_life_tap 2, improved_voidwalker 2, malevolence 5, pandemic 3, shadow_mastery 5, siphon_life 1, soul_siphon 3, suppression 2, unholy_power 5, wrack 1
+path: Improved Voidwalker, Fel Vitality, Fel Vitality, Fel Vitality, Demonic Aegis, Demonic Aegis, Demonic Embrace, Improved Shadow Bolt, Improved Health Funnel
+[5.1 min] iteration 2: 173 moves screened (27000 new sessions); best: L58: Improved Shadow Bolt → Demonic Embrace -0.002%; swap L56 Demonic Aegis ↔ L57 Demonic Embrace -0.000%; L58: Improved Shadow Bolt → Improved Health Funnel 0.000%; L58: Improved Shadow Bolt → Suppression 0.000%; L58: Improved Shadow Bolt → Improved Imp 0.000%; L58: Improved Shadow Bolt → Bane 0.000%; L58: Improved Shadow Bolt → Destructive Reach 0.000%; L58: Improved Shadow Bolt → Soul Harvest 0.000%
+[5.8 min]   confirm L58: Improved Shadow Bolt → Demonic Embrace: -0.003% [-0.009, 0.002]
+[5.9 min]   confirm swap L56 Demonic Aegis ↔ L57 Demonic Embrace: 0.004% [0.000, 0.009]
+[5.9 min] no significant improvement: done
+[6.9 min] FINAL polished vs plan build over L50-59 (2000 sessions/level): -0.174% [-0.188, -0.161]
+[6.9 min]   L50: 125.89 (plan 125.89)
+[6.9 min]   L51 +Improved Voidwalker: 126.76 (plan 126.76)
+[6.9 min]   L52 +Fel Vitality: 126.25 (plan 126.25)
+[6.9 min]   L53 +Fel Vitality: 126.18 (plan 126.18)
+[6.9 min]   L54 +Fel Vitality: 127.76 (plan 127.63)
+[6.9 min]   L55 +Demonic Aegis: 127.75 (plan 127.43)
+[6.9 min]   L56 +Demonic Aegis: 127.40 (plan 126.76)
+[6.9 min]   L57 +Demonic Embrace: 127.50 (plan 126.86)
+[6.9 min]   L58 +Improved Shadow Bolt: 130.74 (plan 130.40)
+[6.9 min]   L59 +Improved Health Funnel: 130.73 (plan 130.73)
+[6.9 min] done, 217400 sessions simulated

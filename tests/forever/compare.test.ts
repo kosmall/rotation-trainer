@@ -13,7 +13,7 @@ describe('compare and verify registry', () => {
   it('renders a markdown block per level and profile with all builds', () => {
     const md = renderMarkdownTable(compareBuilds({ ...base, levels: [50], profiles: ['average'] }));
     expect(md).toContain('#### Level 50, gear: average');
-    expect(md.match(/^\| (AFF|DT|DEMO)/gm)).toHaveLength(VARIANT_IDS.length);
+    expect(md.match(/^\| (AFF|DT|DEMO|A)_/gm)).toHaveLength(VARIANT_IDS.length);
   });
   it('overriding bane_per_rank changes the Bane 5/5 build but not the Bane 2/5 one beyond its cast', () => {
     const at = (bane: number) => compareBuilds({ ...base, levels: [50], profiles: ['average'], builds: ['DEMO_PACT_VIDEO'], params: { ...base.params, bane_per_rank: bane } })[0]!;

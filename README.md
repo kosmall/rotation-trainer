@@ -52,6 +52,8 @@ sprzętu, skalowanie Wracka z levelem.
 
 **Wbudowany build `DEMO_SAC_SB1`** (Succubus z poświęconym Voidwalkerem, trzy DoT-y, Shadow Bolt r1, reguły rotacji po levelach od 49 i 54) to najlepszy build znaleziony na levelu 40 przy zmierzonym HP mobów; jest na liście buildów i w rankingach, a jego kopia w „Własny build" zachowuje rotację i reguły.
 
+**Wbudowane buildy `A_SB_R1` i `A_WRACK`** (3.12.2026) to najlepszy build z Shadow Bolt r1 i najlepszy build Affliction z Wrackiem na levele 40-50 z wyszukiwania w `reports/sb1-vs-wrack-2026-12-03/` (metoda i wyniki w tamtejszym `README.md`), dopełnione do levelu 60. `A_SB_R1`: Succubus z poświęconym Voidwalkerem, Agony, Corruption i Immolate → Shadow Bolt r1, Drain Life przy HP ≤ 70%, Searing Pain po DoT-ach, bez Immolate na levelach 44, 51-52 i od 58 (1 mob). `A_WRACK`: Affliction z Voidwalkerem, Agony, Corruption i Siphon Life → Wrack, Shadow Bolt, gdy pet nie żyje. Na levelach 40-50 `A_SB_R1` jest o 6,4% szybszy od `A_WRACK` i o 1,8% od `DEMO_SAC_SB1`; na 51-59 `DEMO_SAC_SB1` (od 49 z Drain Life jako fillerem) jest o 0,5% szybszy. Punkty poniżej levelu 40 nie były optymalizowane.
+
 **Build na levele 40-45 (i dalej):** wynik nocnego wyszukiwania, weryfikacji i odporności (Demonology 0/31/0, Succubus z poświęconym Voidwalkerem,
 droga talentów do 59, rotacja, test w grze rozstrzygający filler) jest w `docs/forever-build-40-45.md`; surowe raporty i plany do importu w
 `reports/night-2026-11-30/`. Ślepe plamy modelu i co zmierzyć w grze: `docs/forever-model-limits.md`.

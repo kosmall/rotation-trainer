@@ -1,0 +1,50 @@
+[0.0 min] #5 Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs (own rotation)
+required {"unholy_power":5,"demonic_energies":2,"fel_vitality":3,"demonic_sacrifice":1,"improved_sayaad":3,"improved_health_funnel":2,"demonic_brand":3,"soul_link":1,"master_demonologist":5,"demonic_pact":1,"demonic_knowledge":3,"demonic_aegis":2,"improved_life_tap":2,"improved_corruption":2,"suppression":2,"improved_drains":3,"bane":1}
+L50: bane 1, demonic_aegis 2, demonic_brand 3, demonic_energies 2, demonic_knowledge 3, demonic_pact 1, demonic_sacrifice 1, fel_vitality 3, improved_corruption 2, improved_drains 3, improved_health_funnel 2, improved_life_tap 2, improved_sayaad 3, master_demonologist 5, soul_link 1, suppression 2, unholy_power 5
+path: Improved Corruption, Improved Corruption, Fel Concentration, Fel Concentration, Fel Concentration, Improved Corruption, Improved Bane of Agony, Improved Shadow Bolt, Pandemic
+screen 200 sessions, confirm 2000, sanity ok
+[1.7 min] iteration 1: 141 moves screened (48000 new sessions); best: L58: Improved Shadow Bolt → Improved Bane of Agony -0.083%; L58: Improved Shadow Bolt → Malevolence -0.068%; L58: Improved Shadow Bolt → Pandemic -0.055%; swap L52 Improved Corruption ↔ L55 Fel Concentration -0.025%; swap L58 Improved Shadow Bolt ↔ L59 Pandemic -0.023%; L58: Improved Shadow Bolt → Demonic Embrace -0.016%; move Pandemic L59 → L57 -0.012%; swap L52 Improved Corruption ↔ L54 Fel Concentration -0.008%
+[2.6 min]   confirm L58: Improved Shadow Bolt → Improved Bane of Agony: -0.061% [-0.072, -0.051]
+[2.7 min]   confirm L58: Improved Shadow Bolt → Malevolence: -0.068% [-0.079, -0.058]
+[2.9 min]   confirm L58: Improved Shadow Bolt → Pandemic: -0.081% [-0.092, -0.070]
+[3.1 min]   confirm swap L52 Improved Corruption ↔ L55 Fel Concentration: -0.009% [-0.020, 0.001]
+[3.1 min]   confirm swap L58 Improved Shadow Bolt ↔ L59 Pandemic: -0.027% [-0.035, -0.019]
+[3.3 min]   confirm L58: Improved Shadow Bolt → Demonic Embrace: -0.000% [-0.012, 0.011]
+[3.3 min]   confirm move Pandemic L59 → L57: -0.015% [-0.024, -0.006]
+[3.3 min]   confirm swap L52 Improved Corruption ↔ L54 Fel Concentration: 0.007% [-0.001, 0.016]
+[3.3 min] accepted L58: Improved Shadow Bolt → Pandemic (-0.081%)
+L50: bane 1, demonic_aegis 2, demonic_brand 3, demonic_energies 2, demonic_knowledge 3, demonic_pact 1, demonic_sacrifice 1, fel_vitality 3, improved_corruption 2, improved_drains 3, improved_health_funnel 2, improved_life_tap 2, improved_sayaad 3, master_demonologist 5, soul_link 1, suppression 2, unholy_power 5
+path: Improved Corruption, Improved Corruption, Fel Concentration, Fel Concentration, Fel Concentration, Improved Corruption, Improved Bane of Agony, Pandemic, Pandemic
+[3.8 min] iteration 2: 131 moves screened (11200 new sessions); best: L58: Pandemic → Improved Bane of Agony -0.029%; swap L52 Improved Corruption ↔ L55 Fel Concentration -0.025%; L59: Pandemic → Improved Bane of Agony -0.018%; L57: Improved Bane of Agony → Malevolence -0.015%; L58: Pandemic → Malevolence -0.013%; L57: Improved Bane of Agony → Pandemic -0.012%; swap L52 Improved Corruption ↔ L54 Fel Concentration -0.008%; L59: Pandemic → Malevolence -0.003%
+[4.6 min]   confirm L58: Pandemic → Improved Bane of Agony: 0.022% [0.012, 0.033]
+[4.9 min]   confirm swap L52 Improved Corruption ↔ L55 Fel Concentration: -0.013% [-0.023, -0.003]
+[4.9 min]   confirm L59: Pandemic → Improved Bane of Agony: 0.010% [0.002, 0.017]
+[5.1 min]   confirm L57: Improved Bane of Agony → Malevolence: 0.008% [-0.004, 0.021]
+[5.2 min]   confirm L58: Pandemic → Malevolence: 0.017% [0.005, 0.029]
+[5.4 min]   confirm L57: Improved Bane of Agony → Pandemic: 0.006% [-0.006, 0.018]
+[5.4 min]   confirm swap L52 Improved Corruption ↔ L54 Fel Concentration: 0.006% [-0.003, 0.015]
+[5.4 min]   confirm L59: Pandemic → Malevolence: 0.013% [0.005, 0.022]
+[5.4 min] accepted swap L52 Improved Corruption ↔ L55 Fel Concentration (-0.013%)
+L50: bane 1, demonic_aegis 2, demonic_brand 3, demonic_energies 2, demonic_knowledge 3, demonic_pact 1, demonic_sacrifice 1, fel_vitality 3, improved_corruption 2, improved_drains 3, improved_health_funnel 2, improved_life_tap 2, improved_sayaad 3, master_demonologist 5, soul_link 1, suppression 2, unholy_power 5
+path: Improved Corruption, Fel Concentration, Fel Concentration, Fel Concentration, Improved Corruption, Improved Corruption, Improved Bane of Agony, Pandemic, Pandemic
+[5.5 min] iteration 3: 122 moves screened (1800 new sessions); best: L58: Pandemic → Improved Bane of Agony -0.029%; L59: Pandemic → Improved Bane of Agony -0.018%; L57: Improved Bane of Agony → Malevolence -0.015%; L58: Pandemic → Malevolence -0.013%; L57: Improved Bane of Agony → Pandemic -0.012%; L59: Pandemic → Malevolence -0.003%; swap L57 Improved Bane of Agony ↔ L59 Pandemic -0.001%; swap L57 Improved Bane of Agony ↔ L58 Pandemic 0.012%
+[6.4 min]   confirm L58: Pandemic → Improved Bane of Agony: 0.029% [0.018, 0.040]
+[6.4 min]   confirm L59: Pandemic → Improved Bane of Agony: 0.013% [0.005, 0.021]
+[6.6 min]   confirm L57: Improved Bane of Agony → Malevolence: 0.006% [-0.007, 0.018]
+[6.8 min]   confirm L58: Pandemic → Malevolence: 0.015% [0.003, 0.027]
+[7.0 min]   confirm L57: Improved Bane of Agony → Pandemic: 0.007% [-0.005, 0.019]
+[7.0 min]   confirm L59: Pandemic → Malevolence: 0.020% [0.012, 0.028]
+[7.0 min]   confirm swap L57 Improved Bane of Agony ↔ L59 Pandemic: 0.008% [-0.001, 0.017]
+[7.0 min] no significant improvement: done
+[8.1 min] FINAL polished vs plan build over L50-59 (2000 sessions/level): -0.093% [-0.109, -0.078]
+[8.1 min]   L50: 131.64 (plan 131.64)
+[8.1 min]   L51 +Improved Corruption: 131.33 (plan 131.33)
+[8.1 min]   L52 +Fel Concentration: 131.59 (plan 131.75)
+[8.1 min]   L53 +Fel Concentration: 132.90 (plan 132.85)
+[8.1 min]   L54 +Fel Concentration: 136.60 (plan 136.35)
+[8.1 min]   L55 +Improved Corruption: 137.46 (plan 137.46)
+[8.1 min]   L56 +Improved Corruption: 140.05 (plan 140.05)
+[8.1 min]   L57 +Improved Bane of Agony: 140.21 (plan 140.21)
+[8.1 min]   L58 +Pandemic: 138.94 (plan 138.57)
+[8.1 min]   L59 +Pandemic: 139.95 (plan 139.29)
+[8.1 min] done, 221000 sessions simulated
