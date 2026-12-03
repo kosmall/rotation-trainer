@@ -1,0 +1,57 @@
+time against the built-in A_SB_R1 (negative = faster), 600 sessions per level; 40-50 / 51-59 / 40-59
+Założenia bazowe
+  OPT3F: -1.94% / -3.30% / -2.66%
+  HYBF: -1.43% / -3.35% / -2.44%
+  DEMO_SAC_SB1: +1.87% / -0.50% / +0.62%
+HP mobów ×1,25 ponad zmierzony trend
+  OPT3F: -4.03% / -5.33% / -4.72%
+  HYBF: -2.39% / -5.40% / -3.98%
+  DEMO_SAC_SB1: +1.09% / -1.10% / -0.07%
+HP mobów jak w Classic
+  OPT3F: -1.55% / -3.21% / -2.46%
+  HYBF: -1.29% / -3.23% / -2.35%
+  DEMO_SAC_SB1: +1.59% / -0.75% / +0.31%
+Obrażenia peta ×0,7
+  OPT3F: -2.34% / -3.66% / -3.04%
+  HYBF: -1.82% / -3.83% / -2.88%
+  DEMO_SAC_SB1: +1.59% / -0.31% / +0.58%
+Obrażenia peta ×1,3
+  OPT3F: -0.70% / -2.66% / -1.74%
+  HYBF: -0.40% / -2.67% / -1.61%
+  DEMO_SAC_SB1: +1.24% / -1.15% / -0.03%
+Drain ×0,7
+  OPT3F: +0.74% / -0.40% / +0.13%
+  HYBF: +0.17% / -0.56% / -0.22%
+  DEMO_SAC_SB1: +1.54% / +2.91% / +2.27%
+Niska ranga czaru: połowa kary z Classic
+  OPT3F: -2.78% / -4.35% / -3.61%
+  HYBF: -1.71% / -4.39% / -3.13%
+  DEMO_SAC_SB1: +1.53% / -1.56% / -0.11%
+Niska ranga czaru: kara jak w Classic
+  OPT3F: -3.90% / -5.77% / -4.89%
+  HYBF: -2.15% / -5.82% / -4.10%
+  DEMO_SAC_SB1: +1.11% / -3.08% / -1.11%
+Pesymistyczny (HP ×1,25, pet ×0,7, Drain ×0,7)
+  OPT3F: +3.52% / -1.39% / +0.90%
+  HYBF: +0.02% (ns) / -1.67% / -0.88%
+  DEMO_SAC_SB1: +3.95% / +1.79% / +2.80%
+2 moby na pull
+  OPT3F: -3.29% / -7.04% / -5.30%
+  HYBF: -2.97% / -7.17% / -5.21%
+  DEMO_SAC_SB1: +1.32% / +1.14% / +1.22%
+Sprzęt: questowy
+  OPT3F: -1.86% / -3.74% / -2.87%
+  HYBF: -1.30% / -3.64% / -2.56%
+  DEMO_SAC_SB1: +0.66% / -0.17% / +0.21%
+Sprzęt: dobry
+  OPT3F: -0.99% / -0.92% / -0.95%
+  HYBF: -1.16% / -0.92% / -1.03%
+  DEMO_SAC_SB1: +1.15% / +0.42% / +0.76%
+Polityka: Bez Life Tapa
+  OPT3F: +6.90% / +8.50% / +7.77%
+  HYBF: +2.43% / +8.50% / +5.70%
+  DEMO_SAC_SB1: +3.39% / +12.47% / +8.29%
+Polityka: Reguła użytkownika
+  OPT3F: -1.94% / -3.67% / -2.86%
+  HYBF: -1.75% / -3.74% / -2.81%
+  DEMO_SAC_SB1: +0.85% / -0.93% / -0.09%

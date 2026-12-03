@@ -12,7 +12,7 @@ Ustawienia:
 **Z Shadow Bolt r1 jako głównym fillerem `A_SB_R1` jest już na optimum.** Przeszukane zostały pojedyncze zmiany rotacji i pary zmian na każdym levelu, a potem dopracowane talenty. Razem dało to tylko −0,06% czasu na 40-59.
 
 **Dużo daje dopiero Drain Life jako główny filler od levelu 46.** Najlepszy build z wyszukiwania to hybryda:
-- do 45 gra tak jak `A_SB_R1`, z tymi samymi talentami do 43;
+- do 45 gra Shadow Boltem r1 jak `A_SB_R1` (na 45 też bez Immolate), z tymi samymi talentami do 43;
 - od 46 gra Agony, Corruption i Drain Life, a Shadow Bolta r1 tylko na dobicie (TTK ≤ 5 s) na 46-48 i 58-59;
 - przy 2 mobach ma własne reguły.
 
@@ -21,18 +21,22 @@ Hybryda wobec obecnego `A_SB_R1`, czas, 600 sparowanych sesji na level:
 | | 40-50 | 51-59 | 40-59 |
 |---|---|---|---|
 | 1 mob na pull | −1,43% | −3,35% | −2,44% |
-| 2 moby na pull | ROBUST_MOBS |
+| 2 moby na pull | −2,97% | −7,17% | −5,21% |
 
-Z hybrydą Drain Life zostaje fillerem także wtedy, gdy model przeszacowuje jego siłę. Przy Drain ×0,7 i w scenariuszu pesymistycznym hybryda nadal nie przegrywa z obecnym `A_SB_R1` (szczegóły w „Odporność”). Wariant z Drain Life już od 40 jest w bazie szybszy o kolejne 0,2%, ale wtedy przegrywa.
+Hybryda wygrywa z obecnym `A_SB_R1` w 13 z 14 scenariuszy odporności. Przegrywa tylko bez Life Tapa, bo Drain Life zużywa dużo many.
+
+Wygrywa też wtedy, gdy model przeszacowuje siłę Drain Life: przy Drain ×0,7 o 0,22%, w scenariuszu pesymistycznym o 0,88% (szczegóły w „Odporność”).
+
+Drain Life już od 40 jest w bazie szybszy o kolejne 0,2%, ale przy słabszym Drain Life przegrywa.
 
 ## Warianty
 
 | Wariant | Co zmienia | Czas 40-59, bazowo | Wygrywa w scenariuszach odporności |
 |---|---|---|---|
-| 1. Zostaje SB r1 (`builds/opt1.json`) | tylko talenty na 58-60 (Bane, Improved Bane of Agony, Pandemic) | −0,06% | 13 z 14 (1 nieistotny) |
+| 1. Zostaje SB r1 (`builds/opt1.json`) | tylko talenty na 58-60 (Bane, Improved Bane of Agony, Pandemic) | −0,06% | 10 z 14 (1 remis, 3 przegrane o ≤ 0,05%) |
 | 2. Drain Life, SB r1 na dobicie (`builds/opt2.json`) | od 44 Drain Life, gdy TTK ≥ 15 s, potem Shadow Bolt r1; inna droga talentów | −1,87% | 12 z 14 |
-| 3. Drain Life od 40 (`builds/opt3f.json`) | Drain Life jako główny filler od 40; talenty pod Drain Life | −2,66% | OPT3F_WINS z 14 |
-| **Hybryda** (`builds/hybf.json`) | **SB r1 do 45, Drain Life od 46; talenty pod oba** | **−2,44%** | **HYBF_WINS z 14** |
+| 3. Drain Life od 40 (`builds/opt3f.json`) | Drain Life jako główny filler od 40; talenty pod Drain Life | −2,66% | 11 z 14 |
+| **Hybryda** (`builds/hybf.json`) | **SB r1 do 45, Drain Life od 46; talenty pod oba** | **−2,44%** | **13 z 14** |
 | dla porównania: `DEMO_SAC_SB1` | | +0,62% | |
 
 ## Hybryda w szczegółach
@@ -109,7 +113,24 @@ Bazowe ustawienia, 1000 sparowanych sesji na level (`levelscen_final.log`):
 
 ## Odporność
 
-ROBUST_TABLE
+Czas na 40-59 wobec obecnego `A_SB_R1` w 14 scenariuszach odporności z `forever:plan` (niepewne założenia modelu, 2 moby, inny sprzęt, inne polityki Life Tapa), 600 sparowanych sesji na level. Warianty 1-2 z `robust.log`, reszta z `robust_final.log`. n.i. = różnica nieistotna statystycznie.
+
+| Scenariusz | Wariant 1 | Wariant 2 | Wariant 3 | Hybryda | Hybryda 40-50 / 51-59 | `DEMO_SAC_SB1` |
+|---|---|---|---|---|---|---|
+| Założenia bazowe | −0,06% | −1,87% | −2,66% | **−2,44%** | −1,43% / −3,35% | +0,62% |
+| HP mobów ×1,25 ponad zmierzony trend | −0,04% | −0,84% | −4,72% | **−3,98%** | −2,39% / −5,40% | −0,07% |
+| HP mobów jak w Classic | −0,07% | −0,72% | −2,46% | **−2,35%** | −1,29% / −3,23% | +0,31% |
+| Obrażenia peta ×0,7 | +0,01% (n.i.) | −1,95% | −3,04% | **−2,88%** | −1,82% / −3,83% | +0,58% |
+| Obrażenia peta ×1,3 | −0,03% | −0,65% | −1,74% | **−1,61%** | −0,40% / −2,67% | −0,03% |
+| Drain ×0,7 | −0,05% | −0,94% | +0,13% | **−0,22%** | +0,17% / −0,56% | +2,27% |
+| Niska ranga czaru: połowa kary z Classic | +0,05% | −2,39% | −3,61% | **−3,13%** | −1,71% / −4,39% | −0,11% |
+| Niska ranga czaru: kara jak w Classic | +0,05% | −3,53% | −4,89% | **−4,10%** | −2,15% / −5,82% | −1,11% |
+| Pesymistyczny (HP ×1,25, pet ×0,7, Drain ×0,7) | +0,03% | −0,37% | +0,90% | **−0,88%** | +0,02% (n.i.) / −1,67% | +2,80% |
+| 2 moby na pull | −0,06% | −0,14% | −5,30% | **−5,21%** | −2,97% / −7,17% | +1,22% |
+| Sprzęt: questowy | −0,10% | −1,17% | −2,87% | **−2,56%** | −1,30% / −3,64% | +0,21% |
+| Sprzęt: dobry | −0,15% | +2,51% | −0,95% | **−1,03%** | −1,16% / −0,92% | +0,76% |
+| Polityka: Bez Life Tapa | −0,05% | +2,74% | +7,77% | **+5,70%** | +2,43% / +8,50% | +8,29% |
+| Polityka: Reguła użytkownika | −0,03% | −2,46% | −2,86% | **−2,81%** | −1,75% / −3,74% | −0,09% |
 
 Wnioski:
 - **Wariant 3 (Drain Life od 40)** jest najszybszy w bazie, ale traci na 40-47, gdy Drain Life jest słabszy, niż zakłada model (`levelscen_final.log`). Przy Drain ×0,7 traci na 40-41 ok. 2% kills/h, w scenariuszu pesymistycznym na 40-45 od 4% do 9%. Bez osobnych reguł dla 2 mobów tracił też 15–16% przy 2 mobach na 40-43 (`levelscen.log`). Końcowa wersja (`opt3f.json`) ma już reguły dla 2 mobów z hybrydy.
@@ -138,6 +159,6 @@ Wnioski:
 
 ## Uwagi
 
-- **Siła Drain Life.** To nadal największa niepewność. Hybryda zostaje szybsza od obecnego `A_SB_R1` nawet przy Drain ×0,7, ale z mniejszym zapasem. Jeśli w grze Drain Life okaże się dużo słabszy, przejście na Drain Life można przesunąć z 46 na 48 jedną regułą.
-- **Searing Pain przy 2 mobach.** Przy 2 mobach wyszukiwanie wybrało Searing Pain przed DoT-ami na 44-55, a od 56 znowu po DoT-ach. Model nie mówi dlaczego: od 56 kolejność po DoT-ach jest lepsza o ok. 1% kills/h.
+- **Siła Drain Life.** To nadal największa niepewność. Hybryda zostaje szybsza od obecnego `A_SB_R1` nawet przy Drain ×0,7, ale z mniejszym zapasem. Jeśli w grze Drain Life okaże się dużo słabszy, przejście na Drain Life można przesunąć z 46 na 48: wystarczy zmienić level w dwóch regułach (1 mob od 46, 2 moby 46-55).
+- **Searing Pain przy 2 mobach.** Przy 2 mobach wyszukiwanie wybrało Searing Pain przed DoT-ami na 44-55, a od 56 znowu po DoT-ach. Model nie mówi dlaczego: od 56 kolejność po DoT-ach jest lepsza o 1–2% kills/h.
 - **Punkt na 60.** Pandemic 2/3 i Malevolence 1/5 dają to samo (148,3 kills/h na 60). Wzięty Pandemic.
