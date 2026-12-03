@@ -1,5 +1,6 @@
 // `npm run forever:plan -- --discover reports/forever_discover_L40.json [--discover other.json ...] --level 40 [--to 59]
-//   [--profile average] [--mobs 1] [--policy BEST_1MOB] [--weighting xp|equal] [--seed 1] [--workers N] [--max N per file] [--param key=value ...] [--quick] [--tune] [--out path]`
+//   [--profile average] [--mobs 1] [--policy BEST_1MOB] [--weighting xp|equal] [--seed 1] [--workers N] [--max N per file] [--param key=value ...] [--quick] [--tune]
+//   [--tune-fillers a,b] [--out path]`
 // From one or more discovery results (`forever:discover --out`): the best build of every archetype of each file is
 // completed to the last level, the paths are tested in the robustness scenarios, re-measured on fresh sessions and compared in time
 // (paired, weighted); the report (Markdown and JSON, `--out` without extension) ends with the plan of the fastest path, which
@@ -20,7 +21,8 @@ import { planOfCompleted, planToMarkdown } from '../src/forever/plan-export';
 import { evaluateRobustness, type RobustCandidate, type RobustResult } from '../src/forever/robust';
 import { killsPerHour, runCell } from '../src/forever/runner';
 import { pointsAtLevel, validatePicks, type Ranks } from '../src/forever/talents';
-import { TUNE_FULL, TUNE_QUICK, type TuneRunner } from '../src/forever/tune';
+import { FILLERS, type FillerGene } from '../src/forever/rotation-genes';
+import { TUNE_FULL, TUNE_QUICK, type TuneBudget, type TuneRunner } from '../src/forever/tune';
 import { loadParams } from '../src/forever/data/load';
 import type { Params } from '../src/forever/types';
 import { DEFAULT_SETTINGS, paramsOf, POLICIES, POLICY_IDS, type Settings } from '../src/forever/web/api';
@@ -66,6 +68,11 @@ const weighting = (arg('weighting') ?? 'xp') as Weighting;
 if (weighting !== 'xp' && weighting !== 'equal') fail(`--weighting must be xp or equal, got ${weighting}`);
 const seed = int('seed', 1, 0, 2 ** 31 - 1);
 const quick = flag('quick');
+// the fillers the rotation tuner may pick at each level (`--tune-fillers sb_r1`): without it every filler, so a build can leave its filler
+const tuneFillers = arg('tune-fillers')?.split(',').map((x) => x.trim()).filter(Boolean);
+for (const f of tuneFillers ?? []) if (!(FILLERS as readonly string[]).includes(f)) fail(`unknown filler ${f} in --tune-fillers; valid: ${FILLERS.join(', ')}`);
+if (tuneFillers && !flag('tune')) fail('--tune-fillers needs --tune');
+const tuneBudget: TuneBudget = { ...(quick ? TUNE_QUICK : TUNE_FULL), ...(tuneFillers ? { fillers: tuneFillers as FillerGene[] } : {}) };
 const workers = int('workers', cpus().length, 1, 256);
 const settings: Settings = { ...DEFAULT_SETTINGS, level, profile: arg('profile') ?? searched.profile, mobs, policy, seed };
 // measured values of the model's assumptions (`--param mob_hp_mult=1.3`), applied to the base and to every robustness scenario
@@ -161,7 +168,7 @@ let completed: CompletedBuild[] = await completeBuilds(
 );
 if (flag('tune')) {
   log('rotation per level');
-  completed = await tuneCompleted(completed, { profile, mobs, params, seed }, quick ? TUNE_QUICK : TUNE_FULL, runner as unknown as TuneRunner, (stage, done, total) => progress('tune')(stage, done, total));
+  completed = await tuneCompleted(completed, { profile, mobs, params, seed }, tuneBudget, runner as unknown as TuneRunner, (stage, done, total) => progress('tune')(stage, done, total));
 }
 log('robustness');
 const robustCandidates: RobustCandidate[] = completed.map((c) => ({ id: String(c.rank), label: c.label, ctx: { combo: c.combo, baseRanks: c.baseRanks, fromLevel: c.fromLevel, toLevel: c.toLevel, profile, mobs, params, sessions: 1, seed, weighting }, path: c.path }));
@@ -203,7 +210,7 @@ const levelsKph = (v: Verified, from: number, upTo: number): number[] => Array.f
 const f1 = (x: number): string => x.toFixed(1);
 const out: string[] = [];
 out.push(`# Build na levele ${level}-${to}`, '');
-out.push(`Ustawienia: profil ${profile}, ${mobs} ${mobs === 1 ? 'mob' : 'moby'} na pull, polityka ${POLICIES[policy]?.label}, waga levelów: ${weighting === 'xp' ? 'XP do następnego levelu' : 'równa'}, ziarno ${seed}. Rotacja po levelach z tunera: ${flag('tune') ? 'policzona' : 'nie liczona'}.${Object.keys(overrides).length > 0 ? ` Podstawione wartości założeń: ${Object.entries(overrides).map(([k, v]) => `${k}=${String(v)}`).join(', ')}.` : ''}`, '');
+out.push(`Ustawienia: profil ${profile}, ${mobs} ${mobs === 1 ? 'mob' : 'moby'} na pull, polityka ${POLICIES[policy]?.label}, waga levelów: ${weighting === 'xp' ? 'XP do następnego levelu' : 'równa'}, ziarno ${seed}. Rotacja po levelach z tunera: ${flag('tune') ? `policzona${tuneFillers ? ` (tylko fillery: ${tuneFillers.join(', ')})` : ''}` : 'nie liczona'}.${Object.keys(overrides).length > 0 ? ` Podstawione wartości założeń: ${Object.entries(overrides).map(([k, v]) => `${k}=${String(v)}`).join(', ')}.` : ''}`, '');
 if (notes.length > 0) out.push('## Uwagi o danych', '', 'Plan liczy na ustawieniach z góry tego raportu. W tych miejscach wyniki szukania były policzone na innych (to zamierzone, gdy łączysz pliki liczone przy różnych założeniach):', '', ...notes.map((n) => `- ${n}`), '');
 out.push(`## Najlepszy build każdego archetypu na levelu ${level} (szukanie, plik ${basename(files[0] as string)})`, '');
 out.push('Luka to różnica kills/h względem najlepszego buildu. „Punkty bez efektu" to punkty w talentach, których model nie ocenia (ich wpływ na wynik jest nieznany, więc im mniej ich ma build, tym pewniejsza ocena; build Destruction jest oceniany najsłabiej).', '');
