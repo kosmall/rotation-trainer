@@ -32,6 +32,7 @@
     "forever:wrack-thresholds": "tsx scripts/forever-wrack-thresholds.ts",
     "forever:discover": "tsx scripts/forever-discover.ts",
     "forever:plan": "tsx scripts/forever-plan.ts",
+    "forever:plan-duel": "tsx scripts/forever-plan-duel.ts",
     "forever:filler-ab": "tsx scripts/forever-filler-ab.ts",
     "forever:builtin-compare": "tsx scripts/forever-builtin-compare.ts",
     "forever:lifetap-check": "tsx scripts/forever-lifetap-check.ts",

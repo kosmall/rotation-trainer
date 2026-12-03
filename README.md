@@ -144,6 +144,12 @@ npm run forever:discover -- --level 40 --fillers sb_r1 --pets succubus,voidwalke
 npm run forever:plan -- --discover reports/mob-hp-2026-11-30/discover_L40_m1.json --level 40 --to 59 --mobs 1 --policy BEST_1MOB --out reports/plan_L40
 ```
 
+**Pojedynek planów: `forever:plan-duel`.** Bierze dwa (lub więcej) wyniki `forever:plan` (`.json`), np. plany dwóch rodzin buildów, i gra z każdego do `--candidates` (3) najszybszych dróg tak, jak aplikacja gra eksportowany build (talenty z drogi, pety, reguły rotacji z tunera), wszystkie na tych samych sesjach na każdym levelu planu (`--sessions`, 400). Najszybsza droga każdego pliku przechodzi do pojedynku: kills/h, TTK, mana, HP, przestój i zgony po levelach ze sparowaną różnicą, czas całej drogi (ważony jak w planie) oraz werdykt w scenariuszach odporności planu (`--robust-sessions`, 40). `--out nazwa` daje `.md` i zwycięzców jako `nazwa.1.build.json`, `nazwa.2.build.json` do importu. Plany muszą być liczone na tych samych ustawieniach i levelach.
+
+```bash
+npm run forever:plan-duel -- --plan reports/plan_sb1.json --plan reports/plan_wrack.json --out reports/sb1_vs_wrack
+```
+
 - **Co jest przeszukiwane:** rozkład punktów talentów na tym levelu (kolejność nie ma znaczenia); rotacja: które
   efekty utrzymywać (Curse of the Elements, Bane of Agony, Corruption, Siphon Life, Immolate), od jakiego
   szacowanego czasu do zabicia celu je nakładać (0, 6 albo 12 s), Drain Soul na dobicie, filler (Shadow Bolt
