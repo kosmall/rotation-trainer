@@ -1,0 +1,628 @@
+{
+  "settings": {
+    "level": 40,
+    "profile": "average",
+    "mobs": 1,
+    "policy": "BEST_1MOB",
+    "spellstone": false,
+    "eureka": "off",
+    "sessions": 60,
+    "seed": 1
+  },
+  "weighting": "xp",
+  "completed": [
+    {
+      "rank": 1,
+      "label": "Agony, Corruption, Siphon Life → Wrack; if TTK ≥ Agony 6 s, Corruption 6 s, Siphon Life 12 s; Shadow Bolt when pet dead",
+      "combo": {
+        "id": "ag+cor+sl/t6/nods/wrack/alt:pet_dead:sb_max/ttk:sl12|voidwalker>-",
+        "genes": {
+          "coe": false,
+          "agony": true,
+          "corruption": true,
+          "siphon": true,
+          "immolate": false,
+          "minTtkSec": 6,
+          "drainSoulFinisher": false,
+          "filler": "wrack",
+          "alt": {
+            "when": "pet_dead",
+            "filler": "sb_max"
+          },
+          "dotTtk": {
+            "siphon": 12
+          }
+        },
+        "pets": {
+          "pet": "voidwalker",
+          "sacrificed": null
+        }
+      },
+      "baseRanks": {
+        "suppression": 2,
+        "improved_life_tap": 2,
+        "improved_corruption": 5,
+        "grim_reach": 1,
+        "fel_concentration": 1,
+        "improved_bane_of_agony": 2,
+        "pandemic": 3,
+        "siphon_life": 1,
+        "soul_siphon": 3,
+        "malevolence": 5,
+        "shadow_mastery": 5,
+        "wrack": 1
+      },
+      "fromLevel": 40,
+      "toLevel": 50,
+      "path": [
+        "fel_concentration",
+        "fel_concentration",
+        "unholy_power",
+        "unholy_power",
+        "unholy_power",
+        "unholy_power",
+        "unholy_power",
+        "demonic_energies",
+        "improved_voidwalker",
+        "improved_voidwalker"
+      ],
+      "perLevel": [
+        {
+          "level": 41,
+          "pick": "fel_concentration",
+          "kph": 104.90651794592586
+        },
+        {
+          "level": 42,
+          "pick": "fel_concentration",
+          "kph": 106.5467049232801
+        },
+        {
+          "level": 43,
+          "pick": "unholy_power",
+          "kph": 108.61982468644544
+        },
+        {
+          "level": 44,
+          "pick": "unholy_power",
+          "kph": 110.25995189762716
+        },
+        {
+          "level": 45,
+          "pick": "unholy_power",
+          "kph": 118.14084269438396
+        },
+        {
+          "level": 46,
+          "pick": "unholy_power",
+          "kph": 117.22811145665821
+        },
+        {
+          "level": 47,
+          "pick": "unholy_power",
+          "kph": 117.8823591019625
+        },
+        {
+          "level": 48,
+          "pick": "demonic_energies",
+          "kph": 125.08901692974679
+        },
+        {
+          "level": 49,
+          "pick": "improved_voidwalker",
+          "kph": 124.92925896424633
+        },
+        {
+          "level": 50,
+          "pick": "improved_voidwalker",
+          "kph": 125.89372887235588
+        }
+      ],
+      "avgKph": 116.46714902311976,
+      "greedyPath": [
+        "pandemic",
+        "fel_concentration",
+        "unholy_power",
+        "unholy_power",
+        "improved_health_funnel",
+        "nightfall",
+        "unholy_power",
+        "improved_health_funnel",
+        "fel_vitality",
+        "fel_vitality"
+      ],
+      "greedyAvgKph": 115.55491228810888,
+      "searchCost": 0.10369555855767221,
+      "greedySearchCost": 0.10390947466148501,
+      "weighting": "xp",
+      "tune": {
+        "mobs": 1,
+        "minGainPct": 1,
+        "fromLevel": 41,
+        "toLevel": 50,
+        "levels": [
+          {
+            "level": 41,
+            "genes": null,
+            "changed": false,
+            "kph": 105.29942789568062,
+            "baseKph": 105.29942789568062
+          },
+          {
+            "level": 42,
+            "genes": null,
+            "changed": false,
+            "kph": 106.49079983143434,
+            "baseKph": 106.49079983143434
+          },
+          {
+            "level": 43,
+            "genes": null,
+            "changed": false,
+            "kph": 108.48479676134154,
+            "baseKph": 108.48479676134154
+          },
+          {
+            "level": 44,
+            "genes": null,
+            "changed": false,
+            "kph": 110.46019325939606,
+            "baseKph": 110.46019325939606
+          },
+          {
+            "level": 45,
+            "genes": null,
+            "changed": false,
+            "kph": 117.85378020395972,
+            "baseKph": 117.85378020395972
+          },
+          {
+            "level": 46,
+            "genes": null,
+            "changed": false,
+            "kph": 117.30169049696323,
+            "baseKph": 117.30169049696323
+          },
+          {
+            "level": 47,
+            "genes": null,
+            "changed": false,
+            "kph": 117.04168194743325,
+            "baseKph": 117.04168194743325
+          },
+          {
+            "level": 48,
+            "genes": null,
+            "changed": false,
+            "kph": 124.38671487862477,
+            "baseKph": 124.38671487862477
+          },
+          {
+            "level": 49,
+            "genes": null,
+            "changed": false,
+            "kph": 124.5145467566022,
+            "baseKph": 124.5145467566022
+          },
+          {
+            "level": 50,
+            "genes": null,
+            "changed": false,
+            "kph": 125.33336884798291,
+            "baseKph": 125.33336884798291
+          }
+        ],
+        "rules": [],
+        "verify": [],
+        "baseAvgKph": 115.25841159534848,
+        "planAvgKph": 115.25841159534848,
+        "gainPct": 0
+      }
+    }
+  ],
+  "robust": {
+    "scenarios": [
+      {
+        "id": "base",
+        "label": "Założenia bazowe"
+      },
+      {
+        "id": "hp125",
+        "label": "HP mobów ×1,25 ponad zmierzony trend"
+      },
+      {
+        "id": "hpclassic",
+        "label": "HP mobów jak w Classic"
+      },
+      {
+        "id": "pet70",
+        "label": "Obrażenia peta ×0,7"
+      },
+      {
+        "id": "pet130",
+        "label": "Obrażenia peta ×1,3"
+      },
+      {
+        "id": "drain70",
+        "label": "Drain ×0,7"
+      },
+      {
+        "id": "downrank-partial",
+        "label": "Niska ranga czaru: połowa kary z Classic"
+      },
+      {
+        "id": "downrank-classic",
+        "label": "Niska ranga czaru: kara jak w Classic"
+      },
+      {
+        "id": "pessimistic",
+        "label": "Pesymistyczny (HP ×1,25, pet ×0,7, Drain ×0,7)"
+      },
+      {
+        "id": "mobs",
+        "label": "2 moby na pull"
+      },
+      {
+        "id": "profile-quest",
+        "label": "Sprzęt: questowy"
+      },
+      {
+        "id": "profile-good",
+        "label": "Sprzęt: dobry"
+      },
+      {
+        "id": "policy-NO_LIFE_TAP",
+        "label": "Polityka: Bez Life Tapa"
+      },
+      {
+        "id": "policy-USER",
+        "label": "Polityka: Reguła użytkownika"
+      }
+    ],
+    "bestKph": [
+      115.8270621743047,
+      101.18954400012456,
+      126.93364774124576,
+      114.27348435775345,
+      118.01289647145241,
+      115.8281439701209,
+      115.82248107260091,
+      115.82187723392765,
+      98.95172260501735,
+      116.70525769849861,
+      102.45724158539271,
+      128.67421369210575,
+      100.27599116684723,
+      114.02494395788237
+    ],
+    "rows": [
+      {
+        "id": "1",
+        "label": "Agony, Corruption, Siphon Life → Wrack; if TTK ≥ Agony 6 s, Corruption 6 s, Siphon Life 12 s; Shadow Bolt when pet dead",
+        "kph": [
+          115.8270621743047,
+          101.15673022831326,
+          126.93364774124576,
+          114.27348435775345,
+          118.01289647145241,
+          115.8281439701209,
+          115.82248107260091,
+          115.82187723392765,
+          98.30789447377045,
+          116.70525769849861,
+          101.31668507075806,
+          128.67421369210575,
+          80.57511376529028,
+          114.02494395788237
+        ],
+        "regretPct": [
+          0,
+          0.032428026171604785,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.6506487348551304,
+          0,
+          1.1132024413170072,
+          0,
+          19.64665437091223,
+          0
+        ],
+        "wins": 10,
+        "meanRegretPct": 1.5316381123754268,
+        "maxRegretPct": 19.64665437091223,
+        "worstScenario": "policy-NO_LIFE_TAP"
+      },
+      {
+        "id": "2",
+        "label": "Agony, Corruption, Siphon Life → Wrack; if TTK ≥ Agony 0 s, Corruption 0 s, Siphon Life 6 s; Shadow Bolt when pet dead",
+        "kph": [
+          115.50768156922905,
+          100.14933760919874,
+          126.42843903379391,
+          113.83755614146132,
+          117.2261260930656,
+          115.50383470129427,
+          115.44656641041199,
+          115.4423549772812,
+          96.97641748170824,
+          115.1818411746132,
+          100.99610642922755,
+          128.42135604065913,
+          76.95559001937823,
+          113.40843167069366
+        ],
+        "regretPct": [
+          0.275739191757296,
+          1.0279781386548614,
+          0.39801007569066904,
+          0.38147801193090247,
+          0.6666816948918131,
+          0.27999176858976016,
+          0.32456105128095825,
+          0.3276775214754335,
+          1.9962311633460739,
+          1.305353806613474,
+          1.426092615373975,
+          0.19650996434426027,
+          23.25621604544067,
+          0.5406819471153956
+        ],
+        "wins": 0,
+        "meanRegretPct": 2.3145144997503957,
+        "maxRegretPct": 23.25621604544067,
+        "worstScenario": "policy-NO_LIFE_TAP"
+      },
+      {
+        "id": "3",
+        "label": "Agony, Corruption, Siphon Life → Wrack; if TTK ≥ Agony 0 s, Corruption 12 s, Siphon Life 12 s",
+        "kph": [
+          115.47325692948132,
+          100.76994357094432,
+          125.49558919089047,
+          114.04547991348545,
+          117.05455913667315,
+          115.4694532735281,
+          115.39303790303045,
+          115.38904785541641,
+          98.09469584703415,
+          113.25152602448273,
+          101.48221929658466,
+          128.02935409909415,
+          75.88979586541714,
+          113.14221894512218
+        ],
+        "regretPct": [
+          0.305459914273698,
+          0.4146677735594073,
+          1.1329214719226988,
+          0.19952524030349972,
+          0.812061531775965,
+          0.30967490654545404,
+          0.3707770422404222,
+          0.3737026102910157,
+          0.8661059508829116,
+          2.959362536123611,
+          0.9516382382746658,
+          0.5011568165123048,
+          24.319076797609895,
+          0.7741507972906736
+        ],
+        "wins": 0,
+        "meanRegretPct": 2.4493058305433015,
+        "maxRegretPct": 24.319076797609895,
+        "worstScenario": "policy-NO_LIFE_TAP"
+      },
+      {
+        "id": "4",
+        "label": "Agony, Corruption, Siphon Life → Wrack; if TTK ≥ Agony 0 s, Corruption 0 s, Siphon Life 12 s",
+        "kph": [
+          114.77788711136797,
+          99.29890464653248,
+          125.28314745038342,
+          112.23737137566042,
+          117.71517903965102,
+          114.77737568990719,
+          114.77708805791401,
+          114.77090795475189,
+          95.40949217383812,
+          109.36061945247168,
+          91.24880208646431,
+          127.0584898663843,
+          96.83865131833838,
+          111.95640088624441
+        ],
+        "regretPct": [
+          0.9058116844557929,
+          1.8684137499322517,
+          1.3002858739448508,
+          1.7817895319605537,
+          0.25227533659714085,
+          0.9071787254786523,
+          0.9025821282757751,
+          0.9074013513466817,
+          3.5797562062852117,
+          6.293322503945264,
+          10.939626448548056,
+          1.2556702538611075,
+          3.4278792046937068,
+          1.814114526030397
+        ],
+        "wins": 0,
+        "meanRegretPct": 2.5811505375253887,
+        "maxRegretPct": 10.939626448548056,
+        "worstScenario": "profile-quest"
+      },
+      {
+        "id": "8",
+        "label": "Agony, Corruption, Siphon Life → Wrack; DoTs if TTK ≥ 12 s; Shadow Bolt r2 when TTK ≤ 5 s",
+        "kph": [
+          113.34116300621093,
+          99.24924937689279,
+          124.0432340120032,
+          110.75449266528048,
+          116.34160341429863,
+          113.31713727731255,
+          113.26622418570508,
+          113.15737049316789,
+          94.69452783493531,
+          108.81608104920504,
+          89.43789441277178,
+          126.12381446713204,
+          100.27599116684723,
+          110.54777302112743
+        ],
+        "regretPct": [
+          2.1462161963089477,
+          1.9174852919876528,
+          2.277106016156316,
+          3.079447268323543,
+          1.4161952694365598,
+          2.1678726833921247,
+          2.20704725302292,
+          2.300521114312637,
+          4.3022947534479545,
+          6.759915367030689,
+          12.707102954523709,
+          1.982059304497763,
+          0,
+          3.049482697434447
+        ],
+        "wins": 1,
+        "meanRegretPct": 3.308053297848233,
+        "maxRegretPct": 12.707102954523709,
+        "worstScenario": "profile-quest"
+      },
+      {
+        "id": "7",
+        "label": "Agony, Corruption, Siphon Life → Wrack; if TTK ≥ Agony 6 s, Corruption 6 s, Siphon Life 0 s; Drain Life when more than 1 mob in the pull",
+        "kph": [
+          115.32660291156841,
+          99.20145748467037,
+          125.13111039245415,
+          113.91843482992614,
+          116.79264420831386,
+          115.32660291156841,
+          115.2911587438963,
+          115.2872344310729,
+          94.66983829641062,
+          91.7114501433641,
+          100.3466636503306,
+          127.53435351326283,
+          75.06386125127092,
+          112.96018043312618
+        ],
+        "regretPct": [
+          0.43207455437587194,
+          1.9647153617489699,
+          1.4200626712202347,
+          0.31070158560647654,
+          1.033999079442749,
+          0.4330044852327686,
+          0.45873851413315014,
+          0.4616077856991696,
+          4.327245848663597,
+          21.4161795689656,
+          2.059959747504092,
+          0.8858497333198434,
+          25.14273817909848,
+          0.9337987705124284
+        ],
+        "wins": 0,
+        "meanRegretPct": 4.3771911346802455,
+        "maxRegretPct": 25.14273817909848,
+        "worstScenario": "policy-NO_LIFE_TAP"
+      },
+      {
+        "id": "6",
+        "label": "Agony, Corruption, Siphon Life → Wrack on single mobs, else Drain Life; if TTK ≥ Agony 12 s, Corruption 6 s, Siphon Life 6 s; Shadow Bolt when more than 1 mob in the pull",
+        "kph": [
+          115.6218884764415,
+          101.18954400012456,
+          126.44698318641983,
+          114.07528359881873,
+          117.3702231444127,
+          115.53818198282045,
+          115.55971842069849,
+          115.51365820466972,
+          97.86712068802359,
+          74.93875658606264,
+          102.45724158539271,
+          128.53800570396825,
+          77.00681074573654,
+          113.5200172005575
+        ],
+        "regretPct": [
+          0.17713796241713986,
+          0,
+          0.3834007479388002,
+          0.17344422465863651,
+          0.5445788945576568,
+          0.25033811072312506,
+          0.22686670970009093,
+          0.26611468974502284,
+          1.0960920016755415,
+          35.788020125312045,
+          0,
+          0.10585492168883048,
+          23.205136294682504,
+          0.4428213159318628
+        ],
+        "wins": 2,
+        "meanRegretPct": 4.475700428502233,
+        "maxRegretPct": 35.788020125312045,
+        "worstScenario": "mobs"
+      },
+      {
+        "id": "5",
+        "label": "Agony, Corruption, Siphon Life → Wrack; if TTK ≥ Agony 12 s, Corruption 12 s, Siphon Life 0 s; Shadow Bolt when more than 1 mob in the pull",
+        "kph": [
+          115.34744570056007,
+          101.06033243975253,
+          125.62300061960553,
+          113.92609157663813,
+          116.95390551229609,
+          115.3570640254643,
+          115.28377613186423,
+          115.2841146909075,
+          98.95172260501735,
+          73.26220182950699,
+          101.15407041391799,
+          128.07144238614742,
+          75.08797156682688,
+          113.15224901666762
+        ],
+        "regretPct": [
+          0.41407980548006096,
+          0.12769260070177868,
+          1.0325450697769134,
+          0.30400121521432233,
+          0.8973518918862333,
+          0.40670594253684467,
+          0.4651125893245234,
+          0.46430135295943975,
+          0,
+          37.22459186990896,
+          1.2719170956682402,
+          0.468447631163027,
+          25.118694222738224,
+          0.765354413624697
+        ],
+        "wins": 1,
+        "meanRegretPct": 4.925771121498805,
+        "maxRegretPct": 37.22459186990896,
+        "worstScenario": "mobs"
+      }
+    ]
+  },
+  "verified": [
+    {
+      "rank": 1,
+      "kph": {},
+      "meanTime": 0
+    }
+  ]
+}

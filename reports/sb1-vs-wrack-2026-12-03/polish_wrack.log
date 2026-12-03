@@ -1,0 +1,81 @@
+[0.0 min] #1 Agony, Corruption, Siphon Life → Wrack; if TTK ≥ Agony 6 s, Corruption 6 s, Siphon Life 12 s; Shadow Bolt when pet dead
+required {"wrack":1,"siphon_life":1}
+L40: fel_concentration 2, grim_reach 1, improved_bane_of_agony 2, improved_corruption 5, improved_life_tap 2, malevolence 5, pandemic 2, shadow_mastery 5, siphon_life 1, soul_siphon 3, suppression 2, wrack 1
+path: Pandemic, Fel Concentration, Unholy Power, Unholy Power, Improved Health Funnel, Improved Health Funnel, Unholy Power, Fel Vitality, Demonic Energies, Improved Voidwalker
+screen 200 sessions, confirm 2000, sanity ok
+[4.7 min] iteration 1: 166 moves screened (147000 new sessions); best: move Fel Vitality L48 → L50 -0.067%; L45: Improved Health Funnel → Unholy Power -0.054%; swap L48 Fel Vitality ↔ L49 Demonic Energies -0.045%; L40: Fel Concentration → Pandemic (L41 takes Fel Concentration) -0.043%; L46: Improved Health Funnel → Unholy Power -0.039%; move Unholy Power L47 → L42 -0.032%; L40: Malevolence → Pandemic (L41 takes Malevolence) -0.030%; swap L45 Improved Health Funnel ↔ L47 Unholy Power -0.025%
+[5.4 min]   confirm move Fel Vitality L48 → L50: -0.069% [-0.076, -0.061]
+[5.7 min]   confirm L45: Improved Health Funnel → Unholy Power: -0.035% [-0.045, -0.024]
+[5.7 min]   confirm swap L48 Fel Vitality ↔ L49 Demonic Energies: -0.047% [-0.053, -0.041]
+[5.8 min]   confirm L40: Fel Concentration → Pandemic (L41 takes Fel Concentration): -0.056% [-0.066, -0.046]
+[5.8 min]   confirm L46: Improved Health Funnel → Unholy Power: -0.029% [-0.038, -0.020]
+[5.9 min]   confirm move Unholy Power L47 → L42: 0.004% [-0.006, 0.014]
+[5.9 min]   confirm L40: Malevolence → Pandemic (L41 takes Malevolence): -0.030% [-0.040, -0.020]
+[5.9 min]   confirm swap L45 Improved Health Funnel ↔ L47 Unholy Power: -0.008% [-0.016, 0.000]
+[5.9 min] accepted move Fel Vitality L48 → L50 (-0.069%)
+L40: fel_concentration 2, grim_reach 1, improved_bane_of_agony 2, improved_corruption 5, improved_life_tap 2, malevolence 5, pandemic 2, shadow_mastery 5, siphon_life 1, soul_siphon 3, suppression 2, wrack 1
+path: Pandemic, Fel Concentration, Unholy Power, Unholy Power, Improved Health Funnel, Improved Health Funnel, Unholy Power, Demonic Energies, Improved Voidwalker, Fel Vitality
+[6.7 min] iteration 2: 166 moves screened (26800 new sessions); best: L45: Improved Health Funnel → Unholy Power -0.057%; L40: Fel Concentration → Pandemic (L41 takes Fel Concentration) -0.043%; L46: Improved Health Funnel → Unholy Power -0.042%; move Unholy Power L47 → L42 -0.032%; L40: Malevolence → Pandemic (L41 takes Malevolence) -0.030%; swap L45 Improved Health Funnel ↔ L47 Unholy Power -0.025%; L50: Fel Vitality → Improved Voidwalker -0.021%; swap L46 Improved Health Funnel ↔ L47 Unholy Power -0.011%
+[7.6 min]   confirm L45: Improved Health Funnel → Unholy Power: -0.039% [-0.049, -0.028]
+[7.7 min]   confirm L40: Fel Concentration → Pandemic (L41 takes Fel Concentration): -0.056% [-0.066, -0.046]
+[7.7 min]   confirm L46: Improved Health Funnel → Unholy Power: -0.027% [-0.037, -0.017]
+[7.8 min]   confirm move Unholy Power L47 → L42: -0.005% [-0.016, 0.005]
+[7.8 min]   confirm L40: Malevolence → Pandemic (L41 takes Malevolence): -0.028% [-0.038, -0.018]
+[7.8 min]   confirm swap L45 Improved Health Funnel ↔ L47 Unholy Power: -0.014% [-0.023, -0.005]
+[7.9 min]   confirm L50: Fel Vitality → Improved Voidwalker: -0.015% [-0.021, -0.010]
+[7.9 min]   confirm swap L46 Improved Health Funnel ↔ L47 Unholy Power: -0.002% [-0.010, 0.005]
+[7.9 min] accepted L40: Fel Concentration → Pandemic (L41 takes Fel Concentration) (-0.056%)
+L40: fel_concentration 1, grim_reach 1, improved_bane_of_agony 2, improved_corruption 5, improved_life_tap 2, malevolence 5, pandemic 3, shadow_mastery 5, siphon_life 1, soul_siphon 3, suppression 2, wrack 1
+path: Fel Concentration, Fel Concentration, Unholy Power, Unholy Power, Improved Health Funnel, Improved Health Funnel, Unholy Power, Demonic Energies, Improved Voidwalker, Fel Vitality
+[8.2 min] iteration 3: 156 moves screened (9000 new sessions); best: L45: Improved Health Funnel → Unholy Power -0.057%; L46: Improved Health Funnel → Unholy Power -0.042%; move Unholy Power L47 → L41 -0.032%; move Unholy Power L47 → L42 -0.032%; swap L45 Improved Health Funnel ↔ L47 Unholy Power -0.025%; L50: Fel Vitality → Improved Voidwalker -0.021%; swap L46 Improved Health Funnel ↔ L47 Unholy Power -0.011%; swap L41 Fel Concentration ↔ L43 Unholy Power -0.007%
+[9.1 min]   confirm L45: Improved Health Funnel → Unholy Power: -0.040% [-0.050, -0.031]
+[9.1 min]   confirm L46: Improved Health Funnel → Unholy Power: -0.032% [-0.041, -0.024]
+[9.2 min]   confirm move Unholy Power L47 → L41: 0.008% [-0.005, 0.020]
+[9.2 min]   confirm move Unholy Power L47 → L42: -0.003% [-0.013, 0.007]
+[9.2 min]   confirm swap L45 Improved Health Funnel ↔ L47 Unholy Power: -0.013% [-0.021, -0.004]
+[9.3 min]   confirm L50: Fel Vitality → Improved Voidwalker: -0.016% [-0.021, -0.010]
+[9.3 min]   confirm swap L46 Improved Health Funnel ↔ L47 Unholy Power: -0.005% [-0.012, 0.002]
+[9.3 min]   confirm swap L41 Fel Concentration ↔ L43 Unholy Power: 0.020% [0.011, 0.030]
+[9.3 min] accepted L45: Improved Health Funnel → Unholy Power (-0.040%)
+L40: fel_concentration 1, grim_reach 1, improved_bane_of_agony 2, improved_corruption 5, improved_life_tap 2, malevolence 5, pandemic 3, shadow_mastery 5, siphon_life 1, soul_siphon 3, suppression 2, wrack 1
+path: Fel Concentration, Fel Concentration, Unholy Power, Unholy Power, Unholy Power, Improved Health Funnel, Unholy Power, Demonic Energies, Improved Voidwalker, Fel Vitality
+[11.4 min] iteration 4: 161 moves screened (77600 new sessions); best: L46: Improved Health Funnel → Unholy Power -0.058%; move Unholy Power L47 → L41 -0.027%; move Unholy Power L47 → L42 -0.027%; L50: Fel Vitality → Improved Voidwalker -0.025%; swap L46 Improved Health Funnel ↔ L47 Unholy Power -0.020%; swap L41 Fel Concentration ↔ L43 Unholy Power -0.007%; swap L42 Fel Concentration ↔ L43 Unholy Power -0.007%; swap L41 Fel Concentration ↔ L44 Unholy Power -0.004%
+[12.3 min]   confirm L46: Improved Health Funnel → Unholy Power: -0.058% [-0.070, -0.045]
+[12.4 min]   confirm move Unholy Power L47 → L41: 0.014% [0.000, 0.027]
+[12.4 min]   confirm move Unholy Power L47 → L42: 0.001% [-0.010, 0.012]
+[12.5 min]   confirm L50: Fel Vitality → Improved Voidwalker: -0.031% [-0.037, -0.025]
+[12.5 min]   confirm swap L46 Improved Health Funnel ↔ L47 Unholy Power: -0.013% [-0.022, -0.003]
+[12.5 min]   confirm swap L41 Fel Concentration ↔ L43 Unholy Power: 0.027% [0.017, 0.036]
+[12.5 min]   confirm swap L42 Fel Concentration ↔ L43 Unholy Power: 0.014% [0.008, 0.020]
+[12.5 min]   confirm swap L41 Fel Concentration ↔ L44 Unholy Power: 0.039% [0.028, 0.050]
+[12.5 min] accepted L46: Improved Health Funnel → Unholy Power (-0.058%)
+L40: fel_concentration 1, grim_reach 1, improved_bane_of_agony 2, improved_corruption 5, improved_life_tap 2, malevolence 5, pandemic 3, shadow_mastery 5, siphon_life 1, soul_siphon 3, suppression 2, wrack 1
+path: Fel Concentration, Fel Concentration, Unholy Power, Unholy Power, Unholy Power, Unholy Power, Unholy Power, Demonic Energies, Improved Voidwalker, Fel Vitality
+[14.2 min] iteration 5: 146 moves screened (63200 new sessions); best: L50: Fel Vitality → Improved Voidwalker -0.024%; swap L41 Fel Concentration ↔ L43 Unholy Power -0.007%; swap L42 Fel Concentration ↔ L43 Unholy Power -0.007%; swap L41 Fel Concentration ↔ L44 Unholy Power -0.004%; swap L42 Fel Concentration ↔ L44 Unholy Power -0.004%; L40: Grim Reach → Suppression 0.000%; L40: Grim Reach → Soul Harvest 0.000%; swap L49 Improved Voidwalker ↔ L50 Fel Vitality 0.001%
+[14.9 min]   confirm L50: Fel Vitality → Improved Voidwalker: -0.032% [-0.037, -0.026]
+[15.0 min]   confirm swap L41 Fel Concentration ↔ L43 Unholy Power: 0.023% [0.013, 0.032]
+[15.0 min]   confirm swap L42 Fel Concentration ↔ L43 Unholy Power: 0.016% [0.010, 0.022]
+[15.1 min]   confirm swap L41 Fel Concentration ↔ L44 Unholy Power: 0.032% [0.022, 0.043]
+[15.1 min]   confirm swap L42 Fel Concentration ↔ L44 Unholy Power: 0.026% [0.019, 0.034]
+[15.1 min] accepted L50: Fel Vitality → Improved Voidwalker (-0.032%)
+L40: fel_concentration 1, grim_reach 1, improved_bane_of_agony 2, improved_corruption 5, improved_life_tap 2, malevolence 5, pandemic 3, shadow_mastery 5, siphon_life 1, soul_siphon 3, suppression 2, wrack 1
+path: Fel Concentration, Fel Concentration, Unholy Power, Unholy Power, Unholy Power, Unholy Power, Unholy Power, Demonic Energies, Improved Voidwalker, Improved Voidwalker
+[15.4 min] iteration 6: 143 moves screened (12800 new sessions); best: swap L41 Fel Concentration ↔ L43 Unholy Power -0.007%; swap L42 Fel Concentration ↔ L43 Unholy Power -0.007%; swap L41 Fel Concentration ↔ L44 Unholy Power -0.004%; swap L42 Fel Concentration ↔ L44 Unholy Power -0.004%; L40: Grim Reach → Suppression 0.000%; L40: Grim Reach → Soul Harvest 0.000%; L40: Grim Reach → Improved Drains 0.002%; L40: Malevolence → Fel Concentration (L41 takes Malevolence) 0.013%
+[16.2 min]   confirm swap L41 Fel Concentration ↔ L43 Unholy Power: 0.014% [0.005, 0.024]
+[16.2 min]   confirm swap L42 Fel Concentration ↔ L43 Unholy Power: 0.006% [-0.000, 0.012]
+[16.2 min]   confirm swap L41 Fel Concentration ↔ L44 Unholy Power: 0.022% [0.011, 0.033]
+[16.2 min]   confirm swap L42 Fel Concentration ↔ L44 Unholy Power: 0.013% [0.006, 0.021]
+[16.2 min] no significant improvement: done
+[17.2 min] FINAL polished vs plan build over L40-50 (2000 sessions/level): -0.247% [-0.267, -0.228]
+[17.2 min]   L40: 103.19 (plan 102.43)
+[17.2 min]   L41 +Fel Concentration: 104.91 (plan 104.91)
+[17.2 min]   L42 +Fel Concentration: 106.55 (plan 106.55)
+[17.2 min]   L43 +Unholy Power: 108.62 (plan 108.62)
+[17.2 min]   L44 +Unholy Power: 110.26 (plan 110.26)
+[17.2 min]   L45 +Unholy Power: 118.14 (plan 118.00)
+[17.2 min]   L46 +Unholy Power: 117.23 (plan 116.90)
+[17.2 min]   L47 +Unholy Power: 117.88 (plan 117.67)
+[17.2 min]   L48 +Demonic Energies: 125.09 (plan 124.32)
+[17.2 min]   L49 +Improved Voidwalker: 124.93 (plan 124.56)
+[17.2 min]   L50 +Improved Voidwalker: 125.89 (plan 125.37)
+[17.2 min] done, 596400 sessions simulated

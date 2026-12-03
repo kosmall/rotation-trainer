@@ -1,0 +1,183 @@
+{
+  "plan": "reports/sb1-vs-wrack-2026-12-03/plan_wrack_L40_50.json",
+  "rank": 1,
+  "own": false,
+  "required": {
+    "wrack": 1,
+    "siphon_life": 1
+  },
+  "original": {
+    "base": {
+      "suppression": 2,
+      "improved_life_tap": 2,
+      "improved_corruption": 5,
+      "grim_reach": 1,
+      "fel_concentration": 2,
+      "improved_bane_of_agony": 2,
+      "pandemic": 2,
+      "siphon_life": 1,
+      "soul_siphon": 3,
+      "malevolence": 5,
+      "shadow_mastery": 5,
+      "wrack": 1
+    },
+    "path": [
+      "pandemic",
+      "fel_concentration",
+      "unholy_power",
+      "unholy_power",
+      "improved_health_funnel",
+      "improved_health_funnel",
+      "unholy_power",
+      "fel_vitality",
+      "demonic_energies",
+      "improved_voidwalker"
+    ]
+  },
+  "polished": {
+    "base": {
+      "suppression": 2,
+      "improved_life_tap": 2,
+      "improved_corruption": 5,
+      "grim_reach": 1,
+      "fel_concentration": 1,
+      "improved_bane_of_agony": 2,
+      "pandemic": 3,
+      "siphon_life": 1,
+      "soul_siphon": 3,
+      "malevolence": 5,
+      "shadow_mastery": 5,
+      "wrack": 1
+    },
+    "path": [
+      "fel_concentration",
+      "fel_concentration",
+      "unholy_power",
+      "unholy_power",
+      "unholy_power",
+      "unholy_power",
+      "unholy_power",
+      "demonic_energies",
+      "improved_voidwalker",
+      "improved_voidwalker"
+    ]
+  },
+  "accepted": [
+    {
+      "desc": "move Fel Vitality L48 → L50",
+      "confirm": {
+        "pct": -0.06870362472938386,
+        "lo": -0.0763956914861824,
+        "hi": -0.06101155797258533
+      }
+    },
+    {
+      "desc": "L40: Fel Concentration → Pandemic (L41 takes Fel Concentration)",
+      "confirm": {
+        "pct": -0.05599009668728393,
+        "lo": -0.06629764440998348,
+        "hi": -0.04568254896458439
+      }
+    },
+    {
+      "desc": "L45: Improved Health Funnel → Unholy Power",
+      "confirm": {
+        "pct": -0.04029135966353561,
+        "lo": -0.049760019307995035,
+        "hi": -0.03082270001907619
+      }
+    },
+    {
+      "desc": "L46: Improved Health Funnel → Unholy Power",
+      "confirm": {
+        "pct": -0.05761291232872525,
+        "lo": -0.07037072882540377,
+        "hi": -0.044855095832046735
+      }
+    },
+    {
+      "desc": "L50: Fel Vitality → Improved Voidwalker",
+      "confirm": {
+        "pct": -0.031902085096087565,
+        "lo": -0.03739129657220138,
+        "hi": -0.026412873619973746
+      }
+    }
+  ],
+  "final": {
+    "sessions": 2000,
+    "seed": 8000000,
+    "pct": -0.24731341690791508,
+    "lo": -0.2668416863656863,
+    "hi": -0.22778514745014392
+  },
+  "perLevel": [
+    {
+      "level": 40,
+      "pick": null,
+      "kph": 103.18686587737201,
+      "origKph": 102.43230985707733
+    },
+    {
+      "level": 41,
+      "pick": "fel_concentration",
+      "kph": 104.90651794592586,
+      "origKph": 104.90651794592586
+    },
+    {
+      "level": 42,
+      "pick": "fel_concentration",
+      "kph": 106.5467049232801,
+      "origKph": 106.5467049232801
+    },
+    {
+      "level": 43,
+      "pick": "unholy_power",
+      "kph": 108.61982468644544,
+      "origKph": 108.61982468644544
+    },
+    {
+      "level": 44,
+      "pick": "unholy_power",
+      "kph": 110.25995189762716,
+      "origKph": 110.25995189762716
+    },
+    {
+      "level": 45,
+      "pick": "unholy_power",
+      "kph": 118.14084269438396,
+      "origKph": 117.99718713569742
+    },
+    {
+      "level": 46,
+      "pick": "unholy_power",
+      "kph": 117.22811145665821,
+      "origKph": 116.89560908694882
+    },
+    {
+      "level": 47,
+      "pick": "unholy_power",
+      "kph": 117.8823591019625,
+      "origKph": 117.67280172444205
+    },
+    {
+      "level": 48,
+      "pick": "demonic_energies",
+      "kph": 125.08901692974679,
+      "origKph": 124.3154468688471
+    },
+    {
+      "level": 49,
+      "pick": "improved_voidwalker",
+      "kph": 124.92925896424633,
+      "origKph": 124.55584359884496
+    },
+    {
+      "level": 50,
+      "pick": "improved_voidwalker",
+      "kph": 125.89372887235588,
+      "origKph": 125.37009212334766
+    }
+  ],
+  "sims": 596400
+}
