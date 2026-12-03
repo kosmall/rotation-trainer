@@ -1,0 +1,1101 @@
+{
+ "base": {
+  "coe": false,
+  "agony": true,
+  "corruption": true,
+  "siphon": false,
+  "immolate": true,
+  "minTtkSec": 0,
+  "drainSoulFinisher": false,
+  "filler": "sb_r1",
+  "alt": {
+   "when": "hp_lt_70",
+   "filler": "drain_life"
+  },
+  "brandAfterDots": true,
+  "dotTtk": {
+   "agony": 12,
+   "corruption": 12,
+   "immolate": 0
+  }
+ },
+ "plan": {
+  "id": "A_SB_R1_NEW",
+  "order": [
+   [
+    "improved_health_funnel",
+    2
+   ],
+   [
+    "unholy_power",
+    5
+   ],
+   [
+    "demonic_aegis",
+    2
+   ],
+   [
+    "fel_vitality",
+    3
+   ],
+   [
+    "demonic_energies",
+    2
+   ],
+   [
+    "improved_sayaad",
+    3
+   ],
+   [
+    "demonic_sacrifice",
+    1
+   ],
+   [
+    "demonic_brand",
+    3
+   ],
+   [
+    "soul_link",
+    1
+   ],
+   [
+    "demonic_knowledge",
+    3
+   ],
+   [
+    "master_demonologist",
+    5
+   ],
+   [
+    "demonic_pact",
+    1
+   ],
+   [
+    "improved_life_tap",
+    2
+   ],
+   [
+    "improved_corruption",
+    1
+   ],
+   [
+    "suppression",
+    2
+   ],
+   [
+    "improved_drains",
+    3
+   ],
+   [
+    "bane",
+    1
+   ],
+   [
+    "improved_corruption",
+    2
+   ],
+   [
+    "fel_concentration",
+    3
+   ],
+   [
+    "improved_corruption",
+    2
+   ],
+   [
+    "improved_bane_of_agony",
+    1
+   ],
+   [
+    "pandemic",
+    2
+   ],
+   [
+    "bane",
+    1
+   ]
+  ],
+  "pet": "succubus",
+  "sacrificed": "voidwalker",
+  "rotation": "demonology",
+  "filler": "shadow_bolt",
+  "rank": 1,
+  "pre_respec_build": null,
+  "respec_level": 40,
+  "genes": {
+   "coe": false,
+   "agony": true,
+   "corruption": true,
+   "siphon": false,
+   "immolate": true,
+   "minTtkSec": 0,
+   "drainSoulFinisher": false,
+   "filler": "sb_r1",
+   "alt": {
+    "when": "hp_lt_70",
+    "filler": "drain_life"
+   },
+   "brandAfterDots": true,
+   "dotTtk": {
+    "agony": 12,
+    "corruption": 12,
+    "immolate": 0
+   }
+  },
+  "rules": [
+   {
+    "fromLevel": 44,
+    "toLevel": 44,
+    "minMobs": 1,
+    "maxMobs": 1,
+    "genes": {
+     "coe": false,
+     "agony": true,
+     "corruption": true,
+     "siphon": false,
+     "immolate": false,
+     "minTtkSec": 0,
+     "drainSoulFinisher": false,
+     "filler": "sb_r1",
+     "alt": {
+      "when": "hp_lt_70",
+      "filler": "drain_life"
+     },
+     "brandAfterDots": true,
+     "dotTtk": {
+      "agony": 12,
+      "corruption": 12,
+      "immolate": 0
+     }
+    }
+   },
+   {
+    "fromLevel": 46,
+    "minMobs": 1,
+    "maxMobs": 1,
+    "genes": {
+     "coe": false,
+     "agony": true,
+     "corruption": true,
+     "siphon": false,
+     "immolate": false,
+     "minTtkSec": 0,
+     "drainSoulFinisher": false,
+     "filler": "sb_r1",
+     "alt": {
+      "when": "ttk_ge_15",
+      "filler": "drain_life"
+     },
+     "brandAfterDots": true,
+     "dotTtk": {
+      "agony": 12,
+      "corruption": 12,
+      "immolate": 0
+     }
+    }
+   }
+  ]
+ },
+ "levels": [
+  {
+   "level": 40,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": true,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": true,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 41,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": true,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": true,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 42,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": true,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": true,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 43,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": true,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": true,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 44,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 45,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": true,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": true,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 46,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 47,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 48,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 49,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 50,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 51,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 52,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 53,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 54,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 55,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 56,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 57,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 58,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+   "moves": []
+  },
+  {
+   "level": 59,
+   "start": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "ttk_ge_15",
+     "filler": "drain_life"
+    },
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   },
+   "label": "Agony, Corruption → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s; Drain Life when TTK ≥ 15 s; Searing Pain after the DoTs",
+   "moves": []
+  }
+ ]
+}

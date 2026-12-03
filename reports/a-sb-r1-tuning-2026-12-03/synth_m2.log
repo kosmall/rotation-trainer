@@ -1,0 +1,66 @@
+[0.0 min] 2 mob(s) per pull; 7 candidate rotations (#0 = the build's base genes):
+[0.0 min]   #0 Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs
+[0.0 min]   #1 ttk immolate 0→6
+[0.0 min]   #2 alt hp_lt_70:drain_life→late:searing_pain
+[0.0 min]   #3 Searing Pain before the DoTs
+[0.0 min]   #4 alt hp_lt_70:drain_life→hp_lt_70:searing_pain
+[0.0 min]   #5 immolate off, alt hp_lt_70:drain_life→ttk_le_5:sb_r1, filler sb_r1→drain_life
+[0.0 min]   #6 immolate off, alt hp_lt_70:drain_life→ttk_le_5:sb_r1, Searing Pain before the DoTs, filler sb_r1→drain_life
+[2.9 min] per level, kph of the base and Δ% of each candidate (* = significant):
+[2.9 min]   L40: 102.2 | +0.38* | -4.46* | -3.77* | -7.06* | -16.60* | -17.16*
+[2.9 min]   L41: 102.7 | +0.28* | -4.52* | -5.39* | -6.63* | -14.91* | -15.29*
+[2.9 min]   L42: 104.7 | +0.13* | +0.01 | -4.11* | -0.92* | -16.57* | -13.97*
+[2.9 min]   L43: 105.8 | +0.29* | +0.41* | -4.51* | -0.37* | -17.87* | -15.93*
+[2.9 min]   L44: 112.6 | +0.02* | -1.39* | +1.18* | -0.52* | -1.33* | -3.11*
+[2.9 min]   L45: 118.8 | +0.01* | -0.48* | +0.59* | +0.67* | -3.49* | -5.24*
+[2.9 min]   L46: 118.8 | +0.00 | -0.62* | +0.96* | -0.44* | +3.04* | +5.15*
+[2.9 min]   L47: 118.2 | +0.00 | -0.97* | +2.06* | -0.95* | +4.70* | +6.18*
+[2.9 min]   L48: 120.6 | +0.00* | -2.36* | +0.52* | -1.71* | +4.90* | +6.94*
+[2.9 min]   L49: 119.8 | +0.00* | -1.85* | +1.69* | -1.82* | +5.92* | +7.40*
+[2.9 min]   L50: 121.7 | -0.00 | -1.70* | +0.46* | +0.01 | +3.72* | +5.63*
+[2.9 min]   L51: 121.0 | +0.00* | -2.26* | -0.11* | -0.57* | +4.42* | +5.05*
+[2.9 min]   L52: 123.7 | +0.00 | -2.38* | +0.51* | -0.98* | +4.64* | +8.28*
+[2.9 min]   L53: 122.8 | +0.00 | -3.01* | +0.27* | -1.57* | +5.31* | +8.07*
+[2.9 min]   L54: 127.3 | +0.00 | -4.44* | -1.08* | -3.80* | +5.76* | +7.33*
+[2.9 min]   L55: 128.1 | +0.00 | -6.05* | -2.49* | -5.49* | +5.91* | +7.87*
+[2.9 min]   L56: 124.5 | +0.00 | -5.61* | -0.99* | -5.03* | +8.20* | +7.10*
+[2.9 min]   L57: 124.5 | -0.00 | -6.12* | -1.31* | -5.85* | +8.17* | +7.06*
+[2.9 min]   L58: 125.2 | +0.00 | -4.58* | -3.31* | -4.05* | +7.92* | +5.82*
+[2.9 min]   L59: 125.0 | +0.00 | -5.07* | -3.77* | -4.75* | +8.14* | +5.93*
+[2.9 min] penalty 0%: 6 rule(s), expected time -5.297% vs the base genes; picks 1,1,1,2,3,4,6,6,6,6,6,6,6,6,6,6,5,5,5,5
+[2.9 min] penalty 0.02%: 4 rule(s), expected time -5.290% vs the base genes; picks 1,1,1,1,3,3,6,6,6,6,6,6,6,6,6,6,5,5,5,5
+[2.9 min] penalty 0.05%: 3 rule(s), expected time -5.248% vs the base genes; picks 0,0,0,0,3,3,6,6,6,6,6,6,6,6,6,6,5,5,5,5
+[2.9 min] penalty 0.1%: 2 rule(s), expected time -5.178% vs the base genes; picks 0,0,0,0,0,0,6,6,6,6,6,6,6,6,6,6,5,5,5,5
+[2.9 min] penalty 0.2%: 2 rule(s), expected time -5.178% vs the base genes; picks 0,0,0,0,0,0,6,6,6,6,6,6,6,6,6,6,5,5,5,5
+[2.9 min]   rule 44-45 (2 mob(s)): Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%
+[2.9 min]   rule 46-55 (2 mob(s)): Agony, Corruption → Drain Life; if TTK ≥ Agony 12 s, Corruption 12 s; Shadow Bolt r1 when TTK ≤ 5 s
+[2.9 min]   rule 56-end (2 mob(s)): Agony, Corruption → Drain Life; if TTK ≥ Agony 12 s, Corruption 12 s; Shadow Bolt r1 when TTK ≤ 5 s; Searing Pain after the DoTs
+[6.5 min] verify 40-50, 2 mob(s): with the rules vs the build without them: time -3.058% [-3.071, -3.045] *
+[6.5 min] verify 51-59, 2 mob(s): with the rules vs the build without them: time -7.151% [-7.168, -7.134] *
+[6.5 min] verify 40-59, 2 mob(s): with the rules vs the build without them: time -5.244% [-5.255, -5.233] *
+[6.5 min] verify 40-50, 2 mob(s): with the rules vs HYB: time -0.982% [-0.997, -0.967] *
+[6.5 min] verify 51-59, 2 mob(s): with the rules vs HYB: time -1.015% [-1.027, -1.003] *
+[6.5 min] verify 40-59, 2 mob(s): with the rules vs HYB: time -0.999% [-1.008, -0.990] *
+[6.5 min] verify 40-50, 2 mob(s): with the rules vs A_SB_R1: time -2.978% [-2.992, -2.965] *
+[6.5 min] verify 51-59, 2 mob(s): with the rules vs A_SB_R1: time -7.171% [-7.188, -7.154] *
+[6.5 min] verify 40-59, 2 mob(s): with the rules vs A_SB_R1: time -5.219% [-5.229, -5.208] *
+[6.5 min]   L40: A 102.2, HYB 102.2, A_SB_R1 102.2 → 102.2
+[6.5 min]   L41: A 102.7, HYB 102.7, A_SB_R1 102.7 → 102.7
+[6.5 min]   L42: A 104.7, HYB 104.7, A_SB_R1 104.7 → 104.7
+[6.5 min]   L43: A 105.9, HYB 105.9, A_SB_R1 105.9 → 105.9
+[6.5 min]   L44: A 112.6, HYB 112.6, A_SB_R1 112.9 → 113.9
+[6.5 min]   L45: A 118.8, HYB 118.8, A_SB_R1 119.2 → 119.5
+[6.5 min]   L46: A 118.8, HYB 122.2, A_SB_R1 119.0 → 124.9
+[6.5 min]   L47: A 118.2, HYB 123.8, A_SB_R1 119.1 → 125.6
+[6.5 min]   L48: A 120.7, HYB 126.6, A_SB_R1 120.5 → 129.1
+[6.5 min]   L49: A 119.8, HYB 126.8, A_SB_R1 120.5 → 128.5
+[6.5 min]   L50: A 121.7, HYB 126.3, A_SB_R1 120.6 → 128.6
+[6.5 min]   L51: A 120.9, HYB 126.4, A_SB_R1 120.9 → 127.1
+[6.5 min]   L52: A 123.7, HYB 129.4, A_SB_R1 123.5 → 133.9
+[6.5 min]   L53: A 122.8, HYB 129.4, A_SB_R1 123.1 → 132.7
+[6.5 min]   L54: A 127.2, HYB 134.6, A_SB_R1 126.3 → 136.7
+[6.5 min]   L55: A 128.0, HYB 135.6, A_SB_R1 127.5 → 138.1
+[6.5 min]   L56: A 124.4, HYB 134.6, A_SB_R1 124.6 → 134.6
+[6.5 min]   L57: A 124.5, HYB 134.6, A_SB_R1 124.6 → 134.6
+[6.5 min]   L58: A 125.3, HYB 135.1, A_SB_R1 125.6 → 135.1
+[6.5 min]   L59: A 124.9, HYB 135.1, A_SB_R1 125.2 → 135.1

@@ -1,0 +1,58 @@
+[0.0 min] base: Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs; 2 mob(s) per pull
+[0.0 min] round 1: screening 912 cells on 20 levels
+[10.1 min]   L40: TAKE ttk immolate 0→6 +0.288% [0.231, 0.344] * (kph 102.2); confirmed: ttk immolate 0→6 +0.288% [0.231, 0.344] *
+[10.1 min]   L41: TAKE ttk immolate 0→6 +0.263% [0.212, 0.313] * (kph 102.7); confirmed: ttk immolate 0→6 +0.263% [0.212, 0.313] * | ttk agony 12→6 -0.055% [-0.093, -0.018] * | ttk corruption 12→6 -0.093% [-0.132, -0.053] *
+[10.1 min]   L42: stop; confirmed: alt hp_lt_70:drain_life→late:searing_pain +0.168% [0.071, 0.265] * | ttk immolate 0→6 +0.147% [0.106, 0.188] * | alt hp_lt_70:drain_life→hp_lt_50:drain_life -0.040% [-0.091, 0.011]
+[10.1 min]   L43: TAKE alt hp_lt_70:drain_life→late:searing_pain +0.474% [0.396, 0.551] * (kph 105.8); confirmed: alt hp_lt_70:drain_life→late:searing_pain +0.474% [0.396, 0.551] * | ttk immolate 0→6 +0.184% [0.146, 0.222] * | alt hp_lt_70:drain_life→hp_lt_50:drain_life +0.083% [0.032, 0.134] * | ttk immolate 0→12 -0.010% [-0.053, 0.033]
+[10.1 min]   L44: TAKE Searing Pain before the DoTs +1.176% [1.137, 1.214] * (kph 112.6); confirmed: Searing Pain before the DoTs +1.176% [1.137, 1.214] * | immolate off +1.019% [0.974, 1.065] * | ttk immolate 0→6 +0.017% [0.011, 0.022] * | ttk immolate 0→12 +0.015% [0.010, 0.021] *
+[10.1 min]   L45: TAKE alt hp_lt_70:drain_life→hp_lt_70:searing_pain +0.689% [0.659, 0.719] * (kph 118.8); confirmed: alt hp_lt_70:drain_life→hp_lt_70:searing_pain +0.689% [0.659, 0.719] * | Searing Pain before the DoTs +0.598% [0.567, 0.629] * | alt hp_lt_70:drain_life→ttk_ge_15:sb_max +0.379% [0.294, 0.463] * | alt hp_lt_70:drain_life→hp_lt_70:sb_max +0.293% [0.257, 0.330] *
+[10.1 min]   L46: TAKE Searing Pain before the DoTs +2.111% [2.049, 2.172] * (kph 122.2); confirmed: Searing Pain before the DoTs +2.111% [2.049, 2.172] * | ttk agony 12→0 +0.007% [0.003, 0.011] * | ttk corruption 12→6 +0.003% [0.002, 0.005] *
+[10.1 min]   L47: TAKE Searing Pain before the DoTs +1.478% [1.418, 1.538] * (kph 123.8); confirmed: Searing Pain before the DoTs +1.478% [1.418, 1.538] * | ttk agony 12→0 +0.004% [0.002, 0.006] * | ttk corruption 12→6 +0.002% [0.001, 0.003] *
+[10.1 min]   L48: TAKE Searing Pain before the DoTs +1.937% [1.886, 1.989] * (kph 126.6); confirmed: Searing Pain before the DoTs +1.937% [1.886, 1.989] * | ttk corruption 12→6 +0.000% [0.000, 0.000] | ttk agony 12→0 -0.000% [-0.001, 0.000]
+[10.1 min]   L49: TAKE Searing Pain before the DoTs +1.354% [1.306, 1.402] * (kph 126.9); confirmed: Searing Pain before the DoTs +1.354% [1.306, 1.402] *
+[10.1 min]   L50: TAKE Searing Pain before the DoTs +1.801% [1.755, 1.846] * (kph 126.3); confirmed: Searing Pain before the DoTs +1.801% [1.755, 1.846] *
+[10.1 min]   L51: TAKE Searing Pain before the DoTs +0.597% [0.552, 0.642] * (kph 126.4); confirmed: Searing Pain before the DoTs +0.597% [0.552, 0.642] *
+[10.1 min]   L52: TAKE Searing Pain before the DoTs +3.467% [3.426, 3.508] * (kph 129.5); confirmed: Searing Pain before the DoTs +3.467% [3.426, 3.508] *
+[10.1 min]   L53: TAKE Searing Pain before the DoTs +2.610% [2.574, 2.645] * (kph 129.4); confirmed: Searing Pain before the DoTs +2.610% [2.574, 2.645] *
+[10.1 min]   L54: TAKE Searing Pain before the DoTs +1.514% [1.467, 1.561] * (kph 134.6); confirmed: Searing Pain before the DoTs +1.514% [1.467, 1.561] *
+[10.1 min]   L55: TAKE Searing Pain before the DoTs +1.847% [1.803, 1.890] * (kph 135.6); confirmed: Searing Pain before the DoTs +1.847% [1.803, 1.890] * | ttk corruption 12→0 -0.011% [-0.016, -0.005] *
+[10.1 min]   L56: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[10.1 min]   L57: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[10.1 min]   L58: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[10.1 min]   L59: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[10.1 min] round 2: screening 685 cells on 15 levels
+[17.1 min]   L40: no candidate above the incumbent (best ttk agony 12→6 -0.012% [-0.117, 0.092])
+[17.1 min]   L41: no candidate above the incumbent (best ttk agony 12→6 -0.047% [-0.139, 0.045])
+[17.1 min]   L43: stop; confirmed: ttk immolate 0→6 +0.192% [0.152, 0.232] * | ttk immolate 0→12 +0.178% [0.135, 0.222] * | ttk agony 12→6 +0.001% [-0.003, 0.005] | ttk corruption 12→6 -0.011% [-0.018, -0.003] *
+[17.1 min]   L44: stop; confirmed: ttk immolate 0→12 +0.006% [0.002, 0.009] * | ttk immolate 0→6 +0.005% [0.002, 0.009] *
+[17.1 min]   L45: stop; confirmed: ttk immolate 0→6 +0.024% [0.012, 0.035] * | ttk immolate 0→12 +0.022% [0.010, 0.034] * | ttk agony 12→6 +0.002% [-0.001, 0.006] | ttk corruption 12→6 -0.001% [-0.005, 0.003]
+[17.1 min]   L46: stop; confirmed: ttk agony 12→0 +0.014% [0.008, 0.020] * | ttk corruption 12→6 +0.006% [0.002, 0.011] * | ttk agony 12→6 +0.000% [-0.000, 0.001]
+[17.1 min]   L47: stop; confirmed: ttk agony 12→0 +0.010% [0.000, 0.020] * | ttk corruption 12→6 +0.009% [0.004, 0.013] * | ttk agony 12→6 -0.000% [-0.001, 0.001]
+[17.1 min]   L48: stop; confirmed: ttk agony 12→0 +0.003% [0.001, 0.005] *
+[17.1 min]   L49: stop; confirmed: ttk corruption 12→6 +0.002% [-0.001, 0.006]
+[17.1 min]   L50: stop; confirmed: ttk agony 12→0 -0.001% [-0.005, 0.003]
+[17.1 min]   L51: no candidate above the incumbent (best ttk agony 12→6 +0.000% [0.000, 0.000])
+[17.1 min]   L52: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[17.1 min]   L53: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[17.1 min]   L54: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[17.1 min]   L55: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[17.1 min] L40: ttk immolate 0→6 (0.29%)
+[17.1 min] L41: ttk immolate 0→6 (0.26%)
+[17.1 min] L42: base
+[17.1 min] L43: alt hp_lt_70:drain_life→late:searing_pain (0.47%)
+[17.1 min] L44: Searing Pain before the DoTs (1.18%)
+[17.1 min] L45: alt hp_lt_70:drain_life→hp_lt_70:searing_pain (0.69%)
+[17.1 min] L46: Searing Pain before the DoTs (2.11%)
+[17.1 min] L47: Searing Pain before the DoTs (1.48%)
+[17.1 min] L48: Searing Pain before the DoTs (1.94%)
+[17.1 min] L49: Searing Pain before the DoTs (1.35%)
+[17.1 min] L50: Searing Pain before the DoTs (1.80%)
+[17.1 min] L51: Searing Pain before the DoTs (0.60%)
+[17.1 min] L52: Searing Pain before the DoTs (3.47%)
+[17.1 min] L53: Searing Pain before the DoTs (2.61%)
+[17.1 min] L54: Searing Pain before the DoTs (1.51%)
+[17.1 min] L55: Searing Pain before the DoTs (1.85%)
+[17.1 min] L56: base
+[17.1 min] L57: base
+[17.1 min] L58: base
+[17.1 min] L59: base

@@ -1,0 +1,156 @@
+{
+ "id": "OPT3",
+ "order": [
+  [
+   "improved_health_funnel",
+   2
+  ],
+  [
+   "demonic_embrace",
+   2
+  ],
+  [
+   "unholy_power",
+   5
+  ],
+  [
+   "fel_vitality",
+   3
+  ],
+  [
+   "demonic_energies",
+   2
+  ],
+  [
+   "improved_sayaad",
+   3
+  ],
+  [
+   "demonic_sacrifice",
+   1
+  ],
+  [
+   "demonic_brand",
+   3
+  ],
+  [
+   "soul_link",
+   1
+  ],
+  [
+   "demonic_knowledge",
+   3
+  ],
+  [
+   "master_demonologist",
+   5
+  ],
+  [
+   "demonic_pact",
+   1
+  ],
+  [
+   "improved_corruption",
+   3
+  ],
+  [
+   "improved_life_tap",
+   2
+  ],
+  [
+   "improved_drains",
+   3
+  ],
+  [
+   "suppression",
+   2
+  ],
+  [
+   "fel_concentration",
+   1
+  ],
+  [
+   "improved_corruption",
+   1
+  ],
+  [
+   "fel_concentration",
+   1
+  ],
+  [
+   "improved_corruption",
+   1
+  ],
+  [
+   "fel_concentration",
+   1
+  ],
+  [
+   "nightfall",
+   1
+  ],
+  [
+   "improved_bane_of_agony",
+   2
+  ],
+  [
+   "pandemic",
+   1
+  ],
+  [
+   "malevolence",
+   1
+  ]
+ ],
+ "pet": "succubus",
+ "sacrificed": "voidwalker",
+ "rotation": "demonology",
+ "filler": "shadow_bolt",
+ "rank": 1,
+ "pre_respec_build": null,
+ "respec_level": 40,
+ "genes": {
+  "coe": false,
+  "agony": true,
+  "corruption": true,
+  "siphon": false,
+  "immolate": false,
+  "minTtkSec": 0,
+  "drainSoulFinisher": false,
+  "filler": "drain_life",
+  "brandAfterDots": true,
+  "dotTtk": {
+   "agony": 12,
+   "corruption": 12,
+   "immolate": 0
+  },
+  "alt": {
+   "when": "ttk_le_5",
+   "filler": "sb_r1"
+  }
+ },
+ "rules": [
+  {
+   "fromLevel": 49,
+   "toLevel": 57,
+   "minMobs": 1,
+   "maxMobs": 1,
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "drain_life",
+    "brandAfterDots": true,
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    }
+   }
+  }
+ ]
+}

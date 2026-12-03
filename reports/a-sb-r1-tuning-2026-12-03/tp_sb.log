@@ -1,0 +1,44 @@
+[0.0 min] build A_SB_R1: L40 demonic_aegis 2, demonic_brand 3, demonic_energies 2, demonic_knowledge 3, demonic_pact 1, demonic_sacrifice 1, fel_vitality 3, improved_health_funnel 2, improved_sayaad 3, master_demonologist 5, soul_link 1, unholy_power 5
+path 41-59: Improved Life Tap, Improved Life Tap, Improved Corruption, Suppression, Suppression, Improved Drains, Improved Drains, Improved Drains, Bane, Improved Corruption, Improved Corruption, Fel Concentration, Fel Concentration, Fel Concentration, Improved Corruption, Improved Corruption, Improved Bane of Agony, Pandemic, Pandemic
+screen 150, confirm 2000, sanity ok
+[1.9 min] iteration 1: 257 moves screened (172050 new sessions); best: L58: Pandemic → Improved Bane of Agony -0.029%; L59: Pandemic → Improved Bane of Agony -0.018%; L59: Pandemic → Bane -0.010%; L58: Pandemic → Bane -0.010%; L59: Pandemic → Malevolence -0.002%; swap L42 Improved Life Tap ↔ L45 Suppression -0.002%; swap L42 Improved Life Tap ↔ L44 Suppression -0.000%; move Improved Life Tap L41 → L45 0.003%
+[2.5 min]   confirm L58: Pandemic → Improved Bane of Agony: -0.028% [-0.033, -0.022]
+[2.5 min]   confirm L59: Pandemic → Improved Bane of Agony: -0.015% [-0.019, -0.012]
+[2.5 min]   confirm L59: Pandemic → Bane: -0.014% [-0.018, -0.010]
+[2.5 min]   confirm L58: Pandemic → Bane: -0.036% [-0.042, -0.030]
+[2.5 min]   confirm L59: Pandemic → Malevolence: 0.001% [-0.002, 0.004]
+[2.5 min]   confirm swap L42 Improved Life Tap ↔ L45 Suppression: 0.013% [0.009, 0.017]
+[2.5 min] accepted L58: Pandemic → Bane (-0.036%)
+L40: demonic_aegis 2, demonic_brand 3, demonic_energies 2, demonic_knowledge 3, demonic_pact 1, demonic_sacrifice 1, fel_vitality 3, improved_health_funnel 2, improved_sayaad 3, master_demonologist 5, soul_link 1, unholy_power 5
+path: Improved Life Tap, Improved Life Tap, Improved Corruption, Suppression, Suppression, Improved Drains, Improved Drains, Improved Drains, Bane, Improved Corruption, Improved Corruption, Fel Concentration, Fel Concentration, Fel Concentration, Improved Corruption, Improved Corruption, Improved Bane of Agony, Bane, Pandemic
+[4.4 min] iteration 2: 274 moves screened (171600 new sessions); best: L59: Pandemic → Improved Bane of Agony -0.014%; swap L52 Fel Concentration ↔ L55 Improved Corruption -0.004%; swap L43 Improved Corruption ↔ L44 Suppression 0.001%; swap L43 Improved Corruption ↔ L45 Suppression 0.006%; L59: Pandemic → Malevolence 0.007%; swap L53 Fel Concentration ↔ L55 Improved Corruption 0.009%; swap L54 Fel Concentration ↔ L55 Improved Corruption 0.009%; L40: Demonic Aegis → Demonic Embrace 0.013%
+[4.9 min]   confirm L59: Pandemic → Improved Bane of Agony: -0.025% [-0.028, -0.022]
+[4.9 min]   confirm swap L52 Fel Concentration ↔ L55 Improved Corruption: -0.001% [-0.007, 0.004]
+[4.9 min] accepted L59: Pandemic → Improved Bane of Agony (-0.025%)
+L40: demonic_aegis 2, demonic_brand 3, demonic_energies 2, demonic_knowledge 3, demonic_pact 1, demonic_sacrifice 1, fel_vitality 3, improved_health_funnel 2, improved_sayaad 3, master_demonologist 5, soul_link 1, unholy_power 5
+path: Improved Life Tap, Improved Life Tap, Improved Corruption, Suppression, Suppression, Improved Drains, Improved Drains, Improved Drains, Bane, Improved Corruption, Improved Corruption, Fel Concentration, Fel Concentration, Fel Concentration, Improved Corruption, Improved Corruption, Improved Bane of Agony, Bane, Improved Bane of Agony
+[6.8 min] iteration 3: 265 moves screened (169500 new sessions); best: swap L42 Improved Life Tap ↔ L45 Suppression 0.008%; swap L42 Improved Life Tap ↔ L43 Improved Corruption 0.010%; swap L42 Improved Life Tap ↔ L44 Suppression 0.010%; swap L43 Improved Corruption ↔ L44 Suppression 0.010%; move Suppression L44 → L42 0.012%; swap L58 Bane ↔ L59 Improved Bane of Agony 0.013%; move Improved Life Tap L41 → L45 0.016%; move Improved Life Tap L41 → L44 0.018%
+[7.2 min] no significant improvement: done
+[8.0 min] FINAL polished vs original over 40-59 (3000 sessions/level): -0.054% [-0.059, -0.049]; 40-50 0.000%, 51-59 -0.102%
+[8.0 min]   L40: 113.31 (original 113.31)
+[8.0 min]   L41 +Improved Life Tap: 114.23 (original 114.23)
+[8.0 min]   L42 +Improved Life Tap: 115.32 (original 115.32)
+[8.0 min]   L43 +Improved Corruption: 116.03 (original 116.03)
+[8.0 min]   L44 +Suppression: 122.26 (original 122.26)
+[8.0 min]   L45 +Suppression: 122.63 (original 122.63)
+[8.0 min]   L46 +Improved Drains: 126.25 (original 126.25)
+[8.0 min]   L47 +Improved Drains: 127.15 (original 127.15)
+[8.0 min]   L48 +Improved Drains: 130.17 (original 130.17)
+[8.0 min]   L49 +Bane: 130.48 (original 130.48)
+[8.0 min]   L50 +Improved Corruption: 131.63 (original 131.63)
+[8.0 min]   L51 +Improved Corruption: 132.38 (original 132.38)
+[8.0 min]   L52 +Fel Concentration: 133.30 (original 133.30)
+[8.0 min]   L53 +Fel Concentration: 132.91 (original 132.91)
+[8.0 min]   L54 +Fel Concentration: 136.55 (original 136.55)
+[8.0 min]   L55 +Improved Corruption: 137.43 (original 137.43)
+[8.0 min]   L56 +Improved Corruption: 139.99 (original 139.99)
+[8.0 min]   L57 +Improved Bane of Agony: 140.12 (original 140.12)
+[8.0 min]   L58 +Bane: 142.91 (original 142.53)
+[8.0 min]   L59 +Improved Bane of Agony: 143.47 (original 142.65)
+[8.1 min] level 60 point (11 options, 1000 sessions): Pandemic 144.96; Malevolence 144.79 (-0.11%); Nightfall 144.54 (-0.29%); Demonic Embrace 144.48 (-0.33%); Improved Shadow Bolt 144.48 (-0.33%)
+[8.1 min] done, 723150 sessions simulated

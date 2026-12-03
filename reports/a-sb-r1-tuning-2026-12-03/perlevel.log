@@ -1,0 +1,56 @@
+[0.0 min] base: Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs
+[0.0 min] round 1: screening 940 cells on 20 levels
+[5.4 min]   L40: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.4 min]   L41: stop; confirmed: ttk immolate 0→12 +0.115% [0.083, 0.146] * | ttk immolate 0→6 +0.115% [0.083, 0.146] *
+[5.4 min]   L42: stop; confirmed: ttk immolate 0→12 +0.080% [0.054, 0.107] * | ttk immolate 0→6 +0.080% [0.054, 0.107] * | ttk corruption 12→0 +0.003% [-0.002, 0.008]
+[5.4 min]   L43: stop; confirmed: alt hp_lt_70:drain_life→ttk_ge_15:drain_life +0.068% [0.021, 0.114] * | ttk immolate 0→12 +0.067% [0.044, 0.090] * | ttk immolate 0→6 +0.066% [0.043, 0.090] *
+[5.4 min]   L44: TAKE immolate off +1.707% [1.655, 1.758] * (kph 120.2); confirmed: immolate off +1.707% [1.655, 1.758] * | ttk immolate 0→6 +0.008% [-0.007, 0.023] | ttk immolate 0→12 +0.008% [-0.007, 0.023]
+[5.4 min]   L45: stop; confirmed: alt hp_lt_70:drain_life→ttk_ge_15:drain_life +0.194% [0.159, 0.228] * | ttk immolate 0→12 +0.010% [-0.003, 0.023] | ttk immolate 0→6 +0.010% [-0.003, 0.023] | ttk corruption 12→0 -0.000% [-0.002, 0.002]
+[5.4 min]   L46: stop; confirmed: alt hp_lt_70:drain_life→ttk_ge_15:drain_life +0.218% [0.170, 0.265] * | ttk immolate 0→6 +0.001% [-0.005, 0.008] | ttk immolate 0→12 +0.001% [-0.005, 0.008]
+[5.4 min]   L47: TAKE alt hp_lt_70:drain_life→ttk_ge_15:drain_life +0.462% [0.421, 0.503] * (kph 127.2); confirmed: alt hp_lt_70:drain_life→ttk_ge_15:drain_life +0.462% [0.421, 0.503] *
+[5.4 min]   L48: stop; confirmed: alt hp_lt_70:drain_life→ttk_ge_15:drain_life +0.142% [0.097, 0.186] * | ttk immolate 0→6 -0.001% [-0.004, 0.001] | ttk immolate 0→12 -0.001% [-0.004, 0.001]
+[5.4 min]   L49: stop; confirmed: ttk immolate 0→6 +0.000% [-0.002, 0.002] | ttk immolate 0→12 +0.000% [-0.002, 0.002]
+[5.4 min]   L50: stop; confirmed: immolate off +0.124% [0.078, 0.169] *
+[5.4 min]   L51: TAKE immolate off +0.815% [0.772, 0.859] * (kph 131.3); confirmed: immolate off +0.815% [0.772, 0.859] * | alt hp_lt_70:drain_life→ttk_ge_15:drain_life +0.100% [0.064, 0.137] *
+[5.4 min]   L52: TAKE immolate off +1.337% [1.289, 1.385] * (kph 131.5); confirmed: immolate off +1.337% [1.289, 1.385] *
+[5.4 min]   L53: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.4 min]   L54: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.4 min]   L55: TAKE immolate off +0.294% [0.226, 0.363] * (kph 137.4); confirmed: immolate off +0.294% [0.226, 0.363] * | ttk immolate 0→6 +0.000% [0.000, 0.000] | ttk immolate 0→12 +0.000% [0.000, 0.000]
+[5.4 min]   L56: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.4 min]   L57: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.4 min]   L58: TAKE immolate off +2.597% [2.523, 2.671] * (kph 138.9); confirmed: immolate off +2.597% [2.523, 2.671] *
+[5.4 min]   L59: TAKE immolate off +1.951% [1.884, 2.018] * (kph 139.9); confirmed: immolate off +1.951% [1.884, 2.018] *
+[5.4 min] round 2: screening 317 cells on 7 levels
+[7.0 min]   L44: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[7.0 min]   L47: stop; confirmed: ttk immolate 0→6 +0.003% [-0.002, 0.007] | ttk immolate 0→12 +0.003% [-0.002, 0.007]
+[7.0 min]   L51: TAKE alt hp_lt_70:drain_life→ttk_ge_15:drain_life +1.833% [1.795, 1.872] * (kph 132.4); confirmed: alt hp_lt_70:drain_life→ttk_ge_15:drain_life +1.833% [1.795, 1.872] *
+[7.0 min]   L52: TAKE alt hp_lt_70:drain_life→ttk_ge_15:drain_life +1.091% [1.072, 1.111] * (kph 133.3); confirmed: alt hp_lt_70:drain_life→ttk_ge_15:drain_life +1.091% [1.072, 1.111] * | ttk corruption 12→0 -0.000% [-0.003, 0.002]
+[7.0 min]   L55: TAKE alt hp_lt_70:drain_life→ttk_ge_15:drain_life +3.163% [3.117, 3.209] * (kph 137.8); confirmed: alt hp_lt_70:drain_life→ttk_ge_15:drain_life +3.163% [3.117, 3.209] *
+[7.0 min]   L58: TAKE alt hp_lt_70:drain_life→ttk_ge_15:drain_life +1.802% [1.755, 1.848] * (kph 142.5); confirmed: alt hp_lt_70:drain_life→ttk_ge_15:drain_life +1.802% [1.755, 1.848] *
+[7.0 min]   L59: TAKE alt hp_lt_70:drain_life→ttk_ge_15:drain_life +1.444% [1.411, 1.477] * (kph 142.7); confirmed: alt hp_lt_70:drain_life→ttk_ge_15:drain_life +1.444% [1.411, 1.477] *
+[7.0 min] round 3: screening 225 cells on 5 levels
+[7.9 min]   L51: stop; confirmed: ttk corruption 12→0 -0.003% [-0.006, -0.001] *
+[7.9 min]   L52: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[7.9 min]   L55: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[7.9 min]   L58: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[7.9 min]   L59: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[7.9 min] L40: base
+[7.9 min] L41: base
+[7.9 min] L42: base
+[7.9 min] L43: base
+[7.9 min] L44: immolate off (1.71%)
+[7.9 min] L45: base
+[7.9 min] L46: base
+[7.9 min] L47: alt hp_lt_70:drain_life→ttk_ge_15:drain_life (0.46%)
+[7.9 min] L48: base
+[7.9 min] L49: base
+[7.9 min] L50: base
+[7.9 min] L51: immolate off (0.82%) → alt hp_lt_70:drain_life→ttk_ge_15:drain_life (1.83%)
+[7.9 min] L52: immolate off (1.34%) → alt hp_lt_70:drain_life→ttk_ge_15:drain_life (1.09%)
+[7.9 min] L53: base
+[7.9 min] L54: base
+[7.9 min] L55: immolate off (0.29%) → alt hp_lt_70:drain_life→ttk_ge_15:drain_life (3.16%)
+[7.9 min] L56: base
+[7.9 min] L57: base
+[7.9 min] L58: immolate off (2.60%) → alt hp_lt_70:drain_life→ttk_ge_15:drain_life (1.80%)
+[7.9 min] L59: immolate off (1.95%) → alt hp_lt_70:drain_life→ttk_ge_15:drain_life (1.44%)

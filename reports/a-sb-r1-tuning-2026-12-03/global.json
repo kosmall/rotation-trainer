@@ -1,0 +1,88 @@
+{
+ "start": {
+  "coe": false,
+  "agony": true,
+  "corruption": true,
+  "siphon": false,
+  "immolate": true,
+  "minTtkSec": 0,
+  "drainSoulFinisher": false,
+  "filler": "sb_r1",
+  "alt": {
+   "when": "hp_lt_70",
+   "filler": "drain_life"
+  },
+  "brandAfterDots": true,
+  "dotTtk": {
+   "agony": 12,
+   "corruption": 12,
+   "immolate": 0
+  }
+ },
+ "genes": {
+  "coe": false,
+  "agony": true,
+  "corruption": true,
+  "siphon": false,
+  "immolate": true,
+  "minTtkSec": 0,
+  "drainSoulFinisher": false,
+  "filler": "sb_r1",
+  "alt": {
+   "when": "hp_lt_70",
+   "filler": "drain_life"
+  },
+  "brandAfterDots": true,
+  "dotTtk": {
+   "agony": 12,
+   "corruption": 12,
+   "immolate": 0
+  }
+ },
+ "patches": {
+  "44": {
+   "immolate": false
+  },
+  "51": {
+   "immolate": false
+  },
+  "52": {
+   "immolate": false
+  },
+  "58": {
+   "immolate": false
+  },
+  "59": {
+   "immolate": false
+  }
+ },
+ "history": [
+  {
+   "it": 1,
+   "stop": true,
+   "confirmed": [
+    {
+     "move": "ttk immolate 0→6",
+     "pct": -0.014939491768273618,
+     "lo": -0.018802333495651784,
+     "hi": -0.011076650040895458,
+     "sig": true
+    },
+    {
+     "move": "ttk immolate 0→12",
+     "pct": -0.014792863835032482,
+     "lo": -0.018654441074076707,
+     "hi": -0.01093128659598826,
+     "sig": true
+    },
+    {
+     "move": "ttk corruption 12→0",
+     "pct": 0.00005939808756102424,
+     "lo": -0.000947924817817791,
+     "hi": 0.0010667209929398392,
+     "sig": false
+    }
+   ]
+  }
+ ]
+}

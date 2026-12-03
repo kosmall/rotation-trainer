@@ -1,0 +1,309 @@
+{
+ "build": "PLAN4",
+ "required": {
+  "demonic_sacrifice": 1,
+  "demonic_pact": 1
+ },
+ "original": {
+  "base": {
+   "improved_health_funnel": 2,
+   "unholy_power": 5,
+   "demonic_aegis": 2,
+   "fel_vitality": 3,
+   "demonic_energies": 2,
+   "improved_sayaad": 3,
+   "demonic_sacrifice": 1,
+   "demonic_brand": 3,
+   "soul_link": 1,
+   "demonic_knowledge": 3,
+   "master_demonologist": 5,
+   "demonic_pact": 1
+  },
+  "path": [
+   "improved_life_tap",
+   "improved_life_tap",
+   "improved_corruption",
+   "improved_corruption",
+   "improved_corruption",
+   "improved_drains",
+   "improved_drains",
+   "improved_drains",
+   "suppression",
+   "suppression",
+   "fel_concentration",
+   "improved_corruption",
+   "fel_concentration",
+   "improved_corruption",
+   "fel_concentration",
+   "improved_bane_of_agony",
+   "improved_bane_of_agony",
+   "pandemic",
+   "pandemic"
+  ]
+ },
+ "polished": {
+  "base": {
+   "improved_health_funnel": 2,
+   "unholy_power": 5,
+   "fel_vitality": 3,
+   "demonic_energies": 2,
+   "improved_sayaad": 3,
+   "demonic_sacrifice": 1,
+   "demonic_brand": 3,
+   "soul_link": 1,
+   "demonic_knowledge": 3,
+   "master_demonologist": 5,
+   "demonic_pact": 1,
+   "demonic_embrace": 2
+  },
+  "path": [
+   "improved_corruption",
+   "improved_corruption",
+   "improved_corruption",
+   "improved_life_tap",
+   "improved_life_tap",
+   "improved_drains",
+   "improved_drains",
+   "improved_drains",
+   "suppression",
+   "suppression",
+   "fel_concentration",
+   "improved_corruption",
+   "fel_concentration",
+   "improved_corruption",
+   "fel_concentration",
+   "nightfall",
+   "improved_bane_of_agony",
+   "improved_bane_of_agony",
+   "pandemic"
+  ]
+ },
+ "accepted": [
+  {
+   "desc": "L58: Pandemic → Nightfall",
+   "confirm": {
+    "pct": -0.07536065965255435,
+    "lo": -0.07879757868595498,
+    "hi": -0.07192374061915373,
+    "sig": true
+   }
+  },
+  {
+   "desc": "swap L42 Improved Life Tap ↔ L44 Improved Corruption",
+   "confirm": {
+    "pct": -0.04830329073013074,
+    "lo": -0.05079670533376184,
+    "hi": -0.045809876126499637,
+    "sig": true
+   }
+  },
+  {
+   "desc": "L40: Demonic Aegis → Demonic Embrace",
+   "confirm": {
+    "pct": -0.03150473186803346,
+    "lo": -0.03627932403188473,
+    "hi": -0.026730139704182178,
+    "sig": true
+   }
+  },
+  {
+   "desc": "L40: Demonic Aegis → Demonic Embrace",
+   "confirm": {
+    "pct": -0.02233960616840707,
+    "lo": -0.02689663243305178,
+    "hi": -0.01778257990376236,
+    "sig": true
+   }
+  },
+  {
+   "desc": "swap L41 Improved Life Tap ↔ L45 Improved Corruption",
+   "confirm": {
+    "pct": -0.03202402279518278,
+    "lo": -0.03502485155024214,
+    "hi": -0.029023194040123417,
+    "sig": true
+   }
+  },
+  {
+   "desc": "swap L56 Improved Bane of Agony ↔ L58 Nightfall",
+   "confirm": {
+    "pct": -0.01210481212776385,
+    "lo": -0.015985831803095926,
+    "hi": -0.008223792452431777,
+    "sig": true
+   }
+  }
+ ],
+ "final": {
+  "sessions": 3000,
+  "pct": -0.2153113220191688,
+  "lo": -0.22148861882529777,
+  "hi": -0.20913402521303984,
+  "sig": true,
+  "40-50": {
+   "pct": -0.32448924505686133,
+   "lo": -0.33326222173492637,
+   "hi": -0.3157162683787962,
+   "sig": true
+  },
+  "51-59": {
+   "pct": -0.11656878075950444,
+   "lo": -0.12538026497407948,
+   "hi": -0.1077572965449294,
+   "sig": true
+  }
+ },
+ "level60": [
+  {
+   "t": "malevolence",
+   "kph": 148.2990503375359
+  },
+  {
+   "t": "pandemic",
+   "kph": 148.28848179976535
+  },
+  {
+   "t": "demonic_aegis",
+   "kph": 147.92705707319072
+  },
+  {
+   "t": "demonic_embrace",
+   "kph": 147.9094989220444
+  },
+  {
+   "t": "bane",
+   "kph": 147.8994637097171
+  },
+  {
+   "t": "improved_shadow_bolt",
+   "kph": 147.8700454962226
+  },
+  {
+   "t": "suppression",
+   "kph": 147.8690282645835
+  },
+  {
+   "t": "improved_imp",
+   "kph": 147.8690282645835
+  },
+  {
+   "t": "improved_felhunter",
+   "kph": 147.8690282645835
+  },
+  {
+   "t": "soul_harvest",
+   "kph": 147.8690282645835
+  },
+  {
+   "t": "improved_voidwalker",
+   "kph": 147.8690282645835
+  },
+  {
+   "t": "nightfall",
+   "kph": 147.49561979608464
+  }
+ ],
+ "order": [
+  [
+   "improved_health_funnel",
+   2
+  ],
+  [
+   "demonic_embrace",
+   2
+  ],
+  [
+   "unholy_power",
+   5
+  ],
+  [
+   "fel_vitality",
+   3
+  ],
+  [
+   "demonic_energies",
+   2
+  ],
+  [
+   "improved_sayaad",
+   3
+  ],
+  [
+   "demonic_sacrifice",
+   1
+  ],
+  [
+   "demonic_brand",
+   3
+  ],
+  [
+   "soul_link",
+   1
+  ],
+  [
+   "demonic_knowledge",
+   3
+  ],
+  [
+   "master_demonologist",
+   5
+  ],
+  [
+   "demonic_pact",
+   1
+  ],
+  [
+   "improved_corruption",
+   3
+  ],
+  [
+   "improved_life_tap",
+   2
+  ],
+  [
+   "improved_drains",
+   3
+  ],
+  [
+   "suppression",
+   2
+  ],
+  [
+   "fel_concentration",
+   1
+  ],
+  [
+   "improved_corruption",
+   1
+  ],
+  [
+   "fel_concentration",
+   1
+  ],
+  [
+   "improved_corruption",
+   1
+  ],
+  [
+   "fel_concentration",
+   1
+  ],
+  [
+   "nightfall",
+   1
+  ],
+  [
+   "improved_bane_of_agony",
+   2
+  ],
+  [
+   "pandemic",
+   1
+  ],
+  [
+   "malevolence",
+   1
+  ]
+ ],
+ "sims": 1819650
+}

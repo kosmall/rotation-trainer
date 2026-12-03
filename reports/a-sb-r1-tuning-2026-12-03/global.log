@@ -1,0 +1,16 @@
+[0.0 min] patches: 44:{"immolate":false} 51:{"immolate":false} 52:{"immolate":false} 58:{"immolate":false} 59:{"immolate":false}
+[0.0 min] sanity: explicit rotation = the build at 44, 50, 58
+[1.6 min] iteration 1: 46 neighbours screened (150 sessions/level); best:
+[1.6 min]   ttk immolate 0→6: -0.020% [-0.029, -0.012] *
+[1.6 min]   ttk immolate 0→12: -0.020% [-0.029, -0.012] *
+[1.6 min]   ttk corruption 12→0: -0.000% [-0.002, 0.002]
+[1.6 min]   ttk agony 12→6: +0.000% [0.000, 0.000]
+[1.6 min]   ttk corruption 12→6: +0.000% [0.000, 0.000]
+[1.6 min]   ttk agony 12→0: +0.000% [-0.000, 0.000]
+[1.6 min]   immolate off: +0.286% [0.246, 0.326] *
+[1.6 min]   alt hp_lt_70:drain_life→ttk_ge_15:drain_life: +0.537% [0.485, 0.589] *
+[2.4 min]   confirm ttk immolate 0→6: -0.015% [-0.019, -0.011] *
+[2.4 min]   confirm ttk immolate 0→12: -0.015% [-0.019, -0.011] *
+[2.4 min]   confirm ttk corruption 12→0: +0.000% [-0.001, 0.001]
+[2.4 min] no significant improvement: stop
+[2.4 min] final: Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs

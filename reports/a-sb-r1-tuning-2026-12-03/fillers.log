@@ -1,0 +1,59 @@
+[0.0 min] base: Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs
+[0.0 min] round 1: screening 988 cells on 20 levels
+[5.6 min]   L40: stop; confirmed: ttk immolate 0→12 +0.081% [0.055, 0.107] * | ttk immolate 0→6 +0.081% [0.055, 0.107] * | ttk corruption 12→0 -0.000% [-0.007, 0.006]
+[5.6 min]   L41: stop; confirmed: ttk immolate 0→12 +0.130% [0.098, 0.162] * | ttk immolate 0→6 +0.129% [0.097, 0.161] * | ttk corruption 12→0 -0.001% [-0.008, 0.006]
+[5.6 min]   L42: stop; confirmed: ttk immolate 0→6 +0.105% [0.078, 0.133] * | ttk immolate 0→12 +0.105% [0.077, 0.132] * | ttk corruption 12→0 -0.001% [-0.006, 0.003]
+[5.6 min]   L43: stop; confirmed: alt hp_lt_70:drain_life→ttk_ge_15:drain_life +0.069% [0.026, 0.113] * | ttk immolate 0→12 +0.051% [0.029, 0.073] * | ttk immolate 0→6 +0.051% [0.029, 0.073] * | ttk corruption 12→0 -0.005% [-0.010, 0.001]
+[5.6 min]   L44: TAKE alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.856% [0.823, 0.890] * (kph 122.2); confirmed: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.856% [0.823, 0.890] * | filler sb_r1→sb_r2 +0.220% [0.190, 0.250] * | alt ttk_ge_15:drain_life→hp_lt_70:drain_life +0.113% [0.076, 0.150] *
+[5.6 min]   L45: TAKE alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +1.048% [1.030, 1.066] * (kph 122.0); confirmed: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +1.048% [1.030, 1.066] * | filler sb_r1→searing_pain +0.545% [0.513, 0.577] * | alt ttk_ge_15:drain_life→hp_lt_70:drain_life +0.478% [0.459, 0.496] * | filler sb_r1→sb_r2 +0.460% [0.443, 0.477] *
+[5.6 min]   L46: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.6 min]   L47: TAKE alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.878% [0.836, 0.920] * (kph 129.0); confirmed: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.878% [0.836, 0.920] *
+[5.6 min]   L48: TAKE alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.391% [0.347, 0.434] * (kph 134.1); confirmed: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.391% [0.347, 0.434] *
+[5.6 min]   L49: TAKE alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +1.025% [1.003, 1.046] * (kph 133.7); confirmed: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +1.025% [1.003, 1.046] *
+[5.6 min]   L50: TAKE alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.800% [0.771, 0.828] * (kph 135.1); confirmed: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.800% [0.771, 0.828] *
+[5.6 min]   L51: TAKE alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.856% [0.836, 0.876] * (kph 135.0); confirmed: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.856% [0.836, 0.876] *
+[5.6 min]   L52: TAKE alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +1.086% [1.064, 1.109] * (kph 136.3); confirmed: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +1.086% [1.064, 1.109] *
+[5.6 min]   L53: TAKE alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.954% [0.937, 0.970] * (kph 136.3); confirmed: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.954% [0.937, 0.970] *
+[5.6 min]   L54: TAKE alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.543% [0.509, 0.576] * (kph 143.0); confirmed: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.543% [0.509, 0.576] *
+[5.6 min]   L55: TAKE alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.505% [0.487, 0.523] * (kph 143.3); confirmed: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.505% [0.487, 0.523] *
+[5.6 min]   L56: TAKE alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.442% [0.421, 0.462] * (kph 143.4); confirmed: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.442% [0.421, 0.462] *
+[5.6 min]   L57: TAKE alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.559% [0.543, 0.575] * (kph 143.3); confirmed: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.559% [0.543, 0.575] *
+[5.6 min]   L58: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.6 min]   L59: stop; confirmed: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life +0.094% [0.074, 0.114] *
+[5.6 min] round 2: screening 624 cells on 13 levels
+[9.0 min]   L44: stop; confirmed: alt none→ttk_le_5:sb_r2 +0.107% [0.077, 0.137] * | alt none→ttk_le_5:sb_r1 +0.050% [0.019, 0.081] *
+[9.0 min]   L45: TAKE alt none→ttk_le_5:searing_pain +0.304% [0.290, 0.319] * (kph 123.3); confirmed: alt none→ttk_le_5:searing_pain +0.304% [0.290, 0.319] * | alt none→late:sb_r1 +0.006% [0.001, 0.011] * | alt none→late:sb_r2 +0.001% [-0.004, 0.006] | alt none→late:searing_pain -0.005% [-0.009, -0.000] *
+[9.0 min]   L47: stop; confirmed: alt none→late:sb_r1 +0.016% [0.004, 0.028] * | alt none→late:sb_r2 +0.013% [0.000, 0.025] * | alt none→late:searing_pain +0.008% [-0.004, 0.019] | alt none→late:sb_max -0.015% [-0.024, -0.006] *
+[9.0 min]   L48: TAKE alt none→ttk_le_5:sb_r1 +0.350% [0.309, 0.390] * (kph 134.6); confirmed: alt none→ttk_le_5:sb_r1 +0.350% [0.309, 0.390] * | alt none→late:sb_r1 +0.007% [-0.001, 0.015] | ttk corruption 12→0 -0.003% [-0.006, -0.000] *
+[9.0 min]   L49: stop; confirmed: alt none→late:sb_r1 +0.001% [-0.001, 0.004] | alt none→late:sb_r2 +0.001% [-0.001, 0.003] | alt none→late:searing_pain +0.000% [-0.002, 0.002] | ttk corruption 12→0 -0.001% [-0.002, 0.000]
+[9.0 min]   L50: stop; confirmed: alt none→late:sb_r1 +0.004% [0.000, 0.007] *
+[9.0 min]   L51: stop; confirmed: alt none→late:sb_r1 +0.004% [0.001, 0.006] * | alt none→late:sb_r2 +0.003% [0.001, 0.006] * | alt none→late:searing_pain +0.002% [0.000, 0.004] * | alt none→late:sb_max -0.001% [-0.002, 0.000]
+[9.0 min]   L52: stop; confirmed: alt none→late:sb_r1 +0.002% [0.000, 0.003] * | alt none→late:sb_r2 +0.002% [0.000, 0.003] *
+[9.0 min]   L53: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[9.0 min]   L54: stop; confirmed: alt none→late:sb_r1 +0.000% [-0.000, 0.001] | alt none→late:sb_r2 -0.000% [-0.000, 0.000]
+[9.0 min]   L55: stop; confirmed: alt none→late:sb_r1 +0.000% [-0.000, 0.001] | alt none→late:sb_r2 +0.000% [-0.000, 0.000] | alt none→late:searing_pain +0.000% [-0.000, 0.000]
+[9.0 min]   L56: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[9.0 min]   L57: stop; confirmed: alt none→late:searing_pain +0.000% [-0.000, 0.000]
+[9.0 min] round 3: screening 96 cells on 2 levels
+[9.5 min]   L45: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[9.5 min]   L48: stop; confirmed: ttk corruption 12→0 -0.001% [-0.002, 0.000]
+[9.5 min] L40: base
+[9.5 min] L41: base
+[9.5 min] L42: base
+[9.5 min] L43: base
+[9.5 min] L44: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life (0.86%)
+[9.5 min] L45: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life (1.05%) → alt none→ttk_le_5:searing_pain (0.30%)
+[9.5 min] L46: base
+[9.5 min] L47: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life (0.88%)
+[9.5 min] L48: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life (0.39%) → alt none→ttk_le_5:sb_r1 (0.35%)
+[9.5 min] L49: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life (1.02%)
+[9.5 min] L50: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life (0.80%)
+[9.5 min] L51: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life (0.86%)
+[9.5 min] L52: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life (1.09%)
+[9.5 min] L53: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life (0.95%)
+[9.5 min] L54: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life (0.54%)
+[9.5 min] L55: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life (0.50%)
+[9.5 min] L56: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life (0.44%)
+[9.5 min] L57: alt ttk_ge_15:drain_life→none, filler sb_r1→drain_life (0.56%)
+[9.5 min] L58: base
+[9.5 min] L59: base

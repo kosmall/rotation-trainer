@@ -1,0 +1,44 @@
+[0.0 min] base: Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs; 1 mob(s) per pull
+[0.0 min] round 1: screening 910 cells on 20 levels
+[5.9 min]   L40: stop; confirmed: ttk immolate 0→12 +0.105% [0.078, 0.132] * | ttk immolate 0→6 +0.105% [0.078, 0.132] * | ttk corruption 12→0 +0.001% [-0.004, 0.007] | ttk agony 12→0 +0.000% [0.000, 0.000]
+[5.9 min]   L41: stop; confirmed: ttk immolate 0→12 +0.115% [0.083, 0.147] * | ttk immolate 0→6 +0.114% [0.082, 0.146] * | ttk corruption 12→0 +0.004% [-0.003, 0.012]
+[5.9 min]   L42: stop; confirmed: ttk immolate 0→12 +0.078% [0.052, 0.103] * | ttk immolate 0→6 +0.077% [0.051, 0.102] * | ttk corruption 12→0 -0.001% [-0.006, 0.004]
+[5.9 min]   L43: stop; confirmed: alt hp_lt_70:drain_life→ttk_ge_15:drain_life +0.073% [0.026, 0.120] * | ttk immolate 0→6 +0.050% [0.028, 0.073] * | ttk immolate 0→12 +0.050% [0.028, 0.073] * | immolate off -0.083% [-0.129, -0.036] *
+[5.9 min]   L44: stop; confirmed: ttk corruption 12→0 -0.034% [-0.049, -0.019] *
+[5.9 min]   L45: TAKE immolate off +0.332% [0.298, 0.367] * (kph 122.2); confirmed: immolate off +0.332% [0.298, 0.367] * | alt hp_lt_70:drain_life→ttk_ge_15:drain_life +0.276% [0.239, 0.314] * | Searing Pain before the DoTs +0.115% [0.076, 0.153] * | alt hp_lt_70:drain_life→ttk_ge_15:sb_max +0.013% [-0.035, 0.061]
+[5.9 min]   L46: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.9 min]   L47: stop; confirmed: alt ttk_le_5:sb_r1→late:sb_r1 +0.221% [0.180, 0.262] * | alt ttk_le_5:sb_r1→late:sb_r2 +0.220% [0.178, 0.261] * | alt ttk_le_5:sb_r1→late:searing_pain +0.202% [0.160, 0.244] * | alt ttk_le_5:sb_r1→late:sb_max +0.188% [0.146, 0.229] *
+[5.9 min]   L48: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.9 min]   L49: stop; confirmed: alt none→late:sb_r1 +0.004% [0.001, 0.006] * | alt none→late:sb_r2 +0.003% [0.000, 0.005] * | alt none→late:searing_pain +0.002% [-0.001, 0.004] | alt none→late:sb_max -0.000% [-0.003, 0.002]
+[5.9 min]   L50: stop; confirmed: alt none→late:sb_r1 +0.002% [-0.002, 0.006] | alt none→late:searing_pain +0.001% [-0.002, 0.004]
+[5.9 min]   L51: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.9 min]   L52: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.9 min]   L53: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.9 min]   L54: stop; confirmed: alt none→ttk_le_5:sb_r1 +0.049% [0.019, 0.078] * | alt none→late:sb_r1 +0.002% [-0.000, 0.005] | alt none→late:searing_pain +0.002% [-0.000, 0.005] | alt none→late:sb_r2 +0.002% [-0.000, 0.005]
+[5.9 min]   L55: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.9 min]   L56: stop; confirmed: alt none→ttk_le_5:sb_r1 +0.039% [0.011, 0.066] *
+[5.9 min]   L57: stop; confirmed: alt none→late:sb_r1 +0.001% [-0.001, 0.003] | alt none→late:sb_r2 +0.001% [-0.001, 0.003] | alt none→late:searing_pain +0.000% [-0.002, 0.002] | alt none→late:sb_max -0.000% [-0.001, 0.000]
+[5.9 min]   L58: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.9 min]   L59: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[5.9 min] round 2: screening 45 cells on 1 levels
+[6.1 min]   L45: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[6.1 min] L40: base
+[6.1 min] L41: base
+[6.1 min] L42: base
+[6.1 min] L43: base
+[6.1 min] L44: base
+[6.1 min] L45: immolate off (0.33%)
+[6.1 min] L46: base
+[6.1 min] L47: base
+[6.1 min] L48: base
+[6.1 min] L49: base
+[6.1 min] L50: base
+[6.1 min] L51: base
+[6.1 min] L52: base
+[6.1 min] L53: base
+[6.1 min] L54: base
+[6.1 min] L55: base
+[6.1 min] L56: base
+[6.1 min] L57: base
+[6.1 min] L58: base
+[6.1 min] L59: base

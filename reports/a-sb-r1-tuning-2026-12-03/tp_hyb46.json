@@ -1,0 +1,265 @@
+{
+ "build": "HYB46",
+ "required": {
+  "demonic_sacrifice": 1,
+  "demonic_pact": 1
+ },
+ "original": {
+  "base": {
+   "improved_health_funnel": 2,
+   "unholy_power": 5,
+   "demonic_aegis": 2,
+   "fel_vitality": 3,
+   "demonic_energies": 2,
+   "improved_sayaad": 3,
+   "demonic_sacrifice": 1,
+   "demonic_brand": 3,
+   "soul_link": 1,
+   "demonic_knowledge": 3,
+   "master_demonologist": 5,
+   "demonic_pact": 1
+  },
+  "path": [
+   "improved_life_tap",
+   "improved_life_tap",
+   "improved_corruption",
+   "suppression",
+   "suppression",
+   "improved_drains",
+   "improved_drains",
+   "improved_drains",
+   "improved_corruption",
+   "improved_corruption",
+   "fel_concentration",
+   "improved_corruption",
+   "fel_concentration",
+   "improved_corruption",
+   "fel_concentration",
+   "nightfall",
+   "improved_bane_of_agony",
+   "improved_bane_of_agony",
+   "pandemic"
+  ]
+ },
+ "polished": {
+  "base": {
+   "improved_health_funnel": 2,
+   "unholy_power": 5,
+   "demonic_aegis": 2,
+   "fel_vitality": 3,
+   "demonic_energies": 2,
+   "improved_sayaad": 3,
+   "demonic_sacrifice": 1,
+   "demonic_brand": 3,
+   "soul_link": 1,
+   "demonic_knowledge": 3,
+   "master_demonologist": 5,
+   "demonic_pact": 1
+  },
+  "path": [
+   "improved_life_tap",
+   "improved_life_tap",
+   "improved_corruption",
+   "improved_corruption",
+   "improved_corruption",
+   "improved_drains",
+   "improved_drains",
+   "improved_drains",
+   "suppression",
+   "suppression",
+   "fel_concentration",
+   "improved_corruption",
+   "fel_concentration",
+   "improved_corruption",
+   "fel_concentration",
+   "nightfall",
+   "improved_bane_of_agony",
+   "improved_bane_of_agony",
+   "pandemic"
+  ]
+ },
+ "accepted": [
+  {
+   "desc": "swap L44 Suppression ↔ L50 Improved Corruption",
+   "confirm": {
+    "pct": -0.1588064102802293,
+    "lo": -0.16339245810746453,
+    "hi": -0.1542203624529941,
+    "sig": true
+   }
+  },
+  {
+   "desc": "swap L45 Suppression ↔ L49 Improved Corruption",
+   "confirm": {
+    "pct": -0.024921540086140424,
+    "lo": -0.028537866132448787,
+    "hi": -0.021305214039832068,
+    "sig": true
+   }
+  }
+ ],
+ "final": {
+  "sessions": 3000,
+  "pct": -0.17910962457506016,
+  "lo": -0.18322654019717452,
+  "hi": -0.1749927089529458,
+  "sig": true,
+  "40-50": {
+   "pct": -0.37561728739466305,
+   "lo": -0.38425102040638776,
+   "hi": -0.36698355438293834,
+   "sig": true
+  },
+  "51-59": {
+   "pct": 0,
+   "lo": 0,
+   "hi": 0,
+   "sig": false
+  }
+ },
+ "level60": [
+  {
+   "t": "pandemic",
+   "kph": 148.3393501952913
+  },
+  {
+   "t": "malevolence",
+   "kph": 148.33825608111388
+  },
+  {
+   "t": "bane",
+   "kph": 147.9694561908856
+  },
+  {
+   "t": "demonic_embrace",
+   "kph": 147.94690559306542
+  },
+  {
+   "t": "suppression",
+   "kph": 147.93922504635017
+  },
+  {
+   "t": "improved_imp",
+   "kph": 147.93922504635017
+  },
+  {
+   "t": "improved_felhunter",
+   "kph": 147.93922504635017
+  },
+  {
+   "t": "soul_harvest",
+   "kph": 147.93922504635017
+  },
+  {
+   "t": "improved_voidwalker",
+   "kph": 147.93922504635017
+  },
+  {
+   "t": "improved_shadow_bolt",
+   "kph": 147.93013173991355
+  },
+  {
+   "t": "nightfall",
+   "kph": 147.70217594827275
+  }
+ ],
+ "order": [
+  [
+   "improved_health_funnel",
+   2
+  ],
+  [
+   "unholy_power",
+   5
+  ],
+  [
+   "demonic_aegis",
+   2
+  ],
+  [
+   "fel_vitality",
+   3
+  ],
+  [
+   "demonic_energies",
+   2
+  ],
+  [
+   "improved_sayaad",
+   3
+  ],
+  [
+   "demonic_sacrifice",
+   1
+  ],
+  [
+   "demonic_brand",
+   3
+  ],
+  [
+   "soul_link",
+   1
+  ],
+  [
+   "demonic_knowledge",
+   3
+  ],
+  [
+   "master_demonologist",
+   5
+  ],
+  [
+   "demonic_pact",
+   1
+  ],
+  [
+   "improved_life_tap",
+   2
+  ],
+  [
+   "improved_corruption",
+   3
+  ],
+  [
+   "improved_drains",
+   3
+  ],
+  [
+   "suppression",
+   2
+  ],
+  [
+   "fel_concentration",
+   1
+  ],
+  [
+   "improved_corruption",
+   1
+  ],
+  [
+   "fel_concentration",
+   1
+  ],
+  [
+   "improved_corruption",
+   1
+  ],
+  [
+   "fel_concentration",
+   1
+  ],
+  [
+   "nightfall",
+   1
+  ],
+  [
+   "improved_bane_of_agony",
+   2
+  ],
+  [
+   "pandemic",
+   2
+  ]
+ ],
+ "sims": 745050
+}

@@ -1,0 +1,42 @@
+[0.0 min] base: Agony, Corruption, Immolate → Shadow Bolt r1; if TTK ≥ Agony 12 s, Corruption 12 s, Immolate 0 s; Drain Life when HP ≤ 70%; Searing Pain after the DoTs
+[0.0 min] round 1: screening 910 cells on 20 levels
+[4.2 min]   L40: stop; confirmed: ttk immolate 0→6 +0.080% [0.053, 0.107] * | ttk immolate 0→12 +0.080% [0.053, 0.107] *
+[4.2 min]   L41: stop; confirmed: ttk immolate 0→12 +0.150% [0.119, 0.181] * | ttk immolate 0→6 +0.150% [0.119, 0.181] *
+[4.2 min]   L42: stop; confirmed: ttk immolate 0→6 +0.083% [0.058, 0.107] * | ttk immolate 0→12 +0.083% [0.058, 0.107] * | ttk corruption 12→0 +0.000% [-0.005, 0.006]
+[4.2 min]   L43: stop; confirmed: ttk immolate 0→6 +0.058% [0.034, 0.081] * | ttk immolate 0→12 +0.057% [0.033, 0.080] *
+[4.2 min]   L44: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[4.2 min]   L45: stop; confirmed: alt hp_lt_70:drain_life→ttk_ge_15:drain_life +0.192% [0.158, 0.227] * | ttk immolate 0→6 +0.014% [0.004, 0.025] * | ttk immolate 0→12 +0.014% [0.004, 0.025] * | immolate off -0.031% [-0.064, 0.002]
+[4.2 min]   L46: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[4.2 min]   L47: stop; confirmed: immolate on +0.231% [0.191, 0.271] *
+[4.2 min]   L48: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[4.2 min]   L49: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[4.2 min]   L50: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[4.2 min]   L51: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[4.2 min]   L52: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[4.2 min]   L53: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[4.2 min]   L54: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[4.2 min]   L55: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[4.2 min]   L56: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[4.2 min]   L57: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[4.2 min]   L58: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[4.2 min]   L59: no candidate above the incumbent (best ttk agony 12→0 +0.000% [0.000, 0.000])
+[4.2 min] L40: base
+[4.2 min] L41: base
+[4.2 min] L42: base
+[4.2 min] L43: base
+[4.2 min] L44: base
+[4.2 min] L45: base
+[4.2 min] L46: base
+[4.2 min] L47: base
+[4.2 min] L48: base
+[4.2 min] L49: base
+[4.2 min] L50: base
+[4.2 min] L51: base
+[4.2 min] L52: base
+[4.2 min] L53: base
+[4.2 min] L54: base
+[4.2 min] L55: base
+[4.2 min] L56: base
+[4.2 min] L57: base
+[4.2 min] L58: base
+[4.2 min] L59: base

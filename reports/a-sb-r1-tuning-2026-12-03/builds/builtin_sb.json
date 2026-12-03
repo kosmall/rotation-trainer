@@ -1,0 +1,203 @@
+{
+ "id": "A_SB_R1",
+ "order": [
+  [
+   "improved_health_funnel",
+   2
+  ],
+  [
+   "unholy_power",
+   5
+  ],
+  [
+   "demonic_aegis",
+   2
+  ],
+  [
+   "fel_vitality",
+   3
+  ],
+  [
+   "demonic_energies",
+   2
+  ],
+  [
+   "improved_sayaad",
+   3
+  ],
+  [
+   "demonic_sacrifice",
+   1
+  ],
+  [
+   "demonic_brand",
+   3
+  ],
+  [
+   "soul_link",
+   1
+  ],
+  [
+   "demonic_knowledge",
+   3
+  ],
+  [
+   "master_demonologist",
+   5
+  ],
+  [
+   "demonic_pact",
+   1
+  ],
+  [
+   "improved_life_tap",
+   2
+  ],
+  [
+   "improved_corruption",
+   1
+  ],
+  [
+   "suppression",
+   2
+  ],
+  [
+   "improved_drains",
+   3
+  ],
+  [
+   "bane",
+   1
+  ],
+  [
+   "improved_corruption",
+   2
+  ],
+  [
+   "fel_concentration",
+   3
+  ],
+  [
+   "improved_corruption",
+   2
+  ],
+  [
+   "improved_bane_of_agony",
+   1
+  ],
+  [
+   "pandemic",
+   2
+  ],
+  [
+   "bane",
+   1
+  ]
+ ],
+ "pet": "succubus",
+ "sacrificed": "voidwalker",
+ "rotation": "demonology",
+ "filler": "shadow_bolt",
+ "rank": 1,
+ "pre_respec_build": null,
+ "respec_level": 40,
+ "genes": {
+  "coe": false,
+  "agony": true,
+  "corruption": true,
+  "siphon": false,
+  "immolate": true,
+  "minTtkSec": 0,
+  "drainSoulFinisher": false,
+  "filler": "sb_r1",
+  "alt": {
+   "when": "hp_lt_70",
+   "filler": "drain_life"
+  },
+  "brandAfterDots": true,
+  "dotTtk": {
+   "agony": 12,
+   "corruption": 12,
+   "immolate": 0
+  }
+ },
+ "rules": [
+  {
+   "fromLevel": 44,
+   "toLevel": 44,
+   "minMobs": 1,
+   "maxMobs": 1,
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    },
+    "brandAfterDots": true
+   }
+  },
+  {
+   "fromLevel": 51,
+   "toLevel": 52,
+   "minMobs": 1,
+   "maxMobs": 1,
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    },
+    "brandAfterDots": true
+   }
+  },
+  {
+   "fromLevel": 58,
+   "minMobs": 1,
+   "maxMobs": 1,
+   "genes": {
+    "coe": false,
+    "agony": true,
+    "corruption": true,
+    "siphon": false,
+    "immolate": false,
+    "minTtkSec": 0,
+    "drainSoulFinisher": false,
+    "filler": "sb_r1",
+    "alt": {
+     "when": "hp_lt_70",
+     "filler": "drain_life"
+    },
+    "dotTtk": {
+     "agony": 12,
+     "corruption": 12,
+     "immolate": 0
+    },
+    "brandAfterDots": true
+   }
+  }
+ ]
+}
