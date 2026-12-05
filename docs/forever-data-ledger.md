@@ -357,3 +357,18 @@ at level 50-54 (a respec gains about 9%: Fel Concentration, Improved Voidwalker,
 **To measure now:** the maximum health of a character with a known Stamina (the old measurements at levels 1 and 31 are void); the damage of a few normal mobs in the combat log
 (is the +20% there, at which levels); the tooltips of the vendor drinks and food (do they already show the +25%, in which case `drinkMult` and `foodMult` go back to 1).
 
+
+## 16. Hotfixes of 3 and 4 Dec 2026 and "Class Tuning Incoming – December 4, 7" (Blizzard)
+
+Read on 5 Dec 2026: the entries of 3 and 4 Dec in "WoW: Forever Hotfixes" (https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-4-2026;
+forum thread https://us.forums.blizzard.com/en/wow/t/2403040, posts 18 and 19) and the class tuning post of 4 Dec, whose changes go live on 4 and 7 Dec
+(https://us.forums.blizzard.com/en/wow/t/class-tuning-incoming-%E2%80%93-december-4-7/2438971/1). Nothing in them reaches the simulation:
+
+| Blizzard | Model |
+|---|---|
+| 3 Dec, Warlock (Demonology): Demonic Aegis made Demon Skin and Demon Armor fall off when entering or leaving an instance; fixed. | The model keeps Demon Skin or Demon Armor up all the time, with Demonic Aegis +15% armor per rank (`stats.ts`): no change. |
+| 4 Dec and the class tuning: Hunter damage lower (Arcane Shot about -30%, Hunter's Mark and Trueshot Aura 90 Ranged Attack Power, Lone Wolf 15%, Volley 30 s cooldown, Summon Hawk about -25%: "This change accounts for an unintended increase to pet damage that was part of a previous fix."); Druid, Paladin, Shadow Priest, Rogue and Shaman tuning. | Other classes: no effect. The note on pet damage names neither the fix nor Warlock demons; pet critical strikes stay unmodelled (section 3). |
+| Other entries of 3 and 4 Dec: Paladin and Rogue fixes, Dire Maul Tribute buffs, Stratholme, Blackmaw Hold, Discombobulator Ray, the fishing event, quests. | No effect. |
+
+After 1 Dec (section 15) Blizzard changed nothing about outdoor enemies, player health, Stamina, food, drink, experience, or Warlock spells and demons. The raids that open on
+9 Dec are not modelled. The measurements listed at the end of section 15 are still open.
