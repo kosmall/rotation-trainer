@@ -102,11 +102,16 @@ npm run forever:ep -- --builds DEMO_PACT_R1,AFF_WRACK --levels 45,50,55 --out re
 npm run forever:ep -- --all --levels 50                                                            # wszystkie buildy
 ```
 
-**Zdrowie demona między pullami:** przenosi się na następny pull. Poza walką demon odzyskuje 2,6% zdrowia na sekundę
-(`pet_ooc_regen_pct_per_sec`, szacunek z emulatora Classic, dla Forever nieznaleziony), a poniżej 70% warlock leczy go
-między pullami Health Funnel (`pet_funnel_below_pct`, `pet_funnel_to_pct`; kosztuje czas i zdrowie). Martwy demon
-wraca z pełnym zdrowiem po karze za przywołanie. Ranking pokazuje zdrowie demona na starcie pulla, jego zgony i czas
-Health Funnel.
+**Zdrowie demona między pullami:** przenosi się na następny pull. Poza walką demon odzyskuje 0,63% maksymalnego zdrowia
+na sekundę (`pet_ooc_regen_pct_per_sec`, zmierzone dla Voidwalkera na levelu 35, 28.11.2026; dla innych demonów i leveli
+założone), a poniżej 70% warlock leczy go między pullami Health Funnel (`pet_funnel_below_pct`, `pet_funnel_to_pct`;
+kosztuje czas i zdrowie). Martwy demon wraca z pełnym zdrowiem po karze za przywołanie. Ranking pokazuje zdrowie demona
+na starcie pulla, jego zgony i czas Health Funnel.
+
+**Hotfix z 8.12.2026 jest w modelu:** demony mają o 25% więcej zdrowia (bazowe zdrowie i zdrowie za punkt Staminy
+warlocka, 2 → 2,5), ich auto attack zadaje o 20% mniej obrażeń, a Health Funnel leczy o 25% więcej przy tym samym koszcie.
+Czary demonów (Firebolt, Lash of Pain, Torment) i Demonic Brand się nie zmieniły, Healthstone nie jest modelowany. Źródła,
+założenia i wpływ na buildy: `docs/forever-data-ledger.md`, sekcja 17.
 
 **Buildy `_NOCOE`** (`AFF_DRAINTANK_NOCOE`, `DT_SS_NOCOE`, `DT_SS_WRACK_70_NOCOE`, `DT_SS_WRACK_50_NOCOE`,
 `DEMO_PACT_R1_NOCOE`, `DEMO_PACT_VIDEO_NOCOE`) to te same talenty, pety i rotacja co bez przyrostka, tylko bez Curse
