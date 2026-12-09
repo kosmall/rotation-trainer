@@ -11,7 +11,7 @@ import { estimateOf, evaluateSteps, type DataRotation, type SpecCtx } from './ro
 import { genesAt } from './level-rules';
 import { buildRotation } from './rotation-genes';
 import { averageDirect, castMsOf, downrankFactor, getSpell, rankAt } from './spells';
-import { armorReduction, combatRegenPerSec, demonArmorOf, demonsAt, gcdMs, gcdWasteMs, hastedCastMs, lifeTapGain, lifeTapHealthCost, mobAt, mobHp, petBaseAt, petData, playerStatsFor, tormentManaAt } from './stats';
+import { armorReduction, combatRegenPerSec, demonArmorOf, demonsAt, gcdMs, gcdWasteMs, hastedCastMs, lifeTapGain, lifeTapHealthCost, mobAt, mobHp, PET_HP_PER_MASTER_STAMINA, petBaseAt, petData, playerStatsFor, tormentManaAt } from './stats';
 import type { Ranks } from './talents';
 import type { Params, PetKind, SpellRank, StatDelta } from './types';
 
@@ -189,8 +189,8 @@ export function simulatePull(cfg: PullConfig, seed: number): PullResult {
   const petHpMult = (1 + effectNum('fel_vitality', 'petHpManaPerRank') * rk(ranks, 'fel_vitality'));
   const petBase = petKind ? petBaseAt(petKind, level) : { hp: 0, mana: 0, armor: 0, meleeAvg: 0 };
   const pet = {
-    // Forever: +2 health per point of the master's Stamina (Blizzard, 3 Nov), on top of the base health.
-    maxHp: pd ? (petBase.hp + 2 * stats.stamina) * petHpMult : 0,
+    // Forever: health per point of the master's Stamina (2, Blizzard 3 Nov; 2.5 since the 8 Dec 2026 hotfix), on top of the base health.
+    maxHp: pd ? (petBase.hp + PET_HP_PER_MASTER_STAMINA * stats.stamina) * petHpMult : 0,
     hp: 0,
     mana: pd ? petBase.mana * (1 + effectNum('fel_vitality', 'petHpManaPerRank') * rk(ranks, 'fel_vitality')) : 0,
     nextAct: 0,

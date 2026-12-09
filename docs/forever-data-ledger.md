@@ -372,3 +372,26 @@ forum thread https://us.forums.blizzard.com/en/wow/t/2403040, posts 18 and 19) a
 
 After 1 Dec (section 15) Blizzard changed nothing about outdoor enemies, player health, Stamina, food, drink, experience, or Warlock spells and demons. The raids that open on
 9 Dec are not modelled. The measurements listed at the end of section 15 are still open.
+
+## 17. Hotfix of 8 Dec 2026 (Blizzard, "WoW: Forever Hotfixes", entry of 8 Dec)
+
+Read on 9 Dec 2026 in two copies: the forum post https://us.forums.blizzard.com/en/wow/t/2403040/21 (Kaivax, posted 9 Dec, headed "December 8, 2026")
+and the running article https://worldofwarcraft.blizzard.com/en-us/news/24315281. The entry of 7 Dec has no Warlock change (class tuning of Druid, Paladin,
+Priest, Rogue and Shaman). The Warlock part of 8 Dec opens with the developers' note "The following spells have been updated to reflect the impact of the
+previously implemented increase in player stamina." (the Stamina hotfix of 1 Dec, section 15). The factors are constants in `stats.ts`, applied on top of
+data read before the hotfix:
+
+| Blizzard | Model |
+|---|---|
+| "All Pet Base Health increased by 25%." | `PET_BASE_HP_HOTFIX_MULT = 1.25` on the Classic table with the 10 Nov +15% and, for the Voidwalker, on its measured factor (section 13): its base health at level 35 is 1499 x 1.25 = 1874. |
+| "All Pet Health Scaling increased by 25%." | Read as the health a demon gains per point of its master's Stamina (2 since 3 Nov): `PET_HP_PER_MASTER_STAMINA = 2.5`. With the base, every demon has 25% more health: the Voidwalker measured at 1661 and 1753 health has 2076 and 2191 now. |
+| "Pet auto attack damage reduced by 20%. This is a fix to a bug that caused pets to unintentionally receive an increase to the damage they dealt." | `PET_MELEE_HOTFIX_MULT = 0.8` on the melee swings of every demon: the Voidwalker's measured 17.33 per swing is 13.9 now. Pet spells (Firebolt, Lash of Pain, Torment) and the Demonic Brand are unchanged. The Voidwalker was measured on 28 Nov, after the pet crit fix of 25 Nov, so the bug was probably part of that measurement. The other demons still have Classic stand-ins for their melee, now x0.8 as well. |
+| "Health Funnel healing increased by 25%." | `HEALTH_FUNNEL_HOTFIX_MULT = 1.25` on the Wowhead ranks read on 27 Nov, with Improved Health Funnel on top. The cost of the channel is unchanged. |
+| Items and Spells: "All ranks of Healthstone healing increased by 25%." | Healthstones are not modelled: no effect. |
+| The Apprentice riding fix (Warlock and Paladin); Hunter pets (the same health and auto attack changes, Mend Pet +25%, pet hit chance, Summon Hawk); healing and absorbs of some items +25% (Manna Biscuits, Tea with Sugar, Whipper Root Tuber and others); Lesser Arcanum of Constitution +50%; Touch of the Grave; professions and quests. | No effect. The vendor food and drink of the model are +25% since 1 Dec already (section 15). |
+
+**Unchanged assumptions:** Consume Shadows heals its Wowhead amounts (the notes do not mention it). Out of combat a demon regains a fixed share of its maximum
+health (`pet_ooc_regen_pct_per_sec`, 0.63% per second measured for the Voidwalker); if the game regenerates a fixed amount instead, that share is now 20% smaller.
+
+**To measure now:** a demon's maximum health at a known Stamina of the master (25% more than in section 13 if the model is right), the Voidwalker's melee per swing
+(about 13.9 at level 35 against mobs of levels 30-32), and its health regained per second out of combat as a share of the new maximum.

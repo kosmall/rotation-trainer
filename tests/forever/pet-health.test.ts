@@ -109,15 +109,15 @@ describe('the health the demon loses per kill', () => {
 });
 
 describe('Health Funnel', () => {
-  it('ranks (Wowhead Forever): health per second and the cost of the channel', () => {
+  it('ranks (Wowhead Forever, 27 Nov): health per second, 25% more since the 8 Dec hotfix, and the cost of the channel', () => {
     expect(healthFunnelAt(11, {})).toBeUndefined();
-    expect(healthFunnelAt(12, {})).toEqual({ healPerSec: 12, costBase: 11, costPerSec: 5, channelSec: 10 });
-    expect(healthFunnelAt(41, {})).toEqual({ healPerSec: 64, costBase: 39, costPerSec: 25, channelSec: 10 });
-    expect(healthFunnelAt(59, {})).toEqual({ healPerSec: 119, costBase: 62, costPerSec: 47, channelSec: 10 });
+    expect(healthFunnelAt(12, {})).toEqual({ healPerSec: 12 * 1.25, costBase: 11, costPerSec: 5, channelSec: 10 });
+    expect(healthFunnelAt(41, {})).toEqual({ healPerSec: 64 * 1.25, costBase: 39, costPerSec: 25, channelSec: 10 });
+    expect(healthFunnelAt(59, {})).toEqual({ healPerSec: 119 * 1.25, costBase: 62, costPerSec: 47, channelSec: 10 });
   });
   it('Improved Health Funnel 2/2: 40% more health for 30% less', () => {
     const f = healthFunnelAt(41, { improved_health_funnel: 2 })!;
-    expect(f.healPerSec).toBeCloseTo(64 * 1.4, 6);
+    expect(f.healPerSec).toBeCloseTo(64 * 1.25 * 1.4, 6);
     expect(f.costBase).toBeCloseTo(39 * 0.7, 6);
     expect(f.costPerSec).toBeCloseTo(25 * 0.7, 6);
   });

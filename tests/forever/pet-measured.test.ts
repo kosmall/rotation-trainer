@@ -1,5 +1,6 @@
 // The Voidwalker as measured in two combat logs (28 Nov 2026, level 35, no pet talents); see
 // reports/forever_log_validation.md. Only the Voidwalker was measured: other demons keep their stand-ins.
+// Since the Blizzard hotfix of 8 Dec 2026 every demon has 25% more health (base and Stamina scaling) and 20% less melee damage.
 import { afterAll, describe, expect, it } from 'vitest';
 import { loadVariant } from '../../src/forever/builds';
 import classic from '../../src/forever/data/classic_base.json';
@@ -23,25 +24,25 @@ const noRegen: Partial<Params> = { pet_combat_mana_pct_per_sec: 0 };
 describe('the Voidwalker measured in game', () => {
   afterAll(() => registerGearProfile(null));
 
-  it('health: 1661 at 81 Stamina of the master and 1753 at 127', () => {
+  it('health: 1661 at 81 Stamina of the master and 1753 at 127 as measured, 25% more since the 8 Dec hotfix', () => {
     // the gnome warlock has 41 Stamina of their own at level 35
     for (const [stamina, health] of [[81, 1661], [127, 1753]] as const) {
       gear(stamina - 41);
       const r = simulatePull({ variant: loadVariant('DT_SS_NOCOE'), level: 35, profile: MY_GEAR, ranks: {}, params: loadParams() }, 1);
-      expect(Math.round(r.petMaxHp)).toBe(health);
+      expect(Math.round(r.petMaxHp)).toBe(Math.round(health * 1.25));
     }
   });
 
-  it('melee: 17.3 damage per swing, misses included, on a mob of level 31 (392 swings)', () => {
+  it('melee: 17.3 damage per swing as measured, misses included, on a mob of level 31 (392 swings), 20% less since the 8 Dec hotfix', () => {
     const perSwing = petBaseAt('voidwalker', 35).meleeAvg * (1 - armorReduction(mobAt(31).armor, 35)) * loadParams().pet_hit_chance;
-    expect(perSwing).toBeCloseTo(17.33, 1);
+    expect(perSwing).toBeCloseTo(17.33 * 0.8, 1);
   });
 
-  it('the other demons keep their stand-ins', () => {
+  it('the other demons keep their stand-ins, with the 8 Dec hotfix', () => {
     const base = classic as unknown as { pet: Record<string, Record<string, { hp: number }>>; petMeleeAvgPerSwing: Record<string, Record<string, number>> };
     for (const kind of ['imp', 'succubus'] as const) {
-      expect(petBaseAt(kind, 40).hp).toBeCloseTo(base.pet[kind]!['40']!.hp * 1.15, 6);
-      expect(petBaseAt(kind, 40).meleeAvg).toBe(base.petMeleeAvgPerSwing[kind]?.['40'] ?? 0);
+      expect(petBaseAt(kind, 40).hp).toBeCloseTo(base.pet[kind]!['40']!.hp * 1.15 * 1.25, 6);
+      expect(petBaseAt(kind, 40).meleeAvg).toBeCloseTo((base.petMeleeAvgPerSwing[kind]?.['40'] ?? 0) * 0.8, 6);
     }
   });
 

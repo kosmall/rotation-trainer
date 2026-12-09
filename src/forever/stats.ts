@@ -292,8 +292,22 @@ export function demonsAt(
 export interface PetBase { hp: number; mana: number; armor: number; meleeAvg: number }
 
 /**
- * Pet base health (Classic pet_levelstats, +15% hotfix 10 Nov, Voidwalker +40), mana, armor and average melee swing (Classic).
- * A demon with `measured` factors in levels.json (the Voidwalker, from combat logs) has its health and melee scaled by them.
+ * Blizzard hotfix 8 Dec 2026, Warlock (developers' note: "The following spells have been updated to reflect the impact of the
+ * previously implemented increase in player stamina."): "All Pet Base Health increased by 25%.", "All Pet Health Scaling increased
+ * by 25%.", "Pet auto attack damage reduced by 20%. This is a fix to a bug that caused pets to unintentionally receive an increase
+ * to the damage they dealt." and "Health Funnel healing increased by 25%." The pet tables (Classic, and the Voidwalker's combat
+ * logs of 28 Nov) and the Health Funnel ranks (Wowhead, 27 Nov) are older than the hotfix, so these factors apply on top of them.
+ */
+export const PET_BASE_HP_HOTFIX_MULT = 1.25;
+export const PET_MELEE_HOTFIX_MULT = 0.8;
+export const HEALTH_FUNNEL_HOTFIX_MULT = 1.25;
+/** Health a demon gains per point of its master's Stamina: 2 (Blizzard, 3 Nov), +25% since the 8 Dec 2026 hotfix. */
+export const PET_HP_PER_MASTER_STAMINA = 2 * 1.25;
+
+/**
+ * Pet base health (Classic pet_levelstats, +15% hotfix 10 Nov, Voidwalker +40, +25% hotfix 8 Dec), mana, armor and average melee
+ * swing (Classic, -20% hotfix 8 Dec). A demon with `measured` factors in levels.json (the Voidwalker, from combat logs of 28 Nov)
+ * has its health and melee scaled by them before the hotfix factors.
  */
 export function petBaseAt(kind: string, level: number): PetBase {
   const L = clampLevel(level);
@@ -301,8 +315,8 @@ export function petBaseAt(kind: string, level: number): PetBase {
   if (!row) return { hp: 0, mana: 0, armor: 0, meleeAvg: 0 };
   const hp = (row.hp + (kind === 'voidwalker' ? 40 : 0)) * (kind === 'felhunter' ? 1 : 1.15);
   const measured = (LV.pets[kind] as { measured?: { baseHpMult: number; meleeMult: number } } | undefined)?.measured;
-  const meleeAvg = (BASE.petMeleeAvgPerSwing[kind]?.[L] ?? 0) * (measured?.meleeMult ?? 1);
-  return { hp: hp * (measured?.baseHpMult ?? 1), mana: row.mana, armor: row.armor, meleeAvg };
+  const meleeAvg = (BASE.petMeleeAvgPerSwing[kind]?.[L] ?? 0) * (measured?.meleeMult ?? 1) * PET_MELEE_HOTFIX_MULT;
+  return { hp: hp * (measured?.baseHpMult ?? 1) * PET_BASE_HP_HOTFIX_MULT, mana: row.mana, armor: row.armor, meleeAvg };
 }
 
 export interface HealthFunnel {
@@ -312,7 +326,7 @@ export interface HealthFunnel {
   channelSec: number;
 }
 
-/** The Health Funnel rank known at a level (Improved Health Funnel applied), or undefined before level 12. */
+/** The Health Funnel rank known at a level (Improved Health Funnel and the 8 Dec 2026 hotfix applied), or undefined before level 12. */
 export function healthFunnelAt(level: number, ranks: Readonly<Record<string, number>>): HealthFunnel | undefined {
   const data = (levelsJson as unknown as { healthFunnel: { channelSec: number; ranks: (Omit<HealthFunnel, 'channelSec'> & { level: number })[] } }).healthFunnel;
   const r = [...data.ranks].reverse().find((x) => x.level <= level);
@@ -320,5 +334,5 @@ export function healthFunnelAt(level: number, ranks: Readonly<Record<string, num
   const talent = ranks['improved_health_funnel'] ?? 0;
   const heal = 1 + effectNum('improved_health_funnel', 'funnelHealPerRank') * talent;
   const cost = 1 - effectNum('improved_health_funnel', 'funnelCostPerRank') * talent;
-  return { healPerSec: r.healPerSec * heal, costBase: r.costBase * cost, costPerSec: r.costPerSec * cost, channelSec: data.channelSec };
+  return { healPerSec: r.healPerSec * heal * HEALTH_FUNNEL_HOTFIX_MULT, costBase: r.costBase * cost, costPerSec: r.costPerSec * cost, channelSec: data.channelSec };
 }
