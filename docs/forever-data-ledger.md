@@ -406,7 +406,7 @@ the same data reproduces those pre-hotfix comparisons within 0.1 point.
   whose Succubus died up to 25 times per hour at level 20, are 10-16% faster on 20-29 and 0.7-1.8% on 40-59, `AFF_WRACK` 0.5% on 40-59. From level 44
   the best build per level is unchanged (`A_SB_R1_DL`, or `A_SB_R1` within 0.3 kills per hour where both play the same).
 - **2 mobs.** Demons die much less (`A_SB_R1_DL` at level 40: 13 deaths per hour before, none after), so 2 mobs gain most where demons used to die:
-  12-72% more kills per hour on 28-39 for the Succubus builds `A_SB_R1`, `A_SB_R1_DL` and `DEMO_SAC_SB1`, 14-183% on 30-35 for `A_WRACK`, 53-85% on 44-51
+  12-72% more kills per hour on 30-39 for the Succubus builds `A_SB_R1`, `A_SB_R1_DL` and `DEMO_SAC_SB1`, 14-183% on 30-35 for `A_WRACK`, 53-85% on 44-51
   for `DEMO_PACT_R1`. On 40-59 the leading builds change by less than 3% in time. `A_WRACK` stays the best 2-mob build from level 48 except at 55, where
   `A_SB_R1_DL` has 1.3% more kills per hour; on 36-43 `A_SB_R1` and `A_SB_R1_DL` overtake `DEMO_IMPSAC_DL`.
 - **2 mobs against 1 mob** (the model's 8 s to the next pull): `A_WRACK` with 2 mobs against `A_SB_R1_DL` with 1 mob is 1.7% faster on 48-53 (a tie
