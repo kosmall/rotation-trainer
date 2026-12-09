@@ -395,3 +395,22 @@ health (`pet_ooc_regen_pct_per_sec`, 0.63% per second measured for the Voidwalke
 
 **To measure now:** a demon's maximum health at a known Stamina of the master (25% more than in section 13 if the model is right), the Voidwalker's melee per swing
 (about 13.9 at level 35 against mobs of levels 30-32), and its health regained per second out of combat as a share of the new maximum.
+
+**What moved** (9 Dec 2026): every built-in build at levels 10-59, 200 sessions per level with the same seeds before and after, the average profile, 1 mob
+with the policy "Najlepsza, 1 mob" and 2 mobs with "Najlepsza, 2 moby". Time is weighted by the XP of each level, the method of the comparisons in the README;
+the same data reproduces those pre-hotfix comparisons within 0.1 point.
+- **1 mob.** The demon deals 20% less in melee, so most builds are slower: on 40-59 by up to 2.3% in time (`A_SB_R1_DL` +0.4% on 40-49 and +1.5% on
+  50-59, `A_WRACK` +0.3% and +1.1%, `DEMO_SAC_SB1` +0.8% and +1.7%), on 20-29 by 3-10% for the Succubus builds, whose demon's melee is a large share of
+  the damage there. The demon also dies less and needs less Health Funnel (it loses a smaller share of its health, and the channel heals the same share
+  per second as before), which outweighs the lost damage for some builds: `DEMO_PACT_R1`, whose Succubus died up to 25 times per hour at level 20, is
+  4.2% faster on 10-59, `AFF_WRACK` 0.4-0.7% on 40-59. From level 44 the best build per level is unchanged (`A_SB_R1_DL`, or `A_SB_R1` within 0.3 kills
+  per hour where both play the same).
+- **2 mobs.** Demons die much less (`A_SB_R1_DL` at level 40: 13 deaths per hour before, none after), so 2 mobs gain most where demons used to die:
+  12-72% more kills per hour on 28-39 for the Succubus builds `A_SB_R1`, `A_SB_R1_DL` and `DEMO_SAC_SB1`, 14-183% on 30-35 for `A_WRACK`, 53-85% on 44-51
+  for `DEMO_PACT_R1`. On 40-59 the leading builds change by less than 3% in time. `A_WRACK` stays the best 2-mob build from level 48 except at 55, where
+  `A_SB_R1_DL` has 1.3% more kills per hour; on 36-43 `A_SB_R1` and `A_SB_R1_DL` overtake `DEMO_IMPSAC_DL`.
+- **2 mobs against 1 mob** (the model's 8 s to the next pull): `A_WRACK` with 2 mobs against `A_SB_R1_DL` with 1 mob is 1.7% faster on 48-53 (a tie
+  before) and 1.2% slower on 54-59 (2.1% before). 2 mobs pay off at a slightly shorter time to the next pull than before.
+- **The README comparisons**, after (before): `A_SB_R1` against `A_WRACK` -5.8% (-6.4%) on 40-50 and -6.6% (-7.1%) on 51-59; against `DEMO_SAC_SB1`
+  -1.7% (-1.8%) on 40-50 and +0.4% (+0.5%) on 51-59; `A_SB_R1_DL` against `A_SB_R1` on 40-59 -2.7% (-2.4%) with 1 mob and -5.5% (-5.2%) with 2 mobs.
+  The robustness scenarios of the A_SB_R1 tuning report were not run again.
