@@ -58,6 +58,7 @@ describe('rotation genes and parameter overrides (A5-005)', () => {
 
   // Pinned without an override: the A5-005 fix does not change a genes build's results (checked by running the old rotation-genes.ts on the same code: identical). Re-pinned after the F-runner fixes (A1-003/004/008, A3-001), which legitimately move every build. Re-pinned on 28 Nov for the Bane of Agony ramp measured in game (spell power no longer ramps). Re-pinned again that day for the Voidwalker measured in game.
   // Re-pinned 2 Dec 2026 for the 1 Dec hotfix (Stamina 15 health per point, food and drink +25%, mob damage 1.15 in the model): every value changed.
+  // Re-pinned 9 Dec 2026 for the 8 Dec hotfix (demon health +25%, demon melee -20%, Health Funnel +25%): every value changed.
   // Re-pinned 30 Nov 2026 twice: Shadow Bolt rank 1 went from 12-16 to 12-17 damage (only the three demo_alt values changed), then mob health started to depend on the level (every value changed; with mob_hp_slope 0 the previous values come back, checked).
   it('pins the results of genes without overrides', () => {
     const cases: Record<string, RotationGenes> = {
@@ -67,10 +68,10 @@ describe('rotation genes and parameter overrides (A5-005)', () => {
       demo_alt: g({ agony: false, siphon: false, filler: 'sb_r1', drainSoulFinisher: false, alt: { when: 'late', filler: 'drain_life' }, dotTtk: { corruption: 12 } }),
     };
     const pinned: Record<string, number> = {
-      'mimic|30|5': 67.76864055671233, 'mimic|30|1234': 55.2457017551218, 'mimic|45|5': 112.57346811748279, 'mimic|45|1234': 115.07203678493012, 'mimic|55|5': 124.13439342637955, 'mimic|55|1234': 116.64230287350725,
-      'imm_hp70_t0|30|5': 57.40020320779335, 'imm_hp70_t0|30|1234': 57.80441894175252, 'imm_hp70_t0|45|5': 103.81428840993095, 'imm_hp70_t0|45|1234': 102.36236553134242, 'imm_hp70_t0|55|5': 120.40133779264214, 'imm_hp70_t0|55|1234': 121.34831460674157,
-      'draintank_t12|30|5': 67.46626144594411, 'draintank_t12|30|1234': 72.83019869452063, 'draintank_t12|45|5': 94.21625433001824, 'draintank_t12|45|1234': 117.69456359537506, 'draintank_t12|55|5': 122.85056596244387, 'draintank_t12|55|1234': 130.4557322012996,
-      'demo_alt|30|5': 46.9799080147644, 'demo_alt|30|1234': 35.711333388443414, 'demo_alt|45|5': 70.33081531648867, 'demo_alt|45|1234': 70.36747458952307, 'demo_alt|55|5': 77.38607050730869, 'demo_alt|55|1234': 76.98887938408896,
+      'mimic|30|5': 68.18479125928954, 'mimic|30|1234': 68.36011866281063, 'mimic|45|5': 114.20166597053158, 'mimic|45|1234': 115.52661401460196, 'mimic|55|5': 126.01164253427419, 'mimic|55|1234': 117.66735167250441,
+      'imm_hp70_t0|30|5': 72.64772304974952, 'imm_hp70_t0|30|1234': 71.20603606029019, 'imm_hp70_t0|45|5': 107.44686349841032, 'imm_hp70_t0|45|1234': 106.2357575202547, 'imm_hp70_t0|55|5': 124.6393537218696, 'imm_hp70_t0|55|1234': 117.31916660924546,
+      'draintank_t12|30|5': 66.55665570916524, 'draintank_t12|30|1234': 67.09889531741285, 'draintank_t12|45|5': 94.19810649616952, 'draintank_t12|45|1234': 116.35561635860134, 'draintank_t12|55|5': 120.35486003815335, 'draintank_t12|55|1234': 137.96344182905534,
+      'demo_alt|30|5': 38.15834950556481, 'demo_alt|30|1234': 52.381596631488435, 'demo_alt|45|5': 72.15392838054517, 'demo_alt|45|1234': 69.90291262135922, 'demo_alt|55|5': 81.30081300813008, 'demo_alt|55|1234': 81.63265306122449,
     };
     const got: Record<string, number> = {};
     for (const [n, genes] of Object.entries(cases))
