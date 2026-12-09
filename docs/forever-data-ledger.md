@@ -399,11 +399,11 @@ health (`pet_ooc_regen_pct_per_sec`, 0.63% per second measured for the Voidwalke
 **What moved** (9 Dec 2026): every built-in build at levels 10-59, 200 sessions per level with the same seeds before and after, the average profile, 1 mob
 with the policy "Najlepsza, 1 mob" and 2 mobs with "Najlepsza, 2 moby". Time is weighted by the XP of each level, the method of the comparisons in the README;
 the same data reproduces those pre-hotfix comparisons within 0.1 point.
-- **1 mob.** The demon deals 20% less in melee, so most builds are slower: on 40-59 by up to 2.3% in time (`A_SB_R1_DL` +0.4% on 40-49 and +1.5% on
+- **1 mob.** The demon deals 20% less in melee, so most builds are slower: on 40-59 by up to 2.2% in time (`A_SB_R1_DL` +0.4% on 40-49 and +1.5% on
   50-59, `A_WRACK` +0.3% and +1.1%, `DEMO_SAC_SB1` +0.8% and +1.7%), on 20-29 by 3-10% for the Succubus builds, whose demon's melee is a large share of
   the damage there. The demon also dies less and needs less Health Funnel (it loses a smaller share of its health, and the channel heals the same share
   per second as before), which outweighs the lost damage for some builds: `DEMO_PACT_R1`, whose Succubus died up to 25 times per hour at level 20, is
-  4.2% faster on 10-59, `AFF_WRACK` 0.4-0.7% on 40-59. From level 44 the best build per level is unchanged (`A_SB_R1_DL`, or `A_SB_R1` within 0.3 kills
+  4.2% faster on 10-59 and 1.8% on 40-59, `AFF_WRACK` 0.5% on 40-59. From level 44 the best build per level is unchanged (`A_SB_R1_DL`, or `A_SB_R1` within 0.3 kills
   per hour where both play the same).
 - **2 mobs.** Demons die much less (`A_SB_R1_DL` at level 40: 13 deaths per hour before, none after), so 2 mobs gain most where demons used to die:
   12-72% more kills per hour on 28-39 for the Succubus builds `A_SB_R1`, `A_SB_R1_DL` and `DEMO_SAC_SB1`, 14-183% on 30-35 for `A_WRACK`, 53-85% on 44-51
