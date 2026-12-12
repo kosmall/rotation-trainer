@@ -49,7 +49,7 @@ describe('A_SB_R1: Demonology, Succubus with a sacrificed Voidwalker, three DoTs
     expect(spells('A_SB_R1', 53, 1)).toContain('immolate');
     expect(spells('A_SB_R1', 58, 1)).not.toContain('immolate');
   });
-  it('stays near the kills per hour of the search (113.4 at 40 and 131.7 at 50 on the default settings; 113.6 and 130.0 since the 8 Dec 2026 hotfix)', () => {
+  it('stays near the kills per hour of the search (113.4 at 40 and 131.7 at 50 on the default settings; 115.6 and 131.0 since the hotfixes of 8 and 11 Dec 2026)', () => {
     expect(kph('A_SB_R1', 40)).toBeGreaterThan(109);
     expect(kph('A_SB_R1', 40)).toBeLessThan(118);
     expect(kph('A_SB_R1', 50)).toBeGreaterThan(126);
@@ -109,7 +109,7 @@ describe('A_SB_R1_DL: A_SB_R1 retuned, Shadow Bolt rank 1 to level 45 and Drain 
         expect(a, `L${level}, ${mobs} mob(s)`).toEqual(b);
       }
   });
-  it('plays as A_SB_R1 to 43 and is faster from 46 (133.2 kills per hour at 50 on the default settings since the 8 Dec 2026 hotfix, 136.2 before)', () => {
+  it('plays as A_SB_R1 to 43 and is faster from 46 (136.7 kills per hour at 50 on the default settings since the hotfixes of 8 and 11 Dec 2026, 136.2 before them)', () => {
     expect(kph('A_SB_R1_DL', 43)).toBe(kph('A_SB_R1', 43));
     const at50 = kph('A_SB_R1_DL', 50);
     expect(at50).toBeGreaterThan(131);
