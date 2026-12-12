@@ -3,6 +3,7 @@ import { DEFAULT_SETTINGS, MY_GEAR, normalizeSettings, paramsOf, type DuelOutcom
 import type { JobRequest } from '../../forever/web/api';
 import type { JobRunner } from '../../forever/web/client';
 import { customVariant, VARIANT_IDS } from '../../forever/builds';
+import { BLUE_POSTS, LAST_APPLIED_HOTFIX, plDate } from '../../forever/blue-posts';
 import { loadGear, saveGear, totalsOf, wowheadFetcher, type GearTotals, type MyGear } from '../../forever/web/gear';
 import { customId, loadCustom, saveCustom, type CustomState } from '../../forever/web/custom';
 import { CustomView } from './CustomView';
@@ -109,6 +110,13 @@ export function ForeverApp({ view, runner, discoverPool, discoverTuning, tuneTun
   return (
     <div className="forever-app">
       <h1>WoW Forever: symulator levelowania warlocka</h1>
+      <p className="fv-note fv-data-date">
+        Ostatnia aktualizacja z blue postów Blizzarda:{' '}
+        <a href={LAST_APPLIED_HOTFIX.url} target="_blank" rel="noopener noreferrer">
+          hotfix z {plDate(LAST_APPLIED_HOTFIX.date)}
+        </a>{' '}
+        (posty sprawdzone {plDate(BLUE_POSTS.checkedOn)}).
+      </p>
       <nav className="fv-tabs" aria-label="Widoki symulatora">
         {FOREVER_VIEWS.map((v) => (
           <a key={v} href={routeHref({ mode: 'forever', view: v })} aria-current={v === view ? 'page' : undefined}>

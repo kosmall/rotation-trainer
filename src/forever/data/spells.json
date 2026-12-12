@@ -376,38 +376,38 @@
    "tickMs": 1000,
    "coeffTick": 0.1,
    "healFrac": 1.0,
-   "source": "https://www.wowhead.com/forever/spell=<id> (WoW Forever spell pages, fetched 2026-11-25) ids 689,699,709,7651,11699,11700 (mana, 5 s channel, leech per 1 s tick, SP mod 0.1 per tick). Damage = health leeched. Rank levels are Classic levels (rank 1 L14 confirmed by warcraft.wiki.gg).",
+   "source": "https://www.wowhead.com/forever/spell=<id> (WoW Forever spell pages, fetched 2026-11-25) ids 689,699,709,7651,11699,11700 (mana, 5 s channel, leech per 1 s tick, SP mod 0.1 per tick). Damage = health leeched. Rank levels are Classic levels (rank 1 L14 confirmed by warcraft.wiki.gg). tickDmg since the Blizzard hotfix of 11 Dec 2026 (\"Drain Life base points of Ranks 1-4 increased by 20% and Rank 5 by 9%. Rank 6 unchanged.\"): the Wowhead amounts 10, 14, 22, 28, 39 and 51, which the tooltips still showed on 12 Dec 2026, times 1.2 for ranks 1-4 and 1.09 for rank 5, unrounded (the game's rounding is not known).",
    "verify": true,
    "ranks": [
     {
      "rank": 1,
      "level": 14,
      "mana": 55,
-     "tickDmg": 10
+     "tickDmg": 12
     },
     {
      "rank": 2,
      "level": 22,
      "mana": 85,
-     "tickDmg": 14
+     "tickDmg": 16.8
     },
     {
      "rank": 3,
      "level": 30,
      "mana": 135,
-     "tickDmg": 22
+     "tickDmg": 26.4
     },
     {
      "rank": 4,
      "level": 38,
      "mana": 185,
-     "tickDmg": 28
+     "tickDmg": 33.6
     },
     {
      "rank": 5,
      "level": 46,
      "mana": 240,
-     "tickDmg": 39
+     "tickDmg": 42.51
     },
     {
      "rank": 6,

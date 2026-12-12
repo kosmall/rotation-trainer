@@ -42,6 +42,17 @@ describe('Shadow Bolt ranks and Bane', () => {
   });
 });
 
+describe('Drain Life ranks (hotfix 11 Dec 2026)', () => {
+  it('ranks 1-4 leech 20% more and rank 5 9% more than the Wowhead tooltips (10, 14, 22, 28, 39 and 51 per second), rank 6 is unchanged', () => {
+    const wowhead = [10, 14, 22, 28, 39, 51];
+    const mult = [1.2, 1.2, 1.2, 1.2, 1.09, 1];
+    const ranks = getSpell('drain_life').ranks;
+    expect(ranks.map((r) => r.level)).toEqual([14, 22, 30, 38, 46, 54]);
+    ranks.forEach((r, i) => expect(r.tickDmg, `rank ${r.rank}`).toBeCloseTo(wowhead[i]! * mult[i]!, 10));
+    expect(rankAt('drain_life', 'max', 50)!.tickDmg).toBeCloseTo(42.51, 10);
+  });
+});
+
 describe('downrank penalty model', () => {
   it('none is 1, classic < 1 below level 20, partial strictly between', () => {
     expect(downrankFactor('none', 1)).toBe(1);

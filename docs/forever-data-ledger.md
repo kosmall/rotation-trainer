@@ -414,3 +414,28 @@ the same data reproduces those pre-hotfix comparisons within 0.1 point.
 - **The README comparisons**, after (before): `A_SB_R1` against `A_WRACK` -5.8% (-6.4%) on 40-50 and -6.6% (-7.1%) on 51-59; against `DEMO_SAC_SB1`
   -1.7% (-1.8%) on 40-50 and +0.4% (+0.5%) on 51-59; `A_SB_R1_DL` against `A_SB_R1` on 40-59 -2.7% (-2.4%) with 1 mob and -5.5% (-5.2%) with 2 mobs.
   The robustness scenarios of the A_SB_R1 tuning report were not run again.
+
+
+## 18. Hotfixes of 9, 10 and 11 Dec 2026 and "WoW Forever Class Tuning Incoming - December 15" (Blizzard)
+
+Read on 12 Dec 2026: every staff post about WoW: Forever on the forums since the entry of 8 Dec (section 17), found through the forums' Blizzard tracker.
+The hotfix entries of 9, 10 and 11 Dec are posts 22-24 of the thread https://us.forums.blizzard.com/en/wow/t/2403040/24; the entry of 11 Dec is also the
+thread's first post and is in the running article https://worldofwarcraft.blizzard.com/en-us/news/24315281. The other posts: "WoW Forever Raid Adjustments –
+December 10", "Adjustments to Consumables are Now Live - December 11", "WoW Forever Raid Items Update Incoming" and "WoW Forever Class Tuning Incoming - December 15"
+(posted 12 Dec 05:56 UTC, for the maintenance of 15 Dec), the newest post read. `src/forever/data/blue-posts.json` keeps that time, the day of the check and the
+hotfixes that changed the model; the app shows the last one under its title and all of them on the Założenia tab.
+
+| Blizzard | Model |
+|---|---|
+| 11 Dec, Warlock: "Drain Life base points of Ranks 1-4 increased by 20% and Rank 5 by 9%. Rank 6 unchanged." Developers' note: "Several damage absorb spells and Drain Life have been increased in effectiveness for their lower-rank versions, to better reflect current player Health calculations. The intent is to improve leveling gameplay without increasing player power at level 60." | `tickDmg` of Drain Life in `spells.json`: 12, 16.8, 26.4, 33.6 and 42.51 per second for ranks 1-5 (the Wowhead amounts 10, 14, 22, 28 and 39 times 1.2 and 1.09), 51 for rank 6. The Wowhead Forever tooltips still showed the old amounts on 12 Dec. The products are not rounded, because the game's rounding is not known. The spell power share (0.1 per tick) is not mentioned and stays; the health leeched equals the damage, so the healing grows by the same factor. |
+| 11 Dec: Mage and Priest absorbs (Ice Barrier, Mana Shield, Fire and Frost Ward, Power Word: Shield) | Other classes: no effect. |
+| 9 Dec: Warchief's Blessing, Might of Stormwind and Rallying Cry of the Dragonslayer reach every capital city, no longer Durotar, The Barrens, Elwynn Forest, Westfall and Redridge Mountains | World buffs are not modelled: no effect. |
+| 10 Dec: Felblood Scar - Ashen Acolyte has other spells than Shadow Bolt; Riverglades - Murloc Tideskimmer's Drink Healing Potion heals less and has a 1.5 s cast | Named enemies of two zones; the model's mobs are generic: no effect. |
+| 9-11 Dec: dungeons and raids (Stratholme, Blackrock Spire, Barrow Deeps, Hyjal Summit, Ruins of Lordaeron), Hunter traps, Enchanting (Deflection), Alchemy (elixir durations, reagents), Darkmoon Faire decks, quests, Warsong Gulch honor; the raid, consumable and raid item posts | No effect. |
+| "Class Tuning Incoming - December 15": Paladin, Priest and Shaman healing, Warrior | No Warlock change: no effect. |
+
+`SIM_VERSION` (`src/forever/version.ts`) is now `2026-12-11-drain-life-hotfix`. It was not bumped for the hotfixes of 1 and 8 Dec, so discoveries saved in the
+app and discover states from before today count as made by an older simulator only from this change on.
+
+**To measure now:** a Drain Life tick in the combat log at a known spell power, rank 3, 4 or 5 (without spell power the model says 26.4, 33.6 and 42.51), which
+also shows how the game rounds.

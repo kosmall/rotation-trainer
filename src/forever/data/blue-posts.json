@@ -1,0 +1,28 @@
+{
+  "_comment": "Blizzard blue posts (the 'WoW: Forever Hotfixes' notes, class tuning announcements and other staff posts on the WoW: Forever forums) checked against the model. checkedOn: the day of the last check. checkedThrough: when the newest blue post read was posted (UTC); the next check starts after it. applied: every hotfix that changed the model since the spell data was read from Wowhead Forever on 25 Nov 2026, oldest first, with the section of docs/forever-data-ledger.md that quotes it and says what the model does with it. Posts that changed nothing are listed in the ledger only. Update checkedOn and checkedThrough at every check, even when nothing changes; when a hotfix changes the model, add it here and bump SIM_VERSION in src/forever/version.ts (a test checks that SIM_VERSION is not older than the last hotfix).",
+  "checkedOn": "2026-12-12",
+  "checkedThrough": "2026-12-12T05:56:24Z",
+  "applied": [
+    {
+      "date": "2026-12-01",
+      "title": "WoW: Forever Hotfixes, December 1, 2026",
+      "url": "https://us.forums.blizzard.com/en/wow/t/2403040/17",
+      "change": "Stamina gives 15 health per point above 20 (was 10); food, bandages and healing potions heal 25% more, drinks restore 25% more mana; outdoor enemies deal 20% more damage.",
+      "ledgerSection": 15
+    },
+    {
+      "date": "2026-12-08",
+      "title": "WoW: Forever Hotfixes, December 8, 2026",
+      "url": "https://us.forums.blizzard.com/en/wow/t/2403040/21",
+      "change": "Demons: base health and health from the master's Stamina +25%, auto attack damage -20%; Health Funnel heals 25% more.",
+      "ledgerSection": 17
+    },
+    {
+      "date": "2026-12-11",
+      "title": "WoW: Forever Hotfixes, December 11, 2026",
+      "url": "https://us.forums.blizzard.com/en/wow/t/2403040/24",
+      "change": "Drain Life base points of ranks 1-4 +20%, rank 5 +9%, rank 6 unchanged.",
+      "ledgerSection": 18
+    }
+  ]
+}

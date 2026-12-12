@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
+import { BLUE_POSTS, LAST_APPLIED_HOTFIX, plDate } from '../../../src/forever/blue-posts';
 import { VARIANT_IDS } from '../../../src/forever/builds';
 import { runJob, type JobRequest } from '../../../src/forever/web/api';
 import { CUSTOM_STORAGE_KEY } from '../../../src/forever/web/custom';
@@ -231,6 +232,10 @@ describe('ForeverApp', () => {
     cleanup();
     render(<ForeverApp view="assumptions" runner={runner} />);
     expect(screen.getByRole('table', { name: 'Założenia do weryfikacji' })).toBeTruthy();
+    // the date of the last update from Blizzard's blue posts, under the title, and every hotfix applied in the assumptions
+    expect(screen.getByRole('link', { name: `hotfix z ${plDate(LAST_APPLIED_HOTFIX.date)}` }).getAttribute('href')).toBe(LAST_APPLIED_HOTFIX.url);
+    for (const h of BLUE_POSTS.applied) expect(screen.getByRole('link', { name: plDate(h.date) }).getAttribute('href')).toBe(h.url);
+    expect(screen.getAllByText(new RegExp(`posty sprawdzone ${plDate(BLUE_POSTS.checkedOn).replace(/\./g, '\\.')}`)).length).toBe(2);
   });
 });
 
