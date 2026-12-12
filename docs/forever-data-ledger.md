@@ -439,3 +439,24 @@ app and discover states from before today count as made by an older simulator on
 
 **To measure now:** a Drain Life tick in the combat log at a known spell power, rank 3, 4 or 5 (without spell power the model says 26.4, 33.6 and 42.51), which
 also shows how the game rounds.
+
+**What moved** (12 Dec 2026): every built-in build at levels 10-59, 200 sessions per level with the same seeds before and after, the average profile, 1 mob
+with the policy "Najlepsza, 1 mob" and 2 mobs with "Najlepsza, 2 moby". Time is weighted by the XP of each level, as in section 17; "before" is the model
+after the hotfix of 8 Dec, whose README comparisons the same data reproduces exactly. Levels 10-13 do not change (Drain Life is learned at 14), and neither do
+levels 54-59 of builds that have rank 6 there.
+- **1 mob.** Every build that casts Drain Life is faster, most where Drain Life is the filler or keeps a drain tank alive: `AFF_DRAINTANK` and `DT_SS` by
+  6.5-8.3% in time on 20-39 and 6.9-7.1% on 40-49, `A_WRACK` and `AFF_WRACK` by 4.5-8.7% on 10-39 (from level 40 they cast Wrack instead and do not
+  change), `DEMO_IMPSAC_DL` by 4.5% on 40-49. `A_SB_R1_DL`, `A_SB_R1` and `DEMO_SAC_SB1` are 1.7-1.9% faster on 40-49 and 0.4-0.7% on 50-59. The builds
+  without Drain Life (`DEMO_PACT_*`, `DEMO_FIRE`) do not change. From level 44 the best build per level is unchanged (`A_SB_R1` at 44, `A_SB_R1_DL` from 45);
+  below 36 it changes at 11 levels, mostly among the drain-tank and Wrack builds, which are within a few kills per hour of each other there.
+- **2 mobs.** The builds that drain-tank two mobs at low levels gain most: `AFF_DRAINTANK`, `DT_SS` and `DEMO_IMPSAC_DL` are 33-46% faster in time on 10-29,
+  `AFF_WRACK` 26-36%; on 40-49 `AFF_DRAINTANK`, `DT_SS` and `DEMO_IMPSAC_DL` are 3-7% faster and `A_SB_R1_DL` 1.2%, while `A_WRACK` does not change from
+  level 40. `A_WRACK` stays the best 2-mob build from level 48 except at 55 (`A_SB_R1_DL`), but at 52-53 `A_SB_R1_DL` comes within 0.4% of it (137.9 and
+  137.3 kills per hour against 138.1 and 137.8). `DEMO_IMPSAC_DL` becomes the best 2-mob build at 38, 42 and 43 (0.7-2.0 kills per hour ahead of `A_SB_R1`).
+- **2 mobs against 1 mob** (the model's 8 s to the next pull): `A_WRACK` with 2 mobs against `A_SB_R1_DL` with 1 mob is level on 48-53 (+0.2% in time;
+  1.7% faster before) and still 1.2% slower on 54-59, so 2 mobs need a slightly longer time to the next pull to pay off than after the 8 Dec hotfix. On
+  14-18 the best 2-mob build (`AFF_WRACK`, `AFF_WRACK_IMMO` or `A_WRACK`) now has 1-12% more kills per hour than the best 1-mob build (the 2-mob results were
+  30-41% lower before, except +2.3% at 14); these levels were never optimised, and the 2-mob results there swing strongly from level to level.
+- **The README comparisons**, after (before): `A_SB_R1` against `A_WRACK` -7.4% (-5.8%) on 40-50 and -6.9% (-6.6%) on 51-59; against `DEMO_SAC_SB1`
+  -1.7% (-1.7%) on 40-50 and +0.6% (+0.4%) on 51-59; `A_SB_R1_DL` against `A_SB_R1` on 40-59 -3.0% (-2.7%) with 1 mob and -5.9% (-5.5%) with 2 mobs.
+  The robustness scenarios of the A_SB_R1 tuning report were not run again.
